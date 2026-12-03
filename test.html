@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Test - PMP Quest</title>
+<style>
+  body { font-family: -apple-system, "Segoe UI", Roboto, sans-serif; max-width: 760px; margin: 0 auto; padding: 16px; background: #fff8f3; color: #2a1f18; }
+  h1 { font-size: 1.2rem; }
+  #summary { font-weight: 700; padding: 10px 14px; border-radius: 10px; margin-bottom: 14px; }
+  #summary.ok { background: #d3f9d8; color: #1b5e20; }
+  #summary.bad { background: #ffe3e3; color: #a61e1e; }
+  .row { padding: 4px 0; border-bottom: 1px solid #eadfd6; font-size: 0.9rem; }
+  .row.fail { color: #c92a2a; font-weight: 600; }
+  .row .msg { display: block; font-weight: 400; font-size: 0.8rem; white-space: pre-wrap; }
+  @media (prefers-color-scheme: dark) {
+    body { background: #1c1410; color: #f3e8e0; } .row { border-color: #3a2c24; }
+    #summary.ok { background: #1b3a22; color: #8ce99a; } #summary.bad { background: #3d1717; color: #ff8787; }
+  }
+</style>
+</head>
+<body>
+<h1>PMP Quest — kiểm tra logic và ngân hàng câu hỏi</h1>
+<div id="summary">Đang chạy...</div>
+<div id="out"></div>
+
+<script src="questions.js"></script>
+<script src="logic.js"></script>
+<script>
+(function () {
+  const results = [];
+  function test(name, fn) {
+    try { fn(); results.push({ name, ok: true }); }
+    catch (e) { results.push({ name, ok: false, msg: e.message }); }
+  }
+  function eq(actual, expected, label) {
+    const a = JSON.stringify(actual), b = JSON.stringify(expected);
+    if (a !== b) throw new Error((label ? label + ": " : "") + "mong đợi " + b + " nhưng được " + a);
+  }
+  function yes(cond, label) { if (!cond) throw new Error(label || "điều kiện sai"); }
+
+  // Bộ sinh số ngẫu nhiên cố định để test xáo trộn lặp lại được.
+  function seeded(seed) { let s = seed; return () => { s = (s * 16807) % 2147483647; return s / 2147483647; }; }
+
+  // ---------- Ngân hàng câu hỏi ----------
+  test("Ngân hàng câu hỏi thật không có lỗi cấu trúc", () => {
+    const errs = Logic.validateBank(QUESTIONS);
+    if (errs.length) throw new Error(errs.join("\n"));
+  });
+  test("Ngân hàng có đủ cả 3 domain", () => {
+    Logic.DOMAINS.forEach(d => yes(QUESTIONS.some(q => q.domain === d), "thiếu domain " + d));
+  });
+  test("Đối chứng: validateBank bắt được id trùng", () => {
+    const bad = JSON.parse(JSON.stringify(QUESTIONS.slice(0, 2)));
+    bad[1].id = bad[0].id;
+    yes(Logic.validateBank(bad).some(e => e.includes("trùng")), "không báo id trùng");
+  });
+  test("Đối chứng: validateBank bắt được đáp án đúng ngoài 0-3", () => {
+    const bad = JSON.parse(JSON.stringify(QUESTIONS.slice(0, 1)));
+    bad[0].a = 4;
+    yes(Logic.validateBank(bad).some(e => e.includes("(a)")), "không báo a sai");
+  });
+  test("Đối chứng: validateBank bắt được thiếu đáp án", () => {
+    const bad = JSON.parse(JSON.stringify(QUESTIONS.slice(0, 1)));
+    bad[0].opts.pop();
+    yes(Logic.validateBank(bad).some(e => e.includes("đúng 4")), "không báo thiếu đáp án");
+  });
+  test("Đối chứng: validateBank bắt được tiền tố id sai domain", () => {
+    const bad = JSON.parse(JSON.stringify(QUESTIONS.slice(0, 1)));
+    bad[0].domain = "process";
+    yes(Logic.validateBank(bad).some(e => e.includes("tiền tố")), "không báo sai tiền tố");
+  });
+  test("Đối chứng: validateBank bắt được thiếu bản dịch tiếng Việt", () => {
+    const bad = JSON.parse(JSON.stringify(QUESTIONS.slice(0, 1)));
+    bad[0].opts[2].vi = "  ";
+    yes(Logic.validateBank(bad).some(e => e.includes("en hoặc vi")), "không báo thiếu vi");
+  });
+  test("Đối chứng: validateBank bắt được đáp án tiếng Anh trùng nhau", () => {
+    const bad = JSON.parse(JSON.stringify(QUESTIONS.slice(0, 1)));
+    bad[0].opts[1].en = bad[0].opts[0].en;
+    yes(Logic.validateBank(bad).some(e => e.includes("trùng nhau")), "không báo đáp án trùng");
+  });
+  test("Đối chứng: ngân hàng rỗng bị báo lỗi", () => {
+    yes(Logic.validateBank([]).length > 0, "ngân hàng rỗng mà không báo lỗi");
+  });
+
+  // ---------- Ngày tháng ----------
+  test("addDays qua ranh giới tháng và năm", () => {
+    eq(Logic.addDays("2026-12-31", 1), "2027-01-01");
+    eq(Logic.addDays("2027-03-01", -1), "2027-02-28");
+    eq(Logic.addDays("2026-12-03", 0), "2026-12-03");
+  });
+  test("daysBetween: từ 03/12/2026 đến ngày thi 26/01/2027 là 54 ngày", () => {
+    eq(Logic.daysBetween("2026-12-03", "2027-01-26"), 54);
+    eq(Logic.daysBetween("2027-01-26", "2026-12-03"), -54);
+  });
+  test("dateKey dùng ngày giờ địa phương", () => {
+    eq(Logic.dateKey(new Date(2026, 11, 3, 23, 59)), "2026-12-03");
+    eq(Logic.dateKey(new Date(2027, 0, 5, 0, 1)), "2027-01-05");
+  });
+
+  // ---------- Cấp độ ----------
+  test("levelInfo: mốc XP và danh hiệu", () => {
+    eq(Logic.levelInfo(0), { level: 1, into: 0, need: 150, title: "Thực tập sinh" });
+    eq(Logic.levelInfo(149).level, 1);
+    eq(Logic.levelInfo(150), { level: 2, into: 0, need: 150, title: "Thực tập sinh" });
+    eq(Logic.levelInfo(300).title, "Điều phối viên");
+    eq(Logic.levelInfo(100000).title, "Chuyên gia PMP");
+  });
+
+  // ---------- Ôn lại ngắt quãng ----------
+  const T = "2026-12-10";
+  test("applyAnswer: câu mới trả lời đúng vào hộp 2, đến hạn sau 1 ngày", () => {
+    eq(Logic.applyAnswer(undefined, true, T), { box: 2, due: "2026-12-11", r: 1, w: 0 });
+  });
+  test("applyAnswer: câu mới trả lời sai vào hộp 1, đến hạn ngay hôm nay", () => {
+    eq(Logic.applyAnswer(undefined, false, T), { box: 1, due: T, r: 0, w: 1 });
+  });
+  test("applyAnswer: câu đang ở hộp cao mà sai thì tụt về hộp 1", () => {
+    eq(Logic.applyAnswer({ box: 4, due: "2026-12-01", r: 3, w: 0 }, false, T), { box: 1, due: T, r: 3, w: 1 });
+  });
+  test("applyAnswer: đúng và đã đến hạn thì lên hộp kế tiếp", () => {
+    eq(Logic.applyAnswer({ box: 2, due: T, r: 1, w: 0 }, true, T), { box: 3, due: "2026-12-13", r: 2, w: 0 });
+  });
+  test("applyAnswer: đúng nhưng CHƯA đến hạn thì giữ nguyên hộp và hạn", () => {
+    eq(Logic.applyAnswer({ box: 2, due: "2026-12-15", r: 1, w: 0 }, true, T), { box: 2, due: "2026-12-15", r: 2, w: 0 });
+  });
+  test("applyAnswer: hộp 5 là mức cao nhất, không vượt quá", () => {
+    eq(Logic.applyAnswer({ box: 5, due: T, r: 9, w: 0 }, true, T), { box: 5, due: "2026-12-24", r: 10, w: 0 });
+  });
+  test("dueIds: chỉ lấy câu đến hạn, xếp theo hạn rồi theo hộp", () => {
+    const cards = {
+      a: { box: 3, due: "2026-12-09", r: 1, w: 0 },
+      b: { box: 1, due: "2026-12-10", r: 0, w: 1 },
+      c: { box: 2, due: "2026-12-20", r: 1, w: 0 },
+      d: { box: 2, due: "2026-12-09", r: 1, w: 0 }
+    };
+    eq(Logic.dueIds(cards, T, ["a", "b", "c", "d", "chuaTungLam"]), ["d", "a", "b"]);
+  });
+
+  // ---------- Màn chơi ----------
+  test("stars: số sao theo số câu sai, sai 3 câu là thua", () => {
+    eq([0, 1, 2, 3, 4].map(Logic.stars), [3, 2, 1, 0, 0]);
+  });
+  test("nodesOf: chia màn 5 câu theo từng domain từ ngân hàng thật", () => {
+    const nodes = Logic.nodesOf(QUESTIONS);
+    const sizes = d => nodes.filter(n => n.domain === d).map(n => n.qids.length);
+    eq(sizes("people"), [5, 5, 3]);
+    eq(sizes("process"), [5, 5, 5]);
+    eq(sizes("business"), [2]);
+    eq(nodes.reduce((s, n) => s + n.qids.length, 0), QUESTIONS.length);
+    eq(nodes[0].id, "people-0");
+  });
+  test("nodeUnlocked: màn đầu luôn mở, màn sau cần màn trước có ít nhất 1 sao", () => {
+    const nodes = Logic.nodesOf(QUESTIONS);
+    const n1 = nodes.find(n => n.id === "people-1");
+    eq(Logic.nodeUnlocked(nodes[0], nodes, {}), true);
+    eq(Logic.nodeUnlocked(n1, nodes, {}), false);
+    eq(Logic.nodeUnlocked(n1, nodes, { "people-0": { stars: 0 } }), false);
+    eq(Logic.nodeUnlocked(n1, nodes, { "people-0": { stars: 1 } }), true);
+  });
+  test("shuffle: giữ nguyên phần tử, không sửa mảng gốc, lặp lại được khi cùng hạt giống", () => {
+    const src = [1, 2, 3, 4, 5, 6, 7, 8];
+    const a = Logic.shuffle(src, seeded(7)), b = Logic.shuffle(src, seeded(7));
+    eq(src, [1, 2, 3, 4, 5, 6, 7, 8], "mảng gốc");
+    eq(a.slice().sort((x, y) => x - y), src, "phần tử");
+    eq(a, b, "cùng hạt giống");
+    yes(JSON.stringify(a) !== JSON.stringify(src), "xáo mà không đổi thứ tự");
+  });
+
+  // ---------- Chuỗi ngày ----------
+  test("streak: tính liên tiếp, hôm nay chưa học vẫn giữ chuỗi của hôm qua", () => {
+    const d = { "2026-12-08": { answered: 3 }, "2026-12-09": { answered: 5 } };
+    eq(Logic.streak(d, "2026-12-10"), 2, "hôm nay chưa học");
+    d["2026-12-10"] = { answered: 1 };
+    eq(Logic.streak(d, "2026-12-10"), 3, "hôm nay đã học");
+  });
+  test("streak: đứt chuỗi khi bỏ một ngày, và bằng 0 khi chưa học", () => {
+    eq(Logic.streak({ "2026-12-07": { answered: 4 }, "2026-12-09": { answered: 2 } }, "2026-12-10"), 1);
+    eq(Logic.streak({ "2026-12-07": { answered: 4 } }, "2026-12-10"), 0);
+    eq(Logic.streak({}, "2026-12-10"), 0);
+    eq(Logic.streak({ "2026-12-10": { answered: 0 } }, "2026-12-10"), 0);
+  });
+
+  // ---------- Thi thử ----------
+  test("mockCounts: 60 câu chia 25/30/5 theo tỷ lệ 42/50/8", () => {
+    eq(Logic.mockCounts(60, { people: 100, process: 100, business: 100 }), { people: 25, process: 30, business: 5 });
+  });
+  test("mockCounts: ngân hàng 30 câu thật cho ra đúng 13/15/2", () => {
+    eq(Logic.mockCounts(30, { people: 13, process: 15, business: 2 }), { people: 13, process: 15, business: 2 });
+  });
+  test("mockCounts: domain thiếu câu thì phần thiếu được bù từ domain khác, tổng vẫn đủ", () => {
+    const c = Logic.mockCounts(60, { people: 3, process: 100, business: 100 });
+    eq(c.people, 3, "people bị chặn ở số câu có");
+    eq(c.people + c.process + c.business, 60, "tổng");
+  });
+  test("mockCounts: yêu cầu nhiều hơn số câu có thì lấy hết", () => {
+    const c = Logic.mockCounts(60, { people: 13, process: 15, business: 2 });
+    eq(c.people + c.process + c.business, 30);
+  });
+  test("pickMock: không trùng câu, đúng số lượng, đúng id có thật", () => {
+    const ids = Logic.pickMock(QUESTIONS, 20, seeded(3));
+    eq(ids.length, 20, "số lượng");
+    eq(new Set(ids).size, 20, "trùng câu");
+    yes(ids.every(id => QUESTIONS.some(q => q.id === id)), "id không tồn tại");
+  });
+  test("pickMock: lấy 30 câu từ ngân hàng 30 câu thì đủ cả 30", () => {
+    eq(Logic.pickMock(QUESTIONS, 30, seeded(5)).slice().sort(), QUESTIONS.map(q => q.id).sort());
+  });
+  test("mockSize và mockSeconds theo 180 câu / 240 phút", () => {
+    eq(Logic.mockSize(30), 30);
+    eq(Logic.mockSize(100), 60);
+    eq(Logic.mockSeconds(30), 2400);
+    eq(Logic.mockSeconds(180), 14400);
+  });
+
+  // ---------- Lưu và nhập tiến độ ----------
+  test("normalizeState: dữ liệu rác trả về trạng thái rỗng hợp lệ", () => {
+    eq(Logic.normalizeState(null), Logic.emptyState());
+    eq(Logic.normalizeState("abc"), Logic.emptyState());
+    eq(Logic.normalizeState([1, 2]), Logic.emptyState());
+  });
+  test("normalizeState: giá trị cài đặt sai bị thay bằng mặc định", () => {
+    const s = Logic.normalizeState({ settings: { goal: 7, exam: "mai thi", vi: "co" } });
+    eq(s.settings, { vi: true, goal: 10, exam: "2027-01-26" });
+  });
+  test("parseImport: bản xuất ra rồi nhập lại giữ nguyên dữ liệu", () => {
+    const s = Logic.emptyState();
+    s.xp = 120; s.days["2026-12-10"] = { answered: 4, correct: 3 };
+    s.cards.P01 = { box: 3, due: "2026-12-13", r: 2, w: 1 };
+    s.settings.goal = 20;
+    eq(Logic.parseImport(JSON.stringify(s)), s);
+  });
+  test("parseImport: từ chối tệp sai định dạng", () => {
+    eq(Logic.parseImport("không phải json"), null);
+    eq(Logic.parseImport("[]"), null);
+    eq(Logic.parseImport(JSON.stringify({ v: 2, days: {}, cards: {} })), null);
+    eq(Logic.parseImport(JSON.stringify({ v: 1, days: {} })), null);
+  });
+
+  // ---------- Thống kê và huy hiệu ----------
+  test("domainStats: đếm đúng số câu đã làm, đúng/sai và số câu đã thuộc", () => {
+    const s = Logic.emptyState();
+    s.cards.P01 = { box: 5, due: "2026-12-20", r: 4, w: 1 };
+    s.cards.P02 = { box: 2, due: "2026-12-11", r: 1, w: 0 };
+    s.cards.R01 = { box: 1, due: "2026-12-10", r: 0, w: 2 };
+    const st = Logic.domainStats(s, QUESTIONS);
+    eq(st.people, { total: 13, seen: 2, right: 5, wrong: 1, mastered: 1 });
+    eq(st.process, { total: 15, seen: 1, right: 0, wrong: 2, mastered: 0 });
+    eq(st.business, { total: 2, seen: 0, right: 0, wrong: 0, mastered: 0 });
+  });
+  test("earnedBadges: trạng thái rỗng chưa có huy hiệu nào", () => {
+    eq(Logic.earnedBadges(Logic.emptyState(), "2026-12-10"), []);
+  });
+  test("earnedBadges: cấp đúng huy hiệu theo điều kiện", () => {
+    const s = Logic.emptyState();
+    s.days["2026-12-08"] = { answered: 10, correct: 9 };
+    s.days["2026-12-09"] = { answered: 10, correct: 8 };
+    s.days["2026-12-10"] = { answered: 10, correct: 9 };
+    s.nodes["people-0"] = { stars: 3 };
+    s.mocks.push({ total: 30 });
+    const got = Logic.earnedBadges(s, "2026-12-10");
+    eq(got, ["first", "c25", "star3", "streak3", "mock"]);
+  });
+  test("earnedBadges: 100 câu đúng và chuỗi 7 ngày", () => {
+    const s = Logic.emptyState();
+    for (let i = 0; i < 7; i++) s.days[Logic.addDays("2026-12-04", i)] = { answered: 15, correct: 15 };
+    const got = Logic.earnedBadges(s, "2026-12-10");
+    yes(got.includes("c100") && got.includes("streak7") && got.includes("streak3"), "thiếu huy hiệu: " + got.join(","));
+  });
+
+  // ---------- Hiển thị ----------
+  const failed = results.filter(r => !r.ok).length;
+  const sum = document.getElementById("summary");
+  sum.textContent = failed ? failed + " / " + results.length + " test THẤT BẠI" : "Tất cả " + results.length + " test đều đạt";
+  sum.className = failed ? "bad" : "ok";
+  document.getElementById("out").innerHTML = results.map(r =>
+    '<div class="row' + (r.ok ? "" : " fail") + '">' + (r.ok ? "✅ " : "❌ ") + r.name.replace(/</g, "&lt;") +
+    (r.ok ? "" : '<span class="msg">' + String(r.msg).replace(/</g, "&lt;") + "</span>") + "</div>").join("");
+  window.__results = results;
+})();
+</script>
+</body>
+</html>

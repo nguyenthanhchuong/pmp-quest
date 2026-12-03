@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>PMP Quest</title>
+<meta name="description" content="Luyện thi PMP như chơi game: bản đồ màn chơi, ôn lại câu sai, thi thử song ngữ Anh - Việt">
+<meta name="theme-color" content="#e8590c">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="PMP Quest">
+<link rel="stylesheet" href="style.css?v=2">
+</head>
+<body>
+
+<header class="top">
+  <div class="brand"><span class="logo">PMP</span><span class="brand-name">PMP Quest</span></div>
+  <div class="top-stats" id="top-stats"></div>
+</header>
+
+<nav class="nav" id="nav" aria-label="Chuyển mục">
+  <button type="button" data-view="home"><span class="ic" aria-hidden="true">🏠</span><span>Học</span></button>
+  <button type="button" data-view="map"><span class="ic" aria-hidden="true">🗺️</span><span>Bản đồ</span></button>
+  <button type="button" data-view="mock"><span class="ic" aria-hidden="true">📝</span><span>Thi thử</span></button>
+  <button type="button" data-view="stats"><span class="ic" aria-hidden="true">📊</span><span>Tiến độ</span></button>
+</nav>
+
+<main class="wrap" id="view"></main>
+
+<div class="quiz" id="quiz" hidden></div>
+<div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+<noscript><p style="padding:16px">Cần bật JavaScript để dùng PMP Quest.</p></noscript>
+
+<script src="questions.js?v=1"></script>
+<script src="logic.js?v=1"></script>
+<script src="app.js?v=2"></script>
+
+<script>
+// Đăng ký service worker để cài ra màn hình chính và học được khi mất mạng.
+// Lỗi ở đây không được làm hỏng trang.
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", () => {
+    navigator.serviceWorker.register("sw.js").catch(() => {});
+  });
+}
+</script>
+</body>
+</html>

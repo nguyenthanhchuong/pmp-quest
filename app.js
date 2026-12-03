@@ -1,0 +1,666 @@
+// Giao diện: chỉ lo hiển thị và bắt sự kiện. Mọi luật chơi nằm trong logic.js (test được).
+"use strict";
+
+const $ = id => document.getElementById(id);
+const KEY = "pmpq_state";
+const LETTERS = ["A", "B", "C", "D"];
+
+const BANK = {};
+QUESTIONS.forEach(q => { BANK[q.id] = q; });
+const NODES = Logic.nodesOf(QUESTIONS);
+const NODE_BY_ID = {};
+NODES.forEach(n => { NODE_BY_ID[n.id] = n; });
+
+// window.__today cho phép test giả lập ngày khác; dùng thật thì luôn là ngày hôm nay.
+const today = () => window.__today || Logic.dateKey(new Date());
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+const fmtDate = key => key.split("-").reverse().join("/");
+const fmtClock = sec => {
+  const h = Math.floor(sec / 3600), m = Math.floor((sec % 3600) / 60), s = sec % 60;
+  const p = n => String(n).padStart(2, "0");
+  return h ? h + ":" + p(m) + ":" + p(s) : p(m) + ":" + p(s);
+};
+const pct = (r, total) => total ? Math.round(100 * r / total) : null;
+const starsHtml = n => '<span class="star">' + "★".repeat(n) + '<span class="off">' + "★".repeat(3 - n) + "</span></span>";
+
+// ===== Lưu trữ =====
+function load() {
+  try { return Logic.normalizeState(JSON.parse(localStorage.getItem(KEY))); }
+  catch (e) { return Logic.emptyState(); }
+}
+function save() {
+  try { localStorage.setItem(KEY, JSON.stringify(state)); }
+  catch (e) { toast("Không lưu được tiến độ: trình duyệt đang chặn bộ nhớ."); }
+}
+
+let state = load();
+let view = "home";
+let session = null;
+
+// ===== Thông báo nhỏ (xếp hàng để không đè nhau) =====
+const toasts = [];
+let toastBusy = false;
+function toast(msg) { toasts.push(msg); if (!toastBusy) nextToast(); }
+function nextToast() {
+  const el = $("toast"), m = toasts.shift();
+  if (!m) { toastBusy = false; el.hidden = true; return; }
+  toastBusy = true;
+  el.textContent = m;
+  el.hidden = false;
+  setTimeout(nextToast, 2400);
+}
+
+function applyVi() { document.body.classList.toggle("hide-vi", !state.settings.vi); }
+
+// ===== Phần thưởng =====
+function checkDailyGoal() {
+  const d = state.days[today()];
+  if (d && d.answered >= state.settings.goal && !d.bonus) {
+    d.bonus = true;
+    state.xp += 20;
+    toast("🎯 Đạt mục tiêu hôm nay! +20 XP");
+    return 20;
+  }
+  return 0;
+}
+
+function checkBadges() {
+  const t = today();
+  Logic.earnedBadges(state, t).forEach(id => {
+    if (state.badges[id]) return;
+    state.badges[id] = t;
+    const b = Logic.BADGES.find(x => x.id === id);
+    toast(b.icon + " Huy hiệu mới: " + b.name);
+  });
+}
+
+function dueList() { return Logic.dueIds(state.cards, today(), QUESTIONS.map(q => q.id)); }
+
+function nextNode() {
+  const stars = n => (state.nodes[n.id] && state.nodes[n.id].stars) || 0;
+  const open = NODES.filter(n => Logic.nodeUnlocked(n, NODES, state.nodes));
+  return open.find(n => stars(n) === 0) || open.find(n => stars(n) < 3) || null;
+}
+const nodeLabel = n => Logic.DOMAIN_SHORT[n.domain] + " · Màn " + (n.index + 1);
+
+// ===== Các mục chính =====
+function renderTop() {
+  const lv = Logic.levelInfo(state.xp);
+  $("top-stats").innerHTML =
+    '<span class="chip">🔥 ' + Logic.streak(state.days, today()) + '</span>' +
+    '<span class="chip">Lv ' + lv.level + '<span class="ttl"> · ' + esc(lv.title) + "</span></span>";
+}
+
+function render() {
+  document.querySelectorAll("#nav button").forEach(b => {
+    const on = b.dataset.view === view;
+    b.classList.toggle("on", on);
+    if (on) b.setAttribute("aria-current", "page"); else b.removeAttribute("aria-current");
+  });
+  $("view").innerHTML = ({ home: viewHome, map: viewMap, mock: viewMock, stats: viewStats })[view]();
+  renderTop();
+}
+
+function setView(v) { view = v; render(); window.scrollTo(0, 0); }
+
+function viewHome() {
+  const t = today();
+  const left = Logic.daysBetween(t, state.settings.exam);
+  const heroNum = left > 0 ? left : left === 0 ? "0" : "—";
+  const heroTitle = left > 1 ? "Còn " + left + " ngày đến kỳ thi"
+    : left === 1 ? "Ngày mai là kỳ thi"
+    : left === 0 ? "Hôm nay là ngày thi"
+    : "Đã qua " + (-left) + " ngày kể từ ngày thi";
+  const lv = Logic.levelInfo(state.xp);
+  const day = state.days[t] || { answered: 0, correct: 0 };
+  const goal = state.settings.goal;
+  const ans = Logic.totalAnswered(state), cor = Logic.totalCorrect(state);
+  const acc = pct(cor, ans);
+  const due = dueList().length;
+  const nn = nextNode();
+
+  const ds = Logic.domainStats(state, QUESTIONS);
+  let weak = null;
+  Logic.DOMAINS.forEach(d => {
+    const n = ds[d].right + ds[d].wrong;
+    if (n >= 5) { const a = ds[d].right / n; if (a < 0.85 && (!weak || a < weak.a)) weak = { d, a }; }
+  });
+
+  return `
+    <section class="card hero">
+      <div class="hero-num">${heroNum}<small>NGÀY</small></div>
+      <div>
+        <h1>${heroTitle}</h1>
+        <p>${fmtDate(state.settings.exam)} · ${Logic.EXAM.questions} câu · ${Logic.EXAM.minutes} phút</p>
+      </div>
+    </section>
+
+    <section class="stat-grid">
+      <div class="stat"><div class="k">Cấp độ</div><div class="v">Lv ${lv.level}</div>
+        <div class="s">${esc(lv.title)} · ${lv.into}/${lv.need} XP</div>
+        <div class="bar"><i style="width:${Math.round(100 * lv.into / lv.need)}%"></i></div></div>
+      <div class="stat"><div class="k">Chuỗi ngày học</div><div class="v">🔥 ${Logic.streak(state.days, t)}</div>
+        <div class="s">ngày liên tiếp</div></div>
+      <div class="stat"><div class="k">Mục tiêu hôm nay</div><div class="v">${day.answered}/${goal}</div>
+        <div class="s">${day.answered >= goal ? "Đã đạt mục tiêu 🎉" : "câu hỏi"}</div>
+        <div class="bar"><i style="width:${Math.min(100, Math.round(100 * day.answered / goal))}%"></i></div></div>
+      <div class="stat"><div class="k">Độ chính xác</div><div class="v">${acc === null ? "—" : acc + "%"}</div>
+        <div class="s">${cor}/${ans} câu đúng</div></div>
+    </section>
+
+    <section class="actions">
+      <button type="button" class="action primary" data-act="next-node">
+        <span class="ic">▶️</span>
+        <span><b>${nn ? "Học tiếp" : "Đã qua hết các màn"}</b>
+        <span class="s">${nn ? esc(nodeLabel(nn)) + " · " + nn.qids.length + " câu" : "Chọn một màn ở Bản đồ để chơi lại"}</span></span>
+      </button>
+      <button type="button" class="action" data-act="review" ${due ? "" : "disabled"}>
+        <span class="ic">🔁</span>
+        <span><b>Ôn tập hôm nay</b>
+        <span class="s">${due ? due + " câu đến hạn ôn lại" : "Chưa có câu nào đến hạn"}</span></span>
+      </button>
+      <button type="button" class="action" data-act="mock">
+        <span class="ic">📝</span>
+        <span><b>Thi thử</b>
+        <span class="s">${Logic.mockSize(QUESTIONS.length)} câu bấm giờ, có phân tích theo domain</span></span>
+      </button>
+    </section>
+    ${weak ? '<div class="hint">Domain cần luyện thêm: <b>' + Logic.DOMAIN_ICON[weak.d] + " " + esc(Logic.DOMAIN_SHORT[weak.d]) +
+      "</b> (" + Math.round(weak.a * 100) + "% đúng). Chơi lại các màn của domain này ở Bản đồ.</div>" : ""}
+  `;
+}
+
+function viewMap() {
+  const ds = Logic.domainStats(state, QUESTIONS);
+  return Logic.DOMAINS.map(d => {
+    const st = ds[d];
+    const nodes = NODES.filter(n => n.domain === d).map(n => {
+      const unlocked = Logic.nodeUnlocked(n, NODES, state.nodes);
+      const stars = (state.nodes[n.id] && state.nodes[n.id].stars) || 0;
+      const cls = !unlocked ? "locked" : stars > 0 ? "done" : "open";
+      return `<button type="button" class="node ${cls}" data-act="node" data-id="${n.id}"
+          aria-label="${esc(nodeLabel(n))}${unlocked ? "" : ", chưa mở"}">
+        ${unlocked ? "" : '<span class="lock">🔒</span>'}
+        <span class="no">${n.index + 1}</span>
+        ${starsHtml(stars)}
+        <span class="meta">${n.qids.length} câu</span></button>`;
+    }).join("");
+    return `
+      <section class="domain dom-${d}">
+        <div class="domain-head">
+          <h2>${Logic.DOMAIN_ICON[d]} ${esc(Logic.DOMAIN_NAME[d])}</h2>
+          <span class="tag dom-${d}">~${Math.round(Logic.DOMAIN_WEIGHT[d] * 100)}% đề</span>
+        </div>
+        <p class="domain-sub">${st.seen}/${st.total} câu đã làm · ${st.mastered} câu đã thuộc</p>
+        <div class="node-grid">${nodes}</div>
+      </section>`;
+  }).join("") + `<p class="note">Qua màn (ít nhất 1 sao) để mở màn kế tiếp. Mỗi màn có ${Logic.MAX_MISTAKES} mạng: sai ${Logic.MAX_MISTAKES} câu là thua; không sai câu nào được 3 sao. Tỷ lệ domain là ước tính, chưa đối chiếu với đề cương PMP hiện hành.</p>`;
+}
+
+function viewMock() {
+  const n = Logic.mockSize(QUESTIONS.length);
+  const avail = {};
+  Logic.DOMAINS.forEach(d => { avail[d] = QUESTIONS.filter(q => q.domain === d).length; });
+  const c = Logic.mockCounts(n, avail);
+  const hist = state.mocks.slice(-5).reverse().map(m => {
+    const p = pct(m.correct, m.total);
+    return `<li><span>${fmtDate(m.date)}</span><b>${p}% (${m.correct}/${m.total})</b><span class="muted">${Math.max(1, Math.round(m.secs / 60))} phút</span></li>`;
+  }).join("");
+  return `
+    <section class="card">
+      <h2 class="section-title">📝 Thi thử</h2>
+      <p>Làm một lượt câu hỏi bấm giờ như thi thật: không có đáp án giữa chừng, nộp bài mới xem kết quả và giải thích.</p>
+      <div class="facts">
+        <div class="fact"><b>${n}</b><span>câu hỏi</span></div>
+        <div class="fact"><b>${Math.round(Logic.mockSeconds(n) / 60)} phút</b><span>thời gian</span></div>
+        <div class="fact"><b>${c.people} · ${c.process} · ${c.business}</b><span>People · Process · Business</span></div>
+      </div>
+      <button type="button" class="btn primary block" data-act="mock-start">Bắt đầu thi thử</button>
+      <p class="note">Đề thật có ${Logic.EXAM.questions} câu trong ${Logic.EXAM.minutes} phút; bài thi thử chia thời gian theo cùng tỷ lệ. Tỷ lệ People/Process/Business (42/50/8) là ước tính chưa kiểm chứng với đề cương hiện hành.</p>
+    </section>
+    <section class="card">
+      <h2 class="section-title">Lịch sử thi thử</h2>
+      ${hist ? '<ul class="hist">' + hist + "</ul>" : '<p class="muted">Chưa có bài thi thử nào.</p>'}
+    </section>`;
+}
+
+function viewStats() {
+  const ds = Logic.domainStats(state, QUESTIONS);
+  const ans = Logic.totalAnswered(state), cor = Logic.totalCorrect(state);
+  const lv = Logic.levelInfo(state.xp);
+  const rows = Logic.DOMAINS.map(d => {
+    const s = ds[d], n = s.right + s.wrong, a = pct(s.right, n);
+    return `<div class="dom-row">
+      <div class="top-line"><span>${Logic.DOMAIN_ICON[d]} ${esc(Logic.DOMAIN_SHORT[d])}</span><span>${a === null ? "—" : a + "% đúng"}</span></div>
+      <div class="bar"><i style="width:${pct(s.seen, s.total) || 0}%"></i></div>
+      <div class="sub">${s.seen}/${s.total} câu đã làm · ${s.mastered} đã thuộc · ${s.right} đúng / ${s.wrong} sai</div></div>`;
+  }).join("");
+  const badges = Logic.BADGES.map(b => {
+    const got = state.badges[b.id];
+    return `<div class="badge ${got ? "" : "locked"}"><div class="ic">${b.icon}</div><b>${esc(b.name)}</b><span>${got ? "Đạt " + fmtDate(got) : esc(b.desc)}</span></div>`;
+  }).join("");
+  const flagged = state.flagged.map(id => BANK[id] ? "<li><b>" + esc(id) + "</b> — " + esc(BANK[id].topic) + "</li>" : "").join("");
+
+  return `
+    <section class="card">
+      <h2 class="section-title">Tổng quan</h2>
+      <p><b>${ans}</b> câu đã trả lời · <b>${pct(cor, ans) === null ? "—" : pct(cor, ans) + "%"}</b> đúng · <b>${state.xp}</b> XP · Lv ${lv.level} (${esc(lv.title)})</p>
+    </section>
+    <section class="card"><h2 class="section-title">Theo domain</h2>${rows}</section>
+    <section class="card"><h2 class="section-title">Huy hiệu</h2><div class="badges">${badges}</div></section>
+
+    <section class="card">
+      <h2 class="section-title">Cài đặt</h2>
+      <div class="setting"><div><b>Bản dịch tiếng Việt</b><span class="s">Hiện bản Việt dưới đề bài và đáp án</span></div>
+        <div class="seg"><button type="button" class="${state.settings.vi ? "on" : ""}" data-act="vi" data-v="1">Bật</button>
+        <button type="button" class="${state.settings.vi ? "" : "on"}" data-act="vi" data-v="0">Tắt</button></div></div>
+      <div class="setting"><div><b>Mục tiêu mỗi ngày</b><span class="s">Số câu cần trả lời để nhận thưởng</span></div>
+        <div class="seg">${[10, 20, 30].map(g => `<button type="button" class="${state.settings.goal === g ? "on" : ""}" data-act="goal" data-v="${g}">${g}</button>`).join("")}</div></div>
+      <div class="setting"><div><b>Ngày thi</b><span class="s">Dùng cho bộ đếm ngược</span></div>
+        <input type="date" id="exam-date" value="${esc(state.settings.exam)}" aria-label="Ngày thi"></div>
+    </section>
+
+    <section class="card">
+      <h2 class="section-title">Câu đã báo sai (${state.flagged.length})</h2>
+      ${flagged ? '<ul class="flag-list">' + flagged + "</ul>" : '<p class="muted">Chưa có. Bấm "Báo câu sai" sau khi trả lời để đánh dấu câu cần rà lại.</p>'}
+      ${flagged ? '<div class="btn-row" style="margin-top:10px"><button type="button" class="btn small" data-act="clear-flags">Xóa danh sách</button></div>' : ""}
+    </section>
+
+    <section class="card">
+      <h2 class="section-title">Sao lưu tiến độ</h2>
+      <p class="muted" style="margin-bottom:10px">Tiến độ chỉ lưu trong trình duyệt này. Xuất ra tệp để chuyển sang thiết bị khác hoặc phòng khi xóa dữ liệu trình duyệt.</p>
+      <div class="btn-row">
+        <button type="button" class="btn small" data-act="export">⬇️ Xuất tiến độ</button>
+        <button type="button" class="btn small" data-act="import">⬆️ Nhập tiến độ</button>
+        <button type="button" class="btn small danger" data-act="reset">Xóa toàn bộ</button>
+      </div>
+    </section>`;
+}
+
+// ===== Sự kiện các mục chính =====
+document.addEventListener("click", e => {
+  const navBtn = e.target.closest("#nav button");
+  if (navBtn) { setView(navBtn.dataset.view); return; }
+
+  const el = e.target.closest("#view [data-act]");
+  if (!el) return;
+  const act = el.dataset.act;
+  if (act === "next-node") { const n = nextNode(); n ? startNode(n) : setView("map"); }
+  else if (act === "review") startReview();
+  else if (act === "mock" || act === "mock-start") { act === "mock" ? setView("mock") : startMock(); }
+  else if (act === "node") {
+    const n = NODE_BY_ID[el.dataset.id];
+    if (!Logic.nodeUnlocked(n, NODES, state.nodes)) toast("🔒 Qua màn trước (ít nhất 1 sao) để mở màn này.");
+    else startNode(n);
+  }
+  else if (act === "vi") { state.settings.vi = el.dataset.v === "1"; applyVi(); save(); render(); }
+  else if (act === "goal") { state.settings.goal = Number(el.dataset.v); save(); render(); }
+  else if (act === "clear-flags") { state.flagged = []; save(); render(); }
+  else if (act === "export") exportProgress();
+  else if (act === "import") importProgress();
+  else if (act === "reset") {
+    if (confirm("Xóa toàn bộ tiến độ (XP, chuỗi ngày, màn đã qua, câu ôn tập, huy hiệu)? Không thể hoàn tác.")) {
+      const keep = state.settings;
+      state = Logic.emptyState();
+      state.settings = keep;
+      save(); render(); toast("Đã xóa tiến độ.");
+    }
+  }
+});
+
+document.addEventListener("change", e => {
+  if (e.target.id !== "exam-date") return;
+  if (/^\d{4}-\d{2}-\d{2}$/.test(e.target.value)) { state.settings.exam = e.target.value; save(); render(); }
+});
+
+function exportProgress() {
+  const blob = new Blob([JSON.stringify(state, null, 2)], { type: "application/json" });
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = "pmp-quest-tien-do-" + today() + ".json";
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+  setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+}
+
+function importProgress() {
+  const input = document.createElement("input");
+  input.type = "file";
+  input.accept = ".json,application/json";
+  input.addEventListener("change", () => {
+    const file = input.files && input.files[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = () => {
+      const imported = Logic.parseImport(String(reader.result));
+      if (!imported) { toast("Tệp không đúng định dạng PMP Quest."); return; }
+      if (confirm("Thay toàn bộ tiến độ hiện tại bằng tiến độ trong tệp này?")) {
+        state = imported;
+        save(); applyVi(); render(); toast("Đã nhập tiến độ.");
+      }
+    };
+    reader.readAsText(file);
+  });
+  input.click();
+}
+
+// ===== Màn chơi =====
+function startSession(opts) {
+  const s = Object.assign({ idx: 0, mistakes: 0, correct: 0, answers: [], locked: false, picked: -1, xp: 0, order: [], timer: null }, opts);
+  s.startedAt = Date.now();
+  if (s.mode === "node") s.hearts = Logic.MAX_MISTAKES;
+  if (s.mode === "mock") {
+    s.limit = Logic.mockSeconds(s.qids.length);
+    s.deadline = s.startedAt + s.limit * 1000;
+    s.timer = setInterval(tick, 1000);
+  }
+  session = s;
+  $("quiz").hidden = false;
+  document.body.classList.add("noscroll");
+  renderQuestion();
+}
+
+function closeSession() {
+  if (session && session.timer) clearInterval(session.timer);
+  session = null;
+  $("quiz").hidden = true;
+  $("quiz").innerHTML = "";
+  document.body.classList.remove("noscroll");
+  render();
+}
+
+function startNode(n) { startSession({ mode: "node", title: nodeLabel(n), qids: Logic.shuffle(n.qids), nodeId: n.id }); }
+
+function startReview() {
+  const ids = dueList().slice(0, 10);
+  if (!ids.length) { toast("Chưa có câu nào đến hạn ôn."); return; }
+  startSession({ mode: "review", title: "Ôn tập", qids: ids });
+}
+
+function startMock() {
+  startSession({ mode: "mock", title: "Thi thử", qids: Logic.pickMock(QUESTIONS, Logic.mockSize(QUESTIONS.length)) });
+}
+
+function tick() {
+  if (!session || session.mode !== "mock") return;
+  const left = Math.max(0, Math.round((session.deadline - Date.now()) / 1000));
+  const el = $("q-timer");
+  if (el) { el.textContent = fmtClock(left); el.parentElement.classList.toggle("warn", left < 300); }
+  if (left <= 0) finishMock();
+}
+
+const heartsHtml = n => "❤️".repeat(n) + "🖤".repeat(Logic.MAX_MISTAKES - n);
+
+function renderQuestion() {
+  const s = session, q = BANK[s.qids[s.idx]];
+  s.order = Logic.shuffle([0, 1, 2, 3]);
+  s.locked = false;
+  s.picked = -1;
+  const last = s.idx === s.qids.length - 1;
+  const left = s.mode === "mock" ? Math.max(0, Math.round((s.deadline - Date.now()) / 1000)) : 0;
+  const meta = s.mode === "node" ? heartsHtml(s.hearts)
+    : s.mode === "mock" ? '<span id="q-timer">' + fmtClock(left) + "</span>"
+    : (s.idx + 1) + "/" + s.qids.length;
+
+  $("quiz").innerHTML = `
+    <div class="quiz-inner">
+      <div class="quiz-top">
+        <button type="button" class="icon-btn" data-q="quit" aria-label="Thoát">✕</button>
+        <div class="bar" role="progressbar" aria-valuemin="0" aria-valuemax="${s.qids.length}" aria-valuenow="${s.idx}"><i style="width:${Math.round(100 * s.idx / s.qids.length)}%"></i></div>
+        <div class="quiz-meta${left && left < 300 ? " warn" : ""}">${meta}</div>
+        <button type="button" class="icon-btn" data-q="vi" aria-label="Bật tắt bản dịch tiếng Việt" title="Bản dịch tiếng Việt">VI</button>
+      </div>
+      <div class="quiz-body">
+        <div class="q-tags">
+          <span class="tag dom-${q.domain}">${Logic.DOMAIN_ICON[q.domain]} ${esc(Logic.DOMAIN_SHORT[q.domain])}</span>
+          <span class="tag">${esc(q.topic)}</span>
+          <span class="muted" style="font-size:0.8rem">Câu ${s.idx + 1}/${s.qids.length} · ${esc(s.title)}</span>
+        </div>
+        <h2 class="q-en">${esc(q.q.en)}</h2>
+        <p class="q-vi vi">${esc(q.q.vi)}</p>
+        <div class="opts">
+          ${s.order.map((orig, di) => `
+            <button type="button" class="opt" data-q="opt" data-i="${di}">
+              <span class="opt-letter">${LETTERS[di]}</span>
+              <span class="opt-text"><span class="opt-en">${esc(q.opts[orig].en)}</span><span class="opt-vi vi">${esc(q.opts[orig].vi)}</span></span>
+            </button>`).join("")}
+        </div>
+      </div>
+      <div class="quiz-foot">
+        ${s.mode === "mock" ? '<button type="button" class="btn ghost" data-q="skip">Bỏ qua</button>' : ""}
+        <button type="button" class="btn primary" id="q-next" data-q="next" disabled>${s.mode === "mock" ? (last ? "Nộp bài" : "Câu tiếp") : "Tiếp tục"}</button>
+      </div>
+    </div>`;
+  $("quiz").scrollTop = 0;
+}
+
+function pickOption(di) {
+  const s = session;
+  if (!s || s.locked || !(di >= 0 && di < 4) || !$("q-next")) return;
+  const q = BANK[s.qids[s.idx]], orig = s.order[di];
+  if (s.mode === "mock") {
+    s.picked = orig;
+    document.querySelectorAll("#quiz .opt").forEach((b, i) => b.classList.toggle("picked", i === di));
+    $("q-next").disabled = false;
+    $("q-next").focus();
+    return;
+  }
+  answerNow(q, orig);
+}
+
+function recordAnswer(q, correct) {
+  const t = today();
+  const day = state.days[t] || (state.days[t] = { answered: 0, correct: 0 });
+  day.answered++;
+  if (correct) day.correct++;
+  state.cards[q.id] = Logic.applyAnswer(state.cards[q.id], correct, t);
+}
+
+function answerNow(q, orig) {
+  const s = session;
+  s.locked = true;
+  const correct = orig === q.a;
+  s.answers.push({ id: q.id, chosen: orig, correct });
+  recordAnswer(q, correct);
+
+  let gained = 0;
+  if (correct) { s.correct++; gained = s.mode === "node" ? 10 : 5; }
+  else { s.mistakes++; if (s.mode === "node") s.hearts--; }
+  state.xp += gained;
+  s.xp += gained;
+  s.xp += checkDailyGoal();
+  checkBadges();
+  save();
+  renderTop();
+
+  const correctDi = s.order.indexOf(q.a);
+  document.querySelectorAll("#quiz .opt").forEach((b, i) => {
+    b.disabled = true;
+    if (i === correctDi) b.classList.add("correct");
+    else if (s.order[i] === orig) b.classList.add("wrong");
+  });
+  const flagged = state.flagged.includes(q.id);
+  $("quiz").querySelector(".quiz-body").insertAdjacentHTML("beforeend", `
+    <div class="feedback ${correct ? "ok" : "bad"}" role="status">
+      <div class="fb-title">${correct ? "✅ Chính xác! +" + gained + " XP" : "❌ Chưa đúng. Đáp án đúng là " + LETTERS[correctDi]}</div>
+      <div class="exp">${esc(q.exp)}</div>
+      <div class="fb-actions"><button type="button" class="btn small" data-q="flag" data-id="${q.id}" ${flagged ? "disabled" : ""}>${flagged ? "🚩 Đã báo" : "🚩 Báo câu sai"}</button></div>
+    </div>`);
+
+  const next = $("q-next");
+  const out = s.mode === "node" && s.hearts <= 0;
+  next.textContent = out ? "Hết mạng — xem kết quả" : s.idx === s.qids.length - 1 ? "Xem kết quả" : "Tiếp tục";
+  next.disabled = false;
+  next.focus();
+  $("quiz").querySelector(".feedback").scrollIntoView({ block: "nearest", behavior: "smooth" });
+}
+
+function goNext(skipped) {
+  const s = session;
+  if (!s) return;
+  if (s.mode === "mock") {
+    const q = BANK[s.qids[s.idx]];
+    const chosen = skipped ? -1 : s.picked;
+    s.answers.push({ id: q.id, chosen, correct: chosen === q.a });
+    s.idx++;
+    s.idx >= s.qids.length ? finishMock() : renderQuestion();
+    return;
+  }
+  if (s.mode === "node" && s.hearts <= 0) { finishNode(false); return; }
+  s.idx++;
+  if (s.idx >= s.qids.length) s.mode === "node" ? finishNode(true) : finishReview();
+  else renderQuestion();
+}
+
+function resultShell(inner) {
+  $("quiz").innerHTML = '<div class="quiz-inner"><div class="result">' + inner + "</div></div>";
+  $("quiz").scrollTop = 0;
+}
+
+function finishNode(win) {
+  const s = session;
+  const stars = win ? Logic.stars(s.mistakes) : 0;
+  const prev = (state.nodes[s.nodeId] && state.nodes[s.nodeId].stars) || 0;
+  if (stars > prev) {
+    const bonus = (stars - prev) * 10;
+    state.nodes[s.nodeId] = { stars, date: today() };
+    state.xp += bonus;
+    s.xp += bonus;
+  }
+  checkBadges();
+  save();
+  renderTop();
+
+  const node = NODE_BY_ID[s.nodeId];
+  const nextN = win ? NODES.find(n => n.domain === node.domain && n.index === node.index + 1) : null;
+  resultShell(`
+    <div class="big">${win ? "🎉" : "💔"}</div>
+    <h2>${win ? "Hoàn thành màn!" : "Hết mạng"}</h2>
+    ${win ? '<div class="result-stars">' + starsHtml(stars) + "</div>" : ""}
+    <p class="sub">${esc(s.title)} · ${s.correct}/${s.answers.length} câu đúng · +${s.xp} XP</p>
+    ${win ? "" : '<p class="sub">Xem lại giải thích rồi thử lại — câu sai đã được thêm vào mục Ôn tập.</p>'}
+    <div class="result-actions">
+      ${nextN ? '<button type="button" class="btn primary" data-q="nextnode" data-id="' + nextN.id + '">▶ Màn tiếp theo</button>' : ""}
+      <button type="button" class="btn${nextN ? "" : " primary"}" data-q="again">🔁 Chơi lại màn này</button>
+      <button type="button" class="btn" data-q="to-map">🗺️ Về bản đồ</button>
+    </div>`);
+}
+
+function finishReview() {
+  const s = session;
+  checkBadges();
+  save();
+  renderTop();
+  const more = dueList().length;
+  resultShell(`
+    <div class="big">🔁</div>
+    <h2>Ôn xong!</h2>
+    <p class="sub">${s.correct}/${s.answers.length} câu đúng · +${s.xp} XP</p>
+    <p class="sub">${more ? "Còn " + more + " câu đến hạn ôn." : "Hôm nay không còn câu nào đến hạn."}</p>
+    <div class="result-actions">
+      ${more ? '<button type="button" class="btn primary" data-q="review-again">Ôn tiếp</button>' : ""}
+      <button type="button" class="btn${more ? "" : " primary"}" data-q="to-home">🏠 Về trang chủ</button>
+    </div>`);
+}
+
+function finishMock() {
+  const s = session;
+  if (!s) return;
+  clearInterval(s.timer);
+  s.timer = null;
+
+  const answered = s.answers.length;
+  s.qids.slice(answered).forEach(id => s.answers.push({ id, chosen: -1, correct: false }));
+
+  const byDomain = {};
+  Logic.DOMAINS.forEach(d => { byDomain[d] = { c: 0, t: 0 }; });
+  let correct = 0;
+  s.answers.forEach(a => {
+    const q = BANK[a.id];
+    byDomain[q.domain].t++;
+    if (a.correct) { byDomain[q.domain].c++; correct++; }
+    if (a.chosen >= 0) recordAnswer(q, a.correct);
+  });
+  const xp = correct * 3;
+  state.xp += xp;
+  const secs = Math.min(s.limit, Math.round((Date.now() - s.startedAt) / 1000));
+  state.mocks.push({ date: today(), total: s.answers.length, correct, secs, byDomain });
+  state.mocks = state.mocks.slice(-20);
+  s.xp = xp + checkDailyGoal();
+  checkBadges();
+  save();
+  renderTop();
+
+  const total = s.answers.length, score = pct(correct, total);
+  const domRows = Logic.DOMAINS.filter(d => byDomain[d].t).map(d =>
+    `<tr><td>${Logic.DOMAIN_ICON[d]} ${esc(Logic.DOMAIN_SHORT[d])}</td><td>${byDomain[d].c}/${byDomain[d].t}</td><td><b>${pct(byDomain[d].c, byDomain[d].t)}%</b></td></tr>`).join("");
+  const wrong = s.answers.filter(a => !a.correct).map(a => {
+    const q = BANK[a.id];
+    return `<details><summary>${esc(q.id)} · ${esc(q.topic)}</summary>
+      <p class="q-en" style="font-size:0.95rem;margin-top:8px">${esc(q.q.en)}</p>
+      <p class="q-vi vi">${esc(q.q.vi)}</p>
+      <p class="ans"><span class="no">Bạn chọn:</span> ${a.chosen >= 0 ? esc(q.opts[a.chosen].en) : "(bỏ qua / chưa làm)"}</p>
+      <p class="ans"><span class="yes">Đáp án đúng:</span> ${esc(q.opts[q.a].en)}</p>
+      <p class="ans">${esc(q.exp)}</p>
+      <p class="ans"><button type="button" class="btn small" data-q="flag" data-id="${q.id}" ${state.flagged.includes(q.id) ? "disabled" : ""}>🚩 Báo câu sai</button></p>
+    </details>`;
+  }).join("");
+
+  resultShell(`
+    <div class="big">${score >= 70 ? "🏆" : "📘"}</div>
+    <h2>Kết quả thi thử</h2>
+    <div class="score">${score}%</div>
+    <p class="sub">${correct}/${total} câu đúng · ${fmtClock(secs)} · +${s.xp} XP</p>
+    <p class="sub">${score >= 70 ? "Đạt mốc ôn luyện 70%" : "Chưa đạt mốc ôn luyện 70%"} (mốc tự đặt để theo dõi, không phải điểm chuẩn của PMI).</p>
+    <table class="dom-table"><thead><tr><th>Domain</th><th>Đúng</th><th>Tỷ lệ</th></tr></thead><tbody>${domRows}</tbody></table>
+    <div class="wrong-list">${wrong ? "<h3>Các câu cần xem lại (" + s.answers.filter(a => !a.correct).length + ")</h3>" + wrong : "<h3>Không sai câu nào 🎉</h3>"}</div>
+    <div class="result-actions">
+      <button type="button" class="btn primary" data-q="mock-again">🔁 Thi lại</button>
+      <button type="button" class="btn" data-q="to-home">🏠 Về trang chủ</button>
+    </div>`);
+}
+
+document.addEventListener("click", e => {
+  const el = e.target.closest("#quiz [data-q]");
+  if (!el || !session && el.dataset.q !== "flag") return;
+  const act = el.dataset.q;
+  if (act === "opt") pickOption(Number(el.dataset.i));
+  else if (act === "next") goNext(false);
+  else if (act === "skip") goNext(true);
+  else if (act === "vi") { state.settings.vi = !state.settings.vi; applyVi(); save(); }
+  else if (act === "flag") {
+    const id = el.dataset.id;
+    if (id && !state.flagged.includes(id)) state.flagged.push(id);
+    save();
+    el.disabled = true;
+    el.textContent = "🚩 Đã báo";
+    toast("Đã đánh dấu câu này để rà lại.");
+  }
+  else if (act === "quit") {
+    const msg = session.mode === "mock" ? "Thoát bài thi? Kết quả sẽ không được lưu." : "Thoát màn chơi? Các câu đã trả lời vẫn được tính vào tiến độ.";
+    if (confirm(msg)) closeSession();
+  }
+  else if (act === "again") { const n = NODE_BY_ID[session.nodeId]; closeSession(); startNode(n); }
+  else if (act === "nextnode") { const n = NODE_BY_ID[el.dataset.id]; closeSession(); startNode(n); }
+  else if (act === "review-again") { closeSession(); startReview(); }
+  else if (act === "mock-again") { closeSession(); startMock(); }
+  else if (act === "to-map") { closeSession(); setView("map"); }
+  else if (act === "to-home") { closeSession(); setView("home"); }
+});
+
+// Phím tắt cho máy tính: A-D hoặc 1-4 để chọn, Enter để đi tiếp.
+document.addEventListener("keydown", e => {
+  if (!session || e.target.matches("input,textarea,select") || e.ctrlKey || e.metaKey || e.altKey) return;
+  const k = e.key.toLowerCase();
+  if ("abcd".includes(k) && k.length === 1) pickOption("abcd".indexOf(k));
+  else if ("1234".includes(k) && k.length === 1) pickOption(Number(k) - 1);
+  else if (k === "enter" && e.target.tagName !== "BUTTON") { const nb = $("q-next"); if (nb && !nb.disabled) nb.click(); }
+});
+
+(function init() {
+  const errs = Logic.validateBank(QUESTIONS);
+  if (errs.length) console.warn("Ngân hàng câu hỏi có lỗi:\n" + errs.join("\n"));
+  applyVi();
+  render();
+})();
