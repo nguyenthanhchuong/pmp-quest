@@ -53,6 +53,33 @@
   test("Ngân hàng có đủ cả 3 domain", () => {
     Logic.DOMAINS.forEach(d => yes(QUESTIONS.some(q => q.domain === d), "thiếu domain " + d));
   });
+  // Thiên lệch độ dài: nếu đáp án đúng luôn là câu dài nhất thì người học đoán đúng mà không cần kiến thức,
+  // và đề thật không có thiên lệch này. Lần đầu em đo ra 71% (đoán bừa chỉ khoảng 25%).
+  function lengthBias(bank) {
+    const rows = bank.map(q => {
+      const l = q.opts.map(o => o.en.length), c = l[q.a];
+      const mo = Math.max(...l.filter((_, k) => k !== q.a));
+      return { longest: c > mo, ratio: c / mo };
+    });
+    return { share: rows.filter(r => r.longest).length / rows.length, maxRatio: Math.max(...rows.map(r => r.ratio)) };
+  }
+  test("Ngân hàng: đáp án đúng không bị lộ qua độ dài (dài nhất ≤ 40% số câu, không câu nào dài hơn 1,3 lần đáp án sai dài nhất)", () => {
+    const b = lengthBias(QUESTIONS);
+    yes(b.share <= 0.40, "đáp án đúng là câu dài nhất ở " + Math.round(b.share * 100) + "% số câu");
+    yes(b.maxRatio < 1.3, "có câu mà đáp án đúng dài gấp " + b.maxRatio.toFixed(2) + " lần đáp án sai dài nhất");
+  });
+  test("Đối chứng: bộ kiểm độ dài bắt được ngân hàng thiên lệch (đáp án đúng luôn dài nhất)", () => {
+    const biased = JSON.parse(JSON.stringify(QUESTIONS.slice(0, 20)));
+    biased.forEach(q => { q.opts[q.a].en += " and then some additional words that make this option clearly the longest one"; });
+    const b = lengthBias(biased);
+    yes(b.share > 0.9 && b.maxRatio >= 1.3, "bộ kiểm không bắt được thiên lệch: " + JSON.stringify(b));
+  });
+  test("Ngân hàng: vị trí đáp án đúng không dồn về một chỗ (mỗi vị trí ≤ 40% số câu)", () => {
+    for (let k = 0; k < 4; k++) {
+      const share = QUESTIONS.filter(q => q.a === k).length / QUESTIONS.length;
+      yes(share <= 0.40, "vị trí " + k + " chiếm " + Math.round(share * 100) + "%");
+    }
+  });
   test("Đối chứng: validateBank bắt được id trùng", () => {
     const bad = JSON.parse(JSON.stringify(QUESTIONS.slice(0, 2)));
     bad[1].id = bad[0].id;
@@ -148,9 +175,14 @@
   test("nodesOf: chia màn 5 câu theo từng domain từ ngân hàng thật", () => {
     const nodes = Logic.nodesOf(QUESTIONS);
     const sizes = d => nodes.filter(n => n.domain === d).map(n => n.qids.length);
-    eq(sizes("people"), [5, 5, 3]);
-    eq(sizes("process"), [5, 5, 5]);
-    eq(sizes("business"), [2]);
+    // Số màn mong đợi tính từ số câu thật của từng domain, để thêm câu hỏi không làm test hỏng oan.
+    const expected = d => {
+      const n = QUESTIONS.filter(q => q.domain === d).length, out = [];
+      for (let i = 0; i < n; i += 5) out.push(Math.min(5, n - i));
+      return out;
+    };
+    Logic.DOMAINS.forEach(d => eq(sizes(d), expected(d), d));
+    yes(sizes("people").length >= 2, "domain people phải có ít nhất 2 màn");
     eq(nodes.reduce((s, n) => s + n.qids.length, 0), QUESTIONS.length);
     eq(nodes[0].id, "people-0");
   });
@@ -207,8 +239,19 @@
     eq(new Set(ids).size, 20, "trùng câu");
     yes(ids.every(id => QUESTIONS.some(q => q.id === id)), "id không tồn tại");
   });
-  test("pickMock: lấy 30 câu từ ngân hàng 30 câu thì đủ cả 30", () => {
-    eq(Logic.pickMock(QUESTIONS, 30, seeded(5)).slice().sort(), QUESTIONS.map(q => q.id).sort());
+  test("pickMock: yêu cầu bằng đúng số câu của ngân hàng thì lấy đủ, không sót câu nào", () => {
+    eq(Logic.pickMock(QUESTIONS, QUESTIONS.length, seeded(5)).slice().sort(), QUESTIONS.map(q => q.id).sort());
+  });
+  test("pickMock: thi thử đầy đủ của ngân hàng thật chia theo tỷ lệ domain và không vượt số câu có", () => {
+    const n = Logic.mockSize(QUESTIONS.length);
+    const ids = Logic.pickMock(QUESTIONS, n, seeded(9));
+    eq(ids.length, n);
+    const by = d => ids.filter(id => QUESTIONS.find(q => q.id === id).domain === d).length;
+    Logic.DOMAINS.forEach(d => {
+      const have = QUESTIONS.filter(q => q.domain === d).length;
+      yes(by(d) <= have, d + " lấy quá số câu có");
+      yes(Math.abs(by(d) - n * Logic.DOMAIN_WEIGHT[d]) <= 1 || by(d) === have, d + " lệch tỷ lệ: " + by(d) + " / " + n);
+    });
   });
   test("mockSize và mockSeconds theo 180 câu / 240 phút", () => {
     eq(Logic.mockSize(30), 30);
@@ -248,9 +291,10 @@
     s.cards.P02 = { box: 2, due: "2026-12-11", r: 1, w: 0 };
     s.cards.R01 = { box: 1, due: "2026-12-10", r: 0, w: 2 };
     const st = Logic.domainStats(s, QUESTIONS);
-    eq(st.people, { total: 13, seen: 2, right: 5, wrong: 1, mastered: 1 });
-    eq(st.process, { total: 15, seen: 1, right: 0, wrong: 2, mastered: 0 });
-    eq(st.business, { total: 2, seen: 0, right: 0, wrong: 0, mastered: 0 });
+    const total = d => QUESTIONS.filter(q => q.domain === d).length;
+    eq(st.people, { total: total("people"), seen: 2, right: 5, wrong: 1, mastered: 1 });
+    eq(st.process, { total: total("process"), seen: 1, right: 0, wrong: 2, mastered: 0 });
+    eq(st.business, { total: total("business"), seen: 0, right: 0, wrong: 0, mastered: 0 });
   });
   test("earnedBadges: trạng thái rỗng chưa có huy hiệu nào", () => {
     eq(Logic.earnedBadges(Logic.emptyState(), "2026-12-10"), []);
