@@ -24,9 +24,10 @@
 <div id="summary">Đang chạy...</div>
 <div id="out"></div>
 
-<script src="questions.js"></script>
-<script src="logic.js"></script>
-<script src="sync.js"></script>
+<script>
+// Luôn nạp mã mới nhất kèm mốc thời gian: bộ test chạy trên bản cũ trong cache thì kết quả vô nghĩa.
+["questions.js", "logic.js", "sync.js"].forEach(f => document.write('<script src="' + f + "?t=" + Date.now() + '"><\/script>'));
+</script>
 <script>
 (function () {
   const results = [];
