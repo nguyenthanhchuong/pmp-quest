@@ -446,6 +446,13 @@
     ex.forEach(ids => { eq(ids.length, 40); eq(new Set(ids).size, 40); });
   });
 
+  test("sectionBounds: đề 180 câu chia 3 phần 60 câu (nghỉ sau câu 60 và 120), bài rút gọn chỉ một phần", () => {
+    eq(Logic.sectionBounds(180), [0, 60, 120, 180]);
+    eq(Logic.sectionBounds(60), [0, 60]);
+    eq(Logic.sectionBounds(30), [0, 30]);
+    eq(Logic.BREAK_SECONDS, 600, "giờ nghỉ 10 phút");
+    eq(Logic.fullExams(QUESTIONS)[0].length, Logic.sectionBounds(180)[3], "đề đầy đủ khớp số câu của phần cuối");
+  });
   test("mockSize và mockSeconds theo 180 câu / 240 phút", () => {
     eq(Logic.mockSize(30), 30);
     eq(Logic.mockSize(100), 60);

@@ -221,7 +221,7 @@ function saveMockSession() {
   if (!s || s.mode !== "mock") return;
   try {
     localStorage.setItem(MOCK_SAVE_KEY, JSON.stringify({ v: 2, title: s.title, qids: s.qids, setNo: s.setNo || 0, fullNo: s.fullNo || 0,
-      idx: s.idx, ans: s.ans, flags: s.flags, startedAt: s.startedAt, deadline: s.deadline, limit: s.limit }));
+      idx: s.idx, ans: s.ans, flags: s.flags, breakStart: s.breakStart || 0, startedAt: s.startedAt, deadline: s.deadline, limit: s.limit }));
   } catch (e) { /* bộ nhớ đầy hoặc bị chặn: vẫn thi được, chỉ không làm tiếp được sau khi tải lại */ }
 }
 function clearMockSession() { try { localStorage.removeItem(MOCK_SAVE_KEY); } catch (e) { /* bỏ qua */ } }
@@ -232,6 +232,7 @@ function loadMockSession() {
     if (!Array.isArray(o.ans) || o.ans.length !== o.qids.length || !Array.isArray(o.flags) || o.flags.length !== o.qids.length) return null;
     if (!Number.isInteger(o.idx) || o.idx < 0 || o.idx >= o.qids.length) return null;
     if (![o.startedAt, o.deadline, o.limit].every(x => typeof x === "number" && isFinite(x))) return null;
+    o.breakStart = typeof o.breakStart === "number" && isFinite(o.breakStart) ? o.breakStart : 0;
     return o;
   } catch (e) { return null; }
 }
@@ -241,10 +242,15 @@ const ansDone = x => Array.isArray(x) ? x.length > 0 : (x !== null && x !== unde
 function resumeCardHtml() {
   const o = loadMockSession();
   if (!o) return "";
-  const left = Math.round((o.deadline - Date.now()) / 1000);
+  const brk = Logic.BREAK_SECONDS * 1000;
+  const onBreak = o.breakStart && Date.now() - o.breakStart < brk;                 // đang trong giờ nghỉ: đồng hồ thi dừng
+  const eff = o.deadline + (o.breakStart ? Math.min(brk, Date.now() - o.breakStart) : 0);   // giờ nghỉ đã qua cộng lại vào hạn thi
+  const left = Math.round(((onBreak ? o.deadline + (Date.now() - o.breakStart) : eff) - Date.now()) / 1000);
+  const status = onBreak ? "đang nghỉ giải lao, còn " + Math.max(1, Math.ceil((brk - (Date.now() - o.breakStart)) / 60000)) + " phút nghỉ, giờ thi còn " + Math.max(1, Math.ceil(left / 60)) + " phút (đang dừng)"
+    : left > 0 ? "còn " + Math.max(1, Math.ceil(left / 60)) + " phút (đồng hồ vẫn chạy khi anh thoát ra)" : "đã hết giờ";
   return `<section class="card resume">
     <h2 class="section-title">⏱ Bài thi đang dở</h2>
-    <p><b>${esc(o.title)}</b> · đã làm ${o.ans.filter(ansDone).length}/${o.qids.length} câu${o.flags.some(Boolean) ? " · " + o.flags.filter(Boolean).length + " câu đánh dấu" : ""} · ${left > 0 ? "còn " + Math.max(1, Math.ceil(left / 60)) + " phút (đồng hồ vẫn chạy khi anh thoát ra)" : "đã hết giờ"}.</p>
+    <p><b>${esc(o.title)}</b> · đã làm ${o.ans.filter(ansDone).length}/${o.qids.length} câu${o.flags.some(Boolean) ? " · " + o.flags.filter(Boolean).length + " câu đánh dấu" : ""} · ${status}.</p>
     <div class="btn-row"><button type="button" class="btn primary" data-act="mock-resume">${left > 0 ? "Làm tiếp" : "Xem kết quả"}</button>
     <button type="button" class="btn small danger" data-act="mock-drop">Bỏ bài này</button></div>
   </section>`;
@@ -254,13 +260,18 @@ function resumeMock() {
   if (!o) { render(); return; }
   const s = { idx: o.idx, mistakes: 0, correct: 0, answers: [], locked: false, picked: -1, picks: [], xp: 0, order: [], timer: null,
     mode: "mock", title: o.title, qids: o.qids, startedAt: o.startedAt, deadline: o.deadline, limit: o.limit,
-    ans: o.ans, flags: o.flags, orders: {}, showGrid: false };
+    ans: o.ans, flags: o.flags, orders: {}, showGrid: false, breakStart: o.breakStart || 0, bounds: Logic.sectionBounds(o.qids.length) };
   if (o.setNo) s.setNo = o.setNo;
   if (o.fullNo) s.fullNo = o.fullNo;
   session = s;
   $("quiz").hidden = false;
   document.body.classList.add("noscroll");
-  if (Date.now() >= s.deadline) { finishMock(); return; }
+  if (s.breakStart && Date.now() - s.breakStart >= Logic.BREAK_SECONDS * 1000) {   // giờ nghỉ đã hết trong lúc anh thoát ra
+    s.deadline += Logic.BREAK_SECONDS * 1000;
+    s.breakStart = 0;
+    saveMockSession();
+  }
+  if (!s.breakStart && Date.now() >= s.deadline) { finishMock(); return; }
   s.timer = setInterval(tick, 1000);
   renderQuestion();
 }
@@ -298,7 +309,7 @@ function viewMock() {
         <div class="fact"><b>${fullAvail.people} · ${fullAvail.process} · ${fullAvail.business}</b><span>People · Process · Business</span></div>
       </div>
       <div class="node-grid set-grid">${fulls}</div>
-      <p class="note">${Logic.FULL_EXAMS} đề cố định, trộn từ cả ngân hàng nên mỗi câu có thể nằm ở nhiều đề. Trong bài anh có thể quay lại câu trước, đổi đáp án, đánh dấu câu để xem lại (🔖) và mở lưới ▦ để nhảy tới câu bất kỳ; nộp bài thì mới chấm. App chưa mô phỏng giờ nghỉ giữa bài; lịch nghỉ và cách chia phần của kỳ thi thật chưa được đối chiếu với PMI.</p>
+      <p class="note">${Logic.FULL_EXAMS} đề cố định, trộn từ cả ngân hàng nên mỗi câu có thể nằm ở nhiều đề. Đề chia 3 phần 60 câu. Trong mỗi phần anh quay lại câu trước, đổi đáp án, đánh dấu câu để xem lại (🔖) và mở lưới ▦ để nhảy tới câu bất kỳ. Hết phần thì bấm "Kết thúc phần" để vào giờ nghỉ tối đa 10 phút (đồng hồ thi dừng, nghỉ xong hoặc bấm "Làm tiếp ngay" là bài thi chạy tiếp); sang phần sau thì không quay lại phần trước được. Nộp bài ở phần cuối mới chấm. Trang PMI chỉ ghi đề "gồm hai lần nghỉ 10 phút"; vị trí nghỉ sau câu 60 và 120 và việc đồng hồ dừng khi nghỉ lấy từ các hướng dẫn thứ ba, chưa có trong trang PMI.</p>
     </section>
     <section class="card">
       <h2 class="section-title">📝 Thi thử rút gọn</h2>
@@ -581,6 +592,8 @@ function startSession(opts) {
     s.flags = s.qids.map(() => false);       // đánh dấu xem lại
     s.orders = {};                           // thứ tự đáp án cố định từng câu, để quay lại vẫn thấy y như cũ
     s.showGrid = false;
+    s.bounds = Logic.sectionBounds(s.qids.length);   // [0, 60, 120, 180] cho đề đầy đủ: 3 phần, nghỉ giữa các phần
+    s.breakStart = 0;
     s.timer = setInterval(tick, 1000);
   }
   session = s;
@@ -629,6 +642,13 @@ function startArea(a) {
 
 function tick() {
   if (!session || session.mode !== "mock") return;
+  if (session.breakStart) {                       // đang nghỉ: chỉ đếm giờ nghỉ, đồng hồ thi đứng yên
+    const rest = Logic.BREAK_SECONDS * 1000 - (Date.now() - session.breakStart);
+    if (rest <= 0) { endBreak(); return; }
+    const b = $("q-break");
+    if (b) b.textContent = fmtClock(Math.ceil(rest / 1000));
+    return;
+  }
   const left = Math.max(0, Math.round((session.deadline - Date.now()) / 1000));
   const el = $("q-timer");
   if (el) { el.textContent = fmtClock(left); el.parentElement.classList.toggle("warn", left < 300); }
@@ -640,6 +660,7 @@ const scoreHtml = s => "✅ " + s.correct + " · ❌ " + s.mistakes;
 
 function renderQuestion() {
   const s = session, q = BANK[s.qids[s.idx]];
+  if (s.mode === "mock" && s.breakStart) { renderBreak(); return; }
   if (s.mode === "mock" && s.showGrid) { renderGrid(); return; }
   s.order = (s.mode === "mock" && s.orders[s.idx]) || Logic.shuffle(q.opts.map((_, i) => i));
   if (s.mode === "mock") s.orders[s.idx] = s.order;
@@ -648,7 +669,8 @@ function renderQuestion() {
   s.picked = typeof saved === "number" ? saved : -1;
   s.picks = Array.isArray(saved) ? saved.slice() : [];
   const multi = Logic.isMulti(q), need = multi ? q.a.length : 0;
-  const last = s.idx === s.qids.length - 1;
+  const sec = s.mode === "mock" ? mockSection(s) : null;
+  const last = sec ? s.idx === sec.hi : s.idx === s.qids.length - 1;
   const left = s.mode === "mock" ? Math.max(0, Math.round((s.deadline - Date.now()) / 1000)) : 0;
   const meta = s.mode === "node" ? scoreHtml(s)
     : s.mode === "mock" ? '<span id="q-timer">' + fmtClock(left) + "</span>"
@@ -669,7 +691,7 @@ function renderQuestion() {
           <span class="tag">${Logic.AREA_ICON[q.area]} ${esc(Logic.AREA_SHORT[q.area])}</span>
           <span class="tag">${esc(q.topic)}</span>
           ${multi ? '<span class="tag multi">☑ Chọn ' + need + " đáp án</span>" : ""}
-          <span class="muted" style="font-size:0.8rem">Câu ${s.idx + 1}/${s.qids.length} · ${esc(s.title)}</span>
+          <span class="muted" style="font-size:0.8rem">Câu ${s.idx + 1}/${s.qids.length} · ${esc(s.title)}${sec && sec.n > 1 ? " · Phần " + (sec.k + 1) + "/" + sec.n : ""}</span>
         </div>
         <h2 class="q-en">${esc(q.q.en)}</h2>
         <p class="q-vi vi">${esc(q.q.vi)}</p>
@@ -682,9 +704,9 @@ function renderQuestion() {
         </div>
       </div>
       <div class="quiz-foot">
-        ${s.mode === "mock" ? `<button type="button" class="btn ghost" data-q="prev" ${s.idx === 0 ? "disabled" : ""}>◀ Trước</button>
+        ${s.mode === "mock" ? `<button type="button" class="btn ghost" data-q="prev" ${s.idx === sec.lo ? "disabled" : ""}>◀ Trước</button>
         <button type="button" class="btn ghost${s.flags[s.idx] ? " on" : ""}" id="q-mark" data-q="mark" aria-pressed="${s.flags[s.idx]}" title="Đánh dấu xem lại (M)">${s.flags[s.idx] ? "🔖 Bỏ dấu" : "🔖 Đánh dấu"}</button>` : ""}
-        <button type="button" class="btn primary" id="q-next" data-q="next" ${s.mode === "mock" ? "" : "disabled"}>${s.mode === "mock" ? (last ? "Xem & nộp bài" : "Tiếp ▶") : multi ? "Xác nhận (0/" + need + ")" : "Tiếp tục"}</button>
+        <button type="button" class="btn primary" id="q-next" data-q="next" ${s.mode === "mock" ? "" : "disabled"}>${s.mode === "mock" ? (last ? (sec.final ? "Xem & nộp bài" : "Xem & kết thúc phần") : "Tiếp ▶") : multi ? "Xác nhận (0/" + need + ")" : "Tiếp tục"}</button>
       </div>
     </div>`;
   $("quiz").scrollTop = 0;
@@ -785,23 +807,37 @@ function goNext(skipped) {
   else renderQuestion();
 }
 
-// ===== Thi thử: điều hướng, đánh dấu xem lại, lưới câu hỏi, nộp bài =====
+// ===== Thi thử: điều hướng, đánh dấu xem lại, lưới câu hỏi, giờ nghỉ, nộp bài =====
 function mockStats(s) {
-  return { done: s.ans.filter(ansDone).length, un: s.ans.filter(x => !ansDone(x)).length, flagged: s.flags.filter(Boolean).length };
+  const sec = mockSection(s), idxs = [];
+  for (let i = sec.lo; i <= sec.hi; i++) idxs.push(i);
+  return {
+    done: s.ans.filter(ansDone).length, un: s.ans.filter(x => !ansDone(x)).length, flagged: s.flags.filter(Boolean).length,           // cả bài
+    secDone: idxs.filter(i => ansDone(s.ans[i])).length, secUn: idxs.filter(i => !ansDone(s.ans[i])).length, secFlagged: idxs.filter(i => s.flags[i]).length   // phần đang làm
+  };
+}
+
+// Phần hiện tại của bài thi: k (từ 0), n phần, [lo, hi] là chỉ số câu đầu / cuối của phần, final = phần cuối.
+function mockSection(s) {
+  const b = s.bounds, n = b.length - 1;
+  let k = 0;
+  while (k < n - 1 && s.idx >= b[k + 1]) k++;
+  return { k, n, lo: b[k], hi: b[k + 1] - 1, final: k === n - 1 };
 }
 
 function mockGo(delta) {
   const s = session;
   if (!s || s.mode !== "mock") return;
-  if (delta > 0 && s.idx === s.qids.length - 1) { s.showGrid = true; renderQuestion(); return; }   // hết bài: mở màn tổng kết để nộp
-  s.idx = Math.max(0, Math.min(s.qids.length - 1, s.idx + delta));
+  const sec = mockSection(s);
+  if (delta > 0 && s.idx === sec.hi) { s.showGrid = true; renderQuestion(); return; }   // hết phần: mở màn tổng kết (kết thúc phần hoặc nộp bài)
+  s.idx = Math.max(sec.lo, Math.min(sec.hi, s.idx + delta));
   saveMockSession();
   renderQuestion();
 }
 
 function markCurrent() {
   const s = session;
-  if (!s || s.mode !== "mock" || s.showGrid) return;
+  if (!s || s.mode !== "mock" || s.showGrid || s.breakStart) return;
   s.flags[s.idx] = !s.flags[s.idx];
   saveMockSession();
   const b = $("q-mark");
@@ -810,7 +846,7 @@ function markCurrent() {
 
 function toggleGrid(open) {
   const s = session;
-  if (!s || s.mode !== "mock") return;
+  if (!s || s.mode !== "mock" || s.breakStart) return;
   s.showGrid = open === undefined ? !s.showGrid : open;
   renderQuestion();
 }
@@ -818,33 +854,78 @@ function toggleGrid(open) {
 function jumpTo(i) {
   const s = session;
   if (!s || s.mode !== "mock") return;
-  s.idx = Math.max(0, Math.min(s.qids.length - 1, i));
+  const sec = mockSection(s);
+  if (i < sec.lo || i > sec.hi) return;           // đã kết thúc phần trước thì không quay lại được
+  s.idx = i;
   s.showGrid = false;
   saveMockSession();
   renderQuestion();
 }
 
-// Nhảy tới câu kế tiếp (vòng lại từ đầu) thỏa điều kiện: chưa làm hoặc đã đánh dấu.
+// Nhảy tới câu kế tiếp (vòng lại từ đầu phần) thỏa điều kiện: chưa làm hoặc đã đánh dấu. Chỉ trong phần hiện tại.
 function jumpToNext(kind) {
-  const s = session, n = s.qids.length;
-  for (let k = 1; k <= n; k++) {
-    const i = (s.idx + k) % n;
+  const s = session, sec = mockSection(s), len = sec.hi - sec.lo + 1;
+  for (let k = 1; k <= len; k++) {
+    const i = sec.lo + (s.idx - sec.lo + k) % len;
     if (kind === "mark" ? s.flags[i] : !ansDone(s.ans[i])) { jumpTo(i); return; }
   }
 }
 
 function submitMock() {
   const s = session;
-  if (!s || s.mode !== "mock") return;
+  if (!s || s.mode !== "mock" || !mockSection(s).final) return;
   const st = mockStats(s);
   const msg = "Nộp bài thi?" + (st.un ? "\nCòn " + st.un + " câu chưa làm (tính là sai)." : "") + (st.flagged ? "\nCòn " + st.flagged + " câu đang đánh dấu xem lại." : "") + "\nNộp rồi không sửa được.";
   if (confirm(msg)) finishMock();
 }
 
+// Kết thúc một phần để vào giờ nghỉ. Như thi thật: đã kết thúc phần thì không quay lại sửa được.
+function endSection() {
+  const s = session;
+  if (!s || s.mode !== "mock") return;
+  const sec = mockSection(s);
+  if (sec.final) return;
+  const st = mockStats(s);
+  const msg = "Kết thúc phần " + (sec.k + 1) + "/" + sec.n + " và vào giờ nghỉ?" + (st.secUn ? "\nCòn " + st.secUn + " câu chưa làm trong phần này." : "") + (st.secFlagged ? "\nCòn " + st.secFlagged + " câu đang đánh dấu." : "") + "\nSẽ không quay lại phần này được.";
+  if (!confirm(msg)) return;
+  s.showGrid = false;
+  s.idx = sec.hi + 1;                              // câu đầu của phần sau
+  s.breakStart = Date.now();                       // đồng hồ thi dừng từ lúc này
+  saveMockSession();
+  renderQuestion();
+}
+
+function endBreak() {
+  const s = session;
+  if (!s || s.mode !== "mock" || !s.breakStart) return;
+  s.deadline += Math.min(Logic.BREAK_SECONDS * 1000, Date.now() - s.breakStart);   // thời gian nghỉ không tính vào giờ làm bài
+  s.breakStart = 0;
+  saveMockSession();
+  renderQuestion();
+}
+
+function renderBreak() {
+  const s = session, sec = mockSection(s);
+  const rest = Math.max(0, Math.ceil((Logic.BREAK_SECONDS * 1000 - (Date.now() - s.breakStart)) / 1000));
+  const left = Math.max(0, Math.round((s.deadline - s.breakStart) / 1000));
+  $("quiz").innerHTML = `<div class="quiz-inner"><div class="result">
+    <div class="big">☕</div>
+    <h2>Giờ nghỉ</h2>
+    <div class="score" id="q-break">${fmtClock(rest)}</div>
+    <p class="sub">Đồng hồ thi đang dừng. Thời gian làm bài còn lại: <b>${fmtClock(left)}</b>.</p>
+    <p class="sub">Hết giờ nghỉ bài thi tự tiếp tục. Tiếp theo là phần ${sec.k + 1}/${sec.n} (câu ${sec.lo + 1} đến ${sec.hi + 1}); không quay lại các phần trước được.</p>
+    <div class="result-actions"><button type="button" class="btn primary" data-q="endbreak">▶ Làm tiếp ngay</button></div>
+  </div></div>`;
+}
+
 function renderGrid() {
-  const s = session, st = mockStats(s);
+  const s = session, st = mockStats(s), sec = mockSection(s);
   const left = Math.max(0, Math.round((s.deadline - Date.now()) / 1000));
-  const cells = s.qids.map((_, i) => `<button type="button" class="cell${ansDone(s.ans[i]) ? " done" : ""}${s.flags[i] ? " flag" : ""}${i === s.idx ? " cur" : ""}" data-q="goto" data-i="${i}" aria-label="Câu ${i + 1}${ansDone(s.ans[i]) ? ", đã làm" : ", chưa làm"}${s.flags[i] ? ", đánh dấu" : ""}">${i + 1}</button>`).join("");
+  let cells = "";
+  for (let i = sec.lo; i <= sec.hi; i++) {
+    cells += `<button type="button" class="cell${ansDone(s.ans[i]) ? " done" : ""}${s.flags[i] ? " flag" : ""}${i === s.idx ? " cur" : ""}" data-q="goto" data-i="${i}" aria-label="Câu ${i + 1}${ansDone(s.ans[i]) ? ", đã làm" : ", chưa làm"}${s.flags[i] ? ", đánh dấu" : ""}">${i + 1}</button>`;
+  }
+  const multiSec = sec.n > 1;
   $("quiz").innerHTML = `
     <div class="quiz-inner">
       <div class="quiz-top">
@@ -854,18 +935,19 @@ function renderGrid() {
         <button type="button" class="icon-btn" data-q="vi" aria-label="Bật tắt bản dịch tiếng Việt" title="Bản dịch tiếng Việt">VI</button>
       </div>
       <div class="quiz-body">
-        <h2 class="q-en">Danh sách câu hỏi</h2>
-        <p class="grid-sum"><b>${st.done}</b>/${s.qids.length} đã làm · <b>${st.un}</b> chưa làm · 🔖 <b>${st.flagged}</b> đánh dấu</p>
+        <h2 class="q-en">${multiSec ? "Phần " + (sec.k + 1) + "/" + sec.n + " · câu " + (sec.lo + 1) + " đến " + (sec.hi + 1) : "Danh sách câu hỏi"}</h2>
+        <p class="grid-sum"><b>${st.secDone}</b>/${sec.hi - sec.lo + 1} đã làm · <b>${st.secUn}</b> chưa làm · 🔖 <b>${st.secFlagged}</b> đánh dấu${multiSec ? " (trong phần này; cả bài đã làm " + st.done + "/" + s.qids.length + ")" : ""}</p>
         <div class="btn-row">
-          <button type="button" class="btn small" data-q="jump-unans" ${st.un ? "" : "disabled"}>Đến câu chưa làm</button>
-          <button type="button" class="btn small" data-q="jump-mark" ${st.flagged ? "" : "disabled"}>Đến câu đánh dấu</button>
+          <button type="button" class="btn small" data-q="jump-unans" ${st.secUn ? "" : "disabled"}>Đến câu chưa làm</button>
+          <button type="button" class="btn small" data-q="jump-mark" ${st.secFlagged ? "" : "disabled"}>Đến câu đánh dấu</button>
         </div>
         <div class="grid-cells">${cells}</div>
         <p class="grid-legend"><span class="cell done">&nbsp;</span> đã làm · <span class="cell">&nbsp;</span> chưa làm · 🔖 đánh dấu xem lại · viền đậm là câu đang xem</p>
+        ${multiSec && !sec.final ? '<p class="grid-legend">Kết thúc phần để vào giờ nghỉ tối đa ' + Math.round(Logic.BREAK_SECONDS / 60) + " phút (đồng hồ thi dừng). Sau đó không quay lại phần này được.</p>" : ""}
       </div>
       <div class="quiz-foot">
         <button type="button" class="btn ghost" data-q="grid">Quay lại làm tiếp</button>
-        <button type="button" class="btn primary" data-q="submit">Nộp bài</button>
+        ${sec.final ? '<button type="button" class="btn primary" data-q="submit">Nộp bài</button>' : '<button type="button" class="btn primary" data-q="endsec">Kết thúc phần ' + (sec.k + 1) + "</button>"}
       </div>
     </div>`;
   $("quiz").scrollTop = 0;
@@ -1020,6 +1102,8 @@ document.addEventListener("click", e => {
   else if (act === "jump-unans") jumpToNext("un");
   else if (act === "jump-mark") jumpToNext("mark");
   else if (act === "submit") submitMock();
+  else if (act === "endsec") endSection();
+  else if (act === "endbreak") endBreak();
   else if (act === "vi") { state.settings.vi = !state.settings.vi; touchSettings(); applyVi(); save(); }
   else if (act === "flag") {
     const id = el.dataset.id;
@@ -1048,6 +1132,7 @@ document.addEventListener("keydown", e => {
   if (!session || e.target.matches("input,textarea,select") || e.ctrlKey || e.metaKey || e.altKey) return;
   const k = e.key.toLowerCase();
   if (session.mode === "mock") {
+    if (session.breakStart) return;
     if (k === "arrowright" && !session.showGrid) { mockGo(1); return; }
     if (k === "arrowleft" && !session.showGrid) { mockGo(-1); return; }
     if (k === "m") { markCurrent(); return; }
