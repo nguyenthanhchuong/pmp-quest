@@ -5106,5 +5106,1518 @@ const QUESTIONS = [
       ],
       a: [0, 4],
       exp: "Câu này yêu cầu chọn đủ HAI đáp án đúng. Sprint review cho bên liên quan thấy sản phẩm chạy được và phản hồi sớm, còn các buổi tinh chỉnh backlog định kỳ giúp họ tham gia làm rõ và ưu tiên yêu cầu, nên sự gắn kết diễn ra liên tục theo nhịp sprint. Thu thập yêu cầu một lần rồi chỉ liên hệ lại khi phát hành là cách làm kiểu dự đoán, đúng vấn đề họ đang phàn nàn. Chuyển mọi ý kiến qua nhà tài trợ tạo thêm tầng trung gian và làm chậm phản hồi. Chỉ báo cáo khi đạt cột mốc cũng khiến họ thiếu thông tin thường xuyên."
+    },
+  // ===================== BUSINESS ENVIRONMENT MỞ RỘNG (04/12/2026): tỷ lệ đề mới 26% =====================
+    {
+      id: "B30", domain: "business", area: "integration", topic: "Chỉ số dẫn dắt và chỉ số trễ của lợi ích",
+      q: {
+        en: "An agile product team is releasing a self-service portal whose business case promises a 20% reduction in call-centre costs within twelve months. The sponsor wants early evidence that the benefit is on track. What should the project manager do FIRST?",
+        vi: "Một nhóm sản phẩm agile sắp phát hành cổng tự phục vụ, business case hứa giảm 20% chi phí tổng đài trong vòng mười hai tháng. Nhà tài trợ muốn có bằng chứng sớm rằng lợi ích đang đi đúng hướng. Quản lý dự án nên làm gì ĐẦU TIÊN?"
+      },
+      opts: [
+        { en: "Agree with the benefit owner on leading indicators, such as portal adoption and task completion, and review them every release.", vi: "Thống nhất với chủ sở hữu lợi ích các chỉ số dẫn dắt, như mức sử dụng cổng và tỷ lệ hoàn thành tác vụ, và rà soát chúng mỗi bản phát hành." },
+        { en: "Wait until twelve months after launch, then compare actual call-centre costs with the baseline, because only the final figure proves the benefit.", vi: "Chờ đến mười hai tháng sau khi ra mắt rồi so sánh chi phí tổng đài thực tế với đường cơ sở, vì chỉ con số cuối cùng mới chứng minh được lợi ích." },
+        { en: "Report velocity and features delivered each sprint to the sponsor, since delivery progress shows the benefit is being created.", vi: "Báo cáo velocity và số tính năng giao mỗi sprint cho nhà tài trợ, vì tiến độ giao hàng cho thấy lợi ích đang được tạo ra." },
+        { en: "Ask finance to restate the savings from the original business case and present that forecast at each steering committee meeting.", vi: "Đề nghị tài chính nhắc lại khoản tiết kiệm từ business case ban đầu và trình dự báo đó ở mỗi buổi họp ban chỉ đạo." }
+      ],
+      a: 0,
+      exp: "Đáp án đúng: chỉ số dẫn dắt (leading indicator) như mức sử dụng cổng và tỷ lệ hoàn thành tác vụ báo hiệu sớm khả năng đạt mục tiêu chi phí (chỉ số trễ - lagging), nên cần thống nhất với chủ sở hữu lợi ích và rà soát mỗi bản phát hành để điều chỉnh backlog kịp thời. Chờ mười hai tháng thì quá muộn để can thiệp. Velocity và số tính năng chỉ đo đầu ra (output), không chứng minh được lợi ích (outcome). Nhắc lại dự báo từ business case gốc chỉ lặp lại giả định chứ không cung cấp dữ liệu thực tế."
+    },
+    {
+      id: "B31", domain: "business", area: "integration", topic: "Business case mất hiệu lực vì đối thủ",
+      q: {
+        en: "Midway through a predictive project to build a premium-priced electric scooter, a competitor launches a comparable model at half the price. The approved business case assumed the current price point. What should the project manager do FIRST?",
+        vi: "Giữa chừng một dự án theo hướng dự đoán để chế tạo xe tay ga điện giá cao cấp, một đối thủ tung ra mẫu tương đương với giá bằng một nửa. Business case đã duyệt giả định mức giá hiện tại. Quản lý dự án nên làm gì ĐẦU TIÊN?"
+      },
+      opts: [
+        { en: "Continue as planned, because the approved baseline already reflects the sponsor's decision and the market response is unknown until launch.", vi: "Tiếp tục như kế hoạch, vì đường cơ sở đã duyệt phản ánh quyết định của nhà tài trợ và phản ứng thị trường chỉ biết sau khi ra mắt." },
+        { en: "Reassess the business case assumptions with new market data and bring options such as continue, change or stop to the steering committee.", vi: "Đánh giá lại các giả định của business case bằng dữ liệu thị trường mới và đưa các phương án như tiếp tục, thay đổi hoặc dừng lên ban chỉ đạo." },
+        { en: "Lower the unit price in the design specification to match the competitor and tell the team to cut features to protect the margin.", vi: "Hạ giá bán trong đặc tả thiết kế cho bằng đối thủ và bảo nhóm cắt bớt tính năng để giữ biên lợi nhuận." },
+        { en: "Ask the sponsor to cancel the project immediately, because a cheaper competitor model means the planned benefits can no longer be achieved at all.", vi: "Đề nghị nhà tài trợ hủy dự án ngay, vì mẫu giá rẻ của đối thủ nghĩa là các lợi ích dự kiến không còn đạt được nữa." }
+      ],
+      a: 1,
+      exp: "Đáp án đúng: khi một giả định then chốt của business case thay đổi, quản lý dự án phải phân tích lại bằng dữ liệu rồi đưa các phương án (tiếp tục, điều chỉnh, dừng) lên ban chỉ đạo, vì quyết định đầu tư thuộc thẩm quyền của họ. Tiếp tục như cũ là bỏ qua việc lợi ích có thể không còn hợp lý. Tự đổi giá và cắt tính năng là vượt thẩm quyền và bỏ qua kiểm soát thay đổi. Đòi hủy ngay là leo thang quá sớm, khi chưa phân tích xem dự án có thể điều chỉnh để vẫn tạo giá trị hay không."
+    },
+    {
+      id: "B32", domain: "business", area: "integration", topic: "Lợi ích âm (dis-benefit)",
+      q: {
+        en: "A logistics firm is automating its warehouse picking. The benefits management plan lists faster order fulfilment and lower labour cost, but shows nothing about the three-month productivity dip that is expected while staff learn the new system. What should the project manager do?",
+        vi: "Một công ty logistics đang tự động hóa khâu lấy hàng trong kho. Kế hoạch quản lý lợi ích nêu việc xử lý đơn nhanh hơn và chi phí nhân công thấp hơn, nhưng không đề cập mức giảm năng suất ba tháng được dự kiến khi nhân viên làm quen hệ thống mới. Quản lý dự án nên làm gì?"
+      },
+      opts: [
+        { en: "Leave the dip out of the plan, because showing a negative effect could weaken support for the business case before approval.", vi: "Bỏ mức giảm năng suất ra khỏi kế hoạch, vì nêu tác động tiêu cực có thể làm yếu sự ủng hộ business case trước khi được duyệt." },
+        { en: "Record the dip in the risk register only, because the planned effect is temporary and does not belong in the benefits documents.", vi: "Chỉ ghi mức giảm vào sổ rủi ro, vì tác động đã dự kiến này chỉ tạm thời và không thuộc các tài liệu về lợi ích." },
+        { en: "Add the dip as a dis-benefit in the benefits plan with an owner and a mitigation, and review the effect with the sponsor.", vi: "Thêm mức giảm như một lợi ích âm (dis-benefit) vào kế hoạch lợi ích, có chủ sở hữu và biện pháp giảm thiểu, rồi rà soát tác động với nhà tài trợ." },
+        { en: "Ask operations to absorb the dip within normal working hours so that the benefits timeline can stay exactly as published.", vi: "Yêu cầu bộ phận vận hành tự hấp thụ mức giảm trong giờ làm việc bình thường để mốc thời gian lợi ích giữ nguyên như đã công bố." }
+      ],
+      a: 2,
+      exp: "Đáp án đúng: tác động tiêu cực chắc chắn xảy ra là lợi ích âm (dis-benefit), cần được ghi trong business case và kế hoạch quản lý lợi ích, có chủ sở hữu, biện pháp giảm thiểu và được nhà tài trợ biết rõ. Giấu đi là thiếu minh bạch và không trung thực với người ra quyết định. Sổ rủi ro dành cho sự kiện bất định, còn mức giảm này đã được dự kiến nên không phải rủi ro. Ép vận hành tự hấp thụ chỉ che giấu tác động và làm bản kế hoạch thiếu thực tế."
+    },
+    {
+      id: "B33", domain: "business", area: "integration", topic: "Tỷ suất sinh lời ROI",
+      q: {
+        en: "A retailer approves a loyalty platform project with a total cost of 400,000 USD. The business case forecasts total benefits of 520,000 USD over the life of the platform. Using ROI = (total benefits - cost) / cost, what is the return on investment?",
+        vi: "Một nhà bán lẻ duyệt dự án nền tảng khách hàng thân thiết với tổng chi phí 400.000 USD. Business case dự báo tổng lợi ích 520.000 USD trong vòng đời nền tảng. Dùng công thức ROI = (tổng lợi ích - chi phí) / chi phí, tỷ suất hoàn vốn đầu tư là bao nhiêu?"
+      },
+      opts: [
+        { en: "130%, because total benefits of 520,000 USD are 1.3 times the 400,000 USD invested.", vi: "130%, vì tổng lợi ích 520.000 USD gấp 1,3 lần 400.000 USD đã đầu tư." },
+        { en: "23%, because the 120,000 USD gain is divided by the 520,000 USD of total benefits.", vi: "23%, vì khoản lãi 120.000 USD được chia cho 520.000 USD tổng lợi ích." },
+        { en: "77%, because the 400,000 USD cost is divided by the 520,000 USD of total benefits.", vi: "77%, vì chi phí 400.000 USD được chia cho 520.000 USD tổng lợi ích." },
+        { en: "30%, because the 120,000 USD gain is divided by the 400,000 USD invested.", vi: "30%, vì khoản lãi 120.000 USD được chia cho 400.000 USD đã đầu tư." }
+      ],
+      a: 3,
+      exp: "Đáp án đúng: ROI = (520.000 - 400.000) / 400.000 = 0,30, tức 30%. Con số 130% chỉ là tỷ lệ lợi ích trên chi phí (kiểu BCR) chứ chưa trừ vốn đầu tư. 23% sai vì chia khoản lãi cho tổng lợi ích thay vì cho chi phí. 77% sai vì lấy chi phí chia cho lợi ích, tức đảo ngược tỷ số."
+    },
+    {
+      id: "B34", domain: "business", area: "integration", topic: "Ngừng vận hành hệ thống cũ",
+      q: {
+        en: "In a hybrid ERP migration, the business case savings of 1.2 million USD a year come mainly from retiring the legacy system and its support contracts. Three months before cutover, business units ask to keep the legacy system running 'just in case' with no end date. What should the project manager do?",
+        vi: "Trong một dự án di chuyển ERP theo mô hình lai, khoản tiết kiệm 1,2 triệu USD mỗi năm của business case chủ yếu đến từ việc ngừng hệ thống cũ và các hợp đồng hỗ trợ. Ba tháng trước ngày chuyển đổi, các đơn vị kinh doanh đề nghị giữ hệ thống cũ chạy 'phòng hờ' mà không có ngày kết thúc. Quản lý dự án nên làm gì?"
+      },
+      opts: [
+        { en: "Agree to the request, because running both systems lowers operational risk and the savings can be reviewed after the project closes.", vi: "Chấp thuận đề nghị, vì chạy song song hai hệ thống giảm rủi ro vận hành và khoản tiết kiệm có thể xem xét sau khi dự án đóng." },
+        { en: "Refuse the request and schedule the shutdown for cutover day, because the approved plan does not allow any parallel running.", vi: "Từ chối đề nghị và lên lịch tắt hệ thống vào ngày chuyển đổi, vì kế hoạch đã duyệt không cho phép chạy song song." },
+        { en: "Agree a time-boxed parallel run and a firm decommissioning date with business units, and show the sponsor the effect on annual savings.", vi: "Thống nhất với các đơn vị kinh doanh thời gian chạy song song có giới hạn và ngày ngừng vận hành cố định, đồng thời cho nhà tài trợ thấy tác động lên khoản tiết kiệm hằng năm." },
+        { en: "Remove the legacy retirement from the project scope and let operations decide later, so the project can close on time and on budget.", vi: "Đưa việc ngừng hệ thống cũ ra khỏi phạm vi dự án và để vận hành quyết định sau, để dự án đóng đúng hạn và đúng ngân sách." }
+      ],
+      a: 2,
+      exp: "Đáp án đúng: lợi ích chỉ hiện thực khi hệ thống cũ thực sự ngừng, nên cần chạy song song có giới hạn thời gian cùng ngày ngừng vận hành rõ ràng, được các bên và nhà tài trợ hiểu tác động. Chấp thuận không ngày kết thúc làm mất khoản tiết kiệm mà không ai quyết định. Tắt cứng ngày chuyển đổi bỏ qua nhu cầu giảm rủi ro chính đáng của nghiệp vụ. Bỏ việc ngừng hệ thống khỏi phạm vi chỉ làm dự án trông đạt kết quả nhưng lợi ích không bao giờ thành hiện thực."
+    },
+    {
+      id: "B35", domain: "business", area: "stakeholder", topic: "Đánh giá mức sẵn sàng thay đổi",
+      q: {
+        en: "A bank plans to replace its branch loan-origination system across 40 branches. Before designing training and communication, the project manager wants to know how prepared each branch is for the change. What is the MOST appropriate action?",
+        vi: "Một ngân hàng dự định thay hệ thống khởi tạo khoản vay tại 40 chi nhánh. Trước khi thiết kế đào tạo và truyền thông, quản lý dự án muốn biết mỗi chi nhánh sẵn sàng đến đâu cho thay đổi. Hành động phù hợp nhất là gì?"
+      },
+      opts: [
+        { en: "Run a change readiness assessment with surveys and interviews, then tailor training and communication to each branch's gaps.", vi: "Thực hiện đánh giá mức sẵn sàng thay đổi bằng khảo sát và phỏng vấn, rồi điều chỉnh đào tạo và truyền thông theo khoảng trống của từng chi nhánh." },
+        { en: "Give every branch the same training programme, since a uniform approach is easier to schedule and avoids extra analysis effort.", vi: "Dùng cùng một chương trình đào tạo cho mọi chi nhánh, vì cách làm đồng nhất dễ lập lịch và tránh công sức phân tích thêm." },
+        { en: "Ask branch managers to confirm in writing that their teams are ready and accept those statements as proof of readiness for go-live.", vi: "Yêu cầu các giám đốc chi nhánh xác nhận bằng văn bản rằng nhóm của họ đã sẵn sàng và coi đó là bằng chứng sẵn sàng để go-live." },
+        { en: "Pilot with the most enthusiastic branches and take their positive reactions as evidence that all 40 branches will adopt the system.", vi: "Chạy thí điểm ở các chi nhánh nhiệt tình nhất và coi phản ứng tích cực của họ là bằng chứng cả 40 chi nhánh sẽ chấp nhận hệ thống." }
+      ],
+      a: 0,
+      exp: "Đáp án đúng: đánh giá mức sẵn sàng thay đổi (change readiness assessment) dựa trên khảo sát, phỏng vấn và phân tích tác động cho dữ liệu thực để điều chỉnh đào tạo và truyền thông cho từng nơi. Một chương trình đồng nhất bỏ qua khác biệt giữa các chi nhánh. Xác nhận bằng văn bản của quản lý là ý kiến chủ quan, không đo được mức sẵn sàng thật. Chi nhánh nhiệt tình nhất không đại diện cho toàn bộ nên suy rộng ra 40 chi nhánh là thiên lệch."
+    },
+    {
+      id: "B36", domain: "business", area: "stakeholder", topic: "Tham vấn đại diện người lao động",
+      q: {
+        en: "A manufacturer plans to introduce automated quality inspection that will change the duties of 60 line inspectors in a country where labour law requires employers to consult employee representatives before changing job roles. Which TWO actions should the project manager take? (Choose TWO.)",
+        vi: "Một nhà sản xuất dự định đưa vào kiểm tra chất lượng tự động làm thay đổi nhiệm vụ của 60 nhân viên kiểm tra trên dây chuyền, ở quốc gia mà luật lao động yêu cầu người sử dụng lao động tham vấn đại diện người lao động trước khi đổi vai trò công việc. Quản lý dự án nên thực hiện HAI hành động nào? (Chọn HAI.)"
+      },
+      opts: [
+        { en: "Ask HR and legal counsel to confirm the consultation duties and timing, and add them as constraints to the project schedule.", vi: "Nhờ bộ phận nhân sự và cố vấn pháp lý xác nhận nghĩa vụ và thời điểm tham vấn, rồi đưa chúng vào lịch dự án như các ràng buộc." },
+        { en: "Involve employee representatives early, with clear information on how roles will change and what retraining is offered.", vi: "Mời đại diện người lao động tham gia sớm, kèm thông tin rõ về việc vai trò sẽ đổi thế nào và chương trình đào tạo lại được đề xuất." },
+        { en: "Finish installing the system first and consult the representatives afterwards, so the discussion can focus on facts and not speculation.", vi: "Lắp đặt xong hệ thống trước rồi mới tham vấn đại diện sau, để cuộc thảo luận tập trung vào sự thật chứ không phải suy đoán." },
+        { en: "Announce the role changes in a company-wide message and treat that announcement as meeting the legal consultation requirement.", vi: "Thông báo thay đổi vai trò bằng một thư toàn công ty và coi thông báo đó là đã đáp ứng yêu cầu tham vấn theo luật." },
+        { en: "Delegate the consultation to the equipment supplier, because the supplier knows the technology and can explain the changes best.", vi: "Giao việc tham vấn cho nhà cung cấp thiết bị, vì họ hiểu công nghệ và giải thích thay đổi tốt nhất." }
+      ],
+      a: [0, 1],
+      exp: "Đáp án đúng: xác nhận nghĩa vụ tham vấn với nhân sự và pháp lý rồi đưa vào lịch như ràng buộc, đồng thời gắn kết đại diện người lao động sớm với thông tin minh bạch về tác động và đào tạo lại. Phải chọn đủ cả hai. Tham vấn sau khi lắp đặt vi phạm yêu cầu tham vấn trước khi đổi vai trò. Một thông báo chung chỉ là thông tin một chiều, không phải tham vấn. Nghĩa vụ này thuộc về người sử dụng lao động nên không thể giao cho nhà cung cấp thiết bị."
+    },
+    {
+      id: "B37", domain: "business", area: "risk", topic: "Chuỗi cung ứng một nguồn và địa chính trị",
+      q: {
+        en: "A predictive project to build 200 industrial controllers relies on a single-source microchip made in a region where export restrictions are being debated. A delay of more than six weeks would miss a contractual delivery date. What should the project manager do BEST?",
+        vi: "Một dự án theo hướng dự đoán chế tạo 200 bộ điều khiển công nghiệp phụ thuộc vào một loại vi mạch chỉ có một nguồn, sản xuất ở khu vực đang tranh luận về hạn chế xuất khẩu. Trễ quá sáu tuần sẽ lỡ ngày giao hàng theo hợp đồng. Quản lý dự án nên làm gì là TỐT NHẤT?"
+      },
+      opts: [
+        { en: "Place a large advance order with the current supplier and fund the extra cost from contingency reserves, without waiting for any further analysis.", vi: "Đặt trước một đơn hàng lớn với nhà cung cấp hiện tại và lấy chi phí phát sinh từ dự phòng, không chờ phân tích thêm." },
+        { en: "Tell the customer that delivery may fail and ask for an extension before any evidence shows the restrictions will be imposed.", vi: "Báo khách hàng rằng việc giao hàng có thể thất bại và xin gia hạn trước khi có bằng chứng rằng hạn chế sẽ được áp dụng." },
+        { en: "Wait until the restrictions are formally announced, then raise a change request because the risk will be certain at that point.", vi: "Chờ đến khi hạn chế được công bố chính thức rồi mới lập yêu cầu thay đổi, vì lúc đó rủi ro đã chắc chắn." },
+        { en: "Analyse the exposure and log it with triggers, then evaluate alternative suppliers or designs for their cost and schedule effect.", vi: "Phân tích mức độ phơi nhiễm và ghi nhận kèm dấu hiệu kích hoạt, rồi đánh giá các nhà cung cấp hoặc thiết kế thay thế về tác động chi phí và tiến độ." }
+      ],
+      a: 3,
+      exp: "Đáp án đúng: cần chủ động phân tích mức độ phơi nhiễm, ghi vào sổ rủi ro cùng dấu hiệu kích hoạt (trigger) và đánh giá phương án thay thế để sẵn sàng ứng phó. Đặt hàng trước bằng dự phòng khi chưa phân tích là hành động vội và có thể lãng phí quỹ dự phòng. Báo khách hàng xin gia hạn quá sớm khi chưa có bằng chứng sẽ làm tổn hại niềm tin. Chờ đến khi có thông báo chính thức là phản ứng muộn, khi các phương án thay thế có thể mất nhiều tháng mới đủ điều kiện."
+    },
+    {
+      id: "B38", domain: "business", area: "risk", topic: "Dự thảo quy định về AI",
+      q: {
+        en: "An agile team is building an AI-based credit scoring feature. A national regulator publishes a draft rule, open for consultation, that would require lenders to explain every automated decision to customers within a year. What should the project manager do?",
+        vi: "Một nhóm agile đang xây tính năng chấm điểm tín dụng dựa trên AI. Cơ quan quản lý quốc gia công bố dự thảo quy định đang lấy ý kiến, yêu cầu tổ chức cho vay giải thích mọi quyết định tự động cho khách hàng trong vòng một năm. Quản lý dự án nên làm gì?"
+      },
+      opts: [
+        { en: "Ignore the draft until it becomes law, because the team should only work on requirements that are legally binding today.", vi: "Bỏ qua dự thảo cho đến khi thành luật, vì nhóm chỉ nên làm các yêu cầu đang có hiệu lực pháp lý hôm nay." },
+        { en: "Log it as a regulatory risk, have legal track the consultation, and help the product owner size explainability work for the backlog.", vi: "Ghi nhận như một rủi ro về quy định, nhờ pháp lý theo dõi quá trình lấy ý kiến và giúp product owner ước lượng công việc giải thích được cho backlog." },
+        { en: "Pause all work on the scoring feature until the regulator publishes the final text, to avoid building anything that might later need rework.", vi: "Tạm dừng toàn bộ công việc của tính năng chấm điểm cho đến khi cơ quan quản lý công bố văn bản cuối, để tránh xây thứ có thể phải làm lại." },
+        { en: "Move all explainability work into the next sprint and commit the team to meeting the full draft rule before any other work.", vi: "Đưa toàn bộ công việc giải thích được vào sprint kế tiếp và cam kết nhóm đáp ứng đầy đủ dự thảo trước mọi việc khác." }
+      ],
+      a: 1,
+      exp: "Đáp án đúng: dự thảo là rủi ro quy định chưa chắc chắn, nên ghi vào sổ rủi ro, nhờ pháp lý theo dõi và cùng product owner ước lượng để đưa vào backlog theo mức ưu tiên khi hiểu rõ hơn. Bỏ qua cho đến khi thành luật có thể khiến sản phẩm phải làm lại khi hạn một năm đến gần. Dừng toàn bộ công việc là phản ứng thái quá vì phần lớn tính năng vẫn tạo giá trị. Cam kết làm đầy đủ ngay khi nội dung còn có thể thay đổi là hành động sớm, gây lãng phí."
+    },
+    {
+      id: "B39", domain: "business", area: "risk", topic: "Lưu trữ dữ liệu xuyên biên giới",
+      q: {
+        en: "A hybrid project plans to host a customer-facing application for a Vietnamese insurer on a public cloud region in another country because it is cheaper and faster to provision. The data protection team notes that rules may restrict where residents' personal data can be stored. What should the project manager do FIRST?",
+        vi: "Một dự án mô hình lai dự định đặt ứng dụng hướng khách hàng của một công ty bảo hiểm Việt Nam trên vùng đám mây công cộng ở nước khác vì rẻ hơn và cấp phát nhanh hơn. Nhóm bảo vệ dữ liệu lưu ý rằng quy định có thể hạn chế nơi lưu trữ dữ liệu cá nhân của người cư trú. Quản lý dự án nên làm gì ĐẦU TIÊN?"
+      },
+      opts: [
+        { en: "Proceed with the cheaper region to protect the schedule and move the data later if the regulator raises any objection.", vi: "Tiến hành với vùng rẻ hơn để bảo vệ tiến độ và chuyển dữ liệu sau nếu cơ quan quản lý phản đối." },
+        { en: "Log a compliance risk and ask legal and the data protection officer to confirm data residency rules before finalising the hosting decision.", vi: "Ghi nhận rủi ro tuân thủ và nhờ pháp lý cùng cán bộ bảo vệ dữ liệu xác nhận các quy định lưu trú dữ liệu trước khi chốt quyết định lưu trữ." },
+        { en: "Switch to an on-premises data centre at once, because local hosting is the only option that can ever satisfy residency rules.", vi: "Chuyển ngay sang trung tâm dữ liệu tại chỗ, vì lưu trữ trong nước là lựa chọn duy nhất có thể đáp ứng quy định lưu trú dữ liệu." },
+        { en: "Ask the cloud vendor to confirm in writing that its region is compliant and accept that statement as sufficient assurance for the project.", vi: "Nhờ nhà cung cấp đám mây xác nhận bằng văn bản rằng vùng của họ tuân thủ và chấp nhận lời đó là đủ bảo đảm cho dự án." }
+      ],
+      a: 1,
+      exp: "Đáp án đúng: khi có dấu hiệu rủi ro tuân thủ, cần ghi nhận rồi nhờ pháp lý và cán bộ bảo vệ dữ liệu xác định yêu cầu cụ thể trước khi chốt kiến trúc, vì chuyển dữ liệu sau khi đã vận hành rất tốn kém. Cứ làm rồi sửa khi bị phản đối đặt dự án vào rủi ro vi phạm. Chuyển ngay sang hạ tầng tại chỗ là kết luận vội khi chưa phân tích, có thể có phương án đám mây trong nước hợp lệ. Lời xác nhận của nhà cung cấp không thay thế đánh giá pháp lý của chính tổ chức."
+    },
+    {
+      id: "B40", domain: "business", area: "procurement", topic: "Giấy phép mã nguồn mở",
+      q: {
+        en: "A developer on an agile team proposes embedding an open-source library in a commercial mobile app the company will sell. She notices that the library uses a copyleft licence that may require publishing the app's own source code. What should the project manager do?",
+        vi: "Một lập trình viên trong nhóm agile đề xuất nhúng thư viện mã nguồn mở vào ứng dụng di động thương mại mà công ty sẽ bán. Cô nhận thấy thư viện dùng giấy phép copyleft có thể buộc phải công bố mã nguồn của chính ứng dụng. Quản lý dự án nên làm gì?"
+      },
+      opts: [
+        { en: "Allow the library, because open-source software is free to use and licence terms matter only if someone complains later.", vi: "Cho phép dùng thư viện, vì phần mềm mã nguồn mở được dùng miễn phí và điều khoản giấy phép chỉ quan trọng nếu sau này có người khiếu nại." },
+        { en: "Have the developer delete the licence file from the package so that the app does not show obligations customers might question.", vi: "Bảo lập trình viên xóa tệp giấy phép khỏi gói để ứng dụng không hiển thị các nghĩa vụ mà khách hàng có thể thắc mắc." },
+        { en: "Let the product owner alone accept the licence terms and add the library, because licensing is a product decision and not a legal matter.", vi: "Để một mình product owner chấp nhận điều khoản giấy phép và thêm thư viện, vì giấy phép là quyết định sản phẩm chứ không phải vấn đề pháp lý." },
+        { en: "Pause use of the library, ask legal to review the licence duties, then decide whether to accept it, buy a licence or replace it.", vi: "Tạm dừng dùng thư viện, nhờ pháp lý rà soát nghĩa vụ giấy phép, rồi quyết định chấp nhận, mua giấy phép hay thay thế." }
+      ],
+      a: 3,
+      exp: "Đáp án đúng: giấy phép copyleft có hệ quả pháp lý và thương mại nên cần dừng lại, nhờ pháp lý rà soát và quyết định cùng nhóm: chấp nhận điều khoản, mua giấy phép thương mại hoặc dùng thư viện khác. Cho rằng miễn phí thì không cần xét điều khoản là hiểu sai, vi phạm giấy phép gây rủi ro kiện tụng. Xóa tệp giấy phép là che giấu nghĩa vụ, trái đạo đức nghề nghiệp. Để riêng product owner quyết định bỏ qua chuyên môn pháp lý của tổ chức."
+    },
+    {
+      id: "B41", domain: "business", area: "procurement", topic: "Kiểm toán ESG nhà cung cấp",
+      q: {
+        en: "During a predictive construction project, a sustainability audit finds that a tier-2 supplier of cabling uses subcontracted labour in breach of the labour standards in the supplier code of conduct that the contract references. What should the project manager do FIRST?",
+        vi: "Trong một dự án xây dựng theo hướng dự đoán, cuộc kiểm toán bền vững phát hiện nhà cung cấp cấp 2 của cáp điện dùng lao động thuê lại vi phạm tiêu chuẩn lao động trong bộ quy tắc ứng xử nhà cung cấp mà hợp đồng dẫn chiếu. Quản lý dự án nên làm gì ĐẦU TIÊN?"
+      },
+      opts: [
+        { en: "Report the finding to procurement, compliance and the sponsor, and ask the supplier for a corrective action plan under the contract.", vi: "Báo cáo phát hiện cho bộ phận mua sắm, tuân thủ và nhà tài trợ, đồng thời yêu cầu nhà cung cấp lập kế hoạch hành động khắc phục theo hợp đồng." },
+        { en: "Keep the supplier because delivery is on schedule, and record the finding in the lessons learned register for handling at project close.", vi: "Giữ nhà cung cấp vì việc giao hàng đúng tiến độ, và ghi phát hiện vào sổ bài học kinh nghiệm để xử lý khi đóng dự án." },
+        { en: "Terminate the supplier contract at once and sign a replacement without procurement involvement, to remove the reputational exposure quickly.", vi: "Chấm dứt ngay hợp đồng với nhà cung cấp và ký với bên thay thế mà không có bộ phận mua sắm tham gia, để nhanh chóng loại bỏ rủi ro danh tiếng." },
+        { en: "Raise it informally with the supplier's account manager and rely on a verbal promise to fix the problem before the next audit.", vi: "Trao đổi không chính thức với người phụ trách tài khoản của nhà cung cấp và dựa vào lời hứa miệng sẽ khắc phục trước đợt kiểm toán sau." }
+      ],
+      a: 0,
+      exp: "Đáp án đúng: vi phạm tiêu chuẩn lao động là vấn đề tuân thủ và danh tiếng, cần báo đúng bộ phận có thẩm quyền (mua sắm, tuân thủ, nhà tài trợ) và yêu cầu kế hoạch khắc phục có văn bản theo điều khoản hợp đồng. Giữ nguyên và để đến cuối dự án là bỏ qua vi phạm đang diễn ra. Tự chấm dứt hợp đồng và ký bên mới là vượt thẩm quyền, bỏ qua quy trình mua sắm và điều khoản pháp lý. Lời hứa miệng không tạo cam kết có thể kiểm chứng."
+    },
+    {
+      id: "B42", domain: "business", area: "quality", topic: "Agile trong ngành quản lý chặt",
+      q: {
+        en: "A medical-device software team using Scrum must comply with a safety standard that requires documented design controls and traceability from requirements to tests for every release. The team wants to drop these records to protect its velocity. What should the project manager do?",
+        vi: "Một nhóm phần mềm thiết bị y tế dùng Scrum phải tuân thủ tiêu chuẩn an toàn yêu cầu hồ sơ kiểm soát thiết kế và truy vết từ yêu cầu đến kiểm thử cho mỗi bản phát hành. Nhóm muốn bỏ các hồ sơ này để giữ velocity. Quản lý dự án nên làm gì?"
+      },
+      opts: [
+        { en: "Postpone the records until the last release, then rebuild the documentation in one effort once the product is stable.", vi: "Hoãn việc lập hồ sơ đến bản phát hành cuối, rồi dựng lại toàn bộ tài liệu một lần khi sản phẩm đã ổn định." },
+        { en: "Let the quality department approve skipping traceability for low-risk stories so that sprint output is not affected by extra paperwork.", vi: "Để bộ phận chất lượng duyệt bỏ truy vết cho các story rủi ro thấp để sản lượng sprint không bị ảnh hưởng bởi giấy tờ thêm." },
+        { en: "Tailor the process so compliance evidence is created in every sprint through the definition of done and automated traceability.", vi: "Điều chỉnh quy trình (tailoring) để bằng chứng tuân thủ được tạo ra trong mỗi sprint thông qua định nghĩa hoàn thành và truy vết tự động." },
+        { en: "Move the whole project to a strictly sequential lifecycle, because an agile approach cannot be used in any regulated environment.", vi: "Chuyển toàn bộ dự án sang vòng đời tuần tự nghiêm ngặt, vì cách tiếp cận agile không thể dùng trong bất kỳ môi trường được quản lý nào." }
+      ],
+      a: 2,
+      exp: "Đáp án đúng: tiêu chuẩn là yêu cầu bắt buộc nên phải điều chỉnh quy trình agile để bằng chứng tuân thủ (hồ sơ thiết kế, truy vết) được tạo ra liên tục, ví dụ đưa vào định nghĩa hoàn thành và tự động hóa truy vết. Dồn hồ sơ đến cuối làm mất tính truy vết theo thời gian và dễ sai lệch. Bộ phận chất lượng không có quyền miễn một yêu cầu của tiêu chuẩn. Cho rằng agile không dùng được trong môi trường quản lý là sai, nhiều tổ chức dùng agile có điều chỉnh để tuân thủ."
+    },
+    {
+      id: "B43", domain: "business", area: "quality", topic: "Phát hiện không phù hợp khi đánh giá chứng nhận",
+      q: {
+        en: "An external auditor issues a minor non-conformity against a project's records approval process during an ISO 9001 surveillance audit. The organisation's certificate must be renewed in six weeks. What should the project manager do?",
+        vi: "Một đánh giá viên bên ngoài nêu một điểm không phù hợp nhỏ (minor non-conformity) đối với quy trình phê duyệt hồ sơ của dự án trong đợt đánh giá giám sát ISO 9001. Chứng chỉ của tổ chức phải được gia hạn trong sáu tuần. Quản lý dự án nên làm gì?"
+      },
+      opts: [
+        { en: "Dispute the finding and ask the auditor to withdraw it, because a minor non-conformity cannot affect the certificate renewal.", vi: "Phản bác phát hiện và đề nghị đánh giá viên rút lại, vì điểm không phù hợp nhỏ không thể ảnh hưởng đến việc gia hạn chứng chỉ." },
+        { en: "Complete the missing approvals now and date them to match the original review period, so the records look consistent.", vi: "Bổ sung các phê duyệt còn thiếu ngay bây giờ và ghi ngày khớp với kỳ rà soát ban đầu, để hồ sơ trông nhất quán." },
+        { en: "Wait for the renewal audit and answer questions then, because only a major non-conformity requires action before certification.", vi: "Chờ đến đợt đánh giá gia hạn rồi mới trả lời, vì chỉ điểm không phù hợp nghiêm trọng mới cần hành động trước khi chứng nhận." },
+        { en: "Find the root cause with the quality manager, agree a corrective action plan, apply it and keep evidence before renewal.", vi: "Tìm nguyên nhân gốc cùng quản lý chất lượng, thống nhất kế hoạch hành động khắc phục, thực hiện và lưu bằng chứng trước kỳ gia hạn." }
+      ],
+      a: 3,
+      exp: "Đáp án đúng: xử lý điểm không phù hợp bằng phân tích nguyên nhân gốc, kế hoạch hành động khắc phục được thống nhất với bộ phận chất lượng, thực hiện và lưu bằng chứng trước hạn gia hạn. Phản bác để rút lại khi phát hiện có cơ sở là thiếu trách nhiệm và không giải quyết vấn đề. Bổ sung phê duyệt và ghi lùi ngày là làm giả hồ sơ, vi phạm đạo đức và có thể mất chứng chỉ. Chờ đến lúc gia hạn là quá muộn để chứng minh đã khắc phục, và mọi điểm không phù hợp đều cần được xử lý."
+    },
+    {
+      id: "B44", domain: "business", area: "cost", topic: "Lãi suất tăng và NPV",
+      q: {
+        en: "A project requires 200,000 USD today and is expected to return 120,000 USD at the end of each of the next two years. The company's discount rate rises from 8% to 15% after an interest-rate increase. Using the new rate, what is the NPV and what should the project manager do?",
+        vi: "Một dự án cần 200.000 USD hôm nay và dự kiến thu về 120.000 USD vào cuối mỗi năm trong hai năm tới. Tỷ lệ chiết khấu của công ty tăng từ 8% lên 15% sau khi lãi suất tăng. Dùng tỷ lệ mới, NPV là bao nhiêu và quản lý dự án nên làm gì?"
+      },
+      opts: [
+        { en: "NPV is about +13,992 USD, so the project is still attractive and the sponsor does not need to be consulted.", vi: "NPV khoảng +13.992 USD, nên dự án vẫn hấp dẫn và không cần hỏi ý kiến nhà tài trợ." },
+        { en: "NPV is about +40,000 USD, because total returns of 240,000 USD exceed the investment, so the project proceeds unchanged.", vi: "NPV khoảng +40.000 USD, vì tổng thu về 240.000 USD vượt vốn đầu tư, nên dự án tiếp tục không thay đổi." },
+        { en: "NPV is about -4,915 USD, so the project falls below the minimum return threshold and should be re-evaluated with the sponsor.", vi: "NPV khoảng -4.915 USD, nên dự án dưới ngưỡng sinh lời tối thiểu và cần được đánh giá lại cùng nhà tài trợ." },
+        { en: "NPV is about -95,652 USD, because only the first year of returns counts, so the project should be cancelled at once.", vi: "NPV khoảng -95.652 USD, vì chỉ tính khoản thu năm đầu, nên dự án phải hủy ngay." }
+      ],
+      a: 2,
+      exp: "Đáp án đúng: ở 15%, giá trị hiện tại của hai khoản thu là 120.000/1,15 + 120.000/1,3225 = 104.348 + 90.737 = 195.085, trừ vốn 200.000 ra NPV khoảng -4.915 USD, nghĩa là dự án không còn đạt ngưỡng sinh lời và phải đánh giá lại cùng nhà tài trợ. +13.992 là NPV ở tỷ lệ cũ 8%. +40.000 là tổng thu chưa chiết khấu, bỏ qua giá trị thời gian của tiền. -95.652 sai vì chỉ tính khoản thu năm đầu, và kết luận hủy ngay là quá sớm."
+    },
+    {
+      id: "B45", domain: "business", area: "cost", topic: "Dự án nhận tài trợ có điều kiện",
+      q: {
+        en: "A project receives a government innovation grant that only covers eligible expenses, must be documented through timesheets and invoices, and is subject to audit for five years. Which TWO actions should the project manager take? (Choose TWO.)",
+        vi: "Một dự án nhận khoản tài trợ đổi mới sáng tạo của chính phủ chỉ chi trả các khoản chi đủ điều kiện, phải được chứng minh bằng bảng chấm công và hóa đơn, và chịu kiểm toán trong năm năm. Quản lý dự án nên thực hiện HAI hành động nào? (Chọn HAI.)"
+      },
+      opts: [
+        { en: "Set up cost codes that map to the eligible expense categories in the grant agreement and track spending from day one.", vi: "Thiết lập mã chi phí tương ứng với các loại chi đủ điều kiện trong thỏa thuận tài trợ và theo dõi chi tiêu từ ngày đầu tiên." },
+        { en: "Pool the grant money with the general project budget so that spending can be moved freely between eligible and ineligible costs.", vi: "Gộp tiền tài trợ vào ngân sách chung của dự án để chi tiêu có thể chuyển tự do giữa khoản chi đủ và không đủ điều kiện." },
+        { en: "Let the team rebuild timesheets and invoice records from memory when auditors ask for them, to keep daily work uninterrupted.", vi: "Để nhóm dựng lại bảng chấm công và hồ sơ hóa đơn từ trí nhớ khi kiểm toán viên yêu cầu, để công việc hằng ngày không bị gián đoạn." },
+        { en: "Use unspent grant funds to cover an overrun on another company project, because the money is already inside the organisation.", vi: "Dùng phần tài trợ chưa chi để bù vượt chi của một dự án khác trong công ty, vì tiền đã nằm trong tổ chức." },
+        { en: "Agree the reporting calendar and retention rules with finance and the grant body, and keep audit evidence organised for the whole period.", vi: "Thống nhất lịch báo cáo và quy tắc lưu trữ với tài chính và cơ quan tài trợ, đồng thời giữ bằng chứng kiểm toán có tổ chức trong toàn bộ thời hạn." }
+      ],
+      a: [0, 4],
+      exp: "Đáp án đúng: thiết lập mã chi phí khớp với các loại chi đủ điều kiện để theo dõi ngay từ đầu, và thống nhất lịch báo cáo, quy tắc lưu trữ rồi giữ bằng chứng có tổ chức suốt thời hạn kiểm toán. Phải chọn đủ cả hai. Gộp tiền vào ngân sách chung làm mất khả năng chứng minh chi tiêu đủ điều kiện. Dựng lại hồ sơ từ trí nhớ là thiếu trung thực và không đáp ứng yêu cầu chứng từ. Dùng tiền tài trợ cho dự án khác vi phạm điều kiện của thỏa thuận."
+    },
+    {
+      id: "B46", domain: "business", area: "scope", topic: "Động thái đối thủ và backlog",
+      q: {
+        en: "A competitor releases an AI-assisted search feature that is widely praised on social media. Executives press the product owner of an agile retail app to add a copy of it in the next sprint. What should the project manager do?",
+        vi: "Một đối thủ phát hành tính năng tìm kiếm có AI hỗ trợ được khen ngợi rộng rãi trên mạng xã hội. Ban lãnh đạo gây áp lực lên product owner của ứng dụng bán lẻ agile để thêm bản sao của tính năng đó vào sprint kế tiếp. Quản lý dự án nên làm gì?"
+      },
+      opts: [
+        { en: "Add the copy to the next sprint at once, because matching a competitor's feature is the safest way to protect market share.", vi: "Thêm bản sao vào sprint kế tiếp ngay, vì sao chép tính năng của đối thủ là cách an toàn nhất để giữ thị phần." },
+        { en: "Help the product owner assess market data on its value, reprioritise the backlog against the vision, and explain the outcome clearly.", vi: "Giúp product owner đánh giá dữ liệu thị trường về giá trị của tính năng, sắp xếp lại ưu tiên backlog theo tầm nhìn sản phẩm và giải thích kết quả một cách rõ ràng." },
+        { en: "Tell the executives that the backlog is fixed and that no response to competitor moves can be considered until the release ends.", vi: "Nói với ban lãnh đạo rằng backlog đã cố định và không thể xem xét phản ứng trước động thái của đối thủ cho đến khi hết đợt phát hành." },
+        { en: "Ask the team to estimate the copy during the current sprint and add it to that sprint's scope if the estimate looks small.", vi: "Yêu cầu nhóm ước lượng bản sao ngay trong sprint hiện tại và thêm vào phạm vi sprint đó nếu ước lượng có vẻ nhỏ." }
+      ],
+      a: 1,
+      exp: "Đáp án đúng: product backlog được sắp xếp lại theo giá trị, nên cần dùng dữ liệu thị trường để đánh giá giá trị của tính năng, đối chiếu với tầm nhìn sản phẩm rồi giải thích quyết định cho lãnh đạo. Sao chép ngay chỉ vì đối thủ làm là ưu tiên theo áp lực, không theo giá trị. Nói backlog cố định là hiểu sai agile, vì product backlog luôn được tinh chỉnh theo thay đổi bên ngoài. Nhét thêm việc vào sprint đang chạy phá vỡ mục tiêu sprint và cam kết của nhóm."
+    },
+    {
+      id: "B47", domain: "business", area: "schedule", topic: "Thời hạn tuân thủ do luật định",
+      q: {
+        en: "A tax authority will make e-invoicing mandatory for all businesses on a fixed date nine weeks away. The team's project to upgrade an accounting product has 14 planned features, only four of which are needed to meet the mandate. What should the project manager do?",
+        vi: "Cơ quan thuế sẽ bắt buộc dùng hóa đơn điện tử với mọi doanh nghiệp vào một ngày cố định cách đây chín tuần. Dự án nâng cấp sản phẩm kế toán của nhóm có 14 tính năng kế hoạch, chỉ bốn tính năng cần để đáp ứng quy định. Quản lý dự án nên làm gì?"
+      },
+      opts: [
+        { en: "Plan back from the legal date, schedule the four mandatory features first, and agree with the sponsor which others move later.", vi: "Lập kế hoạch lùi từ ngày luật định, xếp bốn tính năng bắt buộc làm trước và thống nhất với nhà tài trợ những tính năng nào dời lại sau." },
+        { en: "Keep the planned order of all 14 features and ask the team to work overtime so the mandate is also met on the legal date.", vi: "Giữ nguyên thứ tự kế hoạch của cả 14 tính năng và yêu cầu nhóm làm thêm giờ để cũng đáp ứng quy định đúng ngày luật định." },
+        { en: "Ask the tax authority for an extension for the project, because vendors with unfinished products are usually given a special exemption.", vi: "Xin cơ quan thuế gia hạn cho dự án, vì các nhà cung cấp có sản phẩm chưa xong thường được miễn trừ đặc biệt." },
+        { en: "Release all 14 features together after the deadline and let customers face the compliance penalty, because partial delivery harms quality.", vi: "Phát hành cả 14 tính năng cùng nhau sau hạn chót và để khách hàng chịu phạt do không tuân thủ, vì giao từng phần làm giảm chất lượng." }
+      ],
+      a: 0,
+      exp: "Đáp án đúng: ngày luật định là ràng buộc cứng, nên lập kế hoạch lùi từ ngày đó, làm các tính năng bắt buộc trước và thống nhất với nhà tài trợ việc dời các tính năng còn lại, đúng tinh thần phát hành theo giá trị. Giữ nguyên thứ tự cả 14 tính năng và ép làm thêm giờ gây quá tải mà vẫn dễ trễ phần bắt buộc. Xin gia hạn dựa trên giả định miễn trừ là thiếu căn cứ và đẩy rủi ro sang bên ngoài. Phát hành sau hạn chót khiến khách hàng vi phạm quy định và làm hỏng giá trị sản phẩm."
+    },
+    {
+      id: "B48", domain: "business", area: "resource", topic: "Tự động hóa và tái đào tạo nhân sự",
+      q: {
+        en: "A project will automate monthly reconciliation using robotic process automation, removing most of the manual work of 12 finance clerks. Several clerks have become withdrawn and the team's accuracy is dropping. What should the project manager do FIRST?",
+        vi: "Một dự án sẽ tự động hóa đối chiếu hằng tháng bằng tự động hóa quy trình bằng robot (RPA), loại bỏ phần lớn công việc thủ công của 12 nhân viên kế toán. Một số nhân viên trở nên thu mình và độ chính xác của nhóm giảm. Quản lý dự án nên làm gì ĐẦU TIÊN?"
+      },
+      opts: [
+        { en: "Replace the withdrawn clerks with temporary contractors who are not worried about the change, so the automation build is not disrupted.", vi: "Thay các nhân viên thu mình bằng nhà thầu tạm thời không lo lắng về thay đổi, để việc xây dựng tự động hóa không bị gián đoạn." },
+        { en: "Work with HR and the finance manager to be open about role impacts and offer reskilling or redeployment to affected clerks.", vi: "Phối hợp với nhân sự và trưởng bộ phận tài chính để minh bạch về tác động vai trò và đề xuất đào tạo lại hoặc điều chuyển cho nhân viên bị ảnh hưởng." },
+        { en: "Delay all communication about role impacts until the automation is live, to avoid feeding anxiety before any decisions are final.", vi: "Trì hoãn mọi thông tin về tác động vai trò cho đến khi tự động hóa vận hành, để tránh làm tăng lo lắng khi chưa có quyết định cuối." },
+        { en: "Tell the clerks the automation is mandatory and that resistance will be noted in their reviews, to protect the schedule.", vi: "Nói với nhân viên rằng tự động hóa là bắt buộc và sự phản đối sẽ được ghi vào đánh giá của họ, để bảo vệ tiến độ." }
+      ],
+      a: 1,
+      exp: "Đáp án đúng: nỗi lo mất việc là nguyên nhân gốc, nên cần minh bạch về tác động vai trò và cùng nhân sự, quản lý đưa ra lộ trình đào tạo lại hoặc điều chuyển, vừa duy trì năng lực vừa giữ niềm tin. Thay người bằng nhà thầu chỉ né vấn đề và mất tri thức nghiệp vụ. Trì hoãn thông tin làm tin đồn lan rộng và tăng bất an. Dọa ghi vào đánh giá là ép buộc, làm giảm động lực và gây phản kháng mạnh hơn."
+    },
+    {
+      id: "B49", domain: "business", area: "communications", topic: "Truyền thông thay đổi đa quốc gia",
+      q: {
+        en: "A regional bank is rolling out a new mobile-banking workflow across Vietnam, Malaysia and Indonesia. Headquarters sends one English announcement, and local teams interpret it differently, causing confusion. What should the project manager do?",
+        vi: "Một ngân hàng khu vực đang triển khai quy trình mobile banking mới tại Việt Nam, Malaysia và Indonesia. Trụ sở gửi một thông báo tiếng Anh duy nhất và các nhóm địa phương hiểu khác nhau, gây nhầm lẫn. Quản lý dự án nên làm gì?"
+      },
+      opts: [
+        { en: "Tailor the messages for each country with local change agents, using local languages and channels, and gather feedback.", vi: "Điều chỉnh thông điệp cho từng quốc gia cùng các tác nhân thay đổi địa phương, dùng ngôn ngữ và kênh của địa phương, và thu thập phản hồi." },
+        { en: "Resend the English announcement more often, since repeating one message eventually produces the same understanding everywhere.", vi: "Gửi lại thông báo tiếng Anh thường xuyên hơn, vì lặp lại một thông điệp rốt cuộc sẽ tạo ra cùng sự hiểu ở mọi nơi." },
+        { en: "Let each country head write an independent message so it is fast, without alignment to the central change plan or other countries.", vi: "Để trưởng mỗi quốc gia tự viết thông điệp riêng cho nhanh, không cần thống nhất với kế hoạch thay đổi trung tâm hay các nước khác." },
+        { en: "Switch to written email notices only, because a written record removes differences in interpretation between the three countries.", vi: "Chuyển sang chỉ gửi thông báo email bằng văn bản, vì bản ghi bằng văn bản loại bỏ khác biệt trong cách hiểu giữa ba quốc gia." }
+      ],
+      a: 0,
+      exp: "Đáp án đúng: truyền thông thay đổi hiệu quả cần điều chỉnh theo ngôn ngữ, văn hóa và kênh của từng nơi, dùng tác nhân thay đổi địa phương và vòng phản hồi để kiểm tra mức độ hiểu. Gửi lại cùng thông điệp tiếng Anh không giải quyết nguyên nhân hiểu sai. Để từng nước tự viết riêng làm mất tính nhất quán với kế hoạch thay đổi chung và dễ sinh thông điệp mâu thuẫn. Chỉ dùng email văn bản vẫn một chiều, không loại bỏ khác biệt diễn giải."
+    },
+    {
+      id: "B50", domain: "business", area: "integration", topic: "Thuế quan làm lệch business case",
+      q: {
+        en: "A fixed-price plant automation project is 40% complete when a new import tariff doubles the cost of the remaining imported components. The business case assumed a three-year payback. What should the project manager do FIRST?",
+        vi: "Một dự án tự động hóa nhà máy giá cố định đã hoàn thành 40% thì một loại thuế nhập khẩu mới làm chi phí các linh kiện nhập khẩu còn lại tăng gấp đôi. Business case giả định thời gian hoàn vốn ba năm. Quản lý dự án nên làm gì ĐẦU TIÊN?"
+      },
+      opts: [
+        { en: "Ask the vendor to absorb the tariff increase and keep executing the baseline, since the price was agreed before the tariff.", vi: "Yêu cầu nhà cung cấp chịu phần tăng thuế và tiếp tục thực hiện theo đường cơ sở, vì giá được thỏa thuận trước khi có thuế." },
+        { en: "Reduce the remaining scope to the cheapest components so the project stays within the original budget and payback target.", vi: "Cắt phạm vi còn lại xuống các linh kiện rẻ nhất để dự án vẫn nằm trong ngân sách và mục tiêu hoàn vốn ban đầu." },
+        { en: "Recommend cancelling the project immediately, since the assumptions behind the original business case are no longer valid.", vi: "Đề xuất hủy dự án ngay lập tức, vì các giả định của business case ban đầu không còn đúng." },
+        { en: "Re-assess the business case with the updated cost data and present continue, change or stop options to the steering committee.", vi: "Đánh giá lại business case bằng dữ liệu chi phí đã cập nhật và trình ban chỉ đạo các phương án tiếp tục, điều chỉnh hoặc dừng." }
+      ],
+      a: 3,
+      exp: "Đáp án đúng: khi giả định nền tảng của business case thay đổi do yếu tố bên ngoài, quản lý dự án phải cập nhật số liệu chi phí và lợi ích, đánh giá lại tính khả thi rồi trình các phương án để ban chỉ đạo (cơ quan có thẩm quyền) quyết định tiếp tục, điều chỉnh hay dừng. Bắt nhà cung cấp gánh thuế là giả định không có cơ sở khi chưa xem điều khoản hợp đồng. Tự cắt phạm vi sang linh kiện rẻ nhất có thể làm hỏng lợi ích kỳ vọng và vượt thẩm quyền, vì phải qua kiểm soát thay đổi. Đề xuất hủy ngay là leo thang quá sớm, khi chưa phân tích xem dự án còn mang lại giá trị hay không."
+    },
+    {
+      id: "B51", domain: "business", area: "integration", topic: "Thành công dự án và thành công sản phẩm",
+      q: {
+        en: "In an agile program, every release of a new customer app was delivered on time and within budget, yet only 12% of customers use it against a 60% benefit target. What is MOST appropriate for the project manager to do?",
+        vi: "Trong một chương trình agile, mọi bản phát hành của ứng dụng khách hàng mới đều đúng hạn và trong ngân sách, nhưng chỉ 12% khách hàng sử dụng so với mục tiêu lợi ích 60%. Quản lý dự án nên làm gì là phù hợp nhất?"
+      },
+      opts: [
+        { en: "Report the project as successful because schedule and budget targets were met, and leave the adoption problem to the marketing department to solve.", vi: "Báo cáo dự án thành công vì đạt mục tiêu tiến độ và ngân sách, và để bộ phận marketing tự giải quyết vấn đề mức sử dụng thấp." },
+        { en: "Add more features to the next releases quickly, on the assumption that a richer app will lift adoption toward the 60% target.", vi: "Nhanh chóng thêm nhiều tính năng vào các bản phát hành tới, với giả định ứng dụng phong phú hơn sẽ kéo mức sử dụng lên gần mục tiêu 60%." },
+        { en: "Study with users why adoption is low, then work with the product owner and sponsor to reprioritise the backlog toward the benefit target.", vi: "Tìm hiểu cùng người dùng vì sao mức sử dụng thấp, rồi phối hợp với product owner và nhà tài trợ ưu tiên lại backlog theo mục tiêu lợi ích." },
+        { en: "Hold the planned closure of the project and wait for the annual business review before anyone looks at the adoption results.", vi: "Giữ nguyên kế hoạch đóng dự án và chờ buổi rà soát kinh doanh hằng năm rồi mới ai đó xem kết quả mức sử dụng." }
+      ],
+      a: 2,
+      exp: "Đáp án đúng: thành công của dự án (đúng tiến độ, ngân sách) khác với thành công của sản phẩm (đạt lợi ích kinh doanh). Trong agile, giá trị được đo bằng kết quả, nên cần tìm nguyên nhân từ người dùng và ưu tiên lại backlog cùng product owner và nhà tài trợ. Báo cáo thành công chỉ dựa trên tiến độ và ngân sách bỏ qua lợi ích mà dự án được lập ra để tạo ra. Thêm tính năng theo giả định mà không có dữ liệu có thể làm lãng phí công sức. Chờ rà soát hằng năm là phản ứng quá muộn so với tinh thần phản hồi liên tục của agile."
+    },
+    {
+      id: "B52", domain: "business", area: "integration", topic: "Sắc lệnh mới trong lúc triển khai",
+      q: {
+        en: "During execution of a hospital information system project, the health ministry issues a decree requiring electronic prescriptions to carry a digital signature within nine months. Go-live is in twelve months and the scope baseline has no signature function. What should the project manager do FIRST?",
+        vi: "Trong lúc thực hiện dự án hệ thống thông tin bệnh viện, bộ y tế ban hành sắc lệnh yêu cầu đơn thuốc điện tử phải có chữ ký số trong vòng chín tháng. Go-live sau mười hai tháng và đường cơ sở phạm vi chưa có chức năng chữ ký. Quản lý dự án nên làm gì ĐẦU TIÊN?"
+      },
+      opts: [
+        { en: "Tell the team to start building the signature function immediately so the system is compliant before the decree takes effect.", vi: "Yêu cầu nhóm bắt đầu xây dựng chức năng chữ ký ngay để hệ thống tuân thủ trước khi sắc lệnh có hiệu lực." },
+        { en: "Analyse the decree's impact on scope, schedule and cost with legal and clinical experts, then submit a change request for approval.", vi: "Phân tích tác động của sắc lệnh lên phạm vi, tiến độ, chi phí cùng chuyên gia pháp lý và lâm sàng, rồi nộp yêu cầu thay đổi để phê duyệt." },
+        { en: "Wait until closer to go-live and then check whether the ministry has granted an extension for systems already under development.", vi: "Chờ đến gần go-live rồi kiểm tra xem bộ có gia hạn cho các hệ thống đang phát triển hay không." },
+        { en: "Tell the sponsor the decree is outside the baselined scope and that the hospital should handle compliance after go-live, at its own cost.", vi: "Báo nhà tài trợ rằng sắc lệnh nằm ngoài phạm vi đã chốt và bệnh viện nên tự lo tuân thủ sau go-live, bằng chi phí của mình." }
+      ],
+      a: 1,
+      exp: "Đáp án đúng: thay đổi pháp lý là yếu tố bên ngoài bắt buộc, nên bước đầu tiên là phân tích tác động với chuyên gia rồi đưa vào kiểm soát thay đổi tích hợp (integrated change control) để được phê duyệt. Bắt tay làm ngay khi chưa có yêu cầu thay đổi được duyệt là vượt quy trình và có thể sai phạm vi. Chờ gần go-live là bị động, có thể không còn thời gian xử lý và không có gì đảm bảo sẽ được gia hạn. Đẩy trách nhiệm tuân thủ sang bệnh viện sau go-live khiến hệ thống bàn giao không đáp ứng quy định và không phải cách hợp tác với nhà tài trợ."
+    },
+    {
+      id: "B53", domain: "business", area: "integration", topic: "Đo giá trị bằng kết quả thay vì sản lượng",
+      q: {
+        en: "In an agile program, the weekly report shows steady velocity and many features released, but the sponsor says she cannot tell whether the product is creating business value. What should the project manager do?",
+        vi: "Trong một chương trình agile, báo cáo hằng tuần cho thấy velocity ổn định và nhiều tính năng được phát hành, nhưng nhà tài trợ nói bà không biết sản phẩm có tạo ra giá trị kinh doanh hay không. Quản lý dự án nên làm gì?"
+      },
+      opts: [
+        { en: "Agree outcome-based measures with the sponsor and product owner, such as conversion rate or support-call reduction, and report them clearly after each release.", vi: "Thống nhất với nhà tài trợ và product owner các thước đo theo kết quả, như tỷ lệ chuyển đổi hoặc mức giảm cuộc gọi hỗ trợ, và báo cáo rõ ràng sau mỗi bản phát hành." },
+        { en: "Add more output metrics such as story points per person and features per quarter, so the sponsor can see more detailed productivity data.", vi: "Thêm nhiều chỉ số sản lượng như story point theo từng người và số tính năng mỗi quý, để nhà tài trợ thấy dữ liệu năng suất chi tiết hơn." },
+        { en: "Explain that business value is the sponsor's responsibility to measure and that the team is accountable only for delivering the committed backlog items.", vi: "Giải thích rằng đo giá trị kinh doanh là trách nhiệm của nhà tài trợ và nhóm chỉ chịu trách nhiệm giao các hạng mục backlog đã cam kết." },
+        { en: "Replace the weekly report with a single end-of-year benefits report so the team can concentrate on delivery without reporting overhead.", vi: "Thay báo cáo hằng tuần bằng một báo cáo lợi ích cuối năm để nhóm tập trung giao hàng mà không tốn công báo cáo." }
+      ],
+      a: 0,
+      exp: "Đáp án đúng: giá trị phải được đo bằng kết quả (outcome) gắn với mục tiêu kinh doanh, thống nhất với nhà tài trợ và product owner, và báo cáo đều đặn để điều chỉnh backlog. Thêm chỉ số sản lượng như story point hay số tính năng vẫn chỉ cho biết nhóm làm được bao nhiêu, không cho biết giá trị tạo ra. Đẩy việc đo giá trị cho nhà tài trợ làm đứt mạch trách nhiệm chung về lợi ích. Báo cáo lợi ích một lần cuối năm làm mất cơ hội thích ứng sớm, trái với agile."
+    },
+    {
+      id: "B54", domain: "business", area: "integration", topic: "Tắc nghẽn quyết định ở ban chỉ đạo",
+      q: {
+        en: "Two steering committee members, from sales and operations, disagree on which of two initiatives should receive the last development capacity of the quarter. The decision has been deferred for three meetings. What should the project manager do?",
+        vi: "Hai thành viên ban chỉ đạo, một từ kinh doanh và một từ vận hành, bất đồng về việc sáng kiến nào nhận phần năng lực phát triển cuối cùng của quý. Quyết định đã bị hoãn ba cuộc họp. Quản lý dự án nên làm gì?"
+      },
+      opts: [
+        { en: "Choose the cheaper initiative yourself and inform the committee afterwards, so that no further meetings are lost to the deadlock.", vi: "Tự chọn sáng kiến rẻ hơn và báo cho ban chỉ đạo sau, để không mất thêm cuộc họp nào vì bế tắc." },
+        { en: "Compare both initiatives against the approved strategic criteria, show the cost of further delay, and ask the chair to decide.", vi: "So sánh hai sáng kiến theo tiêu chí chiến lược đã duyệt, nêu chi phí của việc tiếp tục trì hoãn, và đề nghị chủ tọa quyết định." },
+        { en: "Split the capacity equally between the two initiatives so that neither executive is disappointed and both teams can keep working.", vi: "Chia đều năng lực cho hai sáng kiến để không lãnh đạo nào thất vọng và cả hai nhóm đều tiếp tục làm việc." },
+        { en: "Escalate the disagreement directly to the chief executive, bypassing the committee chair, to obtain a faster final ruling on priority.", vi: "Chuyển bất đồng thẳng lên tổng giám đốc, bỏ qua chủ tọa ban chỉ đạo, để có phán quyết cuối cùng nhanh hơn về thứ tự ưu tiên." }
+      ],
+      a: 1,
+      exp: "Đáp án đúng: quản lý dự án hỗ trợ quản trị bằng cách chuẩn bị phân tích khách quan theo tiêu chí chiến lược đã được phê duyệt, làm rõ chi phí của sự trì hoãn, rồi để người có thẩm quyền (chủ tọa) ra quyết định. Tự quyết định là vượt thẩm quyền, vì ưu tiên nguồn lực thuộc về ban chỉ đạo. Chia đều năng lực là thỏa hiệp không dựa trên giá trị và có thể làm cả hai sáng kiến đều không hoàn thành. Bỏ qua chủ tọa để đi thẳng lên tổng giám đốc là leo thang sai kênh và làm tổn hại quản trị."
+    },
+    {
+      id: "B55", domain: "business", area: "stakeholder", topic: "Đánh giá mức sẵn sàng thay đổi",
+      q: {
+        en: "A manufacturer will replace paper-based shop-floor reporting with a tablet-based system in four months. Before finalising the rollout plan, the project manager wants to know how prepared the operators and supervisors are. What is the BEST approach?",
+        vi: "Một nhà sản xuất sẽ thay báo cáo giấy ở xưởng bằng hệ thống trên máy tính bảng sau bốn tháng. Trước khi chốt kế hoạch triển khai, quản lý dự án muốn biết công nhân vận hành và giám sát đã sẵn sàng đến đâu. Cách tiếp cận tốt nhất là gì?"
+      },
+      opts: [
+        { en: "Run a readiness assessment with surveys, interviews and floor observation, then tailor training and communication to the gaps found.", vi: "Thực hiện đánh giá mức sẵn sàng bằng khảo sát, phỏng vấn và quan sát tại xưởng, rồi điều chỉnh đào tạo và truyền thông theo các khoảng trống tìm được." },
+        { en: "Schedule the same two-hour classroom training for every operator and judge readiness afterwards by counting who attended each scheduled session.", vi: "Lên lịch cùng một buổi đào tạo hai giờ trên lớp cho mọi công nhân và đánh giá mức sẵn sàng sau đó bằng số người tham dự mỗi buổi." },
+        { en: "Ask each shift supervisor whether the operators are ready and use their verbal assurance as the basis of the rollout plan.", vi: "Hỏi từng giám sát ca xem công nhân đã sẵn sàng chưa và dùng lời xác nhận miệng của họ làm cơ sở cho kế hoạch triển khai." },
+        { en: "Go live on all lines at once as planned and treat the support calls in the first month as the readiness assessment, adjusting afterwards.", vi: "Go-live đồng loạt ở mọi dây chuyền như kế hoạch và coi các cuộc gọi hỗ trợ trong tháng đầu là đánh giá mức sẵn sàng, rồi điều chỉnh sau." }
+      ],
+      a: 0,
+      exp: "Đáp án đúng: đánh giá mức sẵn sàng thay đổi (change readiness) trước khi triển khai, dùng nhiều nguồn dữ liệu như khảo sát, phỏng vấn, quan sát, rồi điều chỉnh kế hoạch đào tạo và truyền thông theo khoảng trống. Một khóa đào tạo giống nhau cho mọi người và đo bằng số người dự chỉ đo sự hiện diện, không đo năng lực hay thái độ. Lời xác nhận miệng của giám sát là ý kiến chủ quan, không đại diện cho công nhân. Go-live đồng loạt rồi đánh giá sau là phát hiện vấn đề quá muộn, khi rủi ro đã trở thành sự cố."
+    },
+    {
+      id: "B56", domain: "business", area: "stakeholder", topic: "Hội đồng lao động và tự động hóa",
+      q: {
+        en: "A logistics company in Germany plans automated sorting that will remove about 15% of manual roles within a year. National labour law gives the works council a right to be consulted on such changes. Which TWO actions should the project manager take? (Choose TWO.)",
+        vi: "Một công ty logistics ở Đức dự định tự động hóa khâu phân loại, sẽ bỏ khoảng 15% vị trí thủ công trong một năm. Luật lao động quốc gia trao cho hội đồng lao động (works council) quyền được tham vấn về những thay đổi như vậy. Quản lý dự án nên thực hiện HAI hành động nào? (Chọn HAI.)"
+      },
+      opts: [
+        { en: "Finalise the implementation schedule and staffing model first, then brief the works council once the approved plan is ready to announce.", vi: "Chốt lịch triển khai và mô hình nhân sự trước, rồi mới thông báo cho hội đồng lao động khi kế hoạch đã duyệt sẵn sàng công bố." },
+        { en: "Engage the works council early, share the impact assessment, and agree the consultation timeline before committing to deployment dates.", vi: "Làm việc sớm với hội đồng lao động, chia sẻ đánh giá tác động, và thống nhất lịch tham vấn trước khi cam kết ngày triển khai." },
+        { en: "Ask HR to inform individual employees about the role changes directly before contacting the works council, to keep the process quick.", vi: "Nhờ bộ phận nhân sự thông báo trực tiếp cho từng nhân viên về thay đổi vị trí trước khi liên hệ hội đồng lao động, để quy trình nhanh gọn." },
+        { en: "Treat the consultation as a matter for the legal team only and keep the project team out of every discussion with employee representatives.", vi: "Coi việc tham vấn chỉ là việc của nhóm pháp lý và để nhóm dự án đứng ngoài mọi cuộc thảo luận với đại diện người lao động." },
+        { en: "Work with HR and employee representatives on retraining and redeployment options, and reflect the agreed measures in the change plan.", vi: "Cùng nhân sự và đại diện người lao động xây dựng các phương án đào tạo lại và bố trí lại, và đưa các biện pháp đã thống nhất vào kế hoạch thay đổi." }
+      ],
+      a: [1, 4],
+      exp: "Đáp án đúng: tham vấn sớm với hội đồng lao động đúng quy định pháp luật và cùng xây dựng phương án đào tạo lại, bố trí lại rồi đưa vào kế hoạch thay đổi. Phải chọn đủ cả hai đáp án đúng. Thông báo cho hội đồng sau khi đã chốt kế hoạch biến tham vấn thành hình thức và có thể vi phạm luật. Thông báo cho từng nhân viên trước khi gặp đại diện của họ làm mất niềm tin và bỏ qua quyền được tham vấn. Để việc tham vấn chỉ cho nhóm pháp lý khiến dự án thiếu hiểu biết về mối quan tâm của người lao động và không thể điều chỉnh kế hoạch thích hợp."
+    },
+    {
+      id: "B57", domain: "business", area: "risk", topic: "Gián đoạn chuỗi cung ứng địa chính trị",
+      q: {
+        en: "A medical device project depends on a single supplier in a region where political tension is rising and export restrictions have been announced. The key component has a 20-week lead time. Which action is MOST appropriate for the project manager?",
+        vi: "Một dự án thiết bị y tế phụ thuộc vào một nhà cung cấp duy nhất ở khu vực đang căng thẳng chính trị và đã có thông báo hạn chế xuất khẩu. Linh kiện chính có thời gian giao hàng 20 tuần. Hành động nào là phù hợp nhất cho quản lý dự án?"
+      },
+      opts: [
+        { en: "Order the full quantity from the single supplier at once and tell the sponsor afterwards, without assessing storage cost or alternatives.", vi: "Đặt toàn bộ số lượng từ nhà cung cấp duy nhất ngay và báo nhà tài trợ sau, mà không đánh giá chi phí lưu kho hay phương án thay thế." },
+        { en: "Rely on the supplier's written assurance that deliveries will continue and take no further action unless a delay actually occurs.", vi: "Dựa vào cam kết bằng văn bản của nhà cung cấp rằng việc giao hàng sẽ tiếp tục và không làm gì thêm trừ khi thực sự xảy ra chậm trễ." },
+        { en: "Replace the supplier at once with the lowest-priced alternative to remove the exposure, and qualify the new source after delivery.", vi: "Thay ngay nhà cung cấp bằng phương án giá thấp nhất để loại bỏ rủi ro, và thẩm định nguồn mới sau khi giao hàng." },
+        { en: "Assess the likelihood and schedule impact in the risk register and develop response options, such as qualifying a second source.", vi: "Đánh giá khả năng xảy ra và tác động tiến độ trong sổ đăng ký rủi ro và xây dựng các phương án ứng phó, như thẩm định nguồn cung thứ hai." }
+      ],
+      a: 3,
+      exp: "Đáp án đúng: đây là rủi ro bên ngoài (địa chính trị) nên cần nhận diện, phân tích xác suất và tác động rồi lập phương án ứng phó như thẩm định nhà cung cấp thứ hai (giảm thiểu), có tham vấn nhà tài trợ. Đặt toàn bộ hàng ngay khi chưa phân tích có thể làm kẹt vốn, tốn kho và vẫn không bảo vệ được phần còn lại. Chỉ dựa vào cam kết của nhà cung cấp là chấp nhận bị động, không kiểm soát được hạn chế xuất khẩu. Đổi nhà cung cấp rẻ nhất mà chưa thẩm định có thể gây rủi ro chất lượng và tuân thủ đối với thiết bị y tế."
+    },
+    {
+      id: "B58", domain: "business", area: "risk", topic: "Dự thảo luật chưa ban hành",
+      q: {
+        en: "A fintech Scrum team is building a customer-data platform for several countries. A draft law requiring customer data to be stored within national borders is under parliamentary debate and may pass within six months. How should the project manager treat this?",
+        vi: "Một nhóm Scrum fintech đang xây nền tảng dữ liệu khách hàng cho nhiều quốc gia. Một dự thảo luật yêu cầu lưu dữ liệu khách hàng trong lãnh thổ quốc gia đang được quốc hội tranh luận và có thể được thông qua trong sáu tháng. Quản lý dự án nên xử lý thế nào?"
+      },
+      opts: [
+        { en: "Ignore the draft until it is published as final law, because only enacted laws create compliance obligations for the team.", vi: "Bỏ qua dự thảo cho đến khi được ban hành thành luật chính thức, vì chỉ luật đã ban hành mới tạo nghĩa vụ tuân thủ cho nhóm." },
+        { en: "Redesign the whole architecture for national data storage immediately and postpone all other backlog work, to be fully ready if the law passes.", vi: "Thiết kế lại toàn bộ kiến trúc theo lưu trữ dữ liệu trong nước ngay và hoãn mọi việc backlog khác, để sẵn sàng hoàn toàn nếu luật được thông qua." },
+        { en: "Log it as a risk, monitor the bill, set trigger points with a response plan, and keep the design adaptable in the backlog.", vi: "Ghi nhận thành rủi ro, theo dõi dự luật, đặt điểm kích hoạt cùng kế hoạch ứng phó, và giữ thiết kế linh hoạt trong backlog." },
+        { en: "Ask the legal department to lobby the parliament against the draft law so the project can continue without changing its plan.", vi: "Đề nghị bộ phận pháp chế vận động quốc hội phản đối dự thảo để dự án tiếp tục mà không đổi kế hoạch." }
+      ],
+      a: 2,
+      exp: "Đáp án đúng: dự thảo luật là rủi ro pháp lý bên ngoài chưa chắc chắn, nên đưa vào sổ rủi ro, theo dõi, xác định điểm kích hoạt (trigger) và kế hoạch ứng phó, đồng thời giữ kiến trúc đủ linh hoạt và đưa các hạng mục cần thiết vào backlog khi phù hợp. Bỏ qua cho đến khi luật có hiệu lực khiến dự án không còn thời gian đáp ứng. Thiết kế lại toàn bộ và hoãn mọi việc khác là phản ứng quá mức khi chưa chắc luật được thông qua. Vận động chống luật không thuộc vai trò dự án và không phải cách quản lý rủi ro tuân thủ."
+    },
+    {
+      id: "B59", domain: "business", area: "risk", topic: "Công cụ AI công cộng và rò rỉ dữ liệu",
+      q: {
+        en: "A project manager discovers that some developers paste customer records from the test database into a public generative AI chatbot to speed up debugging. Company policy forbids sending customer data to unapproved external services. What should the project manager do FIRST?",
+        vi: "Quản lý dự án phát hiện một số lập trình viên dán dữ liệu khách hàng từ cơ sở dữ liệu kiểm thử vào chatbot AI sinh nội dung công cộng để gỡ lỗi nhanh hơn. Chính sách công ty cấm gửi dữ liệu khách hàng cho dịch vụ bên ngoài chưa được duyệt. Quản lý dự án nên làm gì ĐẦU TIÊN?"
+      },
+      opts: [
+        { en: "Report the developers to HR for disciplinary action immediately and suspend their access, before anyone has established what data was actually shared.", vi: "Báo bộ phận nhân sự xử lý kỷ luật các lập trình viên ngay và đình chỉ quyền truy cập của họ, trước khi xác định được dữ liệu nào thực sự đã bị chia sẻ." },
+        { en: "Send a policy reminder by email and carry on, because the chatbot provider claims that it does not retain what users submit to it.", vi: "Gửi email nhắc chính sách rồi tiếp tục, vì nhà cung cấp chatbot tuyên bố không lưu lại những gì người dùng gửi." },
+        { en: "Prohibit every AI tool on the project from today, without consulting the security team or the developers about safer options.", vi: "Cấm mọi công cụ AI trong dự án từ hôm nay, mà không tham vấn nhóm bảo mật hay các lập trình viên về phương án an toàn hơn." },
+        { en: "Stop the practice, report the possible exposure to the security and privacy teams as required, and arrange an approved debugging alternative.", vi: "Dừng việc này, báo khả năng lộ dữ liệu cho nhóm bảo mật và quyền riêng tư theo quy định, và sắp xếp phương án gỡ lỗi đã được duyệt." }
+      ],
+      a: 3,
+      exp: "Đáp án đúng: cần chấm dứt hành vi vi phạm, báo ngay khả năng lộ dữ liệu cho các bộ phận có thẩm quyền (bảo mật, quyền riêng tư) theo quy trình xử lý sự cố, và cung cấp công cụ thay thế hợp lệ để nhóm vẫn làm việc hiệu quả. Kỷ luật và đình chỉ trước khi biết dữ liệu nào đã bị lộ là phản ứng vội, bỏ qua điều tra. Chỉ nhắc nhở qua email và tin lời nhà cung cấp là không xử lý sự cố tuân thủ. Cấm toàn bộ công cụ AI mà không bàn bạc làm mất lợi ích hợp lệ và không giải quyết gốc rễ."
+    },
+    {
+      id: "B60", domain: "business", area: "procurement", topic: "Giấy phép mã nguồn mở của nhà cung cấp",
+      q: {
+        en: "A vendor delivered a custom module for a commercial software product. Legal review finds open-source components under a copyleft license that could require disclosure of the product's source code. What should the project manager do NEXT?",
+        vi: "Một nhà cung cấp giao module tùy biến cho sản phẩm phần mềm thương mại. Rà soát pháp lý phát hiện các thành phần mã nguồn mở theo giấy phép copyleft có thể buộc phải công bố mã nguồn của sản phẩm. Quản lý dự án nên làm gì TIẾP THEO?"
+      },
+      opts: [
+        { en: "Accept the module because the contract defines acceptance only by functional criteria, and raise the license question after the product is released.", vi: "Nghiệm thu module vì hợp đồng chỉ định nghĩa nghiệm thu theo tiêu chí chức năng, và nêu vấn đề giấy phép sau khi sản phẩm phát hành." },
+        { en: "Inform the vendor and sponsor, have legal and procurement check the license against the contract, and agree remediation before acceptance.", vi: "Thông báo nhà cung cấp và nhà tài trợ, nhờ pháp lý và mua sắm đối chiếu giấy phép với hợp đồng, và thống nhất cách khắc phục trước khi nghiệm thu." },
+        { en: "Remove the open-source components with your own team and say nothing to the vendor, to avoid damaging the working relationship.", vi: "Tự gỡ các thành phần mã nguồn mở cùng nhóm mình và không nói gì với nhà cung cấp, để tránh làm hỏng quan hệ làm việc." },
+        { en: "Terminate the contract immediately for breach and restart procurement, because any license problem is automatic grounds for termination.", vi: "Chấm dứt hợp đồng ngay vì vi phạm và bắt đầu lại mua sắm, vì mọi vấn đề giấy phép đều tự động là căn cứ chấm dứt." }
+      ],
+      a: 1,
+      exp: "Đáp án đúng: cần báo các bên liên quan, để bộ phận pháp lý và mua sắm xem xét điều khoản hợp đồng (bảo đảm sở hữu trí tuệ, bồi thường) và thống nhất biện pháp khắc phục trước khi nghiệm thu, vì nghiệm thu là điểm kiểm soát. Nghiệm thu rồi xử lý sau khiến rủi ro pháp lý đã nằm trong sản phẩm phát hành. Tự xử lý và giấu nhà cung cấp là thiếu minh bạch, làm mất quyền yêu cầu khắc phục theo hợp đồng. Chấm dứt ngay là phản ứng quá mức khi chưa xem xét điều khoản và khả năng khắc phục."
+    },
+    {
+      id: "B61", domain: "business", area: "procurement", topic: "Điều khoản dữ liệu với nhà cung cấp đám mây",
+      q: {
+        en: "A retail bank selects a cloud provider for a customer analytics system. The provider's standard terms allow it to move data to any of its global data centres, but the bank's regulator requires customer data to stay in-country and demands audit rights. What should the project manager do?",
+        vi: "Một ngân hàng bán lẻ chọn nhà cung cấp đám mây cho hệ thống phân tích khách hàng. Điều khoản chuẩn của nhà cung cấp cho phép chuyển dữ liệu đến bất kỳ trung tâm dữ liệu toàn cầu nào, nhưng cơ quan quản lý của ngân hàng yêu cầu dữ liệu khách hàng phải ở trong nước và có quyền kiểm toán. Quản lý dự án nên làm gì?"
+      },
+      opts: [
+        { en: "Sign the standard terms to meet the procurement deadline, and ask the provider informally to keep the bank's data in-country wherever it is possible.", vi: "Ký điều khoản chuẩn để kịp hạn mua sắm, và đề nghị không chính thức nhà cung cấp giữ dữ liệu của ngân hàng trong nước khi có thể." },
+        { en: "Choose the lowest-priced provider and rely on the bank's own encryption to satisfy the regulator, regardless of where the data is physically stored.", vi: "Chọn nhà cung cấp giá thấp nhất và dựa vào mã hóa của ngân hàng để đáp ứng cơ quan quản lý, bất kể dữ liệu được lưu vật lý ở đâu." },
+        { en: "Work with legal and procurement to add data-location, audit and breach-notification clauses, or select a provider that will accept them.", vi: "Phối hợp với pháp lý và mua sắm để bổ sung điều khoản vị trí dữ liệu, kiểm toán và thông báo vi phạm, hoặc chọn nhà cung cấp chấp nhận chúng." },
+        { en: "Keep the contract unchanged and ask the regulator to accept the provider's global compliance certificate instead of the stated requirements.", vi: "Giữ nguyên hợp đồng và đề nghị cơ quan quản lý chấp nhận chứng nhận tuân thủ toàn cầu của nhà cung cấp thay cho các yêu cầu đã nêu." }
+      ],
+      a: 2,
+      exp: "Đáp án đúng: yêu cầu của cơ quan quản lý là ràng buộc bắt buộc, nên phải được ghi thành điều khoản hợp đồng (vị trí dữ liệu, quyền kiểm toán, thông báo vi phạm) hoặc chọn nhà cung cấp chấp nhận, với sự tham gia của pháp lý và mua sắm. Ký điều khoản chuẩn kèm đề nghị không chính thức không có giá trị ràng buộc. Mã hóa không thay thế yêu cầu lưu dữ liệu trong nước, và giá thấp nhất không phải tiêu chí duy nhất. Đề nghị cơ quan quản lý chấp nhận chứng nhận khác là đẩy trách nhiệm tuân thủ ra ngoài thay vì đáp ứng yêu cầu."
+    },
+    {
+      id: "B62", domain: "business", area: "quality", topic: "Tiêu chuẩn khả năng tiếp cận trong agile",
+      q: {
+        en: "A public-sector Scrum team builds a citizen portal. A national law requires conformance with WCAG 2.1 AA accessibility standards before launch, yet accessibility has so far been a late 'nice to have' in the backlog. What should the project manager do?",
+        vi: "Một nhóm Scrum khu vực công xây cổng thông tin cho công dân. Luật quốc gia yêu cầu tuân thủ tiêu chuẩn khả năng tiếp cận WCAG 2.1 AA trước khi ra mắt, nhưng đến nay khả năng tiếp cận chỉ là hạng mục 'có thì tốt' xếp cuối backlog. Quản lý dự án nên làm gì?"
+      },
+      opts: [
+        { en: "Add accessibility criteria to the Definition of Done, test against them every sprint, and track conformance toward the legal launch requirement.", vi: "Đưa tiêu chí khả năng tiếp cận vào Definition of Done, kiểm thử theo đó ở mỗi sprint, và theo dõi mức tuân thủ so với yêu cầu pháp lý trước khi ra mắt." },
+        { en: "Keep it as a late backlog item and run a single full accessibility audit in the last sprint before launch, then fix whatever the audit finds.", vi: "Giữ nó là hạng mục backlog muộn và chạy một lần kiểm toán khả năng tiếp cận đầy đủ ở sprint cuối trước khi ra mắt, rồi sửa những gì kiểm toán tìm ra." },
+        { en: "Ask the product owner to waive the standard for the first release and plan the accessibility fixes into a later phase.", vi: "Đề nghị product owner miễn tiêu chuẩn cho bản phát hành đầu và đưa các sửa lỗi khả năng tiếp cận vào giai đoạn sau." },
+        { en: "Hire an external consultant to certify the portal at the end and leave the team's way of working unchanged during development.", vi: "Thuê chuyên gia bên ngoài chứng nhận cổng thông tin ở cuối và giữ nguyên cách làm việc của nhóm trong lúc phát triển." }
+      ],
+      a: 0,
+      exp: "Đáp án đúng: khi một tiêu chuẩn là yêu cầu pháp lý, cần xây nó vào chất lượng ngay từ đầu bằng cách đưa vào Definition of Done và kiểm thử mỗi sprint, theo dõi mức tuân thủ. Kiểm toán một lần ở sprint cuối dễ phát hiện lỗi quá muộn, sửa tốn kém và có thể trễ ngày ra mắt. Product owner không có quyền miễn một yêu cầu bắt buộc của luật. Chứng nhận bên ngoài ở cuối không thay đổi cách làm việc nên không ngăn được lỗi phát sinh trong quá trình phát triển."
+    },
+    {
+      id: "B63", domain: "business", area: "cost", topic: "Tính ROI có chi phí vận hành",
+      q: {
+        en: "A project needs an initial investment of 300,000 USD plus 40,000 USD in running costs each year for three years. It is expected to deliver benefits of 210,000 USD per year for three years. Ignoring the time value of money, what is the ROI over the three years?",
+        vi: "Một dự án cần khoản đầu tư ban đầu 300.000 USD cộng chi phí vận hành 40.000 USD mỗi năm trong ba năm. Dự án dự kiến mang lại lợi ích 210.000 USD mỗi năm trong ba năm. Bỏ qua giá trị thời gian của tiền, ROI trong ba năm là bao nhiêu?"
+      },
+      opts: [
+        { en: "50%, because benefits of 630,000 less costs of 420,000, divided by those costs, give 0.5", vi: "50%, vì lợi ích 630.000 trừ chi phí 420.000, chia cho chi phí đó, được 0,5" },
+        { en: "110%, because benefits of 630,000 less the 300,000 investment, divided by the investment, give 1.1", vi: "110%, vì lợi ích 630.000 trừ khoản đầu tư 300.000, chia cho khoản đầu tư, được 1,1" },
+        { en: "150%, because total benefits of 630,000 divided by total costs of 420,000 give 1.5", vi: "150%, vì tổng lợi ích 630.000 chia cho tổng chi phí 420.000 được 1,5" },
+        { en: "33%, because net benefit of 210,000 divided by total benefits of 630,000 gives 0.33", vi: "33%, vì lợi ích ròng 210.000 chia cho tổng lợi ích 630.000 được 0,33" }
+      ],
+      a: 0,
+      exp: "Đáp án đúng: tổng chi phí = 300.000 + 3 x 40.000 = 420.000; tổng lợi ích = 3 x 210.000 = 630.000; lợi ích ròng = 210.000; ROI = 210.000 / 420.000 = 50%. Đáp án 110% bỏ qua chi phí vận hành, chỉ chia cho khoản đầu tư ban đầu. Đáp án 150% là tỷ lệ lợi ích - chi phí (BCR) chứ không phải ROI vì chưa trừ chi phí. Đáp án 33% chia lợi ích ròng cho tổng lợi ích, tức là biên lợi ích chứ không phải lợi nhuận trên chi phí đầu tư."
+    },
+    {
+      id: "B64", domain: "business", area: "cost", topic: "Lạm phát vật liệu và ngân sách",
+      q: {
+        en: "Eight months into a 24-month office-building project, inflation pushes the price of steel and glass 9% above the estimate, and 60% of these materials are still to be bought. The sponsor expects the budget to hold. What should the project manager do?",
+        vi: "Tám tháng sau khi bắt đầu dự án tòa nhà văn phòng 24 tháng, lạm phát đẩy giá thép và kính cao hơn dự toán 9%, và 60% vật liệu này vẫn chưa mua. Nhà tài trợ kỳ vọng ngân sách giữ nguyên. Quản lý dự án nên làm gì?"
+      },
+      opts: [
+        { en: "Absorb the increase by asking the team to cut quality checks on the remaining materials, so that the original budget can be kept.", vi: "Hấp thụ phần tăng bằng cách yêu cầu nhóm cắt kiểm tra chất lượng vật liệu còn lại, để giữ ngân sách ban đầu." },
+        { en: "Draw on the management reserve straight away without a change request or further approval, since inflation is outside the control of the project team.", vi: "Dùng ngay dự phòng quản lý mà không có yêu cầu thay đổi hay phê duyệt thêm, vì lạm phát nằm ngoài khả năng kiểm soát của nhóm dự án." },
+        { en: "Quantify the forecast impact, explore options such as value engineering or early fixed-price purchase, and submit a change request for funding.", vi: "Định lượng tác động dự báo, xem xét các phương án như kỹ thuật giá trị hoặc mua sớm giá cố định, và nộp yêu cầu thay đổi để xin kinh phí." },
+        { en: "Postpone buying the remaining materials until prices fall, without first checking the effect on schedule or the contract dates.", vi: "Hoãn mua vật liệu còn lại đến khi giá giảm, mà không kiểm tra trước ảnh hưởng đến tiến độ hay các ngày trong hợp đồng." }
+      ],
+      a: 2,
+      exp: "Đáp án đúng: cần định lượng ảnh hưởng của lạm phát lên chi phí còn lại, tìm phương án giảm thiệt hại (kỹ thuật giá trị, mua sớm với giá cố định) rồi nộp yêu cầu thay đổi để được cấp thêm kinh phí hoặc dùng dự phòng đúng thẩm quyền. Cắt kiểm tra chất lượng để giữ ngân sách đánh đổi chất lượng và an toàn công trình. Dự phòng quản lý thuộc quyền nhà tài trợ hoặc tổ chức, phải được phê duyệt qua kiểm soát thay đổi. Hoãn mua chờ giá giảm là đánh cược, có thể làm trễ tiến độ và vi phạm hợp đồng."
+    },
+    {
+      id: "B65", domain: "business", area: "scope", topic: "Hóa đơn điện tử tác động đến backlog",
+      q: {
+        en: "A product team in Vietnam is building an invoicing platform with Scrum. The tax authority announces a mandatory e-invoice format with a compliance date in five months, which affects several planned epics. Which THREE actions should the project manager take regarding the backlog? (Choose THREE.)",
+        vi: "Một nhóm sản phẩm ở Việt Nam đang xây nền tảng hóa đơn bằng Scrum. Cơ quan thuế công bố định dạng hóa đơn điện tử bắt buộc với hạn tuân thủ sau năm tháng, ảnh hưởng đến một số epic đã lên kế hoạch. Quản lý dự án nên thực hiện BA hành động nào đối với backlog? (Chọn BA.)"
+      },
+      opts: [
+        { en: "Analyse the regulation with compliance experts and translate its obligations into requirements and acceptance criteria.", vi: "Phân tích quy định cùng chuyên gia tuân thủ và chuyển các nghĩa vụ của nó thành yêu cầu và tiêu chí nghiệm thu." },
+        { en: "Work with the product owner to add the compliance items to the backlog and prioritise them against the compliance date.", vi: "Cùng product owner đưa các hạng mục tuân thủ vào backlog và ưu tiên chúng theo hạn tuân thủ." },
+        { en: "Review the existing roadmap and re-order or defer lower-value planned epics to create capacity for the mandatory work.", vi: "Rà soát lộ trình hiện có và sắp xếp lại hoặc hoãn các epic giá trị thấp hơn để tạo năng lực cho phần việc bắt buộc." },
+        { en: "Insert the compliance work straight into the running sprint, replacing the sprint goal without the product owner's agreement.", vi: "Chèn việc tuân thủ thẳng vào sprint đang chạy, thay Sprint Goal mà không có sự đồng ý của product owner." },
+        { en: "Delay all work on the new format until a month before the compliance date, then handle it as routine maintenance.", vi: "Trì hoãn mọi việc về định dạng mới đến một tháng trước hạn tuân thủ, rồi xử lý như bảo trì thường lệ." },
+        { en: "Keep the backlog unchanged because the contract scope was signed before the announcement and only the client bears compliance risk.", vi: "Giữ nguyên backlog vì phạm vi hợp đồng đã ký trước thông báo và chỉ khách hàng chịu rủi ro tuân thủ." }
+      ],
+      a: [0, 1, 2],
+      exp: "Đáp án đúng: dịch quy định thành yêu cầu rõ ràng, đưa vào backlog và ưu tiên cùng product owner theo hạn pháp lý, rồi rà soát lộ trình để tạo năng lực bằng cách sắp xếp lại hoặc hoãn việc giá trị thấp hơn. Phải chọn đủ cả ba đáp án đúng. Chèn việc vào sprint đang chạy và thay Sprint Goal mà không có product owner phá vỡ quy tắc của Scrum. Trì hoãn đến sát hạn để xử lý như bảo trì là quá rủi ro vì khối lượng và độ phức tạp chưa được ước tính. Giữ nguyên backlog với lý do hợp đồng bỏ qua yêu cầu pháp lý bắt buộc đối với sản phẩm."
+    },
+    {
+      id: "B66", domain: "business", area: "scope", topic: "Tính năng bắt chước đối thủ và lợi ích",
+      q: {
+        en: "A sponsor sees that a competitor launched an AI chat assistant and asks the team to add a similar assistant at once. The benefits plan targets lower customer churn through faster order tracking, and the product owner has no evidence the assistant supports that target. What should the project manager do?",
+        vi: "Nhà tài trợ thấy đối thủ vừa ra mắt trợ lý chat AI và yêu cầu nhóm thêm một trợ lý tương tự ngay. Kế hoạch lợi ích nhắm giảm tỷ lệ khách hàng rời bỏ nhờ theo dõi đơn hàng nhanh hơn, và product owner không có bằng chứng trợ lý hỗ trợ mục tiêu đó. Quản lý dự án nên làm gì?"
+      },
+      opts: [
+        { en: "Put the assistant at the top of the backlog immediately, because the sponsor funds the project and competitive pressure is a valid enough reason to change priorities.", vi: "Đặt trợ lý lên đầu backlog ngay, vì nhà tài trợ cấp vốn dự án và áp lực cạnh tranh là lý do đủ để đổi ưu tiên." },
+        { en: "Help the sponsor and product owner test the idea against the churn target with customer data, then prioritise it through the usual process.", vi: "Giúp nhà tài trợ và product owner kiểm chứng ý tưởng so với mục tiêu giảm rời bỏ bằng dữ liệu khách hàng, rồi ưu tiên theo quy trình thông thường." },
+        { en: "Decline the request because it is outside the original scope statement and the sponsor cannot change scope after approval.", vi: "Từ chối yêu cầu vì nó nằm ngoài phát biểu phạm vi ban đầu và nhà tài trợ không thể đổi phạm vi sau khi đã duyệt." },
+        { en: "Start a hidden side project for the assistant using spare team capacity, so the main backlog and the current sprint commitments are not disturbed.", vi: "Khởi động một dự án phụ ngầm cho trợ lý bằng năng lực dư của nhóm, để backlog chính và cam kết sprint hiện tại không bị ảnh hưởng." }
+      ],
+      a: 1,
+      exp: "Đáp án đúng: thay đổi từ động thái của đối thủ cần được đánh giá theo mục tiêu lợi ích đã thống nhất, dựa trên dữ liệu, rồi ưu tiên qua quy trình bình thường (product owner, kiểm soát thay đổi). Đưa lên đầu backlog chỉ vì sức ép cạnh tranh bỏ qua việc kiểm chứng giá trị. Từ chối chỉ vì ngoài phạm vi ban đầu là cứng nhắc, vì phạm vi có thể thay đổi qua kiểm soát thay đổi. Dự án phụ ngầm dùng nguồn lực ngoài kế hoạch, thiếu minh bạch và vượt quản trị."
+    },
+    {
+      id: "B67", domain: "business", area: "resource", topic: "Văn hóa tổ chức và thí điểm agile",
+      q: {
+        en: "A bank with a hierarchical, risk-averse culture launches an agile pilot. Teams are told to self-organise, but every decision still waits for approval from two levels of management, and velocity is low. What should the project manager do?",
+        vi: "Một ngân hàng có văn hóa phân cấp, ngại rủi ro khởi động thí điểm agile. Các nhóm được yêu cầu tự tổ chức nhưng mọi quyết định vẫn chờ hai cấp quản lý phê duyệt, và velocity thấp. Quản lý dự án nên làm gì?"
+      },
+      opts: [
+        { en: "Tell the teams to ignore management approvals and decide on their own, since self-organisation is a core principle of agile.", vi: "Bảo các nhóm bỏ qua phê duyệt của quản lý và tự quyết định, vì tự tổ chức là nguyên tắc cốt lõi của agile." },
+        { en: "Cancel the pilot and return to predictive planning, because the organisational culture is clearly incompatible with agile ways of working.", vi: "Hủy thí điểm và quay lại lập kế hoạch dự đoán, vì văn hóa tổ chức rõ ràng không tương thích với cách làm việc agile." },
+        { en: "Ask the teams to work harder and add more daily coordination meetings to make up for the delays caused by the approval waits.", vi: "Yêu cầu các nhóm làm việc chăm chỉ hơn và thêm họp điều phối hằng ngày để bù cho sự chậm trễ do chờ phê duyệt." },
+        { en: "Work with leaders to agree decision boundaries the teams can own, show early results, and adjust the approach to fit the culture.", vi: "Làm việc với lãnh đạo để thống nhất ranh giới quyết định nhóm được tự quyết, cho thấy kết quả sớm, và điều chỉnh cách tiếp cận cho phù hợp văn hóa." }
+      ],
+      a: 3,
+      exp: "Đáp án đúng: văn hóa là yếu tố của tổ chức, nên cần phối hợp với lãnh đạo để xác định ranh giới ra quyết định cho nhóm, chứng minh giá trị bằng kết quả sớm và điều chỉnh (tailor) cách tiếp cận cho phù hợp, có thể theo hướng lai. Bảo nhóm bỏ qua phê duyệt là phá vỡ quản trị và gây rủi ro cho nhóm. Hủy thí điểm vì văn hóa là kết luận vội, chưa thử thích ứng. Bắt làm chăm hơn và họp thêm không giải quyết nguyên nhân gốc là thẩm quyền ra quyết định bị đặt sai chỗ."
+    },
+    {
+      id: "B68", domain: "business", area: "resource", topic: "Nhân sự có chứng chỉ theo yêu cầu chuẩn",
+      q: {
+        en: "A payment-processing project must meet an industry security standard that requires the cardholder-data environment to be configured and reviewed by certified security professionals. The team has no certified member and go-live is in four months. What should the project manager do?",
+        vi: "Một dự án xử lý thanh toán phải đáp ứng tiêu chuẩn bảo mật ngành yêu cầu môi trường dữ liệu chủ thẻ do chuyên gia bảo mật có chứng chỉ cấu hình và rà soát. Nhóm chưa có thành viên nào có chứng chỉ và go-live sau bốn tháng. Quản lý dự án nên làm gì?"
+      },
+      opts: [
+        { en: "Ask the most experienced engineer to study the standard and configure the environment, then declare the team competent to meet the requirement.", vi: "Nhờ kỹ sư giàu kinh nghiệm nhất nghiên cứu tiêu chuẩn và cấu hình môi trường, rồi tuyên bố nhóm đủ năng lực đáp ứng yêu cầu." },
+        { en: "Ask the sponsor to waive the certification requirement of the standard, because the go-live date has already been committed to the business.", vi: "Đề nghị nhà tài trợ miễn yêu cầu chứng chỉ của tiêu chuẩn, vì ngày go-live đã được cam kết với phía kinh doanh." },
+        { en: "Identify the skills gap, then obtain certified staff through training, hiring or a qualified contractor, and update the resource plan and budget.", vi: "Xác định khoảng trống kỹ năng, rồi có nhân sự có chứng chỉ qua đào tạo, tuyển dụng hoặc nhà thầu đủ điều kiện, và cập nhật kế hoạch nguồn lực và ngân sách." },
+        { en: "Move the certification step to after go-live, when the production environment can be reviewed together with its first live transactions.", vi: "Chuyển bước chứng nhận sang sau go-live, khi môi trường sản xuất có thể được rà soát cùng các giao dịch thực đầu tiên." }
+      ],
+      a: 2,
+      exp: "Đáp án đúng: cần nhận diện khoảng trống năng lực so với yêu cầu tuân thủ, rồi bổ sung nhân sự có chứng chỉ bằng đào tạo, tuyển dụng hoặc nhà thầu, đồng thời cập nhật kế hoạch nguồn lực và ngân sách theo kiểm soát thay đổi. Một kỹ sư tự học rồi tự tuyên bố đủ năng lực không thỏa yêu cầu chứng chỉ độc lập của tiêu chuẩn. Nhà tài trợ không có thẩm quyền miễn một yêu cầu của tiêu chuẩn ngành, và cam kết ngày go-live không biện minh cho việc không tuân thủ. Chuyển chứng nhận sang sau go-live nghĩa là xử lý dữ liệu thẻ thật trong môi trường chưa đạt chuẩn."
+    },
+    {
+      id: "B69", domain: "business", area: "communications", topic: "Truyền thông thay đổi hai chiều",
+      q: {
+        en: "A retailer is moving store staff from fixed schedules to an AI-based scheduling tool. A single company-wide email announced the change, and store managers now report anxiety and rumours. What should the project manager do to improve the change communication?",
+        vi: "Một nhà bán lẻ chuyển nhân viên cửa hàng từ lịch cố định sang công cụ xếp lịch dựa trên AI. Một email toàn công ty duy nhất đã thông báo thay đổi, và các cửa hàng trưởng giờ báo về sự lo lắng và tin đồn. Quản lý dự án nên làm gì để cải thiện truyền thông thay đổi?"
+      },
+      opts: [
+        { en: "Send a second company-wide email with the same content in more detail, and ask all staff to read it carefully and confirm.", vi: "Gửi email thứ hai toàn công ty với cùng nội dung chi tiết hơn, và yêu cầu mọi nhân viên đọc kỹ rồi xác nhận." },
+        { en: "Leave the messaging to store managers without briefing material or training, because they know their own teams better than the project does.", vi: "Giao việc truyền thông cho cửa hàng trưởng mà không có tài liệu hay đào tạo, vì họ hiểu nhóm của mình hơn dự án." },
+        { en: "Wait until the tool is live in all stores and rely on the results to convince staff that the change is a positive one.", vi: "Chờ đến khi công cụ chạy ở mọi cửa hàng và dựa vào kết quả để thuyết phục nhân viên rằng thay đổi là tích cực." },
+        { en: "Tailor messages to each audience on what changes for them, use store managers as messengers, and add two-way feedback channels.", vi: "Điều chỉnh thông điệp cho từng nhóm đối tượng về điều thay đổi với họ, dùng cửa hàng trưởng làm người truyền đạt, và thêm kênh phản hồi hai chiều." }
+      ],
+      a: 3,
+      exp: "Đáp án đúng: truyền thông thay đổi hiệu quả cần thông điệp phù hợp từng nhóm (điều gì thay đổi và ảnh hưởng gì đến họ), dùng quản lý trực tiếp làm người truyền đạt đáng tin cậy, và có kênh hai chiều để nghe lo ngại và dập tin đồn. Gửi thêm email cùng nội dung vẫn là truyền một chiều và không giải quyết lo lắng. Giao hoàn toàn cho cửa hàng trưởng mà không hỗ trợ dẫn đến thông điệp không nhất quán. Chờ kết quả sau triển khai là để tin đồn lan rộng và tạo kháng cự trước khi có bằng chứng."
+    },
+    {
+      id: "B70", domain: "business", area: "integration", topic: "Business case mất hiệu lực giữa dự án",
+      q: {
+        en: "A telecom operator in Indonesia is 14 months into a 24-month predictive project to build a portal that activates physical SIM cards. The regulator now announces that all new customers must be onboarded with eSIM within 12 months, which makes most of the portal's expected benefits obsolete. About 60 percent of the budget is spent. What should the project manager do FIRST?",
+        vi: "Một nhà mạng ở Indonesia đang ở tháng thứ 14 của dự án predictive kéo dài 24 tháng nhằm xây cổng kích hoạt SIM vật lý. Cơ quan quản lý vừa thông báo mọi khách hàng mới phải được đăng ký bằng eSIM trong vòng 12 tháng, khiến phần lớn lợi ích kỳ vọng của cổng này trở nên lỗi thời. Khoảng 60% ngân sách đã chi. Quản lý dự án nên làm gì ĐẦU TIÊN?"
+      },
+      opts: [
+        { en: "Reassess the business case against the new rule and take the revised benefits, costs and options to the steering committee.", vi: "Đánh giá lại business case theo quy định mới và đưa lợi ích, chi phí, các phương án đã cập nhật lên ban chỉ đạo." },
+        { en: "Continue to completion because 60 percent of the budget is already spent and stopping now would waste the investment so far.", vi: "Tiếp tục đến khi hoàn thành vì 60% ngân sách đã chi và dừng lại bây giờ sẽ lãng phí khoản đầu tư từ trước đến nay." },
+        { en: "Halt all work immediately and release the team to other projects to avoid spending more on a product that may lack value.", vi: "Dừng toàn bộ công việc ngay và trả nhóm về các dự án khác để tránh chi thêm cho một sản phẩm có thể không còn giá trị." },
+        { en: "Add eSIM onboarding to the current scope straight away so the portal stays relevant, and inform the sponsor once the rework is done.", vi: "Thêm ngay tính năng đăng ký eSIM vào phạm vi hiện tại để cổng vẫn còn phù hợp, và báo nhà tài trợ sau khi làm lại xong." }
+      ],
+      a: 0,
+      exp: "Đáp án đúng: khi môi trường bên ngoài thay đổi làm lợi ích kỳ vọng suy giảm, quản lý dự án phải đánh giá lại business case và đưa các phương án (tiếp tục, thu hẹp phạm vi, tạm dừng, chấm dứt) cho ban chỉ đạo quyết định dựa trên giá trị còn lại. Tiếp tục chỉ vì đã chi 60% là rơi vào bẫy chi phí chìm (sunk cost). Tự dừng toàn bộ công việc là vượt thẩm quyền và quyết định khi chưa phân tích. Tự thêm eSIM vào phạm vi bỏ qua kiểm soát thay đổi và việc xin phê duyệt của nhà tài trợ."
+    },
+    {
+      id: "B71", domain: "business", area: "integration", topic: "Dự án thành công nhưng lợi ích chưa đạt",
+      q: {
+        en: "A retail bank in Malaysia delivered a mobile loan-application feature on time and on budget, and the project was formally closed. Six months later only 6 percent of applications use the feature against a 35 percent target in the benefits management plan. As the PMO advisor, what is the MOST appropriate next step?",
+        vi: "Một ngân hàng bán lẻ ở Malaysia giao tính năng nộp hồ sơ vay trên di động đúng hạn, đúng ngân sách, và dự án đã được đóng chính thức. Sáu tháng sau chỉ 6% hồ sơ dùng tính năng này, trong khi kế hoạch quản lý lợi ích đặt mục tiêu 35%. Là cố vấn PMO, bước tiếp theo phù hợp NHẤT là gì?"
+      },
+      opts: [
+        { en: "Report the project as fully successful because schedule and cost targets were met, and leave adoption to the business as an operational matter.", vi: "Báo cáo dự án hoàn toàn thành công vì đạt mục tiêu tiến độ và chi phí, và để việc sử dụng cho bộ phận kinh doanh như một vấn đề vận hành." },
+        { en: "Reopen the closed project and allocate additional budget to the delivery team to rebuild the feature before analysing why customers avoid it.", vi: "Mở lại dự án đã đóng và cấp thêm ngân sách cho nhóm triển khai làm lại tính năng trước khi phân tích vì sao khách hàng né tránh." },
+        { en: "Work with the benefits owner to analyse the adoption barriers and agree clear corrective actions, since the planned benefits are not being realised.", vi: "Phối hợp với chủ sở hữu lợi ích để phân tích rào cản sử dụng và thống nhất hành động khắc phục rõ ràng, vì lợi ích đã hoạch định chưa được hiện thực hóa." },
+        { en: "Record the shortfall as a lesson learned for the delivery team only, because benefit tracking lies outside the scope of a closed project.", vi: "Ghi nhận phần thiếu hụt thành bài học chỉ cho nhóm triển khai, vì việc theo dõi lợi ích nằm ngoài phạm vi của một dự án đã đóng." }
+      ],
+      a: 2,
+      exp: "Đáp án đúng: dự án thành công về tiến độ và chi phí chưa đồng nghĩa sản phẩm thành công; lợi ích chỉ có ý nghĩa khi được hiện thực hóa. PMO và chủ sở hữu lợi ích (benefits owner) cần cùng phân tích rào cản và đề ra hành động khắc phục. Coi như thành công rồi bỏ mặc việc sử dụng bỏ qua mục tiêu lợi ích trong kế hoạch. Mở lại dự án và làm lại khi chưa biết nguyên nhân là hành động trước khi phân tích. Chỉ ghi bài học cho nhóm triển khai thì không giúp đạt được lợi ích đã cam kết."
+    },
+    {
+      id: "B72", domain: "business", area: "integration", topic: "Đo giá trị bằng kết quả thay vì sản lượng",
+      q: {
+        en: "A Scrum team at a Brazilian e-commerce company has raised its velocity by 25 percent over three sprints and met every sprint goal. However, checkout conversion has not changed since the redesign shipped. The product owner asks how the team should demonstrate value. What is the BEST approach?",
+        vi: "Một nhóm Scrum tại công ty thương mại điện tử ở Brazil tăng velocity 25% qua ba sprint và đạt mọi sprint goal. Tuy nhiên tỷ lệ chuyển đổi ở bước thanh toán không đổi kể từ khi bản thiết kế mới được phát hành. Product owner hỏi nhóm nên chứng minh giá trị như thế nào. Cách tiếp cận TỐT NHẤT là gì?"
+      },
+      opts: [
+        { en: "Set a higher velocity target for the next three sprints, since a growing story-point output is the most direct evidence of value delivered to customers.", vi: "Đặt mục tiêu velocity cao hơn cho ba sprint tới, vì sản lượng story point tăng là bằng chứng trực tiếp nhất về giá trị giao cho khách hàng." },
+        { en: "Agree outcome measures such as checkout conversion with stakeholders, review them each sprint and reorder the backlog by their effect.", vi: "Thống nhất các thước đo kết quả như tỷ lệ chuyển đổi thanh toán với các bên liên quan, xem xét mỗi sprint và sắp xếp lại backlog theo tác động của chúng." },
+        { en: "Report the count of features released each quarter as the primary value indicator, because stakeholders can verify output without further analysis.", vi: "Báo cáo số tính năng phát hành mỗi quý làm chỉ báo giá trị chính, vì các bên liên quan có thể kiểm chứng sản lượng mà không cần phân tích thêm." },
+        { en: "Defer all value measurement until the final release is complete, so that the metrics reflect the finished product rather than partial increments.", vi: "Hoãn mọi việc đo giá trị đến khi bản phát hành cuối hoàn tất, để số liệu phản ánh sản phẩm hoàn chỉnh thay vì các increment từng phần." }
+      ],
+      a: 1,
+      exp: "Đáp án đúng: trong agile, giá trị được đo bằng kết quả (outcome) cho khách hàng và doanh nghiệp, không phải sản lượng (output). Thống nhất thước đo kết quả với bên liên quan, xem lại mỗi sprint review và dùng chúng để sắp xếp ưu tiên backlog giúp nhóm điều chỉnh sớm. Tăng mục tiêu velocity chỉ đo lượng công việc, có thể dẫn đến làm nhiều mà không tạo giá trị. Đếm số tính năng cũng là thước đo sản lượng. Hoãn đo đến bản cuối đi ngược nguyên tắc phản hồi sớm và giao giá trị tăng dần."
+    },
+    {
+      id: "B73", domain: "business", area: "integration", topic: "Đường cơ sở cho lợi ích trước khi triển khai",
+      q: {
+        en: "A logistics company in Vietnam will start a predictive project next month to automate warehouse picking. The benefits management plan promises a 30 percent reduction in order cycle time, but nobody has measured the current cycle time. What should the project manager do FIRST?",
+        vi: "Một công ty logistics ở Việt Nam sắp bắt đầu dự án predictive vào tháng tới để tự động hóa việc lấy hàng trong kho. Kế hoạch quản lý lợi ích hứa giảm 30% thời gian xử lý đơn, nhưng chưa ai đo thời gian xử lý hiện tại. Quản lý dự án nên làm gì ĐẦU TIÊN?"
+      },
+      opts: [
+        { en: "Adopt the vendor's published industry average cycle time as the baseline, since it is available now and spares the operations staff extra measurement work.", vi: "Dùng thời gian xử lý trung bình ngành do nhà cung cấp công bố làm đường cơ sở, vì có sẵn ngay và đỡ cho bộ phận vận hành phải đo thêm." },
+        { en: "Start the project and capture cycle time only after go-live, then compare it with the 30 percent target to see whether the benefit was achieved.", vi: "Bắt đầu dự án và chỉ ghi nhận thời gian xử lý sau go-live, rồi so với mục tiêu 30% để xem lợi ích đã đạt hay chưa." },
+        { en: "Remove the cycle-time benefit from the plan because it cannot be verified, and keep only benefits that already have documented historical data.", vi: "Loại lợi ích về thời gian xử lý khỏi kế hoạch vì không thể kiểm chứng, và chỉ giữ các lợi ích đã có dữ liệu lịch sử được ghi nhận." },
+        { en: "Agree with the benefits owner and operations how cycle time is measured, and record current performance as the baseline before changes begin.", vi: "Thống nhất với chủ sở hữu lợi ích và bộ phận vận hành cách đo thời gian xử lý, và ghi nhận hiệu suất hiện tại làm đường cơ sở trước khi thay đổi bắt đầu." }
+      ],
+      a: 3,
+      exp: "Đáp án đúng: muốn chứng minh lợi ích phải có đường cơ sở (baseline) đo bằng cùng một phương pháp và được chủ sở hữu lợi ích đồng ý trước khi thay đổi diễn ra. Dùng số trung bình ngành của nhà cung cấp không phản ánh hoạt động thực tế của doanh nghiệp và có xung đột lợi ích. Đo sau go-live thì không còn dữ liệu 'trước' để so sánh. Loại bỏ lợi ích chỉ vì chưa đo được là né tránh việc cần làm, làm mất mục tiêu mà doanh nghiệp đã kỳ vọng."
+    },
+    {
+      id: "B74", domain: "business", area: "integration", topic: "Đưa trợ lý AI vào dự án đang chạy",
+      q: {
+        en: "During a hybrid project for a European insurer, a team lead proposes adopting an AI coding assistant that vendors claim will cut development effort by 20 percent. The client contract restricts sharing source code with third parties. What should the project manager do FIRST?",
+        vi: "Trong một dự án hybrid cho công ty bảo hiểm châu Âu, một trưởng nhóm đề xuất dùng trợ lý lập trình AI mà các nhà cung cấp tuyên bố có thể giảm 20% công sức phát triển. Hợp đồng với khách hàng hạn chế chia sẻ mã nguồn cho bên thứ ba. Quản lý dự án nên làm gì ĐẦU TIÊN?"
+      },
+      opts: [
+        { en: "Approve the tool immediately and bank the 20 percent saving in the schedule, because faster delivery supports the client's business objective.", vi: "Phê duyệt công cụ ngay và đưa mức tiết kiệm 20% vào tiến độ, vì giao hàng nhanh hơn phục vụ mục tiêu kinh doanh của khách hàng." },
+        { en: "Prohibit all use of AI tools on the project to remove any chance of a contract breach, without first assessing what the tool actually offers the project.", vi: "Cấm mọi việc dùng công cụ AI trong dự án để loại bỏ khả năng vi phạm hợp đồng, mà không đánh giá trước công cụ thực sự mang lại gì cho dự án." },
+        { en: "Assess the benefits, confidentiality exposure and contract constraints, then take the proposal through change control and governance.", vi: "Đánh giá lợi ích, mức độ lộ thông tin mật và các ràng buộc hợp đồng, rồi đưa đề xuất qua kiểm soát thay đổi và cơ chế quản trị." },
+        { en: "Let developers trial the tool on personal accounts and review the results at the retrospective, so the evidence comes from real use of the tool.", vi: "Cho lập trình viên dùng thử bằng tài khoản cá nhân và xem kết quả ở retrospective, để có bằng chứng từ việc sử dụng thực tế công cụ." }
+      ],
+      a: 2,
+      exp: "Đáp án đúng: công nghệ mới có thể đem lại lợi ích nhưng đi kèm ràng buộc hợp đồng và bảo mật, nên cần đánh giá lợi ích, rủi ro, chính sách rồi đưa qua kiểm soát thay đổi và quản trị để người có thẩm quyền quyết định. Phê duyệt ngay và tính sẵn mức tiết kiệm là bỏ qua phân tích và có thể vi phạm hợp đồng. Cấm hoàn toàn mà không đánh giá là phản ứng thái quá, bỏ lỡ giá trị tiềm năng. Dùng thử bằng tài khoản cá nhân có thể làm lộ mã nguồn của khách hàng ngay trong lúc thử."
+    },
+    {
+      id: "B75", domain: "business", area: "stakeholder", topic: "Đánh giá mức sẵn sàng thay đổi theo nhà máy",
+      q: {
+        en: "A Philippine manufacturer is rolling out a new ERP system to three plants using a hybrid approach. A readiness assessment shows that plant B has low readiness: staff fear job losses and supervisors have not been trained. Go-live is in eight weeks. What is the BEST action?",
+        vi: "Một nhà sản xuất ở Philippines triển khai hệ thống ERP mới cho ba nhà máy theo cách tiếp cận hybrid. Đánh giá mức sẵn sàng cho thấy nhà máy B sẵn sàng thấp: nhân viên lo mất việc và các giám sát viên chưa được đào tạo. Còn tám tuần là go-live. Hành động TỐT NHẤT là gì?"
+      },
+      opts: [
+        { en: "Keep the same rollout and training for all three plants to ensure consistency, and handle plant B's concerns through the helpdesk after go-live has taken place.", vi: "Giữ nguyên cách triển khai và đào tạo cho cả ba nhà máy để nhất quán, và xử lý mối lo của nhà máy B qua helpdesk sau khi đã go-live." },
+        { en: "Postpone the entire rollout for all plants until plant B reaches full readiness, informing the steering committee once the new date has been set.", vi: "Hoãn toàn bộ việc triển khai ở mọi nhà máy đến khi nhà máy B hoàn toàn sẵn sàng, và báo ban chỉ đạo sau khi đã ấn định ngày mới." },
+        { en: "Ask the plant B general manager to replace the supervisors with staff from the other plants who are already comfortable with the new system.", vi: "Đề nghị tổng giám đốc nhà máy B thay các giám sát viên bằng nhân viên từ các nhà máy khác đã quen với hệ thống mới." },
+        { en: "Tailor plant B's change plan with supervisor engagement, targeted training and clear job messages, then reassess readiness before go-live.", vi: "Điều chỉnh kế hoạch thay đổi cho nhà máy B với việc gắn kết giám sát viên, đào tạo mục tiêu và thông điệp rõ ràng về việc làm, rồi đánh giá lại mức sẵn sàng trước go-live." }
+      ],
+      a: 3,
+      exp: "Đáp án đúng: kết quả đánh giá mức sẵn sàng là đầu vào để điều chỉnh kế hoạch quản lý thay đổi theo từng nhóm: gắn kết giám sát viên, đào tạo đúng nhu cầu, giải tỏa nỗi lo việc làm và đo lại trước go-live. Giữ nguyên kế hoạch cho nhất quán là bỏ qua dữ liệu vừa thu thập và để vấn đề nổ ra sau go-live. Hoãn toàn bộ chương trình, rồi mới báo ban chỉ đạo, là phản ứng quá mức và vượt thẩm quyền. Thay giám sát viên không giải quyết nguyên nhân kháng cự và làm tăng nỗi lo."
+    },
+    {
+      id: "B76", domain: "business", area: "stakeholder", topic: "Tự động hóa và đại diện người lao động",
+      q: {
+        en: "A German auto-parts supplier plans to replace manual inspection with robotic inspection lines over the next year. Local labour law gives the works council co-determination rights over technology that affects jobs, and about 40 inspectors may see their roles change. Which TWO actions should the project manager take? (Choose TWO.)",
+        vi: "Một nhà cung cấp phụ tùng ô tô ở Đức dự định thay kiểm tra thủ công bằng các dây chuyền kiểm tra bằng robot trong năm tới. Luật lao động địa phương trao cho hội đồng lao động (works council) quyền đồng quyết định đối với công nghệ ảnh hưởng đến việc làm, và khoảng 40 nhân viên kiểm tra có thể thay đổi vai trò. Quản lý dự án nên thực hiện HAI hành động nào? (Chọn HAI.)"
+      },
+      opts: [
+        { en: "Announce the automation plan to employees only after the robotic lines are installed, so that early anxiety does not disrupt production.", vi: "Chỉ thông báo kế hoạch tự động hóa cho nhân viên sau khi các dây chuyền robot đã được lắp, để lo lắng sớm không làm gián đoạn sản xuất." },
+        { en: "Classify the works council as a low-interest group and keep it informed through a quarterly newsletter after decisions are made.", vi: "Xếp hội đồng lao động vào nhóm ít quan tâm và thông tin cho họ qua bản tin hằng quý sau khi các quyết định đã được đưa ra." },
+        { en: "Negotiate individually with the most vocal workers to secure their support and avoid having to deal with the council as a formal body.", vi: "Thương lượng riêng với những công nhân lên tiếng nhiều nhất để có sự ủng hộ và tránh phải làm việc với hội đồng như một tổ chức chính thức." },
+        { en: "Consult the works council early on the timeline and the employment effects of the automation, as its legal co-determination rights require.", vi: "Tham vấn hội đồng lao động sớm về lịch trình và tác động việc làm của tự động hóa, đúng như quyền đồng quyết định theo luật của họ." },
+        { en: "Work with HR and worker representatives to design reskilling and redeployment options for the roles affected by the new inspection lines.", vi: "Phối hợp với nhân sự và đại diện người lao động để thiết kế phương án đào tạo lại và điều chuyển cho các vị trí bị ảnh hưởng bởi dây chuyền kiểm tra mới." }
+      ],
+      a: [3, 4],
+      exp: "Đáp án đúng là tham vấn hội đồng lao động sớm (nghĩa vụ pháp lý, đồng thời là gắn kết bên liên quan có quyền lực cao) và cùng nhân sự, đại diện người lao động xây dựng phương án đào tạo lại, điều chuyển cho vai trò bị ảnh hưởng. Phải chọn đủ cả HAI đáp án đúng mới được tính điểm. Chỉ thông báo sau khi lắp đặt vi phạm quyền được tham vấn và làm mất lòng tin. Xếp hội đồng vào nhóm ít quan tâm rồi chỉ gửi bản tin là đánh giá sai quyền lực và nghĩa vụ pháp lý. Thương lượng riêng để tránh hội đồng là vòng qua kênh chính thức, có thể vi phạm luật."
+    },
+    {
+      id: "B77", domain: "business", area: "risk", topic: "Rủi ro từ dự thảo quy định chưa ban hành",
+      q: {
+        en: "A predictive project is building a battery-recycling plant in Poland. The government has published a draft regulation tightening emission limits, expected to be enacted in nine months, before the plant is commissioned. The current design meets today's limits only. What should the project manager do?",
+        vi: "Một dự án predictive đang xây nhà máy tái chế pin ở Ba Lan. Chính phủ đã công bố dự thảo quy định siết giới hạn khí thải, dự kiến ban hành sau chín tháng, trước khi nhà máy được vận hành. Thiết kế hiện tại chỉ đáp ứng giới hạn hiện hành. Quản lý dự án nên làm gì?"
+      },
+      opts: [
+        { en: "Log it as a risk, assess likelihood and impact, plan responses such as design margin, and assign an owner to track the legislative progress.", vi: "Ghi nhận như một rủi ro, đánh giá xác suất và tác động, lập phương án ứng phó như dự phòng thiết kế, và giao người chịu trách nhiệm theo dõi tiến trình lập pháp." },
+        { en: "Take no action until the regulation is formally enacted, since a draft has no legal force and any early design change would be an unjustified cost.", vi: "Không làm gì cho đến khi quy định chính thức được ban hành, vì dự thảo chưa có hiệu lực pháp lý và mọi thay đổi thiết kế sớm là chi phí không có cơ sở." },
+        { en: "Redesign the whole plant now to the strictest limits imaginable, so that no future regulatory amendment could ever affect the commissioning date.", vi: "Thiết kế lại toàn bộ nhà máy ngay theo giới hạn nghiêm ngặt nhất có thể hình dung, để không sửa đổi quy định nào sau này ảnh hưởng đến ngày vận hành." },
+        { en: "Instruct the contractor by email to comply with the draft limits at its own cost and treat the matter as closed from the project's perspective.", vi: "Chỉ đạo nhà thầu qua email tuân thủ giới hạn trong dự thảo bằng chi phí của họ và coi vấn đề đã khép lại từ phía dự án." }
+      ],
+      a: 0,
+      exp: "Đáp án đúng: thay đổi pháp lý sắp tới là rủi ro bên ngoài cần được nhận diện, phân tích, có chủ rủi ro, dấu hiệu theo dõi và phương án ứng phó (ví dụ chừa dự phòng thiết kế) trước khi thành sự cố. Chờ đến khi luật ban hành thì chi phí sửa đổi sẽ lớn hơn nhiều và có thể trễ mốc vận hành. Thiết kế lại theo mức khắc nghiệt nhất khi chưa phân tích là phản ứng thái quá, tốn kém. Ép nhà thầu tự chịu chi phí qua email bỏ qua điều khoản hợp đồng và quy trình kiểm soát thay đổi."
+    },
+    {
+      id: "B78", domain: "business", area: "risk", topic: "Gián đoạn chuỗi cung ứng do địa chính trị",
+      q: {
+        en: "An electronics assembly project in Vietnam depends on a single supplier of a controller chip located in a region with rising geopolitical tension and talk of export restrictions. Delivery of the first batch is due in four months. How should the project manager respond?",
+        vi: "Một dự án lắp ráp điện tử ở Việt Nam phụ thuộc vào một nhà cung cấp duy nhất chip điều khiển đặt tại khu vực có căng thẳng địa chính trị gia tăng và tin đồn hạn chế xuất khẩu. Lô đầu tiên cần giao sau bốn tháng. Quản lý dự án nên ứng phó thế nào?"
+      },
+      opts: [
+        { en: "Accept the risk passively because geopolitical events are outside the project's control, and revisit it only if shipments actually stop.", vi: "Chấp nhận rủi ro một cách thụ động vì sự kiện địa chính trị ngoài tầm kiểm soát của dự án, và chỉ xem lại nếu lô hàng thực sự bị dừng." },
+        { en: "Analyse exposure, then qualify a second supplier and agree a buffer-stock level, funded from the contingency reserve under the risk plan.", vi: "Phân tích mức độ phơi nhiễm, rồi thẩm định nhà cung cấp thứ hai và thống nhất mức tồn kho đệm, dùng dự phòng rủi ro theo kế hoạch rủi ro." },
+        { en: "Purchase a year of chips at once from the current supplier using management reserve without approval, to remove any dependence on future deliveries.", vi: "Mua ngay lượng chip đủ dùng một năm từ nhà cung cấp hiện tại bằng dự phòng quản lý mà không xin phê duyệt, để không còn phụ thuộc vào các lần giao sau." },
+        { en: "Switch the whole order to the cheapest available distributor at once so that the single-source exposure disappears before the next review.", vi: "Chuyển toàn bộ đơn hàng sang nhà phân phối rẻ nhất hiện có ngay để rủi ro nguồn cung đơn lẻ biến mất trước kỳ rà soát tới." }
+      ],
+      a: 1,
+      exp: "Đáp án đúng: rủi ro chuỗi cung ứng cần được phân tích rồi ứng phó chủ động, ví dụ thẩm định nhà cung cấp thứ hai và giữ tồn kho đệm, chi từ dự phòng rủi ro đã được phê duyệt trong kế hoạch. Chấp nhận thụ động rồi chờ gián đoạn xảy ra thì quá muộn khi thời gian thay thế nhà cung cấp rất dài. Mua cả năm bằng dự phòng quản lý mà không phê duyệt vượt thẩm quyền và làm tồn kho, dòng tiền quá mức. Chuyển ngay sang nhà phân phối rẻ nhất mà chưa thẩm định tạo ra rủi ro chất lượng và hàng giả mới."
+    },
+    {
+      id: "B79", domain: "business", area: "procurement", topic: "Giấy phép mã nguồn mở copyleft từ nhà cung cấp",
+      q: {
+        en: "During acceptance of a module delivered by a vendor for a Canadian retailer's proprietary platform, the team finds that it embeds an open-source library under a strong copyleft license. The license could force the retailer to disclose its own source code. What should the project manager do FIRST?",
+        vi: "Khi nghiệm thu một module do nhà cung cấp giao cho nền tảng độc quyền của một nhà bán lẻ ở Canada, nhóm phát hiện module nhúng một thư viện mã nguồn mở theo giấy phép copyleft mạnh. Giấy phép này có thể buộc nhà bán lẻ phải công bố mã nguồn của chính mình. Quản lý dự án nên làm gì ĐẦU TIÊN?"
+      },
+      opts: [
+        { en: "Withhold acceptance, ask legal and procurement to review the license against the contract's IP clauses, and require the vendor to propose a remedy.", vi: "Giữ lại việc nghiệm thu, nhờ pháp chế và mua sắm rà soát giấy phép đối chiếu với điều khoản sở hữu trí tuệ của hợp đồng, và yêu cầu nhà cung cấp đề xuất biện pháp khắc phục." },
+        { en: "Accept the module as delivered because the vendor is contractually responsible for its components, and note the license issue in the lessons learned.", vi: "Nghiệm thu module như đã giao vì nhà cung cấp chịu trách nhiệm theo hợp đồng về các thành phần của mình, và ghi vấn đề giấy phép vào bài học kinh nghiệm." },
+        { en: "Have the internal team strip out the library and rewrite its functions quickly so the release date holds, and only then inform the vendor of what was changed.", vi: "Để nhóm nội bộ gỡ thư viện và viết lại các chức năng của nó thật nhanh để giữ ngày phát hành, và chỉ sau đó mới báo cho nhà cung cấp những gì đã thay đổi." },
+        { en: "Publish the proprietary platform source code under the same license to comply immediately and avoid any claim from the library's authors.", vi: "Công bố mã nguồn nền tảng độc quyền theo cùng giấy phép để tuân thủ ngay và tránh mọi khiếu nại từ tác giả thư viện." }
+      ],
+      a: 0,
+      exp: "Đáp án đúng: đây là vấn đề tuân thủ pháp lý và hợp đồng, nên cần giữ nghiệm thu, nhờ pháp chế và mua sắm rà soát giấy phép đối chiếu với điều khoản sở hữu trí tuệ, rồi yêu cầu nhà cung cấp khắc phục theo hợp đồng. Chấp nhận rồi chỉ ghi bài học là để rủi ro pháp lý đi vào sản phẩm. Tự gỡ và viết lại, báo sau, bỏ qua trách nhiệm của nhà cung cấp, phá quy trình kiểm soát thay đổi và gây trễ không cần thiết. Công khai mã nguồn là quyết định kinh doanh nghiêm trọng, không phải việc của quản lý dự án tự làm."
+    },
+    {
+      id: "B80", domain: "business", area: "procurement", topic: "Thẩm định ESG nhà cung cấp phụ",
+      q: {
+        en: "A European retailer is buying packaging production for a new product line. A new law requires due diligence against forced labour across the supply chain, and the evaluation criteria include mandatory audit access to sub-suppliers. The lowest bidder refuses audit access to its sub-suppliers. What should the project manager do?",
+        vi: "Một nhà bán lẻ châu Âu đang mua dịch vụ sản xuất bao bì cho dòng sản phẩm mới. Luật mới yêu cầu thẩm định chống lao động cưỡng bức trên toàn chuỗi cung ứng, và tiêu chí đánh giá có điều kiện bắt buộc về quyền kiểm toán các nhà cung cấp phụ. Nhà thầu giá thấp nhất từ chối cho kiểm toán nhà cung cấp phụ của mình. Quản lý dự án nên làm gì?"
+      },
+      opts: [
+        { en: "Award to the lowest bidder and add a self-declaration clause to the contract, since price is the weighted criterion that the team agreed to.", vi: "Trao thầu cho nhà thầu giá thấp nhất và thêm điều khoản tự khai vào hợp đồng, vì giá là tiêu chí có trọng số mà nhóm đã thống nhất." },
+        { en: "Treat the refusal as formally failing a mandatory criterion and continue evaluating only bidders who accept audit rights over their sub-suppliers.", vi: "Coi việc từ chối là chính thức không đạt tiêu chí bắt buộc và tiếp tục đánh giá chỉ những nhà thầu chấp nhận quyền kiểm toán nhà cung cấp phụ của họ." },
+        { en: "Ask the sponsor to waive the audit requirement verbally for this bid so that the procurement timetable is not delayed by further evaluation.", vi: "Đề nghị nhà tài trợ miễn yêu cầu kiểm toán bằng lời cho gói thầu này để tiến độ mua sắm không bị chậm vì phải đánh giá thêm." },
+        { en: "Negotiate a price reduction with the lowest bidder in exchange for dropping the audit requirement, and record the saving as a project benefit.", vi: "Thương lượng giảm giá với nhà thầu thấp nhất để đổi lấy việc bỏ yêu cầu kiểm toán, và ghi khoản tiết kiệm như một lợi ích của dự án." }
+      ],
+      a: 1,
+      exp: "Đáp án đúng: tiêu chí bắt buộc do luật và chính sách mua sắm đặt ra là điều kiện đạt/không đạt, không đánh đổi bằng giá; nhà thầu từ chối kiểm toán bị loại khỏi vòng đánh giá. Trao thầu theo giá rồi chỉ thêm điều khoản tự khai làm yếu việc thẩm định mà luật yêu cầu. Xin miễn bằng lời không phải quyết định chính thức và không loại bỏ được nghĩa vụ pháp lý. Đổi giá lấy việc bỏ kiểm toán là thương lượng đánh đổi tuân thủ lấy tiền, gây rủi ro pháp lý và uy tín, không phải lợi ích thực của dự án."
+    },
+    {
+      id: "B81", domain: "business", area: "quality", topic: "Điểm không phù hợp lớn khi kiểm toán chứng nhận",
+      q: {
+        en: "A team in Ireland is developing software for a medical device and must hold ISO 13485 certification to sell in its target markets. Two weeks before the planned launch, the external certification audit raises a major nonconformity: design verification records are incomplete for two modules. What is the BEST action for the project manager?",
+        vi: "Một nhóm ở Ireland đang phát triển phần mềm cho thiết bị y tế và phải có chứng nhận ISO 13485 để bán ở các thị trường mục tiêu. Hai tuần trước ngày ra mắt dự kiến, cuộc kiểm toán chứng nhận bên ngoài nêu một điểm không phù hợp lớn: hồ sơ kiểm tra thiết kế (design verification) của hai module chưa đầy đủ. Hành động TỐT NHẤT của quản lý dự án là gì?"
+      },
+      opts: [
+        { en: "Back-fill the missing verification records from memory so the files look complete, then ask the auditor to close the finding before the launch.", vi: "Điền bổ sung hồ sơ kiểm tra còn thiếu theo trí nhớ để hồ sơ trông đầy đủ, rồi đề nghị kiểm toán viên đóng phát hiện trước ngày ra mắt." },
+        { en: "Launch on the planned date as a limited release and continue to collect the records while the corrective action is considered by the team.", vi: "Ra mắt đúng ngày dưới dạng phát hành giới hạn và tiếp tục thu thập hồ sơ trong khi nhóm cân nhắc hành động khắc phục." },
+        { en: "Run a root cause analysis, agree a corrective action plan with the certification body, and re-plan the launch around verified closure.", vi: "Phân tích nguyên nhân gốc, thống nhất kế hoạch hành động khắc phục với tổ chức chứng nhận, và lập lại kế hoạch ra mắt dựa trên việc đóng phát hiện đã được xác minh." },
+        { en: "Ask the certification body to downgrade the finding to a minor one, citing the commercial importance of the launch date and the cost of delay.", vi: "Đề nghị tổ chức chứng nhận hạ phát hiện xuống mức nhỏ, viện dẫn tầm quan trọng thương mại của ngày ra mắt và chi phí của sự chậm trễ." }
+      ],
+      a: 2,
+      exp: "Đáp án đúng: với điểm không phù hợp lớn, cần phân tích nguyên nhân gốc, thống nhất hành động khắc phục với tổ chức chứng nhận và điều chỉnh kế hoạch ra mắt theo thời điểm đóng phát hiện được xác minh. Điền hồ sơ theo trí nhớ là giả mạo hồ sơ, vi phạm đạo đức nghề nghiệp và quy định. Ra mắt khi chưa đạt chứng nhận bắt buộc vi phạm điều kiện lưu hành sản phẩm. Gây áp lực để hạ mức phát hiện vì lý do thương mại làm tổn hại tính độc lập của kiểm toán và không giải quyết vấn đề thật."
+    },
+    {
+      id: "B82", domain: "business", area: "quality", topic: "Bằng chứng tuân thủ trong agile ở ngành được quản lý",
+      q: {
+        en: "A Scrum team is building a payment app for a Singapore fintech that is licensed and audited by its regulator. Auditors require traceability from requirements to tests and approvals, and developers complain that the documentation slows them down. What should the project manager do?",
+        vi: "Một nhóm Scrum đang xây ứng dụng thanh toán cho một công ty fintech ở Singapore được cơ quan quản lý cấp phép và kiểm toán. Kiểm toán viên yêu cầu truy vết từ yêu cầu đến kiểm thử và phê duyệt, và các lập trình viên phàn nàn tài liệu làm chậm họ. Quản lý dự án nên làm gì?"
+      },
+      opts: [
+        { en: "Defer compliance documentation to a single hardening phase before release, so that sprints remain focused on working software throughout the project.", vi: "Dời tài liệu tuân thủ sang một giai đoạn củng cố duy nhất trước khi phát hành, để các sprint luôn tập trung vào phần mềm chạy được trong suốt dự án." },
+        { en: "Abandon the iterative approach and switch to a fully sequential lifecycle, because only that approach can satisfy a regulator's audit expectations.", vi: "Bỏ cách tiếp cận lặp và chuyển sang vòng đời hoàn toàn tuần tự, vì chỉ cách đó mới đáp ứng được kỳ vọng kiểm toán của cơ quan quản lý." },
+        { en: "Ask a separate compliance team to write the traceability records after each release, which leaves the developers free to focus on features.", vi: "Nhờ một nhóm tuân thủ riêng viết hồ sơ truy vết sau mỗi lần phát hành, giúp lập trình viên rảnh tay tập trung vào tính năng." },
+        { en: "Add the required traceability, test records and approvals to the Definition of Done, and automate evidence capture in the pipeline.", vi: "Đưa truy vết, hồ sơ kiểm thử và phê duyệt bắt buộc vào Definition of Done, và tự động hóa việc thu thập bằng chứng trong pipeline." }
+      ],
+      a: 3,
+      exp: "Đáp án đúng: trong môi trường được quản lý, agile vẫn dùng được nếu bằng chứng tuân thủ được tích hợp ngay vào Definition of Done của từng increment và tự động hóa thu thập bằng chứng để giảm gánh nặng thủ công. Dồn tài liệu về một giai đoạn cuối tạo ra khoảng trống bằng chứng và rủi ro phát hiện muộn. Chuyển hẳn sang tuần tự là phản ứng thái quá, vì agile có thể được điều chỉnh (tailoring). Viết hồ sơ sau mỗi bản phát hành bởi nhóm khác khiến hồ sơ không phản ánh đúng công việc thực tế."
+    },
+    {
+      id: "B83", domain: "business", area: "cost", topic: "Tính ROI của dự án kho lạnh",
+      q: {
+        en: "A farming cooperative in Brazil is evaluating a cold-storage project. It requires an investment of USD 400,000 and is expected to produce benefits of USD 180,000 per year for three years, with operating costs of USD 30,000 per year. Ignoring the time value of money, what is the three-year ROI?",
+        vi: "Một hợp tác xã nông nghiệp ở Brazil đang đánh giá dự án kho lạnh. Dự án cần đầu tư 400.000 USD và dự kiến mang lại lợi ích 180.000 USD mỗi năm trong ba năm, với chi phí vận hành 30.000 USD mỗi năm. Bỏ qua giá trị thời gian của tiền, ROI ba năm là bao nhiêu?"
+      },
+      opts: [
+        { en: "35 percent, because total benefits of 540,000 less the 400,000 investment, divided by 400,000, give the return.", vi: "35%, vì tổng lợi ích 540.000 trừ khoản đầu tư 400.000, chia cho 400.000, cho ra tỷ suất sinh lời." },
+        { en: "37.5 percent, because the net annual benefit of 150,000 divided by the 400,000 investment gives the return.", vi: "37,5%, vì lợi ích ròng hằng năm 150.000 chia cho khoản đầu tư 400.000 cho ra tỷ suất sinh lời." },
+        { en: "12.5 percent, because net benefits of 450,000 less the 400,000 investment, divided by 400,000, give the return.", vi: "12,5%, vì lợi ích ròng 450.000 trừ khoản đầu tư 400.000, chia cho 400.000, cho ra tỷ suất sinh lời." },
+        { en: "112.5 percent, because net benefits of 450,000 over the three years divided by the 400,000 invested give the return on it.", vi: "112,5%, vì lợi ích ròng 450.000 trong ba năm chia cho 400.000 đã đầu tư cho ra tỷ suất sinh lời." }
+      ],
+      a: 2,
+      exp: "Đáp án đúng: lợi ích ròng mỗi năm là 180.000 trừ 30.000 vận hành bằng 150.000; ba năm được 450.000. ROI = (lợi ích ròng - vốn đầu tư) / vốn đầu tư = (450.000 - 400.000) / 400.000 = 12,5%. Đáp án 35% dùng tổng lợi ích 540.000 mà quên trừ chi phí vận hành. Đáp án 37,5% chỉ tính một năm và không trừ vốn đầu tư. Đáp án 112,5% chia lợi ích ròng cho vốn nhưng quên trừ vốn đầu tư (đó là tỷ lệ lợi ích/chi phí, không phải ROI)."
+    },
+    {
+      id: "B84", domain: "business", area: "cost", topic: "Điểm hòa vốn khi đối thủ giảm giá",
+      q: {
+        en: "A company is investing USD 900,000 in a project to launch a consumer device in India, with a unit contribution margin of USD 30, giving a break-even volume of 30,000 units. A competitor then cuts its prices, and to hold market share the company must lower its price so that the contribution margin falls to USD 25. What is the new break-even volume?",
+        vi: "Một công ty đầu tư 900.000 USD vào dự án ra mắt thiết bị tiêu dùng ở Ấn Độ, với biên đóng góp mỗi đơn vị là 30 USD, cho điểm hòa vốn 30.000 đơn vị. Sau đó đối thủ giảm giá, và để giữ thị phần công ty phải hạ giá khiến biên đóng góp giảm còn 25 USD. Điểm hòa vốn mới là bao nhiêu?"
+      },
+      opts: [
+        { en: "36,000 units, because the 900,000 investment divided by the new margin of 25 per unit gives the new break-even volume.", vi: "36.000 đơn vị, vì khoản đầu tư 900.000 chia cho biên mới 25 mỗi đơn vị cho ra khối lượng hòa vốn mới." },
+        { en: "30,000 units, because the investment is fixed and the break-even volume does not change when the price changes.", vi: "30.000 đơn vị, vì khoản đầu tư là cố định nên khối lượng hòa vốn không đổi khi giá thay đổi." },
+        { en: "35,000 units, because the margin falls by about 17 percent, so the earlier volume simply rises by that percentage.", vi: "35.000 đơn vị, vì biên giảm khoảng 17% nên khối lượng trước đó chỉ cần tăng đúng tỷ lệ đó." },
+        { en: "180,000 units, because the 900,000 investment divided by the 5 reduction in unit margin gives the break-even volume.", vi: "180.000 đơn vị, vì khoản đầu tư 900.000 chia cho mức giảm 5 của biên mỗi đơn vị cho ra khối lượng hòa vốn." }
+      ],
+      a: 0,
+      exp: "Đáp án đúng: điểm hòa vốn = chi phí cố định / biên đóng góp mỗi đơn vị = 900.000 / 25 = 36.000 đơn vị, tăng 6.000 đơn vị so với ban đầu nên phải xem lại kỳ vọng lợi ích và business case. Giữ nguyên 30.000 là quên rằng biên thay đổi thì khối lượng hòa vốn thay đổi. 35.000 cộng thẳng tỷ lệ giảm biên vào khối lượng, trong khi quan hệ là nghịch đảo (30/25 = 1,2). 180.000 chia vốn cho mức giảm biên, là nhầm công thức."
+    },
+    {
+      id: "B85", domain: "business", area: "scope", topic: "Hóa đơn điện tử bắt buộc và backlog đã đầy",
+      q: {
+        en: "A product team at an ERP software vendor in Vietnam works in two-week sprints. The tax authority announces a mandatory new e-invoice format that customers must use in five months, and the backlog is already full of planned features. Which TWO actions should the project manager take? (Choose TWO.)",
+        vi: "Một nhóm sản phẩm tại nhà cung cấp phần mềm ERP ở Việt Nam làm việc theo sprint hai tuần. Cơ quan thuế thông báo định dạng hóa đơn điện tử mới bắt buộc khách hàng phải dùng sau năm tháng, trong khi backlog đã đầy các tính năng đã hoạch định. Quản lý dự án nên thực hiện HAI hành động nào? (Chọn HAI.)"
+      },
+      opts: [
+        { en: "Analyse the regulation with legal and compliance specialists to define mandatory requirements and add them to the backlog by enforcement date.", vi: "Phân tích quy định cùng chuyên gia pháp lý và tuân thủ để xác định các yêu cầu bắt buộc và đưa vào backlog theo ngày bắt đầu thực thi." },
+        { en: "Ask the tax authority to postpone the enforcement date until the team has completed the currently planned release and its remaining planned features.", vi: "Đề nghị cơ quan thuế lùi ngày thực thi đến khi nhóm hoàn thành bản phát hành hiện đang hoạch định và các tính năng còn lại của nó." },
+        { en: "Assign a separate hidden team to build the compliance work outside the backlog so that the current sprint commitments are not disturbed at all.", vi: "Giao cho một nhóm riêng làm ngầm phần việc tuân thủ ngoài backlog để các cam kết sprint hiện tại không bị ảnh hưởng chút nào." },
+        { en: "Work with the product owner and stakeholders to re-prioritise, deferring lower-value items to make room for the mandatory compliance work.", vi: "Làm việc với product owner và các bên liên quan để sắp xếp lại ưu tiên, hoãn các hạng mục giá trị thấp hơn để nhường chỗ cho công việc tuân thủ bắt buộc." },
+        { en: "Postpone any compliance analysis until the final month, because the enforcement date is still five months away and the details may change.", vi: "Hoãn mọi phân tích tuân thủ đến tháng cuối, vì ngày thực thi còn năm tháng nữa và các chi tiết có thể thay đổi." }
+      ],
+      a: [0, 3],
+      exp: "Đáp án đúng là phân tích quy định cùng chuyên gia để biến thành yêu cầu bắt buộc trong backlog, và cùng product owner, bên liên quan sắp xếp lại ưu tiên, hoãn hạng mục giá trị thấp để dành chỗ cho phần tuân thủ có hạn chót cố định. Phải chọn đủ cả HAI đáp án đúng mới được tính điểm. Đề nghị cơ quan thuế lùi hạn là đẩy trách nhiệm cho bên ngoài và không khả thi. Làm ngầm ngoài backlog phá tính minh bạch và quản trị của agile. Hoãn phân tích đến tháng cuối khiến không còn thời gian xử lý khi có khối lượng lớn hoặc điểm chưa rõ."
+    },
+    {
+      id: "B86", domain: "business", area: "schedule", topic: "Cửa sổ thị trường theo mùa Tết",
+      q: {
+        en: "A predictive project is building an e-commerce site for Tet gift sales in Vietnam, which must go live two weeks before the holiday. The schedule now shows a ten-day overrun on the critical path, and missing the season would remove most of the planned annual revenue. What should the project manager do?",
+        vi: "Một dự án predictive đang xây trang thương mại điện tử bán quà Tết ở Việt Nam, phải go-live trước kỳ nghỉ hai tuần. Tiến độ hiện cho thấy đường găng trễ mười ngày, và nếu lỡ mùa vụ thì sẽ mất phần lớn doanh thu năm theo kế hoạch. Quản lý dự án nên làm gì?"
+      },
+      opts: [
+        { en: "Move the launch to the week after Tet, since a quality product matters more than the seasonal timing assumed in the business case.", vi: "Dời ngày ra mắt sang tuần sau Tết, vì chất lượng sản phẩm quan trọng hơn thời điểm mùa vụ được giả định trong business case." },
+        { en: "Shorten the testing phase quietly to recover the ten days, and report the schedule as on track to the steering committee until launch.", vi: "Lặng lẽ rút ngắn giai đoạn kiểm thử để lấy lại mười ngày, và báo cáo tiến độ vẫn đúng kế hoạch cho ban chỉ đạo cho đến khi ra mắt." },
+        { en: "Ask the team to work seven days a week until launch, because overtime is the quickest and cheapest way to recover critical path delay.", vi: "Yêu cầu nhóm làm việc bảy ngày một tuần đến khi ra mắt, vì tăng ca là cách nhanh nhất và rẻ nhất để bù trễ trên đường găng." },
+        { en: "Evaluate crashing, fast tracking and a reduced launch scope against their cost and risk, then take the preferred option to the sponsor.", vi: "Đánh giá việc bổ sung nguồn lực (crashing), làm song song (fast tracking) và thu hẹp phạm vi ra mắt so với chi phí và rủi ro của chúng, rồi đưa phương án được ưu tiên lên nhà tài trợ." }
+      ],
+      a: 3,
+      exp: "Đáp án đúng: khi cửa sổ thị trường cố định, phải phân tích các kỹ thuật nén tiến độ (crashing, fast tracking) và cả việc thu hẹp phạm vi tối thiểu có thể ra mắt, đánh đổi với chi phí, rủi ro rồi xin nhà tài trợ phê duyệt qua kiểm soát thay đổi. Dời sang sau Tết bỏ qua giả định lõi của business case mà chưa cân nhắc phương án nào. Lặng lẽ cắt kiểm thử và báo cáo sai tiến độ vi phạm tính trung thực và làm rủi ro chất lượng. Tăng ca bảy ngày một tuần gây kiệt sức, lỗi và chưa phân tích hiệu quả."
+    },
+    {
+      id: "B87", domain: "business", area: "resource", topic: "Văn hóa phân cấp và chuyển đổi sang Scrum",
+      q: {
+        en: "The IT unit of a Japanese manufacturer has adopted Scrum, but team members still wait for their managers to approve every decision and managers keep assigning individual tasks. Sprint outcomes are poor. Which action BEST addresses the cultural root cause?",
+        vi: "Bộ phận CNTT của một nhà sản xuất Nhật Bản đã áp dụng Scrum, nhưng các thành viên vẫn chờ quản lý duyệt mọi quyết định và quản lý vẫn giao việc cho từng cá nhân. Kết quả sprint kém. Hành động nào giải quyết TỐT NHẤT nguyên nhân gốc về văn hóa?"
+      },
+      opts: [
+        { en: "Issue a company memo declaring the teams self-organising from next sprint, so that managers stop assigning tasks and team members take every decision.", vi: "Ban hành thông báo toàn công ty tuyên bố các nhóm tự tổ chức từ sprint tới, để quản lý ngừng giao việc và thành viên tự đưa ra mọi quyết định." },
+        { en: "Agree decision rights with senior management, coach managers in a supportive role and let teams pull work and decide within clear boundaries.", vi: "Thống nhất quyền ra quyết định với lãnh đạo cấp cao, hướng dẫn quản lý chuyển sang vai trò hỗ trợ và để nhóm tự kéo việc và quyết định trong ranh giới rõ ràng." },
+        { en: "Replace the team members who keep waiting for approvals with people from other regions who are already used to independent decision-making.", vi: "Thay các thành viên cứ chờ phê duyệt bằng những người từ vùng khác vốn quen ra quyết định độc lập." },
+        { en: "Keep manager-assigned tasks and approvals but rename the events to Scrum terms, so that the culture can change gradually without any disruption.", vi: "Giữ nguyên việc quản lý giao việc và phê duyệt nhưng đổi tên các sự kiện theo thuật ngữ Scrum, để văn hóa thay đổi dần dần mà không gây xáo trộn." }
+      ],
+      a: 1,
+      exp: "Đáp án đúng: văn hóa tổ chức quyết định cách nhóm vận hành, nên cần làm rõ quyền ra quyết định với lãnh đạo, hướng dẫn quản lý sang vai trò hỗ trợ và để nhóm từ từ tự tổ chức trong ranh giới rõ ràng. Một thông báo hành chính tuyên bố tự tổ chức không thay đổi thói quen và kỳ vọng thực tế. Thay người đổ lỗi cho cá nhân trong khi nguyên nhân là hệ thống và văn hóa. Chỉ đổi tên sự kiện mà giữ nguyên cách điều hành là áp dụng hình thức (cargo cult), không thay đổi được kết quả."
+    },
+    {
+      id: "B88", domain: "business", area: "resource", topic: "Cấu trúc tổ chức theo dự án (projectized)",
+      q: {
+        en: "A shipbuilding company in South Korea runs large one-off vessel projects that each last several years. Executives want project managers to have the highest authority over budget and resources, with team members assigned full time to the project. Which organisational structure matches this need BEST?",
+        vi: "Một công ty đóng tàu ở Hàn Quốc thực hiện các dự án đóng tàu lớn, đơn chiếc, mỗi dự án kéo dài nhiều năm. Ban lãnh đạo muốn quản lý dự án có thẩm quyền cao nhất về ngân sách và nguồn lực, với thành viên nhóm được phân công toàn thời gian cho dự án. Cấu trúc tổ chức nào phù hợp NHẤT với nhu cầu này?"
+      },
+      opts: [
+        { en: "Functional, because staff stay in specialist departments where their technical standards are maintained and the functional manager controls the budget.", vi: "Chức năng, vì nhân sự ở lại các phòng chuyên môn nơi duy trì chuẩn kỹ thuật và người quản lý chức năng kiểm soát ngân sách." },
+        { en: "Projectized, because team members work full time under the project manager, who holds high authority over the budget and the resources.", vi: "Theo dự án (projectized), vì thành viên nhóm làm việc toàn thời gian dưới quyền quản lý dự án, người nắm thẩm quyền cao về ngân sách và nguồn lực." },
+        { en: "Weak matrix, because the project manager mainly coordinates work across departments while functional managers keep control of resources and the budget.", vi: "Ma trận yếu, vì quản lý dự án chủ yếu điều phối công việc giữa các phòng ban trong khi quản lý chức năng giữ quyền kiểm soát nguồn lực và ngân sách." },
+        { en: "Balanced matrix, because authority is shared equally and team members move between projects as demand and funding change from month to month.", vi: "Ma trận cân bằng, vì thẩm quyền được chia đều và thành viên chuyển giữa các dự án khi nhu cầu và nguồn vốn thay đổi từng tháng." }
+      ],
+      a: 1,
+      exp: "Đáp án đúng: trong tổ chức theo dự án (projectized), quản lý dự án có thẩm quyền cao đến gần như toàn quyền, nguồn lực sẵn có cho dự án ở mức cao và thành viên thường làm toàn thời gian, phù hợp dự án lớn, dài hạn. Cấu trúc chức năng trao quyền kiểm soát cho quản lý chức năng và quản lý dự án có rất ít thẩm quyền. Ma trận yếu giống chức năng hơn, quản lý dự án chủ yếu đóng vai trò điều phối. Ma trận cân bằng chia sẻ quyền lực nên không đạt mức thẩm quyền cao nhất mà ban lãnh đạo mong muốn."
+    },
+    {
+      id: "B89", domain: "business", area: "communications", topic: "Thông báo vi phạm dữ liệu theo luật",
+      q: {
+        en: "During UAT of a customer portal for a Singapore insurer, a hybrid team discovers that a misconfigured test environment exposed real customer records to an outside party for three days. Privacy law requires the organisation to notify the regulator within 72 hours of becoming aware of such a breach. What should the project manager do FIRST?",
+        vi: "Trong UAT của cổng khách hàng cho một công ty bảo hiểm ở Singapore, nhóm hybrid phát hiện môi trường kiểm thử cấu hình sai đã để lộ hồ sơ khách hàng thật cho một bên bên ngoài trong ba ngày. Luật bảo vệ dữ liệu yêu cầu tổ chức báo cho cơ quan quản lý trong vòng 72 giờ kể từ khi biết về vi phạm như vậy. Quản lý dự án nên làm gì ĐẦU TIÊN?"
+      },
+      opts: [
+        { en: "Notify the affected customers directly by email from the project mailbox today, explaining what happened, to show transparency before the regulator hears of it.", vi: "Thông báo trực tiếp cho khách hàng bị ảnh hưởng qua email từ hộp thư dự án ngay hôm nay, giải thích sự việc, để thể hiện minh bạch trước khi cơ quan quản lý biết." },
+        { en: "Wait until the UAT cycle finishes and include the exposure in the closing report, so the testing schedule is not disrupted by an incident review.", vi: "Chờ đến khi chu kỳ UAT kết thúc và đưa việc để lộ dữ liệu vào báo cáo đóng, để tiến độ kiểm thử không bị gián đoạn bởi việc rà soát sự cố." },
+        { en: "Post a short warning in the project team channel and ask testers to delete the exposed data, then report the matter at the weekly status meeting.", vi: "Đăng cảnh báo ngắn trong kênh nhóm dự án và yêu cầu người kiểm thử xóa dữ liệu bị lộ, rồi báo cáo vấn đề ở buổi họp tình hình hằng tuần." },
+        { en: "Escalate at once to the sponsor and the privacy, security and legal teams under the incident plan so notification duties are assessed and met on time.", vi: "Báo cáo ngay lên nhà tài trợ và các nhóm bảo mật, quyền riêng tư, pháp chế theo kế hoạch ứng phó sự cố để nghĩa vụ thông báo được đánh giá và thực hiện đúng hạn." }
+      ],
+      a: 3,
+      exp: "Đáp án đúng: vi phạm dữ liệu có thời hạn thông báo theo luật, nên phải báo ngay cho nhà tài trợ và các nhóm bảo mật, quyền riêng tư, pháp chế theo kế hoạch ứng phó sự cố để họ đánh giá và thông báo qua đúng kênh và đúng nội dung. Tự gửi email cho khách hàng từ hộp thư dự án là phát ngôn chưa được duyệt, có thể sai nội dung và thứ tự thông báo. Chờ đến báo cáo đóng làm lỡ hạn 72 giờ. Chỉ cảnh báo trong kênh nhóm rồi tự xóa dữ liệu có thể phá hủy bằng chứng và không kích hoạt quy trình pháp lý."
+    },
+    {
+      id: "B90", domain: "business", area: "integration", topic: "Thành công dự án và thành công sản phẩm",
+      q: {
+        en: "A bank delivered a new loan-processing system on time and within budget, and the project was closed with a signed acceptance. Six months later, only 30 percent of loan officers use it and the targeted reduction in processing time has not appeared. Which action would MOST likely have connected project delivery to the business value the bank wanted?",
+        vi: "Một ngân hàng triển khai hệ thống xử lý khoản vay mới đúng hạn, trong ngân sách và dự án được đóng với biên bản nghiệm thu đã ký. Sáu tháng sau, chỉ 30 phần trăm cán bộ tín dụng sử dụng hệ thống và mục tiêu giảm thời gian xử lý chưa xuất hiện. Hành động nào nhiều khả năng nhất đã gắn việc giao dự án với giá trị kinh doanh mà ngân hàng mong muốn?"
+      },
+      opts: [
+        { en: "Defined the success criteria only as scope, schedule and budget, since those are the measures the project manager can control directly.", vi: "Chỉ xác định tiêu chí thành công là phạm vi, tiến độ và ngân sách, vì đó là những thước đo quản lý dự án kiểm soát trực tiếp được." },
+        { en: "Delayed formal closure until the sponsor personally confirmed that all test cases had passed, whether or not users adopted the system.", vi: "Trì hoãn đóng dự án chính thức cho đến khi nhà tài trợ đích thân xác nhận mọi ca kiểm thử đã đạt, dù người dùng có áp dụng hệ thống hay không." },
+        { en: "Agreed adoption and processing-time targets with the sponsor in a formal benefits plan and tracked them through transition into operations.", vi: "Thống nhất với nhà tài trợ các mục tiêu về mức độ sử dụng và thời gian xử lý trong kế hoạch lợi ích chính thức, rồi theo dõi chúng qua giai đoạn chuyển giao sang vận hành." },
+        { en: "Left benefit measurement to the operations department after closure, with no defined handover of the targets or their owners.", vi: "Giao việc đo lường lợi ích cho bộ phận vận hành sau khi đóng dự án, không xác định việc bàn giao các mục tiêu hay người chịu trách nhiệm." }
+      ],
+      a: 2,
+      exp: "Đáp án đúng: thành công của dự án (đúng phạm vi, tiến độ, ngân sách) khác với thành công của sản phẩm và giá trị kinh doanh. Muốn gắn hai thứ này, quản lý dự án cần cùng nhà tài trợ định nghĩa các thước đo lợi ích như mức sử dụng và thời gian xử lý trong kế hoạch quản lý lợi ích, rồi duy trì việc theo dõi qua bàn giao sang vận hành. Chỉ dùng phạm vi, tiến độ, ngân sách bỏ qua giá trị mà tổ chức thực sự muốn. Kéo dài việc đóng dự án vì kết quả kiểm thử không giải quyết vấn đề áp dụng. Giao hết việc đo lợi ích cho vận hành mà không bàn giao mục tiêu và người chịu trách nhiệm khiến lợi ích không ai sở hữu."
+    },
+    {
+      id: "B91", domain: "business", area: "integration", topic: "Tiêu chí dừng dự án khi business case suy giảm",
+      q: {
+        en: "A company is halfway through a three-year plant-automation project. A competitor's cheaper technology has cut the expected annual savings by two-thirds, and the business case's NPV is now clearly negative. The team is performing well against schedule and budget. What should the project manager do FIRST?",
+        vi: "Một công ty đang thực hiện được nửa dự án tự động hóa nhà máy kéo dài ba năm. Công nghệ rẻ hơn của đối thủ làm khoản tiết kiệm hằng năm dự kiến giảm hai phần ba và NPV của business case nay âm rõ rệt. Nhóm vẫn đạt tốt về tiến độ và ngân sách. Quản lý dự án nên làm gì ĐẦU TIÊN?"
+      },
+      opts: [
+        { en: "Update the benefits and cost forecast, then take it to the sponsor and steering committee so they can decide whether to continue, change or stop.", vi: "Cập nhật dự báo lợi ích và chi phí, rồi đưa lên nhà tài trợ và ban chỉ đạo để họ quyết định tiếp tục, điều chỉnh hay dừng dự án." },
+        { en: "Continue to the end of the current phase because spent money cannot be recovered and stopping now would waste the investment so far.", vi: "Tiếp tục đến hết giai đoạn hiện tại vì tiền đã chi không thu hồi được và dừng lúc này sẽ lãng phí khoản đầu tư đến nay." },
+        { en: "Trim the scope to the cheapest deliverables so the project stays on budget, and raise the weakened savings forecast later, at project closure, once results are final.", vi: "Cắt phạm vi xuống các sản phẩm rẻ nhất để dự án vẫn trong ngân sách, và nêu dự báo tiết kiệm đã suy yếu sau, khi đóng dự án, lúc kết quả đã chốt." },
+        { en: "Stop work and cancel supplier orders immediately, since the negative NPV means the project is no longer viable under the original case.", vi: "Dừng công việc và hủy ngay các đơn hàng nhà cung cấp, vì NPV âm nghĩa là dự án không còn khả thi theo business case ban đầu." }
+      ],
+      a: 0,
+      exp: "Đáp án đúng: khi giả định của business case thay đổi lớn, quản lý dự án phải cập nhật số liệu và trình lên cơ quan có thẩm quyền (nhà tài trợ, ban chỉ đạo) để họ quyết định tiếp tục, điều chỉnh hay chấm dứt. Tiếp tục chỉ vì tiền đã chi là rơi vào cái bẫy chi phí chìm (sunk cost). Cắt phạm vi rồi giấu dự báo lợi ích đến lúc đóng dự án là thiếu minh bạch và trái đạo đức nghề nghiệp. Tự dừng dự án và hủy đơn hàng là vượt thẩm quyền: quyết định chấm dứt thuộc về ban quản trị sau khi có phân tích."
+    },
+    {
+      id: "B92", domain: "business", area: "integration", topic: "Nội dung kế hoạch quản lý lợi ích",
+      q: {
+        en: "A program manager is drafting the benefits management plan for a customer-portal project meant to reduce call-center volume. Which content would make the plan MOST useful for actually realising the benefits?",
+        vi: "Một quản lý chương trình đang soạn kế hoạch quản lý lợi ích cho dự án cổng khách hàng nhằm giảm lượng cuộc gọi vào tổng đài. Nội dung nào làm kế hoạch hữu ích NHẤT cho việc hiện thực hóa lợi ích?"
+      },
+      opts: [
+        { en: "A list of project deliverables with their completion dates, because benefits are achieved once all deliverables are accepted by the customer.", vi: "Danh sách sản phẩm bàn giao kèm ngày hoàn thành, vì lợi ích đạt được ngay khi khách hàng nghiệm thu mọi sản phẩm." },
+        { en: "The project budget broken down by work package, since cost control is what decides whether the intended benefits are delivered.", vi: "Ngân sách dự án chia theo gói công việc, vì kiểm soát chi phí quyết định việc lợi ích dự kiến có đạt hay không." },
+        { en: "The risk register with probability and impact scores, because any benefit is endangered only by risks identified during the project.", vi: "Sổ đăng ký rủi ro kèm điểm xác suất và tác động, vì lợi ích chỉ bị đe dọa bởi các rủi ro đã nhận diện trong dự án." },
+        { en: "Each target benefit with its owner, measure, baseline, target value, timeframe and the assumptions and risks behind it, reviewed after handover.", vi: "Mỗi lợi ích mục tiêu kèm người sở hữu, thước đo, mức nền, giá trị mục tiêu, khung thời gian cùng các giả định và rủi ro đi kèm, được rà soát sau bàn giao." }
+      ],
+      a: 3,
+      exp: "Đáp án đúng: kế hoạch quản lý lợi ích (benefits management plan) cần nêu từng lợi ích mục tiêu, người sở hữu, cách đo, mức nền, giá trị mục tiêu, thời hạn, giả định và rủi ro, đồng thời quy định việc rà soát sau khi bàn giao vì lợi ích thường xuất hiện sau dự án. Danh sách sản phẩm bàn giao chỉ mô tả đầu ra, không chứng minh có giá trị. Ngân sách theo gói công việc thuộc kế hoạch chi phí, không phải công cụ thực hiện lợi ích. Sổ rủi ro là tài liệu cần thiết nhưng chỉ là một phần, và lợi ích còn bị đe dọa bởi việc thiếu người sở hữu hay thiếu đo lường."
+    },
+    {
+      id: "B93", domain: "business", area: "integration", topic: "Đầu ra và kết quả trong agile",
+      q: {
+        en: "A Scrum team's velocity has risen for six sprints and stakeholders praise the number of features released. However, the product's customer-retention target has not moved. Which approach would BEST align the team's work with the value the organisation wants?",
+        vi: "Velocity của một nhóm Scrum tăng liên tục sáu sprint và các bên liên quan khen số lượng tính năng được phát hành. Tuy nhiên mục tiêu giữ chân khách hàng của sản phẩm vẫn không nhúc nhích. Cách tiếp cận nào gắn công việc của nhóm với giá trị tổ chức mong muốn TỐT NHẤT?"
+      },
+      opts: [
+        { en: "Raise the velocity target further, because delivering more story points each sprint will eventually lift customer retention as a side effect.", vi: "Nâng mục tiêu velocity cao hơn, vì giao nhiều story point hơn mỗi sprint rồi cũng sẽ nâng mức giữ chân khách hàng như một hiệu ứng phụ." },
+        { en: "Link backlog items to outcome measures such as customer retention, and use the results at each sprint review to reorder the backlog.", vi: "Gắn các hạng mục backlog với thước đo kết quả như mức giữ chân khách hàng, và dùng kết quả tại mỗi sprint review để sắp xếp lại backlog." },
+        { en: "Report the number of features released each sprint to stakeholders, since outputs are the only results that the team directly controls.", vi: "Báo cáo số tính năng phát hành mỗi sprint cho các bên liên quan, vì đầu ra là kết quả duy nhất nhóm kiểm soát trực tiếp." },
+        { en: "Wait until year-end to measure retention, then plan a single large release that corrects whatever the metrics show at that time.", vi: "Chờ đến cuối năm mới đo mức giữ chân, rồi lên kế hoạch một bản phát hành lớn để sửa những gì số liệu cho thấy lúc đó." }
+      ],
+      a: 1,
+      exp: "Đáp án đúng: agile đo giá trị bằng kết quả (outcome), không chỉ đầu ra (output). Gắn hạng mục backlog với thước đo như giữ chân khách hàng và dùng dữ liệu tại sprint review để sắp xếp lại ưu tiên giúp nhóm học và điều chỉnh liên tục. Tăng velocity chỉ làm tăng khối lượng đầu ra, không bảo đảm giá trị. Chỉ báo cáo số tính năng bỏ qua câu hỏi sản phẩm có đạt mục tiêu kinh doanh hay không. Đợi cuối năm rồi phát hành một lần lớn đi ngược nguyên tắc phản hồi sớm và giao hàng theo gia tăng."
+    },
+    {
+      id: "B94", domain: "business", area: "integration", topic: "Dùng công cụ AI với dữ liệu khách hàng",
+      q: {
+        en: "A project manager on a hybrid insurance project is under deadline pressure. A team member suggests pasting claim records, including customer names and medical details, into a free public AI chatbot to draft test scenarios faster. No AI-use policy has been issued for this project. What should the project manager do?",
+        vi: "Một quản lý dự án lai (hybrid) trong lĩnh vực bảo hiểm đang chịu áp lực hạn chót. Một thành viên đề nghị dán hồ sơ bồi thường, gồm tên khách hàng và thông tin y tế, vào một chatbot AI công cộng miễn phí để soạn kịch bản kiểm thử nhanh hơn. Dự án chưa có chính sách về việc dùng AI. Quản lý dự án nên làm gì?"
+      },
+      opts: [
+        { en: "Allow it for this week only, because the data is used just to draft internal test scenarios and the schedule is currently at risk.", vi: "Cho phép chỉ trong tuần này, vì dữ liệu chỉ dùng để soạn kịch bản kiểm thử nội bộ và tiến độ hiện đang có rủi ro." },
+        { en: "Decline the practice, confirm privacy rules and policy with the compliance function, and use anonymised or synthetic data instead.", vi: "Từ chối cách làm này, xác nhận quy định bảo mật và chính sách với bộ phận tuân thủ, và dùng dữ liệu đã ẩn danh hoặc dữ liệu tổng hợp thay thế." },
+        { en: "Approve it if the vendor's website says it takes privacy seriously, and record the vendor's statement in the project files.", vi: "Chấp thuận nếu trang web của nhà cung cấp nói họ coi trọng quyền riêng tư, và lưu tuyên bố đó vào hồ sơ dự án." },
+        { en: "Ask the team member to continue but to remove customer names, leaving the medical details because they are the most useful for test design.", vi: "Yêu cầu thành viên cứ tiếp tục nhưng xóa tên khách hàng, giữ lại thông tin y tế vì chúng hữu ích nhất cho thiết kế kiểm thử." }
+      ],
+      a: 1,
+      exp: "Đáp án đúng: dữ liệu bồi thường có thông tin cá nhân và y tế thuộc loại nhạy cảm, nên đưa lên công cụ công cộng có thể vi phạm luật bảo vệ dữ liệu và chính sách công ty. Quản lý dự án phải dừng cách làm này, xác nhận quy định với bộ phận tuân thủ và dùng dữ liệu ẩn danh hoặc tổng hợp để vẫn đạt mục tiêu tiến độ. Cho phép tạm thời vì áp lực tiến độ là coi nhẹ rủi ro pháp lý. Dựa vào lời quảng cáo của nhà cung cấp không phải là thẩm định tuân thủ. Chỉ xóa tên nhưng giữ thông tin y tế vẫn để lộ dữ liệu nhạy cảm và có thể xác định lại danh tính."
+    },
+    {
+      id: "B95", domain: "business", area: "stakeholder", topic: "Công đoàn và tự động hóa",
+      q: {
+        en: "A manufacturer is introducing robotic assembly on a plant line that will change the jobs of 120 workers. The workers' union has not been involved so far and is now voicing opposition in local media. As project manager, what should you do FIRST?",
+        vi: "Một nhà sản xuất đưa robot lắp ráp vào một dây chuyền, làm thay đổi công việc của 120 công nhân. Công đoàn chưa được tham gia từ đầu và nay lên tiếng phản đối trên truyền thông địa phương. Là quản lý dự án, anh/chị nên làm gì ĐẦU TIÊN?"
+      },
+      opts: [
+        { en: "Respond to the media statement with a press release explaining the productivity benefits, so that public opinion starts to support the project.", vi: "Đáp lại phát biểu trên truyền thông bằng thông cáo báo chí giải thích lợi ích năng suất, để dư luận bắt đầu ủng hộ dự án." },
+        { en: "Ask HR to prepare redundancy packages for all 120 workers so that a plan is ready if the union continues to resist the change.", vi: "Nhờ nhân sự chuẩn bị gói thôi việc cho cả 120 công nhân để có sẵn phương án nếu công đoàn tiếp tục phản đối." },
+        { en: "Postpone talking with the union until the installation dates are fixed, so that the union can react to concrete, final dates.", vi: "Hoãn trao đổi với công đoàn đến khi ngày lắp đặt được chốt, để công đoàn phản hồi trên các mốc cụ thể và cuối cùng." },
+        { en: "Meet union representatives with HR and the sponsor to understand concerns, share the plan and explore retraining and role options.", vi: "Gặp đại diện công đoàn cùng nhân sự và nhà tài trợ để hiểu mối lo ngại, chia sẻ kế hoạch và cùng tìm phương án đào tạo lại, chuyển đổi vai trò." }
+      ],
+      a: 3,
+      exp: "Đáp án đúng: công đoàn là bên liên quan có quyền lực và bị ảnh hưởng trực tiếp, vừa bị bỏ qua từ đầu. Việc đầu tiên là chủ động gặp trực tiếp cùng nhân sự và nhà tài trợ để lắng nghe, chia sẻ kế hoạch và cùng tìm giải pháp như đào tạo lại, bố trí vai trò mới. Phát thông cáo báo chí mà chưa đối thoại sẽ làm căng thẳng thêm. Chuẩn bị gói thôi việc khi chưa trao đổi là kết luận vội, vượt quyền và gây mất niềm tin. Hoãn gặp đến khi chốt ngày lắp đặt khiến công đoàn bị đặt trước việc đã rồi."
+    },
+    {
+      id: "B96", domain: "business", area: "stakeholder", topic: "Đánh giá mức sẵn sàng thay đổi",
+      q: {
+        en: "A hospital group will replace paper nursing records with an electronic system across 14 wards in a hybrid project. Before finalising the rollout approach, the project manager wants to assess how ready the nursing staff are for the change. Which TWO actions best serve this purpose? (Choose TWO.)",
+        vi: "Một tập đoàn bệnh viện sẽ thay hồ sơ điều dưỡng giấy bằng hệ thống điện tử tại 14 khoa trong một dự án lai (hybrid). Trước khi chốt cách triển khai, quản lý dự án muốn đánh giá mức độ sẵn sàng của điều dưỡng đối với thay đổi. Hai hành động nào phục vụ mục đích này tốt nhất? (Chọn HAI.)"
+      },
+      opts: [
+        { en: "Count how many nurses attended the vendor's product demonstration and treat attendance as proof that the wards are ready.", vi: "Đếm số điều dưỡng dự buổi demo của nhà cung cấp và coi việc tham dự là bằng chứng các khoa đã sẵn sàng." },
+        { en: "Run short surveys and ward-level interviews to learn nurses' concerns, digital skills and the workload effects of the change.", vi: "Thực hiện khảo sát ngắn và phỏng vấn theo từng khoa để biết lo ngại, kỹ năng số của điều dưỡng và tác động của thay đổi lên khối lượng công việc." },
+        { en: "Set the go-live date first and measure readiness afterwards, adjusting only the training budget if gaps appear.", vi: "Chốt ngày go-live trước rồi đo mức sẵn sàng sau, chỉ điều chỉnh ngân sách đào tạo nếu xuất hiện khoảng trống." },
+        { en: "Map each ward's current workflows and identify change champions and the groups likely to be most affected by the new system.", vi: "Lập sơ đồ quy trình làm việc hiện tại của từng khoa, xác định những người đại diện thay đổi và nhóm có khả năng bị ảnh hưởng nhiều nhất bởi hệ thống mới." },
+        { en: "Ask ward managers to confirm in a single email that their teams are ready, and record the replies as the readiness result.", vi: "Yêu cầu trưởng khoa xác nhận qua một email rằng nhóm của họ đã sẵn sàng, và ghi nhận các phản hồi làm kết quả đánh giá." }
+      ],
+      a: [1, 3],
+      exp: "Đáp án đúng: đánh giá mức sẵn sàng thay đổi (change readiness) cần dữ liệu thật từ người bị ảnh hưởng: khảo sát và phỏng vấn theo khoa để hiểu lo ngại, kỹ năng và tác động khối lượng công việc, cùng việc lập bản đồ quy trình hiện tại và xác định champion cùng nhóm chịu ảnh hưởng nhiều nhất. Phải chọn đủ cả hai đáp án đúng. Số người dự demo chỉ đo mức tham dự, không đo sự sẵn sàng. Chốt ngày go-live trước rồi mới đo là đảo ngược thứ tự phân tích. Một email xác nhận của trưởng khoa là tự báo cáo thiếu kiểm chứng, bỏ qua tiếng nói của điều dưỡng."
+    },
+    {
+      id: "B97", domain: "business", area: "risk", topic: "Gián đoạn chuỗi cung ứng",
+      q: {
+        en: "A construction project in Southeast Asia depends on imported steel from a single supplier whose country has just announced export restrictions that may start in two months. The steel delivery is on the critical path. What should the project manager do FIRST?",
+        vi: "Một dự án xây dựng ở Đông Nam Á phụ thuộc vào thép nhập khẩu từ một nhà cung cấp duy nhất, và quốc gia của nhà cung cấp vừa công bố hạn chế xuất khẩu có thể bắt đầu sau hai tháng. Việc giao thép nằm trên đường găng. Quản lý dự án nên làm gì ĐẦU TIÊN?"
+      },
+      opts: [
+        { en: "Assess the impact on cost and the critical path, evaluate alternative suppliers and early purchasing, and update the risk register.", vi: "Đánh giá tác động đến chi phí và đường găng, xem xét nhà cung cấp thay thế và phương án mua sớm, rồi cập nhật sổ đăng ký rủi ro." },
+        { en: "Place the entire steel order with the current supplier immediately, without checking budget authority, to secure the stock before the ban starts.", vi: "Đặt toàn bộ đơn thép với nhà cung cấp hiện tại ngay lập tức, không kiểm tra thẩm quyền ngân sách, để giữ hàng trước khi lệnh cấm bắt đầu." },
+        { en: "Wait until the restrictions are formally in force before acting, because the announcement might still be changed, softened or withdrawn.", vi: "Chờ đến khi hạn chế chính thức có hiệu lực mới hành động, vì thông báo vẫn có thể bị thay đổi, nới lỏng hoặc rút lại." },
+        { en: "Tell the client the completion date must move by whatever delay results, and pause further planning until the client agrees to this.", vi: "Báo khách hàng rằng ngày hoàn thành phải lùi theo bất kỳ độ trễ nào phát sinh, và tạm dừng lập kế hoạch đến khi khách đồng ý." }
+      ],
+      a: 0,
+      exp: "Đáp án đúng: đây là rủi ro bên ngoài (địa chính trị, chuỗi cung ứng) chưa xảy ra nhưng có tín hiệu rõ, nên cần phân tích tác động lên chi phí và đường găng, tìm phương án thay thế hoặc mua sớm, và cập nhật sổ rủi ro để có kế hoạch ứng phó chủ động. Đặt toàn bộ đơn hàng mà không kiểm tra thẩm quyền ngân sách là vượt quyền và có thể tăng chi phí không cần thiết. Chờ đến khi lệnh có hiệu lực thì đã mất thời gian xử lý. Tuyên bố lùi ngày hoàn thành và dừng lập kế hoạch là thụ động, chưa phân tích hay thử giảm thiểu."
+    },
+    {
+      id: "B98", domain: "business", area: "risk", topic: "Quy định dự thảo chưa ban hành",
+      q: {
+        en: "A fintech team using a hybrid approach is building a payments app. A central bank has published a draft rule, open for comment, that would require stronger customer identity checks within nine months. The rule may change before it is final. How should the project manager respond?",
+        vi: "Một nhóm fintech dùng cách tiếp cận lai (hybrid) đang xây ứng dụng thanh toán. Ngân hàng trung ương công bố dự thảo quy định, đang lấy ý kiến, yêu cầu xác minh danh tính khách hàng chặt hơn trong vòng chín tháng. Quy định có thể thay đổi trước khi chính thức. Quản lý dự án nên phản ứng thế nào?"
+      },
+      opts: [
+        { en: "Ignore the draft until it becomes law, because spending effort on rules that may still change would waste the team's limited capacity.", vi: "Bỏ qua dự thảo cho đến khi thành luật, vì tốn công cho quy định còn có thể thay đổi sẽ lãng phí năng lực hạn chế của nhóm." },
+        { en: "Add every possible identity-check feature to the current sprint at once, so that the product meets the strictest reading of the draft rule.", vi: "Đưa mọi tính năng xác minh danh tính có thể có vào sprint hiện tại ngay, để sản phẩm đáp ứng cách hiểu nghiêm ngặt nhất của dự thảo." },
+        { en: "Record it as a regulatory risk with an owner, estimate the impact on backlog and schedule, and set a trigger for acting on the final rule.", vi: "Ghi nhận là rủi ro về quy định có người chịu trách nhiệm, ước lượng tác động lên backlog và tiến độ, và đặt ngưỡng kích hoạt để hành động khi quy định chính thức." },
+        { en: "Ask the legal team to lobby the central bank to withdraw the proposal, because protecting the schedule is the project's responsibility above all.", vi: "Nhờ bộ phận pháp chế vận động ngân hàng trung ương rút đề xuất, vì bảo vệ tiến độ là trách nhiệm hàng đầu của dự án." }
+      ],
+      a: 2,
+      exp: "Đáp án đúng: dự thảo quy định là một rủi ro pháp lý: chưa chắc xảy ra nhưng có thể tác động lớn. Cách xử lý chủ động là ghi vào sổ rủi ro, giao người theo dõi quá trình ban hành, ước lượng tác động lên backlog và tiến độ, và đặt dấu hiệu kích hoạt để điều chỉnh khi quy định chính thức. Phớt lờ đến khi thành luật khiến nhóm bị động và có thể không đủ thời gian. Làm ngay mọi tính năng theo cách hiểu khắt khe nhất là phản ứng thái quá, gây lãng phí và lệch ưu tiên. Vận động rút dự thảo không phải vai trò của dự án và không phải cách quản lý rủi ro tuân thủ."
+    },
+    {
+      id: "B99", domain: "business", area: "procurement", topic: "Giấy phép mã nguồn mở",
+      q: {
+        en: "A product team in an agile project wants to embed an open-source library in software the company will sell. A developer notes that the library's licence requires any distributed product containing it to be released under the same open licence. What should the project manager do?",
+        vi: "Một nhóm sản phẩm trong dự án agile muốn nhúng một thư viện mã nguồn mở vào phần mềm công ty sẽ bán. Một lập trình viên lưu ý giấy phép của thư viện yêu cầu mọi sản phẩm phân phối có chứa nó phải được phát hành theo cùng giấy phép mở. Quản lý dự án nên làm gì?"
+      },
+      opts: [
+        { en: "Include the library, because open-source software is free to use and the licence terms only apply to those who modify its code.", vi: "Đưa thư viện vào, vì phần mềm mã nguồn mở được dùng miễn phí và điều khoản giấy phép chỉ áp dụng cho người sửa đổi mã của nó." },
+        { en: "Remove the licence notice from the build so that customers are not confused by it, and continue development to protect the release date.", vi: "Xóa thông báo giấy phép khỏi bản build để khách hàng không bối rối, và tiếp tục phát triển để bảo vệ ngày phát hành." },
+        { en: "Let the developer decide, since technical selection of libraries is the team's responsibility and licensing is a matter for each developer.", vi: "Để lập trình viên tự quyết, vì chọn thư viện kỹ thuật là trách nhiệm của nhóm và giấy phép là việc của từng lập trình viên." },
+        { en: "Ask legal and procurement to review the licence terms, then decide on using the library only after compatible terms or an alternative are confirmed.", vi: "Nhờ pháp chế và bộ phận mua sắm rà soát điều khoản giấy phép, rồi chỉ quyết định dùng thư viện sau khi xác nhận có điều khoản tương thích hoặc phương án thay thế." }
+      ],
+      a: 3,
+      exp: "Đáp án đúng: điều khoản giấy phép mã nguồn mở có thể ràng buộc nghĩa vụ pháp lý (ví dụ buộc phát hành mã nguồn của sản phẩm), nên cần pháp chế và mua sắm rà soát trước khi đưa thư viện vào sản phẩm thương mại, và chỉ quyết định sau khi có điều khoản phù hợp hoặc giải pháp thay thế. Cho rằng mã nguồn mở là miễn phí và chỉ ràng buộc người sửa đổi là hiểu sai điều khoản. Xóa thông báo giấy phép là vi phạm bản quyền và thiếu trung thực. Để từng lập trình viên tự quyết giao trách nhiệm pháp lý cho người không có thẩm quyền."
+    },
+    {
+      id: "B100", domain: "business", area: "procurement", topic: "Điều khoản thay đổi luật trong hợp đồng",
+      q: {
+        en: "A government agency signed a fixed-price contract with a vendor to build a tax portal. Midway, new legislation requires reporting features that were not in the contract. The vendor says the work is out of scope; the agency's business owner says the vendor must absorb it. What should the project manager do?",
+        vi: "Một cơ quan nhà nước ký hợp đồng giá cố định với nhà cung cấp để xây cổng thuế. Giữa chừng, luật mới yêu cầu các tính năng báo cáo không có trong hợp đồng. Nhà cung cấp nói đó là ngoài phạm vi; chủ nghiệp vụ của cơ quan cho rằng nhà cung cấp phải tự chịu. Quản lý dự án nên làm gì?"
+      },
+      opts: [
+        { en: "Instruct the vendor to start the added work immediately and settle the price afterwards, so that the legal deadline is not put at risk.", vi: "Chỉ đạo nhà cung cấp bắt đầu ngay phần việc thêm và thỏa thuận giá sau, để hạn chót pháp lý không bị đe dọa." },
+        { en: "Support the business owner's position and withhold the next milestone payment until the vendor agrees to deliver the added features free of charge.", vi: "Ủng hộ quan điểm của chủ nghiệp vụ và giữ lại khoản thanh toán mốc tiếp theo cho đến khi nhà cung cấp đồng ý giao các tính năng thêm miễn phí." },
+        { en: "Review the contract's change-in-law and change-control terms with procurement and legal, then raise a formal change request for both scope and price.", vi: "Rà soát các điều khoản thay đổi luật và kiểm soát thay đổi của hợp đồng cùng mua sắm và pháp chế, rồi lập yêu cầu thay đổi chính thức về cả phạm vi và giá." },
+        { en: "Treat the new features as a project risk and carry on, assuming the vendor will include them during final acceptance testing.", vi: "Coi các tính năng mới là một rủi ro của dự án và cứ tiếp tục, giả định nhà cung cấp sẽ đưa chúng vào trong kiểm thử nghiệm thu cuối." }
+      ],
+      a: 2,
+      exp: "Đáp án đúng: thay đổi luật giữa chừng là thay đổi bên ngoài tác động tới phạm vi hợp đồng. Quản lý dự án cần đọc các điều khoản thay đổi luật và kiểm soát thay đổi, phối hợp mua sắm và pháp chế, rồi dùng yêu cầu thay đổi chính thức để thống nhất phạm vi, giá và tiến độ. Chỉ đạo làm trước, bàn giá sau là bỏ qua kiểm soát thay đổi và tạo tranh chấp thanh toán. Giữ tiền để ép nhà cung cấp làm miễn phí là hành vi thiếu cơ sở hợp đồng, làm xấu quan hệ. Coi đây là rủi ro và hy vọng nhà cung cấp tự làm là giả định không có căn cứ."
+    },
+    {
+      id: "B101", domain: "business", area: "quality", topic: "Chứng nhận tiêu chuẩn ngành trước go-live",
+      q: {
+        en: "A predictive project is building a payment-processing platform for retail banks. The contract requires certification against an industry security standard before go-live, and the certification body needs about eight weeks for its audit. The schedule currently shows the audit request after testing ends. What should the project manager do?",
+        vi: "Một dự án theo hướng dự đoán (predictive) đang xây nền tảng xử lý thanh toán cho các ngân hàng bán lẻ. Hợp đồng yêu cầu được chứng nhận theo tiêu chuẩn an ninh ngành trước go-live, và tổ chức chứng nhận cần khoảng tám tuần để đánh giá. Tiến độ hiện đặt yêu cầu đánh giá sau khi kiểm thử kết thúc. Quản lý dự án nên làm gì?"
+      },
+      opts: [
+        { en: "Keep the plan unchanged and submit the audit request after testing, since certification bodies can usually shorten an audit if asked politely.", vi: "Giữ nguyên kế hoạch và gửi yêu cầu đánh giá sau kiểm thử, vì tổ chức chứng nhận thường rút ngắn được đánh giá nếu đề nghị lịch sự." },
+        { en: "Bring the audit booking and evidence preparation forward in the project schedule, and build the standard's controls into design and test activities.", vi: "Đưa việc đặt lịch đánh giá và chuẩn bị bằng chứng lên sớm hơn trong tiến độ dự án, và đưa các biện pháp kiểm soát của tiêu chuẩn vào hoạt động thiết kế và kiểm thử." },
+        { en: "Ask the bank to waive the certification requirement, because test results already show that the platform meets all of its security needs.", vi: "Đề nghị ngân hàng miễn yêu cầu chứng nhận, vì kết quả kiểm thử đã cho thấy nền tảng đáp ứng mọi nhu cầu an ninh của họ." },
+        { en: "Plan to go live without certification and treat the audit as a post-project activity owned by the operations team after handover.", vi: "Lên kế hoạch go-live khi chưa có chứng nhận và coi việc đánh giá là hoạt động sau dự án do đội vận hành phụ trách sau bàn giao." }
+      ],
+      a: 1,
+      exp: "Đáp án đúng: chứng nhận theo tiêu chuẩn ngành là yêu cầu hợp đồng và có thời gian chờ cố định, nên phải đưa lịch đánh giá và việc chuẩn bị bằng chứng lên sớm, đồng thời xây dựng các biện pháp kiểm soát của tiêu chuẩn vào thiết kế và kiểm thử ngay từ đầu (xây dựng chất lượng vào sản phẩm). Giữ nguyên kế hoạch và trông chờ vào việc rút ngắn đánh giá là đặt cược vào điều ngoài tầm kiểm soát. Xin miễn yêu cầu là làm thay đổi điều khoản đã ký mà không có cơ sở. Go-live không chứng nhận là vi phạm hợp đồng."
+    },
+    {
+      id: "B102", domain: "business", area: "quality", topic: "Agile trong môi trường quy định chặt",
+      q: {
+        en: "A medical-device software team has adopted Scrum. The regulator requires documented design controls, risk analysis and traceability from requirements to tests before market approval. Some team members say these documents conflict with agile values. What is the BEST approach?",
+        vi: "Một nhóm phần mềm thiết bị y tế đã áp dụng Scrum. Cơ quan quản lý yêu cầu hồ sơ kiểm soát thiết kế, phân tích rủi ro và truy vết từ yêu cầu đến kiểm thử trước khi cấp phép lưu hành. Một số thành viên cho rằng các tài liệu này mâu thuẫn với giá trị agile. Cách tiếp cận TỐT NHẤT là gì?"
+      },
+      opts: [
+        { en: "Build the required traceability and documentation into the Definition of Done, so that regulatory evidence is produced incrementally in each sprint.", vi: "Đưa yêu cầu truy vết và tài liệu vào Definition of Done, để bằng chứng theo quy định được tạo dần theo từng sprint." },
+        { en: "Postpone all documentation to a single final documentation sprint, so that the team can stay focused on working software and avoid overhead.", vi: "Dồn toàn bộ tài liệu vào một sprint tài liệu cuối cùng, để nhóm tập trung vào phần mềm chạy được và tránh gánh nặng." },
+        { en: "Ask the regulator to accept sprint review demonstrations in place of the documented evidence, since working software shows the device is safe.", vi: "Đề nghị cơ quan quản lý chấp nhận buổi demo ở sprint review thay cho bằng chứng bằng tài liệu, vì phần mềm chạy được cho thấy thiết bị an toàn." },
+        { en: "Drop Scrum for the whole organisation, because no agile method can be used under any regulated conditions and the regulator would reject it.", vi: "Bỏ Scrum cho cả tổ chức, vì không phương pháp agile nào dùng được trong điều kiện bị quản lý và cơ quan quản lý sẽ bác bỏ." }
+      ],
+      a: 0,
+      exp: "Đáp án đúng: agile vẫn dùng được trong môi trường có quy định nếu yêu cầu tuân thủ được tích hợp vào cách làm: đưa truy vết, phân tích rủi ro và tài liệu vào Definition of Done để bằng chứng được tạo và kiểm tra liên tục mỗi sprint. Dồn tài liệu vào sprint cuối khiến lỗ hổng tuân thủ bị phát hiện muộn và tốn kém để sửa. Xin cơ quan quản lý chấp nhận demo thay cho hồ sơ là yêu cầu họ hạ chuẩn, không phải việc dự án quyết định. Bỏ Scrum cho cả tổ chức là kết luận sai và phản ứng thái quá."
+    },
+    {
+      id: "B103", domain: "business", area: "cost", topic: "Tính ROI đơn giản",
+      q: {
+        en: "A project to automate invoicing will cost 400,000 USD. The finance team expects benefits of 220,000 USD in each of three years, with no running costs and no other costs. Using simple (undiscounted) ROI, what is the ROI of the project?",
+        vi: "Một dự án tự động hóa lập hóa đơn có chi phí 400.000 USD. Bộ phận tài chính kỳ vọng lợi ích 220.000 USD mỗi năm trong ba năm, không có chi phí vận hành hay chi phí nào khác. Dùng ROI đơn giản (không chiết khấu), ROI của dự án là bao nhiêu?"
+      },
+      opts: [
+        { en: "165 percent, found by dividing the total benefits of 660,000 USD by the initial investment of 400,000 USD.", vi: "165 phần trăm, tính bằng tổng lợi ích 660.000 USD chia cho khoản đầu tư ban đầu 400.000 USD." },
+        { en: "65 percent, found by dividing the net gain of 260,000 USD (660,000 less 400,000) by the 400,000 USD project cost.", vi: "65 phần trăm, tính bằng lãi ròng 260.000 USD (660.000 trừ 400.000) chia cho chi phí dự án 400.000 USD." },
+        { en: "55 percent, found by dividing a single year's benefit of 220,000 USD by the investment of 400,000 USD.", vi: "55 phần trăm, tính bằng lợi ích một năm 220.000 USD chia cho khoản đầu tư 400.000 USD." },
+        { en: "39 percent, found by dividing the net gain of 260,000 USD by the total three-year benefits of 660,000 USD.", vi: "39 phần trăm, tính bằng lãi ròng 260.000 USD chia cho tổng lợi ích ba năm 660.000 USD." }
+      ],
+      a: 1,
+      exp: "Đáp án đúng: tổng lợi ích ba năm là 3 x 220.000 = 660.000 USD; lãi ròng = 660.000 - 400.000 = 260.000 USD; ROI = lãi ròng / chi phí = 260.000 / 400.000 = 65 phần trăm. Đáp án 165 phần trăm chia tổng lợi ích (chưa trừ chi phí) cho chi phí, nên là tỷ lệ lợi ích trên chi phí chứ không phải ROI. Đáp án 55 phần trăm chỉ dùng lợi ích một năm. Đáp án 39 phần trăm lấy sai mẫu số (chia cho lợi ích thay vì chi phí đầu tư)."
+    },
+    {
+      id: "B104", domain: "business", area: "cost", topic: "Cấp vốn theo giai đoạn",
+      q: {
+        en: "A company is developing a new digital product in an agile way and is unsure about customer demand. The finance director must approve the budget. Which funding approach is MOST appropriate to limit financial exposure while keeping the team productive?",
+        vi: "Một công ty phát triển sản phẩm số mới theo cách agile và chưa chắc về nhu cầu khách hàng. Giám đốc tài chính phải duyệt ngân sách. Cách cấp vốn nào phù hợp NHẤT để hạn chế rủi ro tài chính mà vẫn giữ năng suất của nhóm?"
+      },
+      opts: [
+        { en: "Release funding in stages tied to validated outcomes, such as pilot adoption results, and formally review the investment at the end of each stage.", vi: "Giải ngân theo từng giai đoạn gắn với kết quả đã được kiểm chứng, như kết quả áp dụng thí điểm, và chính thức rà soát khoản đầu tư cuối mỗi giai đoạn." },
+        { en: "Approve the full three-year budget now so that the team never has to pause for funding discussions, and review the spending only at closure.", vi: "Duyệt toàn bộ ngân sách ba năm ngay bây giờ để nhóm không phải dừng vì bàn chuyện vốn, và chỉ rà soát chi tiêu khi đóng dự án." },
+        { en: "Fund only one month at a time, and ask the team to prove the full benefits case again before each monthly payment is released.", vi: "Chỉ cấp vốn từng tháng một, và yêu cầu nhóm chứng minh lại toàn bộ lập luận lợi ích trước mỗi lần giải ngân hằng tháng." },
+        { en: "Fix the budget to the original requirements list, so that any new learning from customers cannot raise or lower the cost.", vi: "Cố định ngân sách theo danh sách yêu cầu ban đầu, để mọi điều học được từ khách hàng không thể làm tăng hay giảm chi phí." }
+      ],
+      a: 0,
+      exp: "Đáp án đúng: khi nhu cầu còn bất định, cấp vốn theo giai đoạn gắn với kết quả đã kiểm chứng (stage-gated hoặc incremental funding) vừa giới hạn mức đầu tư có thể mất, vừa cho nhóm đủ ổn định để làm việc. Duyệt toàn bộ ngân sách ba năm ngay dồn rủi ro vào phía tổ chức và bỏ qua phản hồi thị trường. Cấp vốn từng tháng và bắt chứng minh lại toàn bộ lập luận gây gánh nặng hành chính và phá vỡ năng suất. Cố định ngân sách theo danh sách yêu cầu ban đầu đi ngược tinh thần agile là thích ứng theo điều học được."
+    },
+    {
+      id: "B105", domain: "business", area: "scope", topic: "Đối thủ ra mắt tính năng mới",
+      q: {
+        en: "In an agile project for an online grocery app, a competitor has just launched same-day delivery tracking, and customer research shows users now expect it. The product owner wants to respond without losing sight of the product vision. Which THREE actions are most appropriate? (Choose THREE.)",
+        vi: "Trong dự án agile cho một ứng dụng bán hàng tạp hóa trực tuyến, một đối thủ vừa ra mắt tính năng theo dõi giao hàng trong ngày và nghiên cứu khách hàng cho thấy người dùng nay kỳ vọng tính năng này. Chủ sản phẩm muốn phản ứng mà không đánh mất tầm nhìn sản phẩm. BA hành động nào phù hợp nhất? (Chọn BA.)"
+      },
+      opts: [
+        { en: "Analyse the competitor move and customer data to estimate the value and cost of a comparable feature.", vi: "Phân tích động thái của đối thủ và dữ liệu khách hàng để ước lượng giá trị và chi phí của một tính năng tương đương." },
+        { en: "Add the feature to the current sprint immediately without discussion, because matching competitors outweighs the sprint goal.", vi: "Đưa ngay tính năng vào sprint hiện tại mà không thảo luận, vì theo kịp đối thủ quan trọng hơn mục tiêu sprint." },
+        { en: "Ignore the move because the original product vision was approved and any backlog change shows a planning failure.", vi: "Bỏ qua động thái này vì tầm nhìn sản phẩm ban đầu đã được duyệt và mọi thay đổi backlog cho thấy kế hoạch thất bại." },
+        { en: "Refine and re-prioritise the backlog with stakeholders, ranking the new feature against existing items by value and risk.", vi: "Tinh chỉnh và sắp xếp lại ưu tiên backlog cùng các bên liên quan, xếp hạng tính năng mới so với các hạng mục hiện có theo giá trị và rủi ro." },
+        { en: "Check whether the product roadmap and release plan need updating, and communicate any resulting trade-offs to stakeholders.", vi: "Xem xét lộ trình sản phẩm và kế hoạch phát hành có cần cập nhật không, và thông báo các đánh đổi phát sinh cho các bên liên quan." },
+        { en: "Freeze the backlog for the rest of the quarter so that the team is protected from external pressure and distraction.", vi: "Đóng băng backlog đến hết quý để nhóm được bảo vệ khỏi áp lực bên ngoài và sự xao nhãng." }
+      ],
+      a: [0, 3, 4],
+      exp: "Đáp án đúng: khi thị trường thay đổi, chủ sản phẩm phân tích giá trị và chi phí của phản ứng, sắp xếp lại backlog theo giá trị và rủi ro cùng các bên liên quan, và cập nhật lộ trình cũng như thông báo các đánh đổi. Phải chọn đủ cả ba đáp án đúng. Chèn tính năng vào sprint ngay mà không thảo luận phá mục tiêu sprint và bỏ qua phân tích. Bỏ qua động thái đối thủ vì tầm nhìn đã duyệt là cứng nhắc: backlog vốn được thiết kế để thay đổi. Đóng băng backlog cả quý cắt đứt khả năng thích ứng với thị trường."
+    },
+    {
+      id: "B106", domain: "business", area: "schedule", topic: "Hạn chót theo luật định",
+      q: {
+        en: "A utility must upgrade its billing system before a new energy-pricing law takes effect on 1 January, a date that cannot move. Schedule analysis shows the full planned scope will finish six weeks after the deadline. The sponsor asks for a recommendation. What should the project manager recommend?",
+        vi: "Một công ty điện lực phải nâng cấp hệ thống tính cước trước khi luật định giá năng lượng mới có hiệu lực ngày 1 tháng 1, một mốc không thể dời. Phân tích tiến độ cho thấy toàn bộ phạm vi dự kiến sẽ xong sau hạn sáu tuần. Nhà tài trợ yêu cầu đề xuất. Quản lý dự án nên đề xuất gì?"
+      },
+      opts: [
+        { en: "Request that the regulator extend the legal date, because the project plan is the more reliable reference for when compliance is achievable.", vi: "Đề nghị cơ quan quản lý lùi ngày theo luật, vì kế hoạch dự án là căn cứ đáng tin hơn về thời điểm có thể tuân thủ." },
+        { en: "Add unpaid overtime for all team members for six weeks, since the legal deadline justifies the personal cost to staff.", vi: "Thêm giờ làm không lương cho mọi thành viên trong sáu tuần, vì hạn chót pháp lý biện minh cho cái giá cá nhân của nhân viên." },
+        { en: "Skip testing of the pricing calculations to save time, and plan to correct any defects after the law takes effect.", vi: "Bỏ kiểm thử các phép tính cước để tiết kiệm thời gian, và dự định sửa lỗi sau khi luật có hiệu lực." },
+        { en: "Re-plan to deliver the legally required pricing functions first, defer non-mandatory scope to a later release, and show the sponsor the trade-offs.", vi: "Lập lại kế hoạch để giao trước các chức năng tính cước bắt buộc theo luật, hoãn phạm vi không bắt buộc sang bản sau, và trình nhà tài trợ các đánh đổi." }
+      ],
+      a: 3,
+      exp: "Đáp án đúng: hạn pháp lý là ràng buộc cứng, nên cần ưu tiên phạm vi bắt buộc để tuân thủ đúng hạn, hoãn phần không bắt buộc sang bản sau và trình nhà tài trợ các đánh đổi để quyết định. Xin cơ quan quản lý lùi ngày luật cho dự án là không thực tế và đẩy vấn đề cho bên ngoài. Bắt làm thêm giờ không lương là thiếu đạo đức và có thể trái luật lao động. Bỏ kiểm thử các phép tính cước làm tăng nguy cơ sai cước và vi phạm tuân thủ, lấy rủi ro lớn hơn để đổi lấy tiến độ."
+    },
+    {
+      id: "B107", domain: "business", area: "resource", topic: "Văn hóa chỉ huy - kiểm soát khi chuyển agile",
+      q: {
+        en: "A manufacturer with a strong command-and-control culture is moving a product-development group to agile. Team members wait for the manager's approval before making even small decisions, and sprint commitments are repeatedly missed. What should the project manager do to BEST help the team become self-organising?",
+        vi: "Một nhà sản xuất có văn hóa chỉ huy - kiểm soát mạnh đang chuyển một nhóm phát triển sản phẩm sang agile. Các thành viên chờ quản lý duyệt ngay cả quyết định nhỏ, và cam kết sprint liên tục bị lỡ. Quản lý dự án nên làm gì để giúp nhóm tự tổ chức TỐT NHẤT?"
+      },
+      opts: [
+        { en: "Replace the manager's approval with a stricter written approval matrix, so that every decision still has a clearly named approver and an audit trail.", vi: "Thay việc duyệt của quản lý bằng ma trận phê duyệt bằng văn bản chặt hơn, để mọi quyết định vẫn có người duyệt được nêu tên rõ và có dấu vết kiểm toán." },
+        { en: "Keep all decisions with the manager until the team has completed a full year of agile delivery with no missed commitments at all.", vi: "Giữ mọi quyết định ở quản lý cho đến khi nhóm hoàn thành trọn một năm giao hàng agile mà không lỡ cam kết nào." },
+        { en: "Agree decision boundaries with the manager within which the team may act, then coach the team and recognise decisions it takes on its own.", vi: "Thống nhất với quản lý các ranh giới quyết định mà nhóm được tự hành động, rồi huấn luyện nhóm và ghi nhận các quyết định nhóm tự đưa ra." },
+        { en: "Hire an external agile coach to run all of the team's ceremonies so that the team never needs to take on that responsibility.", vi: "Thuê huấn luyện viên agile bên ngoài điều hành mọi sự kiện của nhóm để nhóm không bao giờ phải nhận trách nhiệm đó." }
+      ],
+      a: 2,
+      exp: "Đáp án đúng: văn hóa tổ chức không đổi bằng chỉ thị. Cách hiệu quả là cùng quản lý xác định ranh giới quyết định để nhóm được tự hành động an toàn, đồng thời huấn luyện và ghi nhận các quyết định tự chủ, từ đó dần xây dựng niềm tin. Ma trận phê duyệt chặt hơn củng cố đúng thói quen chờ duyệt. Giữ mọi quyết định ở quản lý trong cả năm khiến nhóm không có cơ hội học tự chủ. Thuê huấn luyện viên điều hành mọi sự kiện thay nhóm tạo sự phụ thuộc, trong khi nhóm cần tự sở hữu cách làm việc."
+    },
+    {
+      id: "B108", domain: "business", area: "communications", topic: "Củng cố việc sử dụng sau go-live",
+      q: {
+        en: "Three weeks after a predictive project replaced a legacy order system, a survey shows staff understand the reasons for the change and passed the training, yet many still use old spreadsheets alongside the new system. Which communication action is MOST appropriate to sustain adoption?",
+        vi: "Ba tuần sau khi một dự án theo hướng dự đoán (predictive) thay hệ thống đặt hàng cũ, khảo sát cho thấy nhân viên hiểu lý do thay đổi và đã qua đào tạo, nhưng nhiều người vẫn dùng bảng tính cũ song song với hệ thống mới. Hành động truyền thông nào phù hợp NHẤT để duy trì việc áp dụng?"
+      },
+      opts: [
+        { en: "Send another announcement that repeats the reasons for the change, because lack of awareness is the main obstacle to adoption.", vi: "Gửi thêm một thông báo nhắc lại lý do thay đổi, vì thiếu nhận thức là trở ngại chính của việc áp dụng." },
+        { en: "Close the project on schedule and pass any remaining adoption issues to the help desk to be handled as normal support tickets.", vi: "Đóng dự án đúng hạn và chuyển các vấn đề áp dụng còn lại cho help desk xử lý như các phiếu hỗ trợ thông thường." },
+        { en: "Instruct managers to block access to the old spreadsheets without notice and without explanation, so that staff are forced to use the new system.", vi: "Chỉ đạo các quản lý chặn truy cập bảng tính cũ mà không báo trước và không giải thích, để nhân viên buộc phải dùng hệ thống mới." },
+        { en: "Share usage results and success stories, gather feedback from users and managers, and have managers reinforce the new way of working.", vi: "Chia sẻ kết quả sử dụng và câu chuyện thành công, thu thập phản hồi từ người dùng và quản lý, và để quản lý củng cố cách làm việc mới." }
+      ],
+      a: 3,
+      exp: "Đáp án đúng: nhân viên đã hiểu lý do và đã được đào tạo, nên vấn đề nằm ở giai đoạn củng cố (reinforcement) thay đổi: chia sẻ kết quả và câu chuyện thành công, lắng nghe phản hồi để tìm rào cản thực tế và để quản lý trực tiếp củng cố cách làm mới. Gửi thêm thông báo giải thích lý do là xử lý sai nguyên nhân vì họ đã hiểu rồi. Đóng dự án và đẩy vấn đề cho help desk bỏ rơi mục tiêu áp dụng, tức là giá trị của dự án. Chặn bảng tính đột ngột không giải thích gây phản ứng và có thể làm gián đoạn công việc."
+    },
+    {
+      id: "B109", domain: "business", area: "communications", topic: "Báo cáo sự cố rò rỉ dữ liệu",
+      q: {
+        en: "During a hybrid project for a retail loyalty program in the EU, a developer discovers that a misconfigured test database exposed customer email addresses to the internet for two days. The organisation's data protection officer has not yet been told. What should the project manager do FIRST?",
+        vi: "Trong một dự án lai (hybrid) về chương trình khách hàng thân thiết bán lẻ tại EU, một lập trình viên phát hiện cơ sở dữ liệu kiểm thử cấu hình sai đã để lộ địa chỉ email khách hàng ra internet trong hai ngày. Cán bộ bảo vệ dữ liệu của tổ chức chưa được báo. Quản lý dự án nên làm gì ĐẦU TIÊN?"
+      },
+      opts: [
+        { en: "Fix the configuration quietly, confirm that no customer complaints have arrived, and mention the incident in the next monthly status report.", vi: "Lặng lẽ sửa cấu hình, xác nhận chưa có khiếu nại nào từ khách hàng, và nhắc sự cố trong báo cáo tình hình tháng tới." },
+        { en: "Contain the exposure and report it at once to the data protection officer and sponsor so regulator-notification duties can be assessed in good time.", vi: "Khoanh vùng việc lộ dữ liệu và báo ngay cho cán bộ bảo vệ dữ liệu và nhà tài trợ để đánh giá thật kịp thời nghĩa vụ thông báo cho cơ quan quản lý." },
+        { en: "Email all affected customers directly from the project team with a draft apology, before any internal review of the facts takes place.", vi: "Gửi email trực tiếp cho mọi khách hàng bị ảnh hưởng từ nhóm dự án kèm bản nháp xin lỗi, trước khi có bất kỳ rà soát nội bộ nào về sự việc." },
+        { en: "Wait until the investigation proves that data was actually accessed, because reporting an unproven incident would damage the project's reputation.", vi: "Chờ đến khi điều tra chứng minh dữ liệu thực sự bị truy cập, vì báo một sự cố chưa được chứng minh sẽ làm tổn hại uy tín dự án." }
+      ],
+      a: 1,
+      exp: "Đáp án đúng: luật bảo vệ dữ liệu thường quy định thời hạn rất ngắn để thông báo vi phạm cho cơ quan quản lý, nên việc đầu tiên là khoanh vùng sự cố và báo ngay cho cán bộ bảo vệ dữ liệu và nhà tài trợ để họ đánh giá nghĩa vụ pháp lý. Lặng lẽ sửa rồi chỉ nhắc trong báo cáo tháng là che giấu và vi phạm thời hạn. Tự gửi email xin lỗi cho khách hàng từ nhóm dự án khi chưa rà soát nội bộ là vượt thẩm quyền và có thể thông tin sai. Chờ chứng minh dữ liệu bị truy cập làm mất thời gian thông báo bắt buộc."
+    },
+    {
+      id: "B110", domain: "business", area: "integration", topic: "Chủ sở hữu lợi ích sau bàn giao",
+      q: {
+        en: "A predictive project to consolidate two warehouse systems is entering closure. The benefits management plan lists a target of 12% lower inventory holding cost but names no one responsible for tracking it after handover. What should the project manager do FIRST?",
+        vi: "Một dự án predictive hợp nhất hai hệ thống kho đang bước vào giai đoạn đóng. Kế hoạch quản lý lợi ích đặt mục tiêu giảm 12% chi phí tồn kho nhưng không nêu ai chịu trách nhiệm theo dõi sau bàn giao. Quản lý dự án nên làm gì TRƯỚC TIÊN?"
+      },
+      opts: [
+        { en: "Close the project on schedule and leave it to the finance department to decide later whether the inventory target is still worth measuring.", vi: "Đóng dự án đúng hạn và để phòng tài chính quyết định sau xem mục tiêu tồn kho có còn đáng đo hay không." },
+        { en: "Ask the sponsor to name a benefit owner in the operations business and record the owner, metric and review dates in the plan.", vi: "Đề nghị nhà tài trợ chỉ định một chủ sở hữu lợi ích ở khối vận hành và ghi người đó, chỉ số, mốc rà soát vào kế hoạch." },
+        { en: "Keep the project open until the 12% target is reached, because benefits only count once the full saving has been realised.", vi: "Giữ dự án mở cho đến khi đạt mục tiêu 12%, vì lợi ích chỉ được tính khi khoản tiết kiệm đầy đủ đã thành hiện thực." },
+        { en: "Add a final task for the project team to report the inventory savings every quarter for the next two years under the project budget.", vi: "Thêm một đầu việc cuối cho nhóm dự án báo cáo mức tiết kiệm tồn kho mỗi quý trong hai năm tới bằng ngân sách dự án." }
+      ],
+      a: 1,
+      exp: "Đáp án đúng: lợi ích chỉ thành hiện thực sau khi sản phẩm vào vận hành, nên cần một chủ sở hữu lợi ích (benefit owner) ở đơn vị kinh doanh, cùng chỉ số đo và lịch rà soát, được ghi trong kế hoạch quản lý lợi ích trước khi nhóm dự án giải tán. Đóng dự án rồi để tài chính tự quyết là bỏ rơi lợi ích, làm giá trị của business case không ai chịu trách nhiệm. Giữ dự án mở đến khi đạt 12% là sai vì dự án có phạm vi và thời hạn hữu hạn, còn lợi ích thường chỉ đo được lâu sau khi đóng. Giao nhóm dự án báo cáo hai năm bằng ngân sách dự án là không khả thi: nhóm đã giải tán và ngân sách đã đóng, việc theo dõi phải thuộc về tổ chức vận hành."
+    },
+    {
+      id: "B111", domain: "business", area: "integration", topic: "Dừng sớm khi giá trị cận biên giảm",
+      q: {
+        en: "A product team's burnup chart shows that each of the last four sprints delivered features worth about half the estimated business value of the sprint before, while the cost per sprint stays constant. The Product Owner wants to continue to use the full budget. What should the project manager recommend?",
+        vi: "Biểu đồ burnup của một nhóm sản phẩm cho thấy mỗi sprint trong bốn sprint gần nhất tạo ra tính năng có giá trị kinh doanh ước tính chỉ bằng khoảng một nửa sprint trước, trong khi chi phí mỗi sprint không đổi. Product Owner muốn tiếp tục để dùng hết ngân sách. Quản lý dự án nên đề xuất gì?"
+      },
+      opts: [
+        { en: "Present the declining value-per-sprint data to the sponsor and steering group and propose a decision to stop, pivot or fund the remaining work.", vi: "Trình bày dữ liệu giá trị mỗi sprint đang giảm cho nhà tài trợ và ban chỉ đạo, đề xuất quyết định dừng, chuyển hướng hay tài trợ phần việc còn lại." },
+        { en: "Continue until the budget is used up, because stopping with unspent funds would suggest the original estimate was wrong and hurt the team's credibility.", vi: "Tiếp tục đến khi dùng hết ngân sách, vì dừng khi còn tiền sẽ cho thấy ước tính ban đầu sai và làm giảm uy tín của nhóm." },
+        { en: "Cancel the remaining sprints and release the team at once, because the project manager can end work whenever value per sprint drops below its cost.", vi: "Hủy các sprint còn lại và giải phóng nhóm ngay, vì quản lý dự án có thể chấm dứt công việc bất cứ khi nào giá trị mỗi sprint thấp hơn chi phí." },
+        { en: "Reduce the team size by half so that cost per sprint matches the lower value, then keep delivering the backlog in its present order without review.", vi: "Giảm nhóm một nửa để chi phí mỗi sprint khớp với giá trị thấp hơn, rồi tiếp tục giao backlog theo thứ tự hiện tại mà không rà soát lại." }
+      ],
+      a: 0,
+      exp: "Đáp án đúng: dữ liệu giá trị cận biên giảm là căn cứ để người có thẩm quyền (nhà tài trợ, ban chỉ đạo) quyết định dừng, chuyển hướng hay tiếp tục đầu tư; quản lý dự án chuẩn bị số liệu minh bạch và đề xuất phương án. Dùng hết ngân sách chỉ vì còn tiền là rơi vào cạm bẫy chi tiêu cho đủ, trong khi nguyên tắc agile là tối đa hóa giá trị chứ không phải tiêu hết ngân sách. Tự hủy các sprint là vượt thẩm quyền: quyết định chấm dứt đầu tư thuộc về nhà tài trợ và ban quản trị. Giảm nhóm một nửa mà không rà soát backlog là xử lý triệu chứng, không trả lời câu hỏi liệu phần việc còn lại có đáng làm hay không."
+    },
+    {
+      id: "B112", domain: "business", area: "integration", topic: "Đánh giá mức độ sẵn sàng thay đổi",
+      q: {
+        en: "A manufacturer will roll out a new ERP system to three plants over six months. A readiness survey shows plants 1 and 3 are well prepared, but plant 2 scores low on understanding of the change and on manager support. What should the project manager do NEXT?",
+        vi: "Một nhà sản xuất sẽ triển khai hệ thống ERP mới cho ba nhà máy trong sáu tháng. Khảo sát mức độ sẵn sàng cho thấy nhà máy 1 và 3 chuẩn bị tốt, nhưng nhà máy 2 điểm thấp về hiểu biết đối với thay đổi và về sự ủng hộ của quản lý. Quản lý dự án nên làm gì TIẾP THEO?"
+      },
+      opts: [
+        { en: "Delay the whole rollout until plant 2 reaches the same readiness level as the other plants, so that all three sites go live together on one date.", vi: "Hoãn toàn bộ triển khai cho đến khi nhà máy 2 đạt mức sẵn sàng như các nhà máy khác, để cả ba địa điểm go-live cùng một ngày." },
+        { en: "Keep the uniform rollout plan and give plant 2 the same training material as the others, because consistency across sites keeps support costs low.", vi: "Giữ kế hoạch triển khai đồng nhất và đưa cho nhà máy 2 cùng tài liệu đào tạo như các nơi khác, vì tính nhất quán giúp chi phí hỗ trợ thấp." },
+        { en: "Ask the plant 2 manager to enforce training attendance and report resistant employees to human resources before go-live so problems surface early.", vi: "Yêu cầu quản lý nhà máy 2 bắt buộc tham dự đào tạo và báo nhân viên chống đối cho phòng nhân sự trước go-live để vấn đề lộ ra sớm." },
+        { en: "Analyse the survey readiness gaps with plant 2 leaders and add targeted actions such as sponsor visits, local champions and coaching to the change plan.", vi: "Phân tích khoảng trống về mức sẵn sàng từ khảo sát cùng lãnh đạo nhà máy 2 và đưa vào kế hoạch thay đổi các hành động riêng như nhà tài trợ đến thăm, người ủng hộ tại chỗ và kèm cặp." }
+      ],
+      a: 3,
+      exp: "Đáp án đúng: kết quả đánh giá mức độ sẵn sàng (readiness assessment) phải được dùng để điều chỉnh kế hoạch quản lý thay đổi, với các biện pháp nhắm vào đúng khoảng trống: hiểu biết thấp và thiếu ủng hộ của quản lý thì cần sự tham gia của nhà tài trợ, người ủng hộ tại chỗ và kèm cặp. Hoãn cả dự án chỉ vì một điểm là phản ứng quá mức, làm trễ lợi ích của hai nhà máy đã sẵn sàng. Giữ nguyên kế hoạch đồng nhất bỏ qua dữ liệu vừa thu thập và để rủi ro áp dụng thấp xảy ra. Ép buộc tham dự và báo người chống đối cho nhân sự bỏ qua nguyên nhân gốc (thiếu thông tin và thiếu ủng hộ), thường làm tăng kháng cự."
+    },
+    {
+      id: "B113", domain: "business", area: "integration", topic: "Tỷ suất sinh lời trên đầu tư (ROI)",
+      q: {
+        en: "A predictive project will cost 250,000 USD to complete. The business case expects net benefits of 100,000 USD per year for four years after delivery. Using simple (undiscounted) ROI over the four years, what is the expected return on investment?",
+        vi: "Một dự án predictive tốn 250.000 USD để hoàn thành. Business case dự kiến lợi ích ròng 100.000 USD mỗi năm trong bốn năm sau khi bàn giao. Dùng ROI đơn giản (không chiết khấu) trong bốn năm, tỷ suất sinh lời trên đầu tư kỳ vọng là bao nhiêu?"
+      },
+      opts: [
+        { en: "40%, because one year of net benefit of 100,000 divided by the 250,000 investment shows the return rate that the project delivers.", vi: "40%, vì lợi ích ròng một năm 100.000 chia cho vốn đầu tư 250.000 cho biết tỷ suất sinh lời mà dự án mang lại." },
+        { en: "160%, because the total net benefit of 400,000 divided by the 250,000 investment expresses the full return gained from the project.", vi: "160%, vì tổng lợi ích ròng 400.000 chia cho vốn đầu tư 250.000 thể hiện toàn bộ mức sinh lời thu được từ dự án." },
+        { en: "60%, because the total benefit of 400,000 less the 250,000 investment leaves 150,000, which is 60% of the investment.", vi: "60%, vì tổng lợi ích 400.000 trừ vốn đầu tư 250.000 còn 150.000, tương đương 60% vốn đầu tư." },
+        { en: "15%, because spreading the investment evenly over four years leaves an average yearly gain of 37,500, which is 15% of the cost.", vi: "15%, vì phân bổ đều vốn đầu tư trong bốn năm thì lãi trung bình mỗi năm là 37.500, tức 15% chi phí." }
+      ],
+      a: 2,
+      exp: "Đáp án đúng: ROI = (tổng lợi ích ròng - vốn đầu tư) / vốn đầu tư = (400.000 - 250.000) / 250.000 = 60%. Đáp án 40% chỉ lấy một năm lợi ích chia vốn, bỏ qua ba năm còn lại và không trừ vốn. Đáp án 160% chia tổng lợi ích cho vốn mà quên trừ vốn đầu tư, đó là tỷ lệ lợi ích trên chi phí chứ không phải ROI. Đáp án 15% là mức lãi trung bình hằng năm sau khi phân bổ vốn, không phải ROI cho cả bốn năm như đề yêu cầu."
+    },
+    {
+      id: "B114", domain: "business", area: "integration", topic: "Áp dụng công cụ AI giữa dự án",
+      q: {
+        en: "Midway through a customer-portal project, a vendor releases an AI assistant that could automate about a third of the test-case writing and content drafting in the backlog. The team is excited, but the contract and data policy do not mention AI tools. What should the project manager do FIRST?",
+        vi: "Giữa chừng một dự án cổng khách hàng, một nhà cung cấp phát hành trợ lý AI có thể tự động hóa khoảng một phần ba việc viết test case và soạn nội dung trong backlog. Nhóm rất hào hứng, nhưng hợp đồng và chính sách dữ liệu không nhắc đến công cụ AI. Quản lý dự án nên làm gì TRƯỚC TIÊN?"
+      },
+      opts: [
+        { en: "Adopt the tool immediately for all test and content work so the team banks the productivity gain and shortens the schedule before competitors do the same.", vi: "Áp dụng công cụ ngay cho mọi việc kiểm thử và nội dung để nhóm thu lợi năng suất và rút ngắn tiến độ trước khi đối thủ làm điều tương tự." },
+        { en: "Ban the tool for the rest of the project, because anything not covered by the contract or data policy is too risky to use and could expose the team to blame.", vi: "Cấm công cụ trong suốt phần còn lại của dự án, vì bất cứ thứ gì không được hợp đồng hay chính sách dữ liệu đề cập đều quá rủi ro và có thể khiến nhóm bị quy trách nhiệm." },
+        { en: "Ask the sponsor to cut the budget by a third now, since the AI assistant will make that portion of the work almost free and so the baseline should reflect it.", vi: "Đề nghị nhà tài trợ cắt ngân sách một phần ba ngay, vì trợ lý AI sẽ làm phần việc đó gần như miễn phí nên đường cơ sở phải phản ánh điều này." },
+        { en: "Assess the tool's benefits, data-security and compliance risks with the sponsor, legal and security teams, then run a small pilot before changing plans.", vi: "Đánh giá lợi ích, rủi ro bảo mật dữ liệu và tuân thủ của công cụ cùng nhà tài trợ, bộ phận pháp lý và an ninh, rồi chạy thử nhỏ trước khi thay đổi kế hoạch." }
+      ],
+      a: 3,
+      exp: "Đáp án đúng: thay đổi công nghệ từ môi trường bên ngoài cần được đánh giá cả cơ hội lẫn rủi ro (bảo mật dữ liệu, bản quyền, tuân thủ hợp đồng) với các bên có thẩm quyền, sau đó thử nghiệm quy mô nhỏ để có dữ liệu thật rồi mới đưa vào kế hoạch qua kiểm soát thay đổi. Áp dụng ngay cho toàn bộ công việc khi chưa rà soát chính sách dữ liệu có thể làm lộ thông tin khách hàng hoặc vi phạm hợp đồng. Cấm hẳn bỏ phí một cơ hội có thể mang lại giá trị và cũng không dựa trên phân tích. Cắt ngân sách một phần ba dựa trên lợi ích chưa kiểm chứng là sớm và làm hỏng đường cơ sở trước khi biết công cụ có hiệu quả hay không."
+    },
+    {
+      id: "B115", domain: "business", area: "stakeholder", topic: "Đại diện người lao động và tự động hóa",
+      q: {
+        en: "A logistics company is introducing automated sorting equipment that will change the duties of 120 warehouse staff. The staff union has written to the project manager worried about job losses, and no one has yet met them. What should the project manager do?",
+        vi: "Một công ty logistics đưa vào thiết bị phân loại tự động sẽ thay đổi công việc của 120 nhân viên kho. Công đoàn đã viết thư cho quản lý dự án lo ngại mất việc, và chưa ai gặp họ. Quản lý dự án nên làm gì?"
+      },
+      opts: [
+        { en: "Wait until the equipment is installed and the final staffing decision has been made, then inform the union through human resources so that messages stay consistent across the company.", vi: "Chờ đến khi thiết bị được lắp đặt và quyết định nhân sự cuối cùng được đưa ra, rồi thông báo cho công đoàn qua phòng nhân sự để thông điệp thống nhất trong công ty." },
+        { en: "Meet the union representatives early, listen to their concerns, and share the transition plan, retraining options and timeline within the limits agreed with the sponsor.", vi: "Gặp sớm đại diện công đoàn, lắng nghe lo ngại và chia sẻ kế hoạch chuyển đổi, phương án đào tạo lại và lộ trình trong giới hạn đã thống nhất với nhà tài trợ." },
+        { en: "Send the union a detailed written reply that explains the business benefits of automation and the cost savings that the company expects to achieve each year.", vi: "Gửi cho công đoàn một thư trả lời bằng văn bản chi tiết giải thích lợi ích kinh doanh của tự động hóa và khoản tiết kiệm công ty kỳ vọng mỗi năm." },
+        { en: "Tell the union that staffing is outside the project's scope and ask them to raise their concerns with senior management, since the project only installs equipment.", vi: "Nói với công đoàn rằng vấn đề nhân sự nằm ngoài phạm vi dự án và đề nghị họ nêu lo ngại với lãnh đạo cấp cao, vì dự án chỉ lắp đặt thiết bị." }
+      ],
+      a: 1,
+      exp: "Đáp án đúng: công đoàn là bên liên quan có ảnh hưởng đến khả năng chấp nhận thay đổi; gặp sớm, lắng nghe và chia sẻ kế hoạch chuyển đổi (trong giới hạn đã thống nhất với nhà tài trợ) xây dựng niềm tin và giảm kháng cự. Chờ đến khi mọi thứ đã quyết xong khiến họ cảm thấy bị loại khỏi tiến trình và dễ dẫn đến phản ứng gay gắt. Chỉ gửi thư nhấn mạnh lợi ích doanh nghiệp là giao tiếp một chiều, không giải quyết nỗi lo việc làm. Đẩy sang lãnh đạo cấp cao vì cho rằng ngoài phạm vi là né tránh trách nhiệm gắn kết bên liên quan; PM vẫn phải phối hợp và chuyển tiếp đúng thông tin."
+    },
+    {
+      id: "B116", domain: "business", area: "stakeholder", topic: "Làm việc với kiểm toán viên bên ngoài",
+      q: {
+        en: "An external auditor has announced a compliance audit of a project that processes payroll data for a public-sector client, starting in three weeks. Which TWO actions should the project manager take to work effectively with the auditor? (Choose TWO.)",
+        vi: "Một kiểm toán viên bên ngoài thông báo sẽ kiểm toán tuân thủ một dự án xử lý dữ liệu lương cho khách hàng khu vực công, bắt đầu sau ba tuần. Quản lý dự án nên thực hiện HAI hành động nào để làm việc hiệu quả với kiểm toán viên? (Chọn HAI.)"
+      },
+      opts: [
+        { en: "Remove draft documents and open defects from shared folders before the audit so that the auditor sees only finished and approved material.", vi: "Xóa tài liệu nháp và lỗi còn mở khỏi thư mục chung trước kiểm toán để kiểm toán viên chỉ thấy tài liệu đã hoàn thiện và được duyệt." },
+        { en: "Postpone the audit until the current release is complete, because delivery milestones take priority over audit dates set by external parties.", vi: "Hoãn cuộc kiểm toán đến khi bản phát hành hiện tại hoàn tất, vì các cột mốc giao hàng được ưu tiên hơn ngày kiểm toán do bên ngoài ấn định." },
+        { en: "Agree the audit scope, schedule and evidence needed with the auditor, and name one point of contact to coordinate the requests.", vi: "Thống nhất với kiểm toán viên phạm vi, lịch và bằng chứng cần cung cấp, đồng thời chỉ định một đầu mối để điều phối các yêu cầu." },
+        { en: "Prepare the team to answer only the questions asked and avoid mentioning known gaps, so that findings are kept to a minimum.", vi: "Chuẩn bị nhóm chỉ trả lời đúng câu hỏi được hỏi và tránh nhắc đến các khoảng trống đã biết, để số phát hiện ở mức tối thiểu." },
+        { en: "Gather current compliance evidence such as approvals, test records and access logs, and fix or document known gaps with action plans.", vi: "Thu thập bằng chứng tuân thủ hiện hành như phê duyệt, hồ sơ kiểm thử và nhật ký truy cập, đồng thời khắc phục hoặc ghi nhận các khoảng trống đã biết kèm kế hoạch hành động." }
+      ],
+      a: [2, 4],
+      exp: "Đáp án đúng: thống nhất phạm vi, lịch, bằng chứng với kiểm toán viên và có một đầu mối điều phối giúp cuộc kiểm toán minh bạch, ít gián đoạn; còn chuẩn bị sẵn bằng chứng tuân thủ và xử lý hoặc ghi nhận khoảng trống cho thấy dự án chủ động và trung thực. Phải chọn đủ cả hai đáp án đúng mới được tính điểm. Dọn tài liệu nháp và lỗi để che giấu là che đậy thông tin, vi phạm chuẩn mực đạo đức nghề nghiệp. Hoãn kiểm toán vì cột mốc giao hàng là đặt lịch trình trên nghĩa vụ tuân thủ, và PM không có quyền tự hoãn. Chỉ trả lời câu hỏi và né tránh khoảng trống đã biết là cố ý giấu thông tin với kiểm toán viên, không trung thực và có thể gây hậu quả pháp lý nặng hơn."
+    },
+    {
+      id: "B117", domain: "business", area: "risk", topic: "Gián đoạn chuỗi cung ứng linh kiện",
+      q: {
+        en: "A project building smart-meter gateways relies on one overseas supplier for a communications chip. News reports suggest new export restrictions could be imposed on that country within six months. What should the project manager do?",
+        vi: "Một dự án chế tạo cổng giao tiếp cho công tơ thông minh phụ thuộc vào một nhà cung cấp nước ngoài duy nhất cho chip truyền thông. Các bản tin cho rằng quốc gia đó có thể bị áp dụng hạn chế xuất khẩu mới trong vòng sáu tháng. Quản lý dự án nên làm gì?"
+      },
+      opts: [
+        { en: "Place a large order for the chip immediately using the contingency reserve, since holding extra stock removes any chance of delay or price increases.", vi: "Đặt mua lượng lớn chip ngay bằng dự phòng rủi ro, vì giữ thêm tồn kho loại bỏ mọi khả năng trễ hạn hoặc tăng giá." },
+        { en: "Wait for the restrictions to be announced officially, because a risk based on news reports is only speculation and cannot be entered in the register.", vi: "Chờ đến khi hạn chế được công bố chính thức, vì rủi ro dựa trên tin báo chỉ là suy đoán và không thể ghi vào sổ đăng ký." },
+        { en: "Record the risk, assess its probability and impact, and plan responses such as qualifying a second source and setting a trigger date to review.", vi: "Ghi nhận rủi ro, đánh giá xác suất và tác động, rồi lập các phương án ứng phó như thẩm định nguồn cung thứ hai và đặt ngày kích hoạt để rà soát." },
+        { en: "Redesign the gateway immediately around a different chip family and reset the schedule baseline, before anyone knows how likely the restrictions really are.", vi: "Thiết kế lại cổng giao tiếp ngay quanh một dòng chip khác và đặt lại đường cơ sở tiến độ, trước khi ai biết khả năng hạn chế xảy ra thực sự cao đến đâu." }
+      ],
+      a: 2,
+      exp: "Đáp án đúng: sự kiện địa chính trị chưa xảy ra là rủi ro (risk) cần được ghi nhận, phân tích xác suất và tác động, rồi lập ứng phó hợp lý (ví dụ thẩm định nhà cung cấp thứ hai) kèm dấu hiệu kích hoạt để theo dõi. Mua dự trữ ngay bằng dự phòng khi chưa phân tích có thể tốn kém và dùng dự phòng sai mục đích; nó cũng không loại trừ hoàn toàn rủi ro. Chờ thông báo chính thức là bị động: rủi ro không cần chắc chắn mới được ghi nhận và khi xảy ra sẽ không còn thời gian ứng phó. Thiết kế lại và đặt lại đường cơ sở khi chưa biết khả năng xảy ra là hành động quá mức, bỏ qua phân tích và kiểm soát thay đổi."
+    },
+    {
+      id: "B118", domain: "business", area: "risk", topic: "Quy định sắp ban hành như một rủi ro",
+      q: {
+        en: "A team is building a lending app in two-week sprints. The financial regulator has published a draft rule on automated credit decisions, with final approval expected in about nine months. What should the project manager do?",
+        vi: "Một nhóm xây dựng ứng dụng cho vay theo sprint hai tuần. Cơ quan quản lý tài chính vừa công bố dự thảo quy định về quyết định tín dụng tự động, dự kiến được thông qua chính thức sau khoảng chín tháng. Quản lý dự án nên làm gì?"
+      },
+      opts: [
+        { en: "Add the draft rule to the risk register with an owner and review points, and have the Product Owner place compliance spikes in the backlog.", vi: "Đưa dự thảo vào sổ đăng ký rủi ro kèm người chịu trách nhiệm và các mốc rà soát, đồng thời để Product Owner đặt các spike về tuân thủ vào backlog." },
+        { en: "Ignore the draft until it becomes law, because agile teams are built to respond to change and can add any needed work in a later sprint without penalty.", vi: "Bỏ qua dự thảo cho đến khi thành luật, vì các nhóm agile được xây dựng để đáp ứng thay đổi và có thể thêm việc cần thiết vào sprint sau mà không bị phạt." },
+        { en: "Freeze development of the credit decision features until the final rule is published, to avoid building anything that may need rework later.", vi: "Đóng băng việc phát triển các tính năng quyết định tín dụng đến khi quy định cuối cùng được ban hành, để tránh làm gì có thể phải làm lại sau này." },
+        { en: "Build the full set of controls from the draft text now, since compliance with any published draft is a legal obligation for lenders in this market.", vi: "Xây dựng ngay đầy đủ các biện pháp kiểm soát theo văn bản dự thảo, vì tuân thủ mọi dự thảo đã công bố là nghĩa vụ pháp lý của bên cho vay trên thị trường này." }
+      ],
+      a: 0,
+      exp: "Đáp án đúng: quy định sắp ban hành là rủi ro bên ngoài có khả năng và thời điểm chưa chắc chắn, nên ghi vào sổ rủi ro với chủ rủi ro, dấu hiệu theo dõi (các mốc của dự thảo) và đưa việc tìm hiểu, thiết kế linh hoạt vào backlog để giảm chi phí khi quy định có hiệu lực. Bỏ qua cho đến khi thành luật là bị động, có thể dẫn đến làm lại lớn hoặc không kịp tuân thủ. Đóng băng tính năng cốt lõi là phản ứng quá mức, làm mất giá trị và thời gian trong chín tháng. Một dự thảo chưa phải nghĩa vụ pháp lý, nên xây đầy đủ kiểm soát theo văn bản có thể còn thay đổi là lãng phí."
+    },
+    {
+      id: "B119", domain: "business", area: "procurement", topic: "Giấy phép mã nguồn mở",
+      q: {
+        en: "During a sprint review, a developer mentions that a third-party library in a commercial mobile app, which the company will distribute to customers, is licensed under a copyleft open-source licence. Nobody has reviewed the licence terms. What should the project manager do FIRST?",
+        vi: "Trong một buổi sprint review, một lập trình viên nói rằng thư viện bên thứ ba trong ứng dụng di động thương mại mà công ty sẽ phân phối cho khách hàng được cấp phép theo giấy phép nguồn mở copyleft. Chưa ai xem xét điều khoản giấy phép. Quản lý dự án nên làm gì TRƯỚC TIÊN?"
+      },
+      opts: [
+        { en: "Pause further use of the library and ask legal or compliance staff to review the copyleft licence terms before deciding whether to keep or replace it.", vi: "Tạm dừng dùng thêm thư viện và nhờ bộ phận pháp lý hoặc tuân thủ xem xét điều khoản giấy phép copyleft trước khi quyết định giữ hay thay thế." },
+        { en: "Keep the library because open-source software is free to use, and add a note about its licence to the product documentation for transparency.", vi: "Giữ thư viện vì phần mềm nguồn mở được dùng miễn phí, và ghi chú về giấy phép vào tài liệu sản phẩm để minh bạch." },
+        { en: "Remove the library at once and rewrite its functions in-house, since any copyleft licence makes a commercial product impossible to release.", vi: "Gỡ thư viện ngay và tự viết lại các chức năng của nó, vì mọi giấy phép copyleft đều khiến sản phẩm thương mại không thể phát hành." },
+        { en: "Wait until the release candidate is tested, then check the licence list with the customer if the library is found to cause any technical defects.", vi: "Chờ đến khi bản phát hành ứng viên được kiểm thử, rồi kiểm tra danh sách giấy phép với khách hàng nếu thư viện gây ra lỗi kỹ thuật nào đó." }
+      ],
+      a: 0,
+      exp: "Đáp án đúng: nghĩa vụ của giấy phép copyleft (ví dụ phải công bố mã nguồn khi phân phối) là vấn đề pháp lý, nên cần tạm dừng mở rộng việc dùng và để pháp lý hoặc tuân thủ đánh giá trước khi chọn giữ, thay thế hoặc xin giấy phép thương mại. Giữ thư viện chỉ vì miễn phí nhầm lẫn giữa miễn phí và không có điều kiện; ghi chú tài liệu không đáp ứng nghĩa vụ giấy phép. Gỡ và viết lại ngay là kết luận vội vàng khi chưa biết điều khoản cụ thể có áp dụng hay không, và tốn công không cần thiết. Chờ đến khi kiểm thử xong rồi mới hỏi chỉ khi có lỗi kỹ thuật là bỏ qua rủi ro pháp lý, khi phát hiện sẽ rất tốn kém."
+    },
+    {
+      id: "B120", domain: "business", area: "procurement", topic: "Vị trí lưu trữ dữ liệu của nhà cung cấp cloud",
+      q: {
+        en: "A project to host a citizen-services portal is about to sign with a cloud provider. The client's data protection law requires citizen records to stay on servers inside the country, but the draft contract lets the provider replicate data to any of its regions. What should the project manager do?",
+        vi: "Một dự án lưu trữ cổng dịch vụ công dân sắp ký với một nhà cung cấp cloud. Luật bảo vệ dữ liệu của khách hàng yêu cầu hồ sơ công dân phải nằm trên máy chủ trong nước, nhưng dự thảo hợp đồng cho phép nhà cung cấp sao chép dữ liệu sang bất kỳ khu vực nào của họ. Quản lý dự án nên làm gì?"
+      },
+      opts: [
+        { en: "Sign as drafted because the provider's standard terms are widely accepted and used by many public bodies, and check where the data is stored after go-live.", vi: "Ký theo dự thảo vì điều khoản chuẩn của nhà cung cấp được chấp nhận rộng rãi và nhiều cơ quan công dùng, và kiểm tra nơi lưu dữ liệu sau go-live." },
+        { en: "Ask the technical team to encrypt all records before replication, since encryption removes the need to meet the data location requirement in law.", vi: "Yêu cầu nhóm kỹ thuật mã hóa mọi hồ sơ trước khi sao chép, vì mã hóa loại bỏ nhu cầu đáp ứng yêu cầu về vị trí dữ liệu trong luật." },
+        { en: "Raise the gap with legal and procurement so the contract adds a data-location clause, audit rights and penalties for breach before it is signed.", vi: "Nêu khoảng trống với bộ phận pháp lý và mua sắm để hợp đồng bổ sung điều khoản vị trí dữ liệu, quyền kiểm toán và chế tài khi vi phạm trước khi ký." },
+        { en: "Ask the provider for a verbal assurance that records will stay in the country, and note the assurance in the project issue log for reference.", vi: "Xin nhà cung cấp lời đảm bảo bằng miệng rằng hồ sơ sẽ ở trong nước, và ghi lời đảm bảo đó vào nhật ký vấn đề của dự án để tham chiếu." }
+      ],
+      a: 2,
+      exp: "Đáp án đúng: yêu cầu pháp lý về vị trí lưu trữ dữ liệu phải được phản ánh thành điều khoản ràng buộc trong hợp đồng, kèm quyền kiểm toán và chế tài, trước khi ký, với sự tham gia của bộ phận pháp lý và mua sắm. Ký theo dự thảo rồi kiểm tra sau là chấp nhận rủi ro vi phạm pháp luật có chủ ý và khó sửa khi hợp đồng đã ký. Mã hóa là biện pháp bảo mật nhưng không thay thế yêu cầu về vị trí khi luật quy định rõ. Lời đảm bảo bằng miệng không có giá trị ràng buộc, nên không bảo vệ khách hàng khi có tranh chấp."
+    },
+    {
+      id: "B121", domain: "business", area: "quality", topic: "Tiêu chuẩn bảo mật thanh toán trong kế hoạch chất lượng",
+      q: {
+        en: "A predictive project is building a card-payment checkout for a retailer. The contract states the system must meet the Payment Card Industry Data Security Standard (PCI DSS). While preparing the quality management plan, what should the project manager do?",
+        vi: "Một dự án predictive xây dựng trang thanh toán thẻ cho một nhà bán lẻ. Hợp đồng quy định hệ thống phải đáp ứng Tiêu chuẩn bảo mật dữ liệu ngành thẻ thanh toán (PCI DSS). Khi lập kế hoạch quản lý chất lượng, quản lý dự án nên làm gì?"
+      },
+      opts: [
+        { en: "Leave the standard out of the plan and rely on a final penetration test at the end of the project to show whether the system meets every requirement.", vi: "Không đưa tiêu chuẩn vào kế hoạch và dựa vào một cuộc kiểm thử xâm nhập cuối dự án để biết hệ thống có đáp ứng mọi yêu cầu hay không." },
+        { en: "Translate the standard's requirements into quality criteria with verification steps and evidence gathered throughout the lifecycle, plus the assessor review.", vi: "Chuyển các yêu cầu của tiêu chuẩn thành tiêu chí chất lượng với các bước xác minh và bằng chứng thu thập suốt vòng đời, kèm đợt đánh giá của tổ chức thẩm định." },
+        { en: "Treat PCI DSS as the hosting provider's responsibility and ask the retailer's own security team to check compliance once the build is finished and accepted.", vi: "Coi PCI DSS là trách nhiệm của nhà cung cấp hạ tầng và nhờ đội bảo mật của nhà bán lẻ kiểm tra tuân thủ sau khi bản dựng hoàn tất và được nghiệm thu." },
+        { en: "Apply the company's usual quality checklist, since a standard that the whole industry already follows adds no requirements beyond normal good practice.", vi: "Áp dụng danh mục kiểm tra chất lượng thông thường của công ty, vì tiêu chuẩn mà cả ngành đã tuân theo không thêm yêu cầu nào ngoài thông lệ tốt." }
+      ],
+      a: 1,
+      exp: "Đáp án đúng: tiêu chuẩn ngành bắt buộc theo hợp đồng phải được đưa vào kế hoạch chất lượng dưới dạng tiêu chí đo được, hoạt động xác minh và bằng chứng xuyên suốt vòng đời, để lỗi tuân thủ được phát hiện sớm khi còn rẻ để sửa. Chỉ dựa vào một lần kiểm thử xâm nhập cuối dự án là kiểm tra chất lượng bằng cách kiểm tra cuối cùng, phát hiện muộn và không đủ bằng chứng. Đẩy trách nhiệm cho nhà cung cấp hạ tầng hoặc đợi sau nghiệm thu mới kiểm tra làm mất cơ hội phòng ngừa, và dự án vẫn chịu nghĩa vụ hợp đồng. Danh mục chuẩn của công ty không bao phủ các yêu cầu đặc thù của PCI DSS."
+    },
+    {
+      id: "B122", domain: "business", area: "quality", topic: "Tiêu chuẩn khả năng truy cập trong agile",
+      q: {
+        en: "A government team is building a public benefits website in sprints. A national accessibility regulation requires conformance with WCAG 2.1 AA before launch. So far accessibility checks have been left to one specialist who reviews pages once a month. What is the BEST way to build compliance into the work?",
+        vi: "Một nhóm cơ quan nhà nước xây dựng website phúc lợi công theo các sprint. Quy định quốc gia về khả năng truy cập yêu cầu tuân thủ WCAG 2.1 AA trước khi ra mắt. Đến nay việc kiểm tra khả năng truy cập dồn cho một chuyên gia xem các trang mỗi tháng một lần. Cách tốt nhất để đưa tuân thủ vào công việc là gì?"
+      },
+      opts: [
+        { en: "Add a hardening sprint just before launch where the specialist reviews every page and the team fixes all of the accessibility defects found in one large batch.", vi: "Thêm một sprint hoàn thiện ngay trước ra mắt để chuyên gia xem mọi trang và nhóm sửa toàn bộ lỗi khả năng truy cập tìm được trong một đợt lớn." },
+        { en: "Ask the specialist to review pages weekly instead of monthly, and pass the defects to the Product Owner for prioritisation in a later sprint.", vi: "Đề nghị chuyên gia xem các trang hằng tuần thay vì hằng tháng, và chuyển lỗi cho Product Owner để ưu tiên trong sprint sau." },
+        { en: "Request a waiver from the regulator for the launch date, then fix accessibility defects gradually over the first year, with a public log of known issues.", vi: "Xin cơ quan quản lý miễn trừ cho ngày ra mắt, rồi sửa dần lỗi khả năng truy cập trong năm đầu, kèm nhật ký công khai các vấn đề đã biết." },
+        { en: "Add accessibility criteria and automated checks to the Definition of Done, and train developers to test with assistive tools in every sprint.", vi: "Đưa tiêu chí và kiểm tra tự động về khả năng truy cập vào Definition of Done, và đào tạo lập trình viên kiểm thử bằng công cụ hỗ trợ ở mọi sprint." }
+      ],
+      a: 3,
+      exp: "Đáp án đúng: trong agile, chất lượng và tuân thủ phải được xây dựng ngay từ đầu bằng cách đưa tiêu chí vào Definition of Done, kiểm tra tự động và nâng kỹ năng của cả nhóm, nên mỗi tăng trưởng đều đã đạt chuẩn quy định. Dồn vào sprint hoàn thiện trước ra mắt làm lỗi tích tụ, sửa muộn tốn kém và rủi ro trễ ngày bắt buộc. Tăng tần suất kiểm tra của một chuyên gia vẫn là phát hiện sau và đẩy lỗi vào backlog như hạng mục có thể bị ưu tiên thấp. Xin miễn trừ rồi sửa dần trong năm đầu là chủ động chấp nhận không tuân thủ khi chưa có cơ sở được miễn, gây rủi ro pháp lý và tổn hại người dùng."
+    },
+    {
+      id: "B123", domain: "business", area: "cost", topic: "Chi phí tuân thủ phát sinh do quy định mới",
+      q: {
+        en: "A predictive project to upgrade a retail chain's reporting system is 60% complete. A new carbon-reporting rule now requires extra data fields and an annual external check, which the team estimates will add 40,000 USD. The approved budget has no allowance for it. What should the project manager do NEXT?",
+        vi: "Một dự án predictive nâng cấp hệ thống báo cáo của chuỗi bán lẻ đã hoàn thành 60%. Một quy định báo cáo carbon mới nay yêu cầu thêm trường dữ liệu và kiểm tra bên ngoài hằng năm, nhóm ước tính sẽ tăng 40.000 USD. Ngân sách đã duyệt không có khoản dành cho việc này. Quản lý dự án nên làm gì TIẾP THEO?"
+      },
+      opts: [
+        { en: "Absorb the cost by quietly reducing testing effort on other features, so the approved budget and baseline are not affected and no approval is needed.", vi: "Hấp thụ chi phí bằng cách lặng lẽ giảm công sức kiểm thử các tính năng khác, để ngân sách và đường cơ sở đã duyệt không bị ảnh hưởng và không cần phê duyệt." },
+        { en: "Draw the 40,000 from the management reserve without a formal request, since regulatory changes are exactly what that reserve is meant to cover.", vi: "Rút 40.000 từ dự phòng quản lý mà không cần yêu cầu chính thức, vì thay đổi quy định đúng là thứ khoản dự phòng đó dùng để chi trả." },
+        { en: "Analyse the scope, schedule and cost impact, then submit a change request so the sponsor or change board can approve funding and re-baseline.", vi: "Phân tích tác động về phạm vi, tiến độ và chi phí, rồi nộp yêu cầu thay đổi để nhà tài trợ hoặc hội đồng thay đổi duyệt kinh phí và thiết lập lại đường cơ sở." },
+        { en: "Tell the sponsor the new rule is outside the approved scope and refuse any extra work until a new project is chartered for compliance.", vi: "Báo nhà tài trợ rằng quy định mới nằm ngoài phạm vi đã duyệt và từ chối mọi việc thêm cho đến khi lập dự án mới về tuân thủ." }
+      ],
+      a: 2,
+      exp: "Đáp án đúng: thay đổi quy định ngoài môi trường buộc phải đưa vào dự án, nên PM phân tích tác động toàn diện rồi gửi yêu cầu thay đổi qua kiểm soát thay đổi tích hợp để người có thẩm quyền duyệt kinh phí và cập nhật đường cơ sở. Lặng lẽ cắt kiểm thử để né phê duyệt làm giảm chất lượng và thiếu minh bạch. Dự phòng quản lý chỉ được dùng khi có phê duyệt theo quy trình, không tự rút ra. Từ chối làm tới khi có dự án mới là cứng nhắc, bỏ qua nghĩa vụ tuân thủ bắt buộc và rủi ro bị phạt khi đến hạn."
+    },
+    {
+      id: "B124", domain: "business", area: "cost", topic: "Điểm hòa vốn của tính năng đăng ký",
+      q: {
+        en: "A company will spend 480,000 USD developing a subscription feature. Each subscriber pays 80 USD per year and costs 48 USD per year to serve, with no other costs. How many subscriber-years are needed to break even on the development spend?",
+        vi: "Một công ty sẽ chi 480.000 USD để phát triển tính năng đăng ký. Mỗi thuê bao trả 80 USD mỗi năm và tốn 48 USD mỗi năm để phục vụ, không có chi phí nào khác. Cần bao nhiêu thuê bao-năm để hòa vốn khoản chi phát triển?"
+      },
+      opts: [
+        { en: "6,000, because the 480,000 divided by the 80 USD annual price shows how many paying subscribers are needed to cover the spend.", vi: "6.000, vì 480.000 chia cho giá 80 USD mỗi năm cho biết cần bao nhiêu thuê bao trả tiền để bù khoản chi." },
+        { en: "10,000, because the 480,000 divided by the 48 USD yearly cost of serving each subscriber gives the break-even volume.", vi: "10.000, vì 480.000 chia cho chi phí phục vụ 48 USD mỗi thuê bao mỗi năm cho ra khối lượng hòa vốn." },
+        { en: "20,000, because dividing 480,000 by 24 USD, half of the serving cost, adjusts for subscribers who leave within the first year.", vi: "20.000, vì chia 480.000 cho 24 USD, bằng một nửa chi phí phục vụ, đã điều chỉnh cho các thuê bao rời đi trong năm đầu." },
+        { en: "15,000, because each subscriber-year contributes 80 minus 48, or 32 USD, and 480,000 divided by 32 gives 15,000.", vi: "15.000, vì mỗi thuê bao-năm đóng góp 80 trừ 48, tức 32 USD, và 480.000 chia 32 bằng 15.000." }
+      ],
+      a: 3,
+      exp: "Đáp án đúng: điểm hòa vốn = chi phí cố định / đóng góp biên trên mỗi đơn vị = 480.000 / (80 - 48) = 480.000 / 32 = 15.000 thuê bao-năm. Đáp án 6.000 chia cho giá bán mà quên trừ chi phí phục vụ, nên đánh giá quá thấp số thuê bao cần có. Đáp án 10.000 chia cho chi phí phục vụ, một con số không liên quan đến phần còn lại để bù chi phí phát triển. Đáp án 20.000 dùng con số 24 không có cơ sở trong dữ liệu đề bài."
+    },
+    {
+      id: "B125", domain: "business", area: "scope", topic: "Phản ứng của backlog trước động thái của đối thủ",
+      q: {
+        en: "A team is building a mobile banking app using a prioritised product backlog. A competitor suddenly launches instant cross-border transfers, and customer surveys show it is attracting the team's target segment. Which TWO actions should the project manager support to respond to this external change? (Choose TWO.)",
+        vi: "Một nhóm xây dựng ứng dụng ngân hàng di động với product backlog được ưu tiên. Một đối thủ đột ngột tung chuyển tiền quốc tế tức thời, và khảo sát khách hàng cho thấy đối thủ đang thu hút nhóm khách hàng mục tiêu của nhóm. Quản lý dự án nên hỗ trợ HAI hành động nào để ứng phó với thay đổi bên ngoài này? (Chọn HAI.)"
+      },
+      opts: [
+        { en: "Help the Product Owner analyse the competitor's offer and customer data, and reassess the value and order of backlog items accordingly.", vi: "Giúp Product Owner phân tích sản phẩm của đối thủ và dữ liệu khách hàng, rồi đánh giá lại giá trị và thứ tự các hạng mục backlog." },
+        { en: "Add the competitor's full feature set to the current sprint backlog right away so the team keeps up, then adjust the release date later.", vi: "Thêm ngay toàn bộ bộ tính năng của đối thủ vào backlog sprint hiện tại để nhóm theo kịp, rồi điều chỉnh ngày phát hành sau." },
+        { en: "Consider options such as a lean version of an equivalent feature and discuss the trade-offs and release plan with the sponsor and stakeholders.", vi: "Cân nhắc các phương án như bản tinh gọn của tính năng tương đương và thảo luận đánh đổi cùng kế hoạch phát hành với nhà tài trợ và các bên liên quan." },
+        { en: "Continue with the existing release plan unchanged, since market changes outside the project are the business's concern and not the project manager's.", vi: "Tiếp tục kế hoạch phát hành hiện tại không đổi, vì thay đổi thị trường bên ngoài là việc của doanh nghiệp chứ không phải của quản lý dự án." },
+        { en: "Ask the team to estimate and commit to the competitor's feature across all future sprints before deciding whether it fits the strategy.", vi: "Yêu cầu nhóm ước tính và cam kết làm tính năng của đối thủ trong mọi sprint tương lai trước khi quyết định nó có phù hợp chiến lược hay không." }
+      ],
+      a: [0, 2],
+      exp: "Đáp án đúng: thay đổi thị trường cần được phân tích bằng dữ liệu để đánh giá lại giá trị và thứ tự backlog cùng Product Owner, và cần cân nhắc các phương án như bản tinh gọn, thảo luận đánh đổi và kế hoạch phát hành với nhà tài trợ và bên liên quan. Phải chọn đủ cả hai đáp án đúng mới được tính điểm. Nhét toàn bộ tính năng của đối thủ vào sprint hiện tại phá vỡ cam kết sprint và không xét giá trị thật sự. Giữ nguyên kế hoạch vì thị trường là việc của doanh nghiệp là thờ ơ: PM phải giúp dự án thích ứng với môi trường bên ngoài. Cam kết làm tính năng cho mọi sprint tương lai trước khi xác định phù hợp chiến lược là đảo ngược thứ tự: phải phân tích rồi mới cam kết."
+    },
+    {
+      id: "B126", domain: "business", area: "schedule", topic: "Lập lịch lùi từ ngày hiệu lực của quy định",
+      q: {
+        en: "A new electronic-invoicing rule takes effect on 1 July, and businesses that are not compliant by then face fines. A project to adapt an accounting platform needs a certification from the tax authority, which usually takes 8 to 12 weeks. How should the project manager schedule the work?",
+        vi: "Một quy định hóa đơn điện tử mới có hiệu lực từ ngày 1 tháng 7, doanh nghiệp chưa tuân thủ đến lúc đó sẽ bị phạt. Dự án điều chỉnh nền tảng kế toán cần chứng nhận từ cơ quan thuế, thường mất từ 8 đến 12 tuần. Quản lý dự án nên lập lịch công việc như thế nào?"
+      },
+      opts: [
+        { en: "Plan backward from the effective date, include the authority's certification as an external dependency with its longer duration, and build in buffer.", vi: "Lập lịch lùi từ ngày hiệu lực, đưa chứng nhận của cơ quan thuế vào như phụ thuộc bên ngoài với thời lượng dài hơn, và dự trữ thời gian đệm." },
+        { en: "Plan forward from the start date using the 8-week figure for certification, since the shortest duration keeps the schedule lean and gives the sponsor early confidence.", vi: "Lập lịch tiến từ ngày bắt đầu dùng con số 8 tuần cho chứng nhận, vì thời lượng ngắn nhất giữ tiến độ gọn và tạo niềm tin sớm cho nhà tài trợ." },
+        { en: "Schedule the certification submission for the final week and ask the authority to speed up its review, citing the legal deadline and fines.", vi: "Lên lịch nộp hồ sơ chứng nhận vào tuần cuối và đề nghị cơ quan thuế đẩy nhanh việc xét duyệt, viện dẫn thời hạn pháp lý và mức phạt." },
+        { en: "Treat the certification period as float and leave it out of the schedule, since the team does no work while the authority reviews.", vi: "Coi thời gian chứng nhận là float và loại khỏi tiến độ, vì nhóm không làm việc trong lúc cơ quan thuế xét duyệt." }
+      ],
+      a: 0,
+      exp: "Đáp án đúng: khi có ngày bắt buộc cố định, lập lịch lùi từ ngày hiệu lực, coi thời gian chờ chứng nhận là phụ thuộc bên ngoài (external dependency) với giá trị thận trọng (12 tuần) và có đệm, sẽ cho thấy ngày bắt đầu và nộp hồ sơ muộn nhất. Dùng 8 tuần tối ưu hóa cho trường hợp tốt nhất và dễ trễ ngày có hiệu lực. Nộp ở tuần cuối rồi xin đẩy nhanh là dựa vào việc bên ngoài làm theo ý mình, không có cơ sở. Coi thời gian chờ là float và bỏ khỏi lịch làm mất đi một đường găng thật sự vì không có chứng nhận thì không thể vận hành."
+    },
+    {
+      id: "B127", domain: "business", area: "resource", topic: "Ma trận mạnh: giành nhân sự với phòng ban",
+      q: {
+        en: "In a strong matrix organisation, a project manager finds that the engineering department's functional manager keeps reassigning two key engineers to routine operations work, putting the project's critical path at risk. What should the project manager do FIRST?",
+        vi: "Trong tổ chức ma trận mạnh, quản lý dự án phát hiện trưởng phòng kỹ thuật liên tục điều hai kỹ sư chủ chốt sang công việc vận hành thường nhật, đe dọa đường găng của dự án. Quản lý dự án nên làm gì TRƯỚC TIÊN?"
+      },
+      opts: [
+        { en: "Tell the engineers to refuse any reassignment and report only to the project manager, because the project is more important than operations work.", vi: "Bảo các kỹ sư từ chối mọi lần điều chuyển và chỉ báo cáo cho quản lý dự án, vì dự án quan trọng hơn công việc vận hành." },
+        { en: "Meet the functional manager to review the resource agreement, show the schedule impact, and negotiate a firm commitment for the engineers' time.", vi: "Gặp trưởng phòng để rà soát thỏa thuận nguồn lực, chỉ ra tác động đến tiến độ và thương lượng cam kết chắc chắn về thời gian của các kỹ sư." },
+        { en: "Escalate the matter to the steering committee and ask for the functional manager to be removed from all decisions about project staff, since this is a governance issue.", vi: "Leo thang lên ban chỉ đạo và đề nghị loại trưởng phòng khỏi mọi quyết định về nhân sự dự án, vì đây là vấn đề quản trị." },
+        { en: "Replace the two engineers with contractors paid from the project budget and tell the functional manager only after the contracts are signed.", vi: "Thay hai kỹ sư bằng nhà thầu trả từ ngân sách dự án và chỉ báo cho trưởng phòng sau khi hợp đồng đã ký." }
+      ],
+      a: 1,
+      exp: "Đáp án đúng: trong cấu trúc ma trận, quyền kiểm soát nhân sự được chia sẻ nên bước đầu tiên là làm việc trực tiếp với trưởng phòng chức năng, dựa vào thỏa thuận nguồn lực và dữ liệu tác động lên đường găng để thương lượng cam kết rõ ràng. Bảo kỹ sư từ chối chỉ đạo của trưởng phòng làm hỏng quan hệ và đặt họ vào thế khó. Leo thang lên ban chỉ đạo và đòi loại trưởng phòng là quá sớm khi chưa thương lượng, và vượt quá yêu cầu của vấn đề. Thuê nhà thầu bằng ngân sách dự án mà không hỏi trưởng phòng hay nhà tài trợ là hành động ngoài thẩm quyền và bỏ qua kiểm soát chi phí."
+    },
+    {
+      id: "B128", domain: "business", area: "communications", topic: "Thông điệp thay đổi theo từng nhóm đối tượng",
+      q: {
+        en: "A hybrid project is replacing a company's customer-relationship software. Sales staff mainly worry about extra data entry, while finance staff worry about changes to monthly reporting. The change communication so far has been a single generic announcement. What should the project manager do?",
+        vi: "Một dự án lai (hybrid) thay phần mềm quản lý quan hệ khách hàng của công ty. Nhân viên kinh doanh chủ yếu lo việc nhập liệu tăng thêm, còn nhân viên tài chính lo thay đổi báo cáo hằng tháng. Truyền thông thay đổi đến nay chỉ là một thông báo chung chung. Quản lý dự án nên làm gì?"
+      },
+      opts: [
+        { en: "Segment the audiences and tailor messages, channels and timing to each group's concerns and to what the change means for their own daily work.", vi: "Phân nhóm đối tượng và điều chỉnh thông điệp, kênh, thời điểm theo mối quan tâm của từng nhóm và theo ý nghĩa của thay đổi đối với công việc hằng ngày của chính họ." },
+        { en: "Send the same announcement again more often, since repetition is the most reliable way to make sure the message is understood by every group.", vi: "Gửi lại cùng thông báo thường xuyên hơn, vì lặp lại là cách đáng tin cậy nhất để bảo đảm mọi nhóm hiểu thông điệp." },
+        { en: "Let department heads decide what to tell their own staff, because they know their teams and their needs better than the project team does.", vi: "Để các trưởng phòng tự quyết định nói gì với nhân viên của mình, vì họ hiểu nhóm và nhu cầu của nhóm hơn nhóm dự án." },
+        { en: "Focus on the sales team first as the largest group, and communicate with finance only when the system is almost ready for use in production.", vi: "Tập trung vào nhóm kinh doanh trước vì là nhóm lớn nhất, và chỉ truyền thông với tài chính khi hệ thống gần sẵn sàng đưa vào sử dụng." }
+      ],
+      a: 0,
+      exp: "Đáp án đúng: truyền thông thay đổi hiệu quả cần phân nhóm đối tượng và trả lời câu hỏi mỗi nhóm quan tâm nhất (thay đổi này ảnh hưởng đến tôi thế nào), với kênh và thời điểm phù hợp. Gửi lại cùng một thông báo chung chỉ làm tăng khối lượng chứ không giải quyết mối lo cụ thể. Để từng trưởng phòng tự quyết định tạo ra thông điệp không nhất quán, mất kiểm soát nội dung và tiến độ. Truyền thông với tài chính chỉ khi gần xong là quá muộn, họ sẽ phản kháng vì không có thời gian chuẩn bị thay đổi báo cáo."
+    },
+    {
+      id: "B129", domain: "business", area: "communications", topic: "Báo cáo lợi ích cho ban chỉ đạo",
+      q: {
+        en: "Six months after go-live of a new self-service portal, the steering committee asks the project manager for a benefits update. The business case targeted a 25% drop in call-centre volume. The current report lists features delivered and tickets closed. What should the project manager do?",
+        vi: "Sáu tháng sau go-live cổng tự phục vụ mới, ban chỉ đạo yêu cầu quản lý dự án cập nhật về lợi ích. Business case đặt mục tiêu giảm 25% lượng cuộc gọi tổng đài. Báo cáo hiện tại liệt kê tính năng đã giao và phiếu đã đóng. Quản lý dự án nên làm gì?"
+      },
+      opts: [
+        { en: "Expand the feature list with more detail on each delivered item, since stakeholders judge a project by what has been built.", vi: "Mở rộng danh sách tính năng với nhiều chi tiết hơn cho từng hạng mục đã giao, vì các bên liên quan đánh giá dự án qua những gì đã được xây dựng." },
+        { en: "Report call volume against the baseline and target, show the trend and likely causes, and propose actions to close any gap.", vi: "Báo cáo lượng cuộc gọi so với mức cơ sở và mục tiêu, nêu xu hướng và nguyên nhân khả dĩ, và đề xuất hành động để thu hẹp khoảng cách." },
+        { en: "Wait for the final twelve-month figures so the committee sees complete results and the project is not judged on early data.", vi: "Chờ số liệu mười hai tháng đầy đủ để ban chỉ đạo thấy kết quả hoàn chỉnh và dự án không bị đánh giá trên dữ liệu sớm." },
+        { en: "Present the original business case again to remind the committee why the project was approved and how large the benefit was expected to be.", vi: "Trình bày lại business case ban đầu để nhắc ban chỉ đạo vì sao dự án được duyệt và lợi ích được kỳ vọng lớn đến mức nào." }
+      ],
+      a: 1,
+      exp: "Đáp án đúng: ban chỉ đạo quan tâm đến kết quả và giá trị (outcome), nên báo cáo phải so chỉ số lợi ích thực tế với mức cơ sở và mục tiêu, nêu xu hướng, nguyên nhân và hành động điều chỉnh. Liệt kê tính năng và phiếu đã đóng chỉ đo đầu ra (output) mà không trả lời câu hỏi lợi ích có đạt hay không. Chờ đến đủ mười hai tháng làm mất cơ hội điều chỉnh sớm và che khuất tình hình khi ban chỉ đạo đang cần thông tin. Nhắc lại business case ban đầu chỉ là kỳ vọng, không cung cấp số liệu thực hiện."
     }
 ];

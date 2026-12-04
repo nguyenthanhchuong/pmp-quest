@@ -36,10 +36,11 @@ PMI hay các khoá luyện thi, và chưa được PMI kiểm duyệt. Câu nghi
 
 - **Đã đối chiếu** trên trang pmi.org ngày 03/12/2026: đề thi 180 câu, 240 phút, ba
   domain People / Process / Business Environment.
-- **Chưa kiểm chứng**: tỷ lệ phần trăm từng domain (đang dùng 42/50/8 để chọn câu
-  thi thử, sửa ở `DOMAIN_WEIGHT` trong `logic.js`) và phiên bản đề cương áp dụng cho
-  kỳ thi 26/01/2027. Trang PMI chỉ liệt kê tên domain, bản PDF đề cương cần tải về
-  đối chiếu.
+- **Đã đối chiếu** trên pmi.org ngày 04/12/2026 (mục "What to Expect on Exam Day"): tỷ lệ nội dung
+  People 33%, Process 41%, Business Environment 26% (`DOMAIN_WEIGHT` trong `logic.js`). Trước đó app dùng
+  42/50/8, là số của đề cương cũ.
+- **Chưa kiểm chứng**: phiên bản đề cương chi tiết (từng task) áp dụng cho kỳ thi 26/01/2027; các câu hỏi
+  của app viết theo hiểu biết chung, chưa đối chiếu từng câu với đề cương PDF.
 - Mốc 70% trong kết quả thi thử là mốc tự đặt để theo dõi, không phải điểm chuẩn của PMI.
 
 ## Đồng bộ giữa các thiết bị
@@ -71,7 +72,7 @@ nhiều lần bị khóa tạm 1 / 5 / 30 phút.
 
 ## Đề thi đầy đủ 180 câu, 240 phút
 
-Trong tab Thi thử: 3 đề cố định, mỗi đề 180 câu đúng tỷ lệ domain (76 People, 90 Process, 14 Business), đồng hồ 4 giờ (số câu và số phút lấy từ pmi.org). Ngân hàng chưa đủ lớn để 3 đề không trùng câu nào, nên mỗi câu nằm ở tối đa 2 đề. **Bài thi được lưu trên máy sau mỗi câu**: tải lại trang hoặc đóng app thì vào lại thấy thẻ "Bài thi đang dở" ở trang chủ và tab Thi thử để làm tiếp. Đồng hồ tính theo giờ kết thúc cố định nên vẫn trôi khi thoát ra, như thi thật; hết giờ thì nút thành "Xem kết quả" và các câu chưa làm tính là sai. Trong bài thi: nút ◀ Trước / Câu tiếp ▶ (hoặc phím ← →), 🔖 Đánh dấu xem lại (phím M), và nút ▦ (phím G) mở **lưới câu hỏi**: ô đậm là câu đã làm, 🔖 là câu đánh dấu, viền đậm là câu đang xem; có nút nhảy tới câu chưa làm hoặc câu đánh dấu. Quay lại câu nào cũng thấy đáp án đã chọn và thứ tự đáp án như cũ; bấm lại đáp án đang chọn thì bỏ chọn. Câu cuối bấm "Xem & nộp bài" để mở lưới tổng kết rồi nộp (có hộp xác nhận nếu còn câu chưa làm hoặc đang đánh dấu). **Giờ nghỉ:** đề đầy đủ chia 3 phần 60 câu. Hết phần 1 và 2 bấm "Kết thúc phần" để vào giờ nghỉ tối đa 10 phút; đồng hồ thi dừng trong lúc nghỉ, hết giờ nghỉ (hoặc bấm "Làm tiếp ngay") thì bài thi chạy tiếp. Đã kết thúc phần thì không quay lại sửa được; đóng app giữa giờ nghỉ thì vào lại vẫn thấy giờ nghỉ còn lại, nghỉ quá 10 phút thì phần dư tính vào giờ thi. **Nguồn:** trang pmi.org (kiểm tra 04/12/2026) ghi "180 câu, 4 giờ, gồm hai lần nghỉ 10 phút"; vị trí nghỉ sau câu 60 và 120 và việc đồng hồ dừng khi nghỉ lấy từ các hướng dẫn thứ ba nên chưa chắc chắn; hằng số `BREAK_SECONDS` và `sectionBounds` ở `logic.js`. Giờ làm bài ở đây là đủ 240 phút cộng giờ nghỉ; nếu PMI tính 240 phút đã gồm cả giờ nghỉ thì app đang rộng hơn 20 phút. Bài rút gọn 60 câu không có giờ nghỉ.
+Trong tab Thi thử: 3 đề cố định, mỗi đề 180 câu đúng tỷ lệ domain (59 People, 74 Process, 47 Business Environment, theo tỷ lệ 33/41/26 của pmi.org), đồng hồ 4 giờ (số câu và số phút lấy từ pmi.org). Ngân hàng chưa đủ lớn để 3 đề không trùng câu nào, nên mỗi câu nằm ở tối đa 2 đề. **Bài thi được lưu trên máy sau mỗi câu**: tải lại trang hoặc đóng app thì vào lại thấy thẻ "Bài thi đang dở" ở trang chủ và tab Thi thử để làm tiếp. Đồng hồ tính theo giờ kết thúc cố định nên vẫn trôi khi thoát ra, như thi thật; hết giờ thì nút thành "Xem kết quả" và các câu chưa làm tính là sai. Trong bài thi: nút ◀ Trước / Câu tiếp ▶ (hoặc phím ← →), 🔖 Đánh dấu xem lại (phím M), và nút ▦ (phím G) mở **lưới câu hỏi**: ô đậm là câu đã làm, 🔖 là câu đánh dấu, viền đậm là câu đang xem; có nút nhảy tới câu chưa làm hoặc câu đánh dấu. Quay lại câu nào cũng thấy đáp án đã chọn và thứ tự đáp án như cũ; bấm lại đáp án đang chọn thì bỏ chọn. Câu cuối bấm "Xem & nộp bài" để mở lưới tổng kết rồi nộp (có hộp xác nhận nếu còn câu chưa làm hoặc đang đánh dấu). **Giờ nghỉ:** đề đầy đủ chia 3 phần 60 câu. Hết phần 1 và 2 bấm "Kết thúc phần" để vào giờ nghỉ tối đa 10 phút; đồng hồ thi dừng trong lúc nghỉ, hết giờ nghỉ (hoặc bấm "Làm tiếp ngay") thì bài thi chạy tiếp. Đã kết thúc phần thì không quay lại sửa được; đóng app giữa giờ nghỉ thì vào lại vẫn thấy giờ nghỉ còn lại, nghỉ quá 10 phút thì phần dư tính vào giờ thi. **Nguồn:** trang pmi.org (kiểm tra 04/12/2026) ghi "180 câu, 4 giờ, gồm hai lần nghỉ 10 phút"; vị trí nghỉ sau câu 60 và 120 và việc đồng hồ dừng khi nghỉ lấy từ các hướng dẫn thứ ba nên chưa chắc chắn; hằng số `BREAK_SECONDS` và `sectionBounds` ở `logic.js`. Giờ làm bài ở đây là đủ 240 phút cộng giờ nghỉ; nếu PMI tính 240 phút đã gồm cả giờ nghỉ thì app đang rộng hơn 20 phút. Bài rút gọn 60 câu không có giờ nghỉ.
 
 ## Bộ đề cố định rút gọn
 

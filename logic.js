@@ -33,9 +33,9 @@ const Logic = (() => {
 
   // Số câu và thời gian thi: đọc từ trang pmi.org ngày 03/12/2026.
   const EXAM = { questions: 180, minutes: 240 };
-  // Tỷ lệ domain dùng để chọn câu thi thử. CHƯA kiểm chứng với đề cương hiện hành
-  // (trang PMI chỉ liệt kê tên 3 domain, không ghi phần trăm) — sửa tại đây nếu khác.
-  const DOMAIN_WEIGHT = { people: 0.42, process: 0.50, business: 0.08 };
+  // Tỷ lệ domain dùng để chọn câu thi thử. Đã đối chiếu trên pmi.org ngày 04/12/2026 (mục "What to Expect on Exam Day",
+  // Associated exam content): People 33%, Process 41%, Business Environment 26%. Số cũ 42/50/8 là của đề cương trước.
+  const DOMAIN_WEIGHT = { people: 0.33, process: 0.41, business: 0.26 };
 
   const NODE_SIZE = 5;
   const LEVEL_XP = 150;

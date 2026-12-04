@@ -68,6 +68,19 @@
     yes(b.share <= 0.40, "đáp án đúng là câu dài nhất ở " + Math.round(b.share * 100) + "% số câu");
     yes(b.maxRatio < 1.3, "có câu mà đáp án đúng dài gấp " + b.maxRatio.toFixed(2) + " lần đáp án sai dài nhất");
   });
+  // Thiên lệch ngược: nếu đáp án đúng gần như không bao giờ là câu dài nhất thì người học loại câu dài nhất là đoán trúng.
+  // (Lô câu Business viết lần đầu rơi vào đúng trường hợp này: chỉ 4% câu có đáp án đúng dài nhất, đoán bừa là 25%.)
+  test("Ngân hàng: từng domain không thiên lệch độ dài theo chiều ngược lại (đáp án đúng là câu dài nhất ở 12%-40% số câu)", () => {
+    Logic.DOMAINS.forEach(d => {
+      const b = lengthBias(QUESTIONS.filter(q => q.domain === d));
+      yes(b.share >= 0.12 && b.share <= 0.40, d + ": đáp án đúng là câu dài nhất ở " + Math.round(b.share * 100) + "% số câu");
+    });
+  });
+  test("Đối chứng: bộ kiểm bắt được thiên lệch ngược (đáp án sai luôn dài nhất)", () => {
+    const rev = JSON.parse(JSON.stringify(QUESTIONS.filter(q => !Array.isArray(q.a)).slice(0, 40)));
+    rev.forEach(q => { q.opts[(q.a + 1) % 4].en += " and then some additional words that make this wrong option clearly the longest one"; });
+    yes(lengthBias(rev).share < 0.12, "bộ kiểm không bắt được thiên lệch ngược");
+  });
   test("Đối chứng: bộ kiểm độ dài bắt được ngân hàng thiên lệch (đáp án đúng luôn dài nhất)", () => {
     const biased = JSON.parse(JSON.stringify(QUESTIONS.slice(0, 20)));
     biased.forEach(q => { q.opts[q.a].en += " and then some additional words that make this option clearly the longest one"; });
@@ -293,8 +306,12 @@
   });
 
   // ---------- Thi thử ----------
-  test("mockCounts: 60 câu chia 25/30/5 theo tỷ lệ 42/50/8", () => {
-    eq(Logic.mockCounts(60, { people: 100, process: 100, business: 100 }), { people: 25, process: 30, business: 5 });
+  test("mockCounts: 60 câu chia 20/25/15 và 180 câu chia 59/74/47 theo tỷ lệ 33/41/26 của pmi.org", () => {
+    const c60 = Logic.mockCounts(60, { people: 100, process: 100, business: 100 });
+    eq(c60.people + c60.process + c60.business, 60, "tổng");
+    Logic.DOMAINS.forEach(d => yes(Math.abs(c60[d] - 60 * Logic.DOMAIN_WEIGHT[d]) < 1, d + " lệch tỷ lệ: " + c60[d]));
+    eq(Logic.mockCounts(180, { people: 200, process: 200, business: 200 }), { people: 59, process: 74, business: 47 });
+    eq(Logic.DOMAIN_WEIGHT, { people: 0.33, process: 0.41, business: 0.26 });
   });
   test("mockCounts: ngân hàng 30 câu thật cho ra đúng 13/15/2", () => {
     eq(Logic.mockCounts(30, { people: 13, process: 15, business: 2 }), { people: 13, process: 15, business: 2 });

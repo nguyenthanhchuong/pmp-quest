@@ -202,7 +202,7 @@ function viewMap() {
         <p class="domain-sub">${st.seen}/${st.total} câu đã làm · ${st.mastered} câu đã thuộc</p>
         <div class="node-grid">${nodes}</div>
       </section>`;
-  }).join("") + `<p class="note">Làm hết 5 câu là qua màn và mở màn kế tiếp, sai bao nhiêu câu cũng không bị loại. Sai càng ít càng nhiều sao: không sai câu nào được 3 sao, sai 1 câu được 2 sao, sai từ 2 câu được 1 sao. Muốn thêm sao thì chơi lại màn. Tỷ lệ domain là ước tính, chưa đối chiếu với đề cương PMP hiện hành.</p>`;
+  }).join("") + `<p class="note">Làm hết 5 câu là qua màn và mở màn kế tiếp, sai bao nhiêu câu cũng không bị loại. Sai càng ít càng nhiều sao: không sai câu nào được 3 sao, sai 1 câu được 2 sao, sai từ 2 câu được 1 sao. Muốn thêm sao thì chơi lại màn. Tỷ lệ domain trong đề thi theo trang pmi.org: People 33%, Process 41%, Business Environment 26%.</p>`;
 }
 
 function setBest(no, key) {
@@ -320,7 +320,7 @@ function viewMock() {
         <div class="fact"><b>${c.people} · ${c.process} · ${c.business}</b><span>People · Process · Business</span></div>
       </div>
       <button type="button" class="btn primary block" data-act="mock-start">Đề ngẫu nhiên mới</button>
-      <p class="note">Đề thật có ${Logic.EXAM.questions} câu trong ${Logic.EXAM.minutes} phút; bài thi thử chia thời gian theo cùng tỷ lệ. Tỷ lệ People/Process/Business (42/50/8) là ước tính chưa kiểm chứng với đề cương hiện hành.</p>
+      <p class="note">Đề thật có ${Logic.EXAM.questions} câu trong ${Logic.EXAM.minutes} phút; bài thi thử chia thời gian theo cùng tỷ lệ. Tỷ lệ People/Process/Business là 33/41/26 theo trang pmi.org (kiểm tra 04/12/2026).</p>
     </section>
     <section class="card">
       <h2 class="section-title">Bộ đề cố định</h2>
