@@ -53,6 +53,18 @@
   test("Ngân hàng có đủ cả 3 domain", () => {
     Logic.DOMAINS.forEach(d => yes(QUESTIONS.some(q => q.domain === d), "thiếu domain " + d));
   });
+  // Đề cương 2026: khoảng 60% câu là agile hoặc hybrid. Đo theo từ khóa nên chỉ là ước lượng, ngưỡng sàn đặt 50%.
+  const AGILE_WORDS = /\b(sprint|scrum|backlog|agile|kanban|user stor|velocity|product owner|retrospective|iteration|stand-up|standup|story point|burndown|burnup|definition of done|self-organi|increment|MVP|epic|spike|planning poker|WIP|cycle time|lead time|information radiator|servant|hybrid)/i;
+  test("Ngân hàng: ít nhất 50% câu nói về agile hoặc hybrid (đề cương 2026: khoảng 60%)", () => {
+    const n = QUESTIONS.filter(q => AGILE_WORDS.test(q.q.en + " " + q.opts.map(o => o.en).join(" "))).length;
+    yes(n / QUESTIONS.length >= 0.5, "agile/hybrid chỉ " + Math.round(n / QUESTIONS.length * 100) + "%");
+  });
+  test("Ngân hàng: tỷ lệ domain gần 33/41/26 (chênh không quá 3 điểm)", () => {
+    Logic.DOMAINS.forEach(d => {
+      const share = QUESTIONS.filter(q => q.domain === d).length / QUESTIONS.length;
+      yes(Math.abs(share - Logic.DOMAIN_WEIGHT[d]) <= 0.03, d + " lệch: " + Math.round(share * 100) + "%");
+    });
+  });
   // Thiên lệch độ dài: nếu đáp án đúng luôn là câu dài nhất thì người học đoán đúng mà không cần kiến thức,
   // và đề thật không có thiên lệch này. Lần đầu em đo ra 71% (đoán bừa chỉ khoảng 25%).
   function lengthBias(bank) {
@@ -398,13 +410,16 @@
       });
     });
   });
-  test("mockSets: cố định (gọi lại ra y hệt), dùng hết ngân hàng và chia đều (mỗi câu tối đa 2 lần khi ngân hàng đủ lớn)", () => {
+  test("mockSets: cố định (gọi lại ra y hệt), dùng hết ngân hàng nếu đủ chỗ, chia đều, không câu nào lặp quá cần thiết", () => {
     const a = Logic.mockSets(QUESTIONS), b = Logic.mockSets(QUESTIONS);
     eq(a, b, "gọi lại ra khác");
     const use = {};
     a.forEach(ids => ids.forEach(id => { use[id] = (use[id] || 0) + 1; }));
-    yes(QUESTIONS.every(q => use[q.id] >= 1), "có câu không bộ nào dùng");
-    const total = a.length * a[0].length, cap = Math.ceil(total / QUESTIONS.length) + 1;
+    const total = a.length * a[0].length;
+    // ngân hàng lớn hơn tổng số chỗ (10 bộ x 60 câu) thì không thể dùng hết: khi đó không câu nào được lặp
+    if (total >= QUESTIONS.length) yes(QUESTIONS.every(q => use[q.id] >= 1), "có câu không bộ nào dùng");
+    else yes(Math.max(...Object.values(use)) === 1, "ngân hàng lớn hơn số chỗ mà vẫn có câu lặp");
+    const cap = Math.ceil(total / QUESTIONS.length) + 1;
     yes(Math.max(...Object.values(use)) <= Math.max(2, cap), "có câu lặp quá nhiều: " + Math.max(...Object.values(use)));
     // chia đều theo từng domain: chênh lệch số lần dùng giữa hai câu cùng domain không quá 1
     Logic.DOMAINS.forEach(d => {
@@ -444,12 +459,14 @@
     });
     eq(Logic.mockSeconds(Logic.EXAM.questions) / 60, 240, "phút");
   });
-  test("fullExams: cố định, dùng hết ngân hàng, câu chia đều giữa các đề, các đề khác nhau", () => {
+  test("fullExams: cố định, dùng hết ngân hàng nếu đủ chỗ, câu chia đều giữa các đề, các đề khác nhau", () => {
     const a = Logic.fullExams(QUESTIONS);
     eq(a, Logic.fullExams(QUESTIONS), "gọi lại ra khác");
     const use = {};
     a.forEach(ids => ids.forEach(id => { use[id] = (use[id] || 0) + 1; }));
-    yes(QUESTIONS.every(q => use[q.id] >= 1), "có câu không đề nào dùng");
+    const slots = a.length * a[0].length;
+    if (slots >= QUESTIONS.length) yes(QUESTIONS.every(q => use[q.id] >= 1), "có câu không đề nào dùng");
+    else yes(Math.max(...Object.values(use)) === 1, "ngân hàng lớn hơn số chỗ mà vẫn có câu lặp");
     Logic.DOMAINS.forEach(d => {
       const u = QUESTIONS.filter(q => q.domain === d).map(q => use[q.id] || 0);
       yes(Math.max(...u) - Math.min(...u) <= 1, "domain " + d + " chia không đều");

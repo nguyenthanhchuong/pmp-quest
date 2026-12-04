@@ -43,10 +43,14 @@ PMI hay các khoá luyện thi, và chưa được PMI kiểm duyệt. Câu nghi
   `new-pmp-examination-content-outline-2026.pdf`). Xác nhận: 180 câu (10 câu thử nghiệm không tính điểm), 240 phút, hai lần
   nghỉ 10 phút; tỷ lệ 33/41/26; khoảng 40% câu theo cách tiếp cận dự đoán (predictive), 60% còn lại là agile hoặc hybrid.
   Dạng câu: một đáp án, nhiều đáp án, kéo thả, ghép cặp, bấm vào hình, case study, thực hành. App mới có hai dạng đầu.
-- **Còn lệch so với đề cương** (chưa sửa): (1) trong đề cương 2026, các task quản lý rủi ro, kiểm soát thay đổi, xử lý
-  trở ngại/vấn đề, bài học kinh nghiệm thuộc domain Business Environment, còn lợi ích/giá trị, tài chính, chất lượng, tiến độ,
-  mua sắm, nguồn lực, phạm vi thuộc Process; nhãn `domain` của nhiều câu trong ngân hàng theo đề cương cũ hơn. (2) Tỷ lệ
-  agile/hybrid trong ngân hàng ước chừng 32% theo từ khóa, thấp hơn 60%. (3) Chưa có case study, kéo thả, ghép cặp.
+- **Đã gắn lại domain (05/12/2026):** theo đề cương 2026, rủi ro, kiểm soát thay đổi, trở ngại/vấn đề, bài học kinh nghiệm,
+  đạo đức, tuân thủ thuộc Business Environment; giá trị/lợi ích, tài chính, chất lượng, tiến độ, mua sắm, nguồn lực, phạm vi, đóng
+  dự án thuộc Process; giao tiếp, bên liên quan, chuyển giao tri thức thuộc People. 109 câu cũ đổi domain (giữ nguyên id và tiến độ);
+  id không còn mã hoá domain. Phần phân loại do người viết app tự xét từng câu, không phải PMI phân loại.
+- **Đã thêm 260 câu agile / hybrid / AI (05/12/2026, mã N001-N260):** ngân hàng 696 câu, đúng tỷ lệ 33/41/26. Tỷ lệ câu agile hoặc
+  hybrid (đo theo từ khóa, chỉ là ước lượng) tăng từ 33% lên khoảng 57%; có 45 câu về AI trong quản lý dự án.
+- **Còn lệch so với đề cương** (chưa sửa): (1) chưa đạt đủ 60% agile/hybrid và chưa phân loại từng câu theo predictive/agile/hybrid
+  bằng nhãn riêng. (2) Chưa có case study, kéo thả, ghép cặp, bấm vào hình, nên nghỉ lần đầu không nằm sau phần case study như đề thật.
 - Mốc 70% trong kết quả thi thử là mốc tự đặt để theo dõi, không phải điểm chuẩn của PMI.
 
 ## Đồng bộ giữa các thiết bị

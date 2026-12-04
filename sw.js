@@ -1,13 +1,13 @@
 // Service worker: ƯU TIÊN MẠNG (network-first), cache chỉ là dự phòng khi mất mạng.
 // Không dùng cache-first: máy đã lưu index.html sẽ chạy bản cũ mãi, mọi bản sửa
 // đẩy lên không tới được người dùng (bài học từ app chi tiêu).
-const CACHE_VERSION = "pmp-quest-v14";
+const CACHE_VERSION = "pmp-quest-v15";
 
 const SHELL = [
   "./",
   "./index.html",
   "./style.css?v=6",
-  "./questions.js?v=6",
+  "./questions.js?v=7",
   "./logic.js?v=10",
   "./sync.js?v=1",
   "./app.js?v=12",
