@@ -414,3 +414,24 @@ body.noscroll .toast { top: calc(66px + env(safe-area-inset-top)); bottom: auto;
 
 /* Ô nhập mã PIN đồng bộ */
 .sync-pin { flex: 1; min-width: 140px; font: inherit; padding: 8px 12px; border-radius: 10px; border: 1px solid var(--line); background: var(--card); color: var(--text); }
+
+/* ===== Thi thử: lưới câu hỏi và đánh dấu xem lại ===== */
+.quiz-foot .btn.on { border-color: var(--accent); color: var(--accent); background: var(--accent-soft); }
+.quiz-foot .btn { white-space: nowrap; padding-left: 12px; padding-right: 12px; }
+.grid-sum { margin: 4px 0 10px; color: var(--muted); }
+.grid-cells { display: grid; grid-template-columns: repeat(auto-fill, minmax(46px, 1fr)); gap: 8px; margin: 14px 0; }
+.cell {
+  position: relative;
+  padding: 10px 0;
+  border-radius: 10px;
+  border: 2px solid var(--line);
+  background: var(--card);
+  color: var(--text);
+  font-weight: 700;
+  font-size: 0.9rem;
+}
+.cell.done { background: var(--accent-soft); border-color: var(--accent); }
+.cell.cur { outline: 3px solid var(--text); outline-offset: 1px; }
+.cell.flag::after { content: "🔖"; position: absolute; top: -8px; right: -5px; font-size: 0.85rem; }
+.grid-legend { font-size: 0.78rem; color: var(--muted); }
+.grid-legend .cell { display: inline-block; width: 22px; padding: 0 0 0 0; border-radius: 6px; vertical-align: middle; font-size: 0.7rem; }
