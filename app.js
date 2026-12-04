@@ -666,13 +666,31 @@ function renderQuestion() {
   const s = session, q = BANK[s.qids[s.idx]];
   if (s.mode === "mock" && s.breakStart) { renderBreak(); return; }
   if (s.mode === "mock" && s.showGrid) { renderGrid(); return; }
-  s.order = (s.mode === "mock" && s.orders[s.idx]) || Logic.shuffle(q.opts.map((_, i) => i));
-  if (s.mode === "mock") s.orders[s.idx] = s.order;
+  const assign = Logic.isAssign(q);
+  if (assign) {
+    // Ghép cặp / phân loại: xáo thứ tự các mục; với ghép cặp xáo cả đích để thứ tự không lộ đáp án. Cố định trong cả bài thi.
+    const ord = (s.mode === "mock" && s.orders[s.idx]) || { o: Logic.shuffle(q.items.map((_, i) => i)), t: q.type === "match" ? Logic.shuffle(q.targets.map((_, i) => i)) : q.targets.map((_, i) => i) };
+    if (s.mode === "mock") s.orders[s.idx] = ord;
+    s.order = ord.o; s.torder = ord.t;
+  } else {
+    s.order = (s.mode === "mock" && s.orders[s.idx]) || Logic.shuffle(q.opts.map((_, i) => i));
+    if (s.mode === "mock") s.orders[s.idx] = s.order;
+  }
   s.locked = false;
   const saved = s.mode === "mock" ? s.ans[s.idx] : null;     // thi thử: khôi phục lựa chọn đã có khi quay lại câu này
   s.picked = typeof saved === "number" ? saved : -1;
-  s.picks = Array.isArray(saved) ? saved.slice() : [];
+  s.picks = Array.isArray(saved) && !assign ? saved.slice() : [];
+  s.place = assign ? (Array.isArray(saved) && saved.length === q.items.length ? saved.slice() : q.items.map(() => -1)) : [];
+  s.sel = -1;
   const multi = Logic.isMulti(q), need = multi ? q.a.length : 0;
+  const nPlaced = s.place.filter(x => x >= 0).length;
+  const optsHtml = assign ? assignHtml(q) : `<div class="opts">
+          ${s.order.map((orig, di) => `
+            <button type="button" class="opt${s.mode === "mock" && (multi ? s.picks.includes(orig) : s.picked === orig) ? " picked" : ""}" data-q="opt" data-i="${di}"${multi ? ` aria-pressed="${s.picks.includes(orig)}"` : ""}>
+              <span class="opt-letter">${LETTERS[di]}</span>
+              <span class="opt-text"><span class="opt-en">${esc(q.opts[orig].en)}</span><span class="opt-vi vi">${esc(q.opts[orig].vi)}</span></span>
+            </button>`).join("")}
+        </div>`;
   const sec = s.mode === "mock" ? mockSection(s) : null;
   const last = sec ? s.idx === sec.hi : s.idx === s.qids.length - 1;
   const left = s.mode === "mock" ? Math.max(0, Math.round((s.deadline - Date.now()) / 1000)) : 0;
@@ -694,23 +712,17 @@ function renderQuestion() {
           <span class="tag dom-${q.domain}">${Logic.DOMAIN_ICON[q.domain]} ${esc(Logic.DOMAIN_SHORT[q.domain])}</span>
           <span class="tag">${Logic.AREA_ICON[q.area]} ${esc(Logic.AREA_SHORT[q.area])}</span>
           <span class="tag">${esc(q.topic)}</span>
-          ${multi ? '<span class="tag multi">☑ Chọn ' + need + " đáp án</span>" : ""}
+          ${assign ? '<span class="tag multi">' + (q.type === "match" ? "🧩 Ghép cặp" : "🧲 Phân loại kéo thả") + "</span>" : multi ? '<span class="tag multi">☑ Chọn ' + need + " đáp án</span>" : ""}
           <span class="muted" style="font-size:0.8rem">Câu ${s.idx + 1}/${s.qids.length} · ${esc(s.title)}${sec && sec.n > 1 ? " · Phần " + (sec.k + 1) + "/" + sec.n : ""}</span>
         </div>
         <h2 class="q-en">${esc(q.q.en)}</h2>
         <p class="q-vi vi">${esc(q.q.vi)}</p>
-        <div class="opts">
-          ${s.order.map((orig, di) => `
-            <button type="button" class="opt${s.mode === "mock" && (multi ? s.picks.includes(orig) : s.picked === orig) ? " picked" : ""}" data-q="opt" data-i="${di}"${multi ? ` aria-pressed="${s.picks.includes(orig)}"` : ""}>
-              <span class="opt-letter">${LETTERS[di]}</span>
-              <span class="opt-text"><span class="opt-en">${esc(q.opts[orig].en)}</span><span class="opt-vi vi">${esc(q.opts[orig].vi)}</span></span>
-            </button>`).join("")}
-        </div>
+        ${optsHtml}
       </div>
       <div class="quiz-foot">
         ${s.mode === "mock" ? `<button type="button" class="btn ghost" data-q="prev" ${s.idx === sec.lo ? "disabled" : ""}>◀ Trước</button>
         <button type="button" class="btn ghost${s.flags[s.idx] ? " on" : ""}" id="q-mark" data-q="mark" aria-pressed="${s.flags[s.idx]}" title="Đánh dấu xem lại (M)">${s.flags[s.idx] ? "🔖 Bỏ dấu" : "🔖 Đánh dấu"}</button>` : ""}
-        <button type="button" class="btn primary" id="q-next" data-q="next" ${s.mode === "mock" ? "" : "disabled"}>${s.mode === "mock" ? (last ? (sec.final ? "Xem & nộp bài" : "Xem & kết thúc phần") : "Tiếp ▶") : multi ? "Xác nhận (0/" + need + ")" : "Tiếp tục"}</button>
+        <button type="button" class="btn primary" id="q-next" data-q="next" ${s.mode === "mock" ? "" : "disabled"}>${s.mode === "mock" ? (last ? (sec.final ? "Xem & nộp bài" : "Xem & kết thúc phần") : "Tiếp ▶") : assign ? "Xác nhận (" + nPlaced + "/" + q.items.length + ")" : multi ? "Xác nhận (0/" + need + ")" : "Tiếp tục"}</button>
       </div>
     </div>`;
   $("quiz").scrollTop = 0;
@@ -720,7 +732,7 @@ function pickOption(di) {
   const s = session;
   if (!s || s.locked || s.showGrid || !$("q-next")) return;
   const q = BANK[s.qids[s.idx]];
-  if (!(di >= 0 && di < q.opts.length)) return;
+  if (Logic.isAssign(q) || !(di >= 0 && di < q.opts.length)) return;
   const orig = s.order[di];
   if (Logic.isMulti(q)) {
     // Chọn nhiều đáp án: bấm để chọn / bỏ chọn, xác nhận khi đã chọn đủ (thi thử thì chọn tùy ý rồi sang câu tiếp).
@@ -746,6 +758,59 @@ function pickOption(di) {
   answerNow(q, orig);
 }
 
+// ===== Ghép cặp / phân loại kéo thả =====
+// Trạng thái: s.place[i] = chỉ số đích đã xếp cho mục i (-1 = còn trong khay); s.sel = mục đang được chọn (bấm mục rồi bấm đích).
+// Chuột: kéo thả được. Điện thoại: bấm mục rồi bấm đích (kéo thả HTML5 không ổn trên cảm ứng).
+// locked = mảng đã chấm: hiện đúng / sai từng mục.
+function assignHtml(q, locked) {
+  const s = session, match = q.type === "match";
+  const done = Array.isArray(locked);
+  const chip = (i, placed) => {
+    const it = q.items[i];
+    const cls = done ? (locked[i] === q.place[i] ? " correct" : " wrong") : (s.sel === i ? " sel" : "");
+    return `<button type="button" class="chip${cls}" data-q="${placed ? "unplace" : "pool"}" data-i="${i}" ${done ? "disabled" : 'draggable="true"'}><span class="opt-en">${esc(it.en)}</span><span class="opt-vi vi">${esc(it.vi)}</span></button>`;
+  };
+  const pool = s.order.filter(i => s.place[i] < 0).map(i => chip(i, false)).join("");
+  const slots = s.torder.map(t => {
+    const inside = s.order.filter(i => s.place[i] === t).map(i => chip(i, true)).join("");
+    return `<div class="slot${done ? " locked" : ""}" data-q="slot" data-t="${t}">
+      <div class="slot-label"><span class="opt-en">${esc(q.targets[t].en)}</span><span class="opt-vi vi">${esc(q.targets[t].vi)}</span></div>
+      <div class="slot-body">${inside || '<span class="slot-empty">' + (match ? "Ghép mục vào đây" : "Thả mục vào nhóm này") + "</span>"}</div>
+    </div>`;
+  }).join("");
+  const hint = done ? "" : '<p class="assign-hint">' + (match ? "Bấm một mục rồi bấm ô đích để ghép (hoặc kéo thả). Mỗi ô chỉ nhận một mục." : "Bấm một mục rồi bấm nhóm để xếp (hoặc kéo thả). Một nhóm nhận được nhiều mục.") + " Bấm mục đã xếp để gỡ ra.</p>";
+  return `<div class="assign ${q.type}${done ? " done" : ""}" id="assign">${hint}
+    <div class="pool${s.sel >= 0 ? " armed" : ""}" data-q="pool-area">${pool || '<span class="slot-empty">Đã xếp hết các mục</span>'}</div>
+    <div class="slots">${slots}</div></div>`;
+}
+
+// "mục → đích; ..." để hiện câu trả lời của người học hoặc đáp án đúng (html = true thì xuống dòng từng cặp).
+function assignText(q, place, html) {
+  return q.items.map((it, i) => esc(it.en) + " → " + (place[i] >= 0 && place[i] < q.targets.length ? "<b>" + esc(q.targets[place[i]].en) + "</b>" : "(chưa xếp)")).join(html ? "<br>" : "; ");
+}
+
+function refreshAssign() {
+  const s = session, q = BANK[s.qids[s.idx]];
+  const el = $("assign");
+  if (!el) return;
+  el.outerHTML = assignHtml(q);
+  const placed = s.place.filter(x => x >= 0).length;
+  if (s.mode === "mock") { s.ans[s.idx] = placed ? s.place.slice() : null; saveMockSession(); }
+  else { const nb = $("q-next"); if (nb) { nb.disabled = placed !== q.items.length; nb.textContent = "Xác nhận (" + placed + "/" + q.items.length + ")"; } }
+}
+
+// Đặt mục i vào đích t (t = -1: gỡ về khay).
+function placeItem(i, t) {
+  const s = session;
+  if (!s || s.locked || s.showGrid || !$("assign")) return;
+  const q = BANK[s.qids[s.idx]];
+  if (!Logic.isAssign(q) || !(i >= 0 && i < q.items.length) || !(t >= -1 && t < q.targets.length)) return;
+  if (t >= 0 && q.type === "match") { const other = s.place.findIndex((x, k) => x === t && k !== i); if (other >= 0) s.place[other] = -1; }   // ô ghép cặp chỉ nhận một mục
+  s.place[i] = t;
+  s.sel = -1;
+  refreshAssign();
+}
+
 function recordAnswer(q, correct) {
   const t = today();
   const day = state.days[t] || (state.days[t] = { answered: 0, correct: 0 });
@@ -758,6 +823,7 @@ function recordAnswer(q, correct) {
 function answerNow(q, chosen) {
   const s = session;
   s.locked = true;
+  const assign = Logic.isAssign(q);
   const chosenArr = Array.isArray(chosen) ? chosen : [chosen];
   const correct = Logic.isCorrect(q, chosen);
   s.answers.push({ id: q.id, chosen, correct });
@@ -774,8 +840,10 @@ function answerNow(q, chosen) {
   renderTop();
 
   const want = Logic.correctSet(q);
-  const correctDis = want.map(o => s.order.indexOf(o)).sort((x, y) => x - y);
-  document.querySelectorAll("#quiz .opt").forEach((b, i) => {
+  const correctDis = assign ? [] : want.map(o => s.order.indexOf(o)).sort((x, y) => x - y);
+  if (assign) {
+    $("assign").outerHTML = assignHtml(q, chosen);            // tô xanh / đỏ từng mục đã xếp
+  } else document.querySelectorAll("#quiz .opt").forEach((b, i) => {
     b.disabled = true;
     const isWant = want.includes(s.order[i]), isPicked = chosenArr.includes(s.order[i]);
     if (isWant) b.classList.add("correct");
@@ -783,9 +851,14 @@ function answerNow(q, chosen) {
     else if (!isWant && isPicked) b.classList.add("wrong");
   });
   const flagged = state.flagged.includes(q.id);
+  const rightN = assign ? Logic.assignScore(q, chosen) : 0;
+  const title = correct ? "✅ Chính xác! +" + gained + " XP"
+    : assign ? "❌ Chưa đúng: xếp đúng " + rightN + "/" + q.items.length + " mục (phải đúng cả " + q.items.length + " mục mới được tính)"
+    : "❌ Chưa đúng. Đáp án đúng là " + correctDis.map(i => LETTERS[i]).join(", ") + (want.length > 1 ? " (phải chọn đúng và đủ " + want.length + " đáp án)" : "");
   $("quiz").querySelector(".quiz-body").insertAdjacentHTML("beforeend", `
     <div class="feedback ${correct ? "ok" : "bad"}" role="status">
-      <div class="fb-title">${correct ? "✅ Chính xác! +" + gained + " XP" : "❌ Chưa đúng. Đáp án đúng là " + correctDis.map(i => LETTERS[i]).join(", ") + (want.length > 1 ? " (phải chọn đúng và đủ " + want.length + " đáp án)" : "")}</div>
+      <div class="fb-title">${title}</div>
+      ${assign && !correct ? '<div class="exp">Đáp án đúng:<br>' + assignText(q, q.place, true) + "</div>" : ""}
       <div class="exp">${esc(q.exp)}</div>
       <div class="fb-actions"><button type="button" class="btn small" data-q="flag" data-id="${q.id}" ${flagged ? "disabled" : ""}>${flagged ? "🚩 Đã báo" : "🚩 Báo câu sai"}</button></div>
     </div>`);
@@ -801,6 +874,10 @@ function goNext(skipped) {
   const s = session;
   if (!s) return;
   const cur = BANK[s.qids[s.idx]];
+  if (s.mode !== "mock" && Logic.isAssign(cur) && !s.locked) {
+    if (s.place.every(x => x >= 0)) answerNow(cur, s.place.slice());      // nút Xác nhận: phải xếp hết các mục
+    return;
+  }
   if (s.mode !== "mock" && Logic.isMulti(cur) && !s.locked) {
     if (s.picks.length === cur.a.length) answerNow(cur, s.picks.slice());   // nút Xác nhận
     return;
@@ -1037,7 +1114,7 @@ function finishMock() {
   // Chấm từ các lựa chọn hiện có; câu chưa làm tính là sai.
   s.answers = s.qids.map((id, i) => {
     const q = BANK[id], c = s.ans[i];
-    const chosen = ansDone(c) ? c : Logic.isMulti(q) ? [] : -1;
+    const chosen = ansDone(c) ? c : Logic.isMulti(q) || Logic.isAssign(q) ? [] : -1;
     return { id, chosen, correct: Logic.isCorrect(q, chosen) };
   });
 
@@ -1072,8 +1149,8 @@ function finishMock() {
     return `<details><summary>${esc(q.id)} · ${esc(q.topic)}</summary>
       <p class="q-en" style="font-size:0.95rem;margin-top:8px">${esc(q.q.en)}</p>
       <p class="q-vi vi">${esc(q.q.vi)}</p>
-      <p class="ans"><span class="no">Bạn chọn:</span> ${hasAnswer(a) ? [].concat(a.chosen).map(i => esc(q.opts[i].en)).join("; ") : "(bỏ qua / chưa làm)"}</p>
-      <p class="ans"><span class="yes">Đáp án đúng:</span> ${Logic.correctSet(q).map(i => esc(q.opts[i].en)).join("; ")}</p>
+      <p class="ans"><span class="no">Bạn chọn:</span> ${hasAnswer(a) ? (Logic.isAssign(q) ? assignText(q, a.chosen, false) : [].concat(a.chosen).map(i => esc(q.opts[i].en)).join("; ")) : "(bỏ qua / chưa làm)"}</p>
+      <p class="ans"><span class="yes">Đáp án đúng:</span> ${Logic.isAssign(q) ? assignText(q, q.place, true) : Logic.correctSet(q).map(i => esc(q.opts[i].en)).join("; ")}</p>
       <p class="ans">${esc(q.exp)}</p>
       <p class="ans"><button type="button" class="btn small" data-q="flag" data-id="${q.id}" ${state.flagged.includes(q.id) ? "disabled" : ""}>🚩 Báo câu sai</button></p>
     </details>`;
@@ -1098,6 +1175,10 @@ document.addEventListener("click", e => {
   if (!el || !session && el.dataset.q !== "flag") return;
   const act = el.dataset.q;
   if (act === "opt") pickOption(Number(el.dataset.i));
+  else if (act === "pool") { if (!session.locked) { session.sel = session.sel === Number(el.dataset.i) ? -1 : Number(el.dataset.i); refreshAssign(); } }
+  else if (act === "unplace") { if (!session.locked) { const i = Number(el.dataset.i); placeItem(i, -1); session.sel = i; refreshAssign(); } }
+  else if (act === "slot") { if (session.sel >= 0) placeItem(session.sel, Number(el.dataset.t)); }
+  else if (act === "pool-area") { /* bấm vào khay trống: không làm gì */ }
   else if (act === "next") goNext(false);
   else if (act === "prev") mockGo(-1);
   else if (act === "mark") markCurrent();
@@ -1129,6 +1210,35 @@ document.addEventListener("click", e => {
   else if (act === "to-area") { closeSession(); setView("area"); }
   else if (act === "to-map") { closeSession(); setView("map"); }
   else if (act === "to-home") { closeSession(); setView("home"); }
+});
+
+// Kéo thả (chuột): kéo mục vào ô đích hoặc về khay.
+let dragItem = -1;
+document.addEventListener("dragstart", e => {
+  const c = e.target.closest && e.target.closest("#assign .chip");
+  if (!c || !session || session.locked) return;
+  dragItem = Number(c.dataset.i);
+  e.dataTransfer.setData("text/plain", String(dragItem));
+  e.dataTransfer.effectAllowed = "move";
+  c.classList.add("drag");
+});
+document.addEventListener("dragend", () => {
+  dragItem = -1;
+  document.querySelectorAll("#assign .drag, #assign .over").forEach(el => el.classList.remove("drag", "over"));
+});
+document.addEventListener("dragover", e => {
+  if (dragItem < 0) return;
+  const t = e.target.closest && e.target.closest("#assign .slot, #assign .pool");
+  document.querySelectorAll("#assign .over").forEach(el => { if (el !== t) el.classList.remove("over"); });
+  if (t) { e.preventDefault(); t.classList.add("over"); }
+});
+document.addEventListener("drop", e => {
+  if (dragItem < 0) return;
+  const slot = e.target.closest && e.target.closest("#assign .slot"), pool = e.target.closest && e.target.closest("#assign .pool");
+  const i = dragItem;
+  dragItem = -1;
+  if (slot) { e.preventDefault(); placeItem(i, Number(slot.dataset.t)); }
+  else if (pool) { e.preventDefault(); placeItem(i, -1); }
 });
 
 // Phím tắt cho máy tính: A-D hoặc 1-4 để chọn, Enter để đi tiếp.

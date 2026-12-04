@@ -435,3 +435,50 @@ body.noscroll .toast { top: calc(66px + env(safe-area-inset-top)); bottom: auto;
 .cell.flag::after { content: "🔖"; position: absolute; top: -8px; right: -5px; font-size: 0.85rem; }
 .grid-legend { font-size: 0.78rem; color: var(--muted); }
 .grid-legend .cell { display: inline-block; width: 22px; padding: 0 0 0 0; border-radius: 6px; vertical-align: middle; font-size: 0.7rem; }
+
+/* ===== Ghép cặp / phân loại kéo thả ===== */
+.assign { display: flex; flex-direction: column; gap: 12px; }
+.assign-hint { margin: 0; font-size: 0.82rem; color: var(--muted); }
+.pool {
+  display: flex; flex-wrap: wrap; gap: 8px; align-content: flex-start;
+  min-height: 56px; padding: 10px; border-radius: var(--radius);
+  border: 2px dashed var(--line); background: var(--accent-soft);
+}
+.pool.armed { border-color: var(--accent); }
+.slots { display: flex; flex-direction: column; gap: 10px; }
+.slot {
+  display: grid; grid-template-columns: minmax(0, 1fr); gap: 8px;
+  padding: 10px 12px; border-radius: var(--radius);
+  border: 2px solid var(--line); background: var(--card);
+}
+.slot-label { font-weight: 700; }
+.slot-label .opt-vi { font-weight: 400; }
+.slot-body {
+  display: flex; flex-wrap: wrap; gap: 8px; align-items: flex-start;
+  min-height: 46px; padding: 6px; border-radius: 10px; background: var(--bg);
+}
+.slot-empty { color: var(--muted); font-size: 0.85rem; padding: 6px 4px; }
+.assign:not(.done) .slot:hover { border-color: var(--accent); }
+.slot.over, .pool.over { border-color: var(--accent); background: var(--accent-soft); }
+.chip {
+  text-align: left; max-width: 100%;
+  padding: 9px 12px; border-radius: 12px;
+  border: 2px solid var(--line); background: var(--card);
+  cursor: grab; user-select: none; -webkit-user-select: none;
+}
+.chip:not(:disabled):hover { border-color: var(--accent); }
+.chip.sel { border-color: var(--accent); background: var(--accent-soft); box-shadow: 0 0 0 3px var(--accent-soft); }
+.chip.drag { opacity: 0.45; }
+.chip:disabled { cursor: default; }
+.chip.correct { border-color: var(--ok); background: var(--ok-soft); }
+.chip.wrong { border-color: var(--bad); background: var(--bad-soft); }
+@media (min-width: 720px) {
+  .assign.match .slot { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: center; }
+}
+/* Chip dài phải xuống dòng thay vì tràn khỏi màn hình điện thoại */
+.assign, .pool, .slots, .slot, .slot-body, .slot-label { min-width: 0; }
+.assign { max-width: 100%; }
+.chip { min-width: 0; flex: 0 1 auto; white-space: normal; overflow-wrap: anywhere; }
+.pool > .chip, .slot-body > .chip { max-width: 100%; }
+/* Khay mục cuộn riêng để các ô đích vẫn nằm trong tầm nhìn trên điện thoại */
+.pool { max-height: 36vh; overflow-y: auto; -webkit-overflow-scrolling: touch; }

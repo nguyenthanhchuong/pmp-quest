@@ -20,10 +20,12 @@ Phím tắt trên máy tính: A-F hoặc 1-6 để chọn đáp án, Enter để
 
 **Câu chọn nhiều đáp án** (giống dạng "select all that apply" của đề thật): đề ghi rõ cần chọn 2 hoặc 3 đáp án. Bấm để chọn hoặc bỏ chọn, đủ số lượng thì bấm "Xác nhận". Chấm theo kiểu được hoặc mất: phải chọn đúng và đủ, thiếu hoặc thừa một đáp án là sai (đề thật của PMI có thể chấm điểm riêng phần, app thì không). Khi trả lời xong, đáp án đúng bạn bỏ sót hiện viền nét đứt xanh. Trong thi thử, câu chọn nhiều chỉ cần chọn tùy ý rồi sang câu tiếp.
 
+**Câu ghép cặp và phân loại kéo thả** (dạng Matching / drag-and-drop của đề thật, 40 câu: 20 ghép cặp, 20 phân loại): có một khay các mục và các ô đích. Bấm một mục rồi bấm ô đích để xếp vào (hoặc dùng chuột kéo thả; trên điện thoại cảm ứng dùng bấm-rồi-bấm vì kéo thả HTML5 không ổn). Bấm mục đã xếp để gỡ ra. *Ghép cặp*: mỗi ô nhận một mục, có thể có ô thừa làm nhiễu. *Phân loại*: một nhóm nhận nhiều mục. Chấm được hoặc mất: phải xếp đúng cả các mục mới tính đúng; sai thì hiện đúng bao nhiêu mục và đáp án đúng, mục đúng tô xanh, sai tô đỏ. Trong thi thử, xếp dở vẫn lưu và quay lại được.
+
 ## Thêm câu hỏi
 
 Sửa `questions.js` (mẫu cấu trúc ở đầu file): mã `P` = People, `R` = Process,
-`B` = Business Environment; đúng 4 đáp án (câu một đáp án) hoặc **câu chọn nhiều đáp án**: 5 lựa chọn chọn 2 hoặc 6 lựa chọn chọn 3, khi đó `a` là mảng vị trí đúng, ví dụ `a: [1, 3]`, và đề phải ghi `(Choose TWO.)` / `(Chọn HAI.)` (hoặc THREE / BA); `area` là một trong 10 Knowledge Area (integration, scope, schedule, cost, quality, resource, communications, risk, procurement, stakeholder); `a` là vị trí đáp án đúng (0-3); mọi chữ
+`B` = Business Environment (mã chỉ là định danh, không mã hoá domain; câu ghép cặp dùng mã `M`). **Câu ghép cặp / phân loại** dùng `type: "match"` (4-5 mục, đích bằng số mục hoặc hơn 1) hoặc `type: "sort"` (5-6 mục, 2-3 nhóm), thay `opts`/`a` bằng `items`, `targets` và `place` (`place[i]` là chỉ số đích đúng của `items[i]`, xem mẫu ở đầu `questions.js`). Câu thường: đúng 4 đáp án (câu một đáp án) hoặc **câu chọn nhiều đáp án**: 5 lựa chọn chọn 2 hoặc 6 lựa chọn chọn 3, khi đó `a` là mảng vị trí đúng, ví dụ `a: [1, 3]`, và đề phải ghi `(Choose TWO.)` / `(Chọn HAI.)` (hoặc THREE / BA); `area` là một trong 10 Knowledge Area (integration, scope, schedule, cost, quality, resource, communications, risk, procurement, stakeholder); `a` là vị trí đáp án đúng (0-3); mọi chữ
 đều có cả `en` và `vi`. Xong mở `test.html` — nó kiểm tra cấu trúc cả ngân hàng và
 báo câu nào sai. Rồi **tăng số `?v=` của `questions.js`** trong `index.html` và `sw.js`,
 tăng `CACHE_VERSION` trong `sw.js`.
@@ -51,7 +53,8 @@ PMI hay các khoá luyện thi, và chưa được PMI kiểm duyệt. Câu nghi
   hybrid (đo theo từ khóa, chỉ là ước lượng) tăng từ 33% lên khoảng 57%; có 45 câu về AI trong quản lý dự án.
 - **Đã thêm 100 câu agile/hybrid nữa (05/12/2026, N261-N360):** ngân hàng 796 câu = 263 People / 326 Process / 207 Business (33/41/26), agile/hybrid theo từ khóa 60,2%.
 - **Còn lệch so với đề cương** (chưa sửa): (1) chưa phân loại từng câu theo predictive/agile/hybrid
-  bằng nhãn riêng. (2) Chưa có case study, kéo thả, ghép cặp, bấm vào hình, nên nghỉ lần đầu không nằm sau phần case study như đề thật.
+  bằng nhãn riêng. (2) Chưa có case study, bấm vào hình (hotspot) và danh sách thả xuống (pull-down); câu hỏi theo tình huống dài chưa có, nên nghỉ lần đầu không nằm sau phần case study như đề thật.
+- **Đã thêm ghép cặp và phân loại kéo thả (05/12/2026, M001-M040):** ngân hàng 836 câu = 276 People / 343 Process / 217 Business (33/41/26), agile/hybrid theo từ khóa 60,4%. Mỗi đề 180 câu có khoảng 14 câu dạng này.
 - Mốc 70% trong kết quả thi thử là mốc tự đặt để theo dõi, không phải điểm chuẩn của PMI.
 
 ## Đồng bộ giữa các thiết bị

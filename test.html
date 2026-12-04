@@ -53,10 +53,15 @@
   test("Ngân hàng có đủ cả 3 domain", () => {
     Logic.DOMAINS.forEach(d => yes(QUESTIONS.some(q => q.domain === d), "thiếu domain " + d));
   });
+  // Phân loại câu: một đáp án, chọn nhiều đáp án, ghép cặp/phân loại (type match | sort, không có opts).
+  const isSingleQ = q => !q.type && !Array.isArray(q.a);
+  const isMultiQ = q => !q.type && Array.isArray(q.a);
+  const ASSIGN = () => QUESTIONS.filter(q => q.type);
+  const allText = q => q.q.en + " " + (q.opts ? q.opts : q.items.concat(q.targets)).map(o => o.en).join(" ");
   // Đề cương 2026: khoảng 60% câu là agile hoặc hybrid. Đo theo từ khóa nên chỉ là ước lượng, ngưỡng sàn đặt 58%.
   const AGILE_WORDS = /\b(sprint|scrum|backlog|agile|kanban|user stor|velocity|product owner|retrospective|iteration|stand-up|standup|story point|burndown|burnup|definition of done|self-organi|increment|MVP|epic|spike|planning poker|WIP|cycle time|lead time|information radiator|servant|hybrid)/i;
   test("Ngân hàng: ít nhất 58% câu nói về agile hoặc hybrid (đề cương 2026: khoảng 60%)", () => {
-    const n = QUESTIONS.filter(q => AGILE_WORDS.test(q.q.en + " " + q.opts.map(o => o.en).join(" "))).length;
+    const n = QUESTIONS.filter(q => AGILE_WORDS.test(allText(q))).length;
     yes(n / QUESTIONS.length >= 0.58, "agile/hybrid chỉ " + Math.round(n / QUESTIONS.length * 100) + "%");
   });
   test("Ngân hàng: tỷ lệ domain gần 33/41/26 (chênh không quá 3 điểm)", () => {
@@ -68,7 +73,7 @@
   // Thiên lệch độ dài: nếu đáp án đúng luôn là câu dài nhất thì người học đoán đúng mà không cần kiến thức,
   // và đề thật không có thiên lệch này. Lần đầu em đo ra 71% (đoán bừa chỉ khoảng 25%).
   function lengthBias(bank) {
-    const rows = bank.filter(q => !Array.isArray(q.a)).map(q => {
+    const rows = bank.filter(isSingleQ).map(q => {
       const l = q.opts.map(o => o.en.length), c = l[q.a];
       const mo = Math.max(...l.filter((_, k) => k !== q.a));
       return { longest: c > mo, ratio: c / mo };
@@ -89,7 +94,7 @@
     });
   });
   test("Đối chứng: bộ kiểm bắt được thiên lệch ngược (đáp án sai luôn dài nhất)", () => {
-    const rev = JSON.parse(JSON.stringify(QUESTIONS.filter(q => !Array.isArray(q.a)).slice(0, 40)));
+    const rev = JSON.parse(JSON.stringify(QUESTIONS.filter(isSingleQ).slice(0, 40)));
     rev.forEach(q => { q.opts[(q.a + 1) % 4].en += " and then some additional words that make this wrong option clearly the longest one"; });
     yes(lengthBias(rev).share < 0.12, "bộ kiểm không bắt được thiên lệch ngược");
   });
@@ -100,17 +105,17 @@
     yes(b.share > 0.9 && b.maxRatio >= 1.3, "bộ kiểm không bắt được thiên lệch: " + JSON.stringify(b));
   });
   test("Ngân hàng: vị trí đáp án đúng không dồn về một chỗ (mỗi vị trí ≤ 40% số câu)", () => {
-    const single = QUESTIONS.filter(q => !Array.isArray(q.a));
+    const single = QUESTIONS.filter(isSingleQ);
     for (let k = 0; k < 4; k++) {
       const share = single.filter(q => q.a === k).length / single.length;
       yes(share <= 0.40, "vị trí " + k + " chiếm " + Math.round(share * 100) + "%");
     }
   });
   // ---------- Câu chọn nhiều đáp án ----------
-  const MULTI = () => QUESTIONS.filter(q => Array.isArray(q.a));
+  const MULTI = () => QUESTIONS.filter(isMultiQ);
   // Với câu chọn nhiều, "dài nhất" không còn ý nghĩa; so độ dài trung bình các đáp án đúng với các đáp án sai.
   function multiBias(bank) {
-    const rows = bank.filter(q => Array.isArray(q.a)).map(q => {
+    const rows = bank.filter(isMultiQ).map(q => {
       const len = q.opts.map(o => o.en.length);
       const good = q.a.map(i => len[i]), bad = len.filter((_, i) => !q.a.includes(i));
       const avg = x => x.reduce((t, v) => t + v, 0) / x.length;
@@ -161,11 +166,53 @@
     eq(Logic.correctSet(three), [0, 2, 5]);
   });
   test("Mọi câu trong ngân hàng thật: chọn đúng đáp án theo a thì isCorrect, chọn lệch thì không", () => {
-    QUESTIONS.forEach(q => {
+    QUESTIONS.filter(q => !q.type).forEach(q => {
       yes(Logic.isCorrect(q, Array.isArray(q.a) ? q.a : q.a), q.id + ": đáp án đúng bị chấm sai");
       const wrongPick = Array.isArray(q.a) ? q.a.slice(1) : (q.a + 1) % 4;
       yes(!Logic.isCorrect(q, wrongPick), q.id + ": đáp án lệch vẫn được chấm đúng");
     });
+  });
+  // ---------- Câu ghép cặp và phân loại kéo thả ----------
+  test("Câu ghép cặp / phân loại: có đủ số lượng, cả hai dạng, nhiều domain và area", () => {
+    const a = ASSIGN();
+    yes(a.filter(q => q.type === "match").length >= 15, "ít câu ghép cặp");
+    yes(a.filter(q => q.type === "sort").length >= 15, "ít câu phân loại");
+    Logic.DOMAINS.forEach(d => yes(a.some(q => q.domain === d), "thiếu domain " + d));
+    yes(new Set(a.map(q => q.area)).size >= 6, "ít area");
+  });
+  test("Câu ghép cặp: ghép đúng từng mục thì đúng, sai một mục thì sai; chưa xếp (-1) không đúng", () => {
+    ASSIGN().forEach(q => {
+      yes(Logic.isCorrect(q, q.place.slice()), q.id + ": xếp đúng bị chấm sai");
+      const wrong = q.place.map((t, i) => i === 0 ? (t + 1) % q.targets.length : t);
+      yes(!Logic.isCorrect(q, wrong), q.id + ": xếp lệch một mục vẫn đúng");
+      yes(!Logic.isCorrect(q, q.place.map((t, i) => i === 0 ? -1 : t)), q.id + ": thiếu một mục vẫn đúng");
+      yes(!Logic.isCorrect(q, []) && !Logic.isCorrect(q, -1) && !Logic.isCorrect(q, null), q.id + ": trả lời rỗng được chấm đúng");
+      eq(Logic.assignScore(q, q.place.slice()), q.place.length);
+    });
+  });
+  test("Câu ghép cặp: đích không lộ qua thứ tự (không câu nào place tăng dần nguyên vẹn, ít dồn một chỗ)", () => {
+    const m = ASSIGN().filter(q => q.type === "match");
+    m.forEach(q => yes(!q.place.every((t, i) => t === i), q.id + ": place là dãy 0,1,2..."));
+    const first = [0, 1, 2, 3, 4, 5].map(k => m.filter(q => q.place[0] === k).length / m.length);
+    yes(Math.max(...first) <= 0.45, "đích của mục đầu dồn một chỗ");
+  });
+  test("Câu phân loại: các nhóm đều có mục và không nhóm nào chiếm quá nhiều (kiểm bằng validateBank)", () => {
+    yes(Logic.validateBank(ASSIGN()).length === 0, Logic.validateBank(ASSIGN()).join("; "));
+  });
+  test("Đối chứng: validateBank kiểm câu ghép cặp / phân loại", () => {
+    const m = JSON.parse(JSON.stringify(ASSIGN().find(q => q.type === "match")));
+    const so = JSON.parse(JSON.stringify(ASSIGN().find(q => q.type === "sort")));
+    const bad = (q, f) => { const c = JSON.parse(JSON.stringify(q)); f(c); return Logic.validateBank([c]).length > 0; };
+    yes(Logic.validateBank([m, so]).length === 0, "câu hợp lệ bị báo lỗi");
+    yes(bad(m, c => { c.place[1] = c.place[0]; }), "không bắt ghép cặp trùng đích");
+    yes(bad(m, c => { c.place.pop(); }), "không bắt place thiếu");
+    yes(bad(m, c => { c.place[0] = 99; }), "không bắt place ngoài phạm vi");
+    yes(bad(m, c => { c.targets.pop(); c.targets.pop(); }), "không bắt thiếu đích");
+    yes(bad(m, c => { c.items[0].vi = " "; }), "không bắt thiếu bản dịch");
+    yes(bad(so, c => { c.place = c.place.map(() => 0); }), "không bắt phân loại dồn một nhóm");
+    yes(bad(so, c => { c.targets.push({ en: "Extra", vi: "Thêm" }); c.targets.push({ en: "Extra 2", vi: "Thêm 2" }); }), "không bắt quá 3 nhóm");
+    yes(bad(m, c => { c.type = "drag"; }), "không bắt type lạ");
+    yes(bad(m, c => { c.exp = ""; }), "không bắt thiếu giải thích");
   });
   test("Đối chứng: validateBank kiểm câu chọn nhiều đáp án", () => {
     const base = MULTI()[0];

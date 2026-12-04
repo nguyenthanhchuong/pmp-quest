@@ -391,12 +391,41 @@ const Logic = (() => {
 
   // ===== Câu chọn nhiều đáp án =====
   // q.a là số (một đáp án) hoặc mảng vị trí (chọn nhiều). Chấm theo kiểu được-hoặc-mất: phải chọn ĐÚNG và ĐỦ.
-  const isMulti = q => Array.isArray(q.a);
-  const correctSet = q => (isMulti(q) ? q.a : [q.a]).slice();
+  // Câu GHÉP CẶP / PHÂN LOẠI (type "match" | "sort"): xếp từng mục (items) vào một đích (targets). q.place[i] là chỉ số đích
+  // đúng của items[i]; không có opts và không có a. Người học trả lời bằng mảng chosen[i] = chỉ số đích đã xếp (-1 = chưa xếp).
+  // match: mỗi đích dùng tối đa một lần (đích thừa là nhiễu). sort: nhiều mục cùng một nhóm. Chấm được-hoặc-mất như câu chọn nhiều.
+  const isAssign = q => q.type === "match" || q.type === "sort";
+  const isMulti = q => !isAssign(q) && Array.isArray(q.a);
+  const correctSet = q => (isAssign(q) ? q.place : isMulti(q) ? q.a : [q.a]).slice();
+  const assignScore = (q, chosen) => Array.isArray(chosen) ? q.place.filter((t, i) => chosen[i] === t).length : 0;
   function isCorrect(q, chosen) {
+    if (isAssign(q)) return assignScore(q, chosen) === q.place.length;
     const got = (Array.isArray(chosen) ? chosen : [chosen]).filter(i => Number.isInteger(i) && i >= 0);
     const want = correctSet(q);
     return got.length === want.length && want.every(i => got.includes(i)) && new Set(got).size === got.length;
+  }
+
+  // Kiểm tra cấu trúc câu ghép cặp / phân loại. match: 4-5 mục, đích >= số mục (tối đa thừa 1), place khác nhau.
+  // sort: 5-6 mục, 2-3 nhóm, mỗi nhóm có ít nhất 1 mục và không nhóm nào quá nửa + 1.
+  function assignErrors(q, at, text) {
+    const errs = [], match = q.type === "match";
+    const okList = (l, n0, n1) => Array.isArray(l) && l.length >= n0 && l.length <= n1 && l.every(x => x && text(x.en) && text(x.vi));
+    if (!okList(q.items, match ? 4 : 5, match ? 5 : 6)) errs.push(at + ": items phải có " + (match ? "4-5" : "5-6") + " mục, mỗi mục đủ en và vi");
+    if (!Array.isArray(q.items)) return errs;
+    if (!okList(q.targets, match ? q.items.length : 2, match ? q.items.length + 1 : 3)) errs.push(at + ": targets phải có " + (match ? "số mục hoặc hơn 1" : "2-3 nhóm") + ", mỗi đích đủ en và vi");
+    if (!Array.isArray(q.targets)) return errs;
+    if (new Set(q.items.map(x => x && x.en)).size !== q.items.length) errs.push(at + ": có mục tiếng Anh trùng nhau");
+    if (new Set(q.targets.map(x => x && x.en)).size !== q.targets.length) errs.push(at + ": có đích tiếng Anh trùng nhau");
+    const pl = q.place;
+    if (!Array.isArray(pl) || pl.length !== q.items.length || !pl.every(t => Number.isInteger(t) && t >= 0 && t < q.targets.length)) { errs.push(at + ": place phải có một chỉ số đích hợp lệ cho từng mục"); return errs; }
+    if (match && new Set(pl).size !== pl.length) errs.push(at + ": ghép cặp thì mỗi đích dùng tối đa một lần");
+    if (!match) {
+      const cnt = q.targets.map((_, t) => pl.filter(x => x === t).length);
+      if (cnt.some(c => c < 1)) errs.push(at + ": mỗi nhóm phải có ít nhất 1 mục");
+      if (cnt.some(c => c > Math.floor(pl.length / 2) + 1)) errs.push(at + ": có nhóm chứa quá nhiều mục");
+    }
+    if (!text(q.exp)) errs.push(at + ": thiếu giải thích");
+    return errs;
   }
 
   // ===== Kiểm tra ngân hàng câu hỏi (chạy trong test.html) =====
@@ -416,6 +445,8 @@ const Logic = (() => {
       if (!AREAS.includes(q.area)) errors.push(at + ": area (PM Area) không hợp lệ");
       if (!text(q.topic)) errors.push(at + ": thiếu topic");
       if (!q.q || !text(q.q.en) || !text(q.q.vi)) errors.push(at + ": đề bài thiếu en hoặc vi");
+      if (q.type !== undefined && !isAssign(q)) { errors.push(at + ": type không hợp lệ (chỉ match hoặc sort)"); return; }
+      if (isAssign(q)) { assignErrors(q, at, text).forEach(e => errors.push(e)); return; }
       // Câu một đáp án: đúng 4 lựa chọn, a là số 0-3. Câu chọn nhiều đáp án: a là mảng 2-3 vị trí khác nhau,
       // có 5 hoặc 6 lựa chọn (chọn 2/5 hoặc chọn 3/6 như đề thật).
       const multi = Array.isArray(q.a);
@@ -443,6 +474,6 @@ const Logic = (() => {
     DOMAINS, DOMAIN_NAME, DOMAIN_SHORT, DOMAIN_ICON, DOMAIN_WEIGHT, AREAS, AREA_NAME, AREA_SHORT, AREA_ICON, MOCK_SETS, FULL_EXAMS, MOCK_KEEP, BREAK_SECONDS, BREAK_PAUSES_CLOCK, EXAM, NODE_SIZE, LEVEL_XP, BOX_DAYS, MASTER_BOX, BADGES,
     dateKey, parseKey, addDays, daysBetween, levelInfo, applyAnswer, dueIds, stars, nodesOf, nodeUnlocked,
     shuffle, streak, mockCounts, pickMock, mockSize, mockSeconds, mockSets, fullExams, sectionBounds, pickArea, areaStats, emptyState, normalizeState, parseImport, mergeStates, stableStringify,
-    totalAnswered, totalCorrect, domainStats, earnedBadges, validateBank, isMulti, correctSet, isCorrect
+    totalAnswered, totalCorrect, domainStats, earnedBadges, validateBank, isAssign, assignScore, isMulti, correctSet, isCorrect
   };
 })();

@@ -14,6 +14,13 @@
 //           Câu CHỌN NHIỀU đáp án: opts có 5 hoặc 6 lựa chọn, a là MẢNG 2-3 vị trí (vd [1, 3]) và đề
 //           phải ghi "(Choose TWO.)" / "(Chọn HAI.)" (hoặc THREE / BA). Chấm đúng và đủ mới tính đúng.
 //   exp     giải thích tiếng Việt: vì sao đúng và vì sao các đáp án kia sai
+// Câu GHÉP CẶP / PHÂN LOẠI KÉO THẢ (mã M..): thay opts và a bằng
+//   type     "match" (ghép cặp: 4-5 mục, đích bằng số mục hoặc hơn 1, mỗi đích dùng tối đa một lần)
+//            hoặc "sort" (phân loại: 5-6 mục vào 2-3 nhóm, mỗi nhóm có ít nhất 1 mục)
+//   items    các mục cần xếp, mỗi mục { en, vi }
+//   targets  các ô đích (match) hoặc tên nhóm (sort), mỗi đích { en, vi }
+//   place    place[i] = chỉ số trong targets là đích ĐÚNG của items[i]
+//   Chấm được-hoặc-mất: phải xếp đúng cả các mục.
 // Domain của từng câu theo PMP ECO 07/2026 (People 33 / Process 41 / Business Environment 26); các tiêu đề đợt bên dưới chỉ là thứ tự nhập.
 // Thêm câu mới: chép một khối bên dưới, đổi id, rồi mở test.html để kiểm tra cấu trúc.
 const QUESTIONS = [
@@ -12069,5 +12076,879 @@ const QUESTIONS = [
     ],
     a: 2,
     exp: "Biến động thị trường bên ngoài tác động đến chi phí: quản lý dự án cập nhật dự báo theo run rate mới, minh bạch các lựa chọn (giữ chân, đánh đổi phạm vi, thêm vốn) để nhà tài trợ và Product Owner quyết định. Phương án A làm thêm giờ kéo dài, không bền vững. Phương án B hy sinh chất lượng và refinement, tạo nợ kỹ thuật. Phương án D tự quyết dùng dự phòng và giả định junior khôi phục velocity ngay, không có cơ sở."
+  },
+  // ===================== ĐỢT 05/12/2026 (3): 40 câu GHÉP CẶP và PHÂN LOẠI KÉO THẢ (type match | sort) =====================
+  {
+    id: "M001", domain: "people", area: "communications", topic: "Ghép tình huống agile với cách truyền đạt thông tin", type: "match",
+    q: {
+      en: "A product team at a logistics company runs two-week iterations with stakeholders in three countries. Match each communication situation to the approach that fits it best.",
+      vi: "Một nhóm sản phẩm tại công ty logistics chạy các iteration hai tuần với bên liên quan ở ba quốc gia. Hãy ghép mỗi tình huống giao tiếp với cách tiếp cận phù hợp nhất."
+    },
+    items: [
+      { en: "Release notes go to 40 regional managers after each iteration; no immediate reply is expected.", vi: "Ghi chú phát hành gửi tới 40 quản lý khu vực sau mỗi iteration; không cần phản hồi ngay." },
+      { en: "Iteration scope and WIP are posted on a Kanban board in a corridor where any visitor can see them.", vi: "Phạm vi iteration và WIP dán trên bảng Kanban ngoài hành lang để ai đi ngang cũng thấy." },
+      { en: "Architecture decision records sit in a shared repository that developers open when they need them.", vi: "Hồ sơ quyết định kiến trúc nằm trong kho dùng chung, lập trình viên mở khi cần." },
+      { en: "The PM and sponsor hold a video workshop to negotiate a scope trade-off, replying to each other live.", vi: "PM và nhà tài trợ họp video để thương lượng đánh đổi phạm vi, trao đổi qua lại ngay." },
+      { en: "Comments collected at each demo are answered in the next iteration so users see them acted on.", vi: "Ý kiến thu thập ở mỗi buổi demo được xử lý trong iteration sau để người dùng thấy được tiếp thu." }
+    ],
+    targets: [
+      { en: "Pull communication", vi: "Giao tiếp kéo (pull)" },
+      { en: "Formal escalation to the steering committee", vi: "Leo thang chính thức lên ban chỉ đạo" },
+      { en: "Interactive communication", vi: "Giao tiếp tương tác" },
+      { en: "Feedback loop", vi: "Vòng phản hồi (feedback loop)" },
+      { en: "Push communication", vi: "Giao tiếp đẩy (push)" },
+      { en: "Information radiator", vi: "Bảng thông tin trực quan (information radiator)" }
+    ],
+    place: [4, 5, 0, 2, 3],
+    exp: "Ghi chú phát hành gửi tới danh sách người nhận mà không cần xác nhận đã hiểu là push. Bảng Kanban đặt nơi công khai, cập nhật thường xuyên là information radiator. Hồ sơ trong kho để người dùng tự mở khi cần là pull. Workshop video thương lượng phạm vi với trao đổi qua lại tức thì là giao tiếp tương tác (đa chiều, thời gian thực). Việc thu ý kiến sau demo rồi xử lý ở iteration sau, để người dùng thấy kết quả, chính là vòng phản hồi. Leo thang lên ban chỉ đạo là đích nhiễu: không tình huống nào cần vượt cấp."
+  },
+  {
+    id: "M002", domain: "people", area: "communications", topic: "Phân loại giao tiếp đẩy, kéo, tương tác trong dự án lai", type: "sort",
+    q: {
+      en: "On a hybrid programme, the team uses several ways of sharing information. Sort each item into the correct communication category.",
+      vi: "Trong một chương trình hybrid, nhóm dùng nhiều cách chia sẻ thông tin. Hãy xếp mỗi mục vào đúng loại giao tiếp."
+    },
+    items: [
+      { en: "A written sprint summary memo sent to every member of the steering committee", vi: "Bản tóm tắt sprint bằng văn bản gửi đến từng thành viên ban chỉ đạo" },
+      { en: "A daily stand-up on a video call where team members speak and respond to each other", vi: "Buổi daily stand-up qua video, trong đó các thành viên nói và phản hồi lẫn nhau" },
+      { en: "A product backlog kept in a wiki that stakeholders can browse whenever they wish", vi: "Product backlog lưu trên wiki để bên liên quan duyệt xem bất cứ lúc nào họ muốn" },
+      { en: "A fortnightly newsletter on programme progress delivered to staff mailboxes", vi: "Bản tin hai tuần một lần về tiến độ chương trình, gửi vào hộp thư nhân viên" },
+      { en: "A backlog refinement workshop where the Product Owner and developers discuss stories live", vi: "Buổi workshop tinh chỉnh backlog, nơi Product Owner và developer thảo luận user story trực tiếp" },
+      { en: "A burndown chart published on a portal that managers open when they want an update", vi: "Biểu đồ burndown đăng trên cổng thông tin để quản lý mở xem khi cần cập nhật" }
+    ],
+    targets: [
+      { en: "Push", vi: "Đẩy (push)" },
+      { en: "Pull", vi: "Kéo (pull)" },
+      { en: "Interactive", vi: "Tương tác" }
+    ],
+    place: [0, 2, 1, 0, 2, 1],
+    exp: "Bản tóm tắt sprint gửi cho từng người và bản tin gửi vào hộp thư là push: người gửi chủ động đẩy thông tin, không đảm bảo người nhận đã hiểu. Backlog trên wiki và biểu đồ burndown trên cổng thông tin là pull: người nhận tự vào lấy khi cần. Daily stand-up qua video và workshop tinh chỉnh backlog là giao tiếp tương tác vì có trao đổi đa chiều theo thời gian thực. Cần chọn phương thức theo nhu cầu người nhận và mức độ phức tạp của thông điệp."
+  },
+  {
+    id: "M003", domain: "people", area: "resource", topic: "Ghép tình huống với kiểu giải quyết xung đột", type: "match",
+    q: {
+      en: "Match each conflict situation to the conflict-resolution approach the project manager is using.",
+      vi: "Hãy ghép mỗi tình huống xung đột với cách giải quyết mà người quản lý dự án đang áp dụng."
+    },
+    items: [
+      { en: "Two engineers clash over a design. The PM surfaces each one's real needs and builds a solution for both.", vi: "Hai kỹ sư xung đột về thiết kế. PM làm rõ nhu cầu thật của từng người và xây giải pháp cho cả hai." },
+      { en: "Union and management each give up half of their demand on a schedule extension; neither is fully happy.", vi: "Công đoàn và ban quản lý mỗi bên bỏ một nửa yêu sách về gia hạn tiến độ; không bên nào hoàn toàn hài lòng." },
+      { en: "An inspector finds a structural defect. The PM orders work stopped at once, with no debate.", vi: "Thanh tra thấy lỗi kết cấu. PM ra lệnh dừng thi công ngay, không tranh luận." },
+      { en: "Two colleagues quarrel over a trivial naming rule. The PM delays the topic until tempers cool.", vi: "Hai đồng nghiệp cãi nhau về quy tắc đặt tên vụn vặt. PM hoãn chủ đề đến khi cả hai nguội." }
+    ],
+    targets: [
+      { en: "Force / Direct", vi: "Áp đặt / chỉ đạo (Force / Direct)" },
+      { en: "Withdraw / Avoid", vi: "Rút lui / né tránh (Withdraw / Avoid)" },
+      { en: "Collaborate / Problem solve", vi: "Hợp tác / giải quyết vấn đề (Collaborate / Problem solve)" },
+      { en: "Compromise / Reconcile", vi: "Thỏa hiệp / hòa giải (Compromise / Reconcile)" }
+    ],
+    place: [2, 3, 0, 1],
+    exp: "Tình huống 1: PM khai thác nhu cầu gốc và tìm giải pháp đáp ứng cả hai bên là Collaborate / Problem solve (cùng thắng, cam kết cao). Tình huống 2: mỗi bên nhường một phần, không ai hoàn toàn hài lòng là Compromise. Tình huống 3: vấn đề an toàn khẩn cấp, PM ra lệnh một chiều là Force / Direct, chỉ hợp lý khi có rủi ro nghiêm trọng hoặc thời gian rất gấp. Tình huống 4: hoãn lại vấn đề nhỏ để các bên nguội đi là Withdraw / Avoid dùng tạm thời, vì chủ đề không đáng để căng thẳng ngay."
+  },
+  {
+    id: "M004", domain: "people", area: "resource", topic: "Phân biệt hành vi servant leader với kiểu chỉ huy", type: "sort",
+    q: {
+      en: "A new agile coach observes how a team lead behaves across several iterations. Sort each behaviour into the correct leadership category.",
+      vi: "Một agile coach mới quan sát cách trưởng nhóm hành xử qua nhiều iteration. Hãy xếp mỗi hành vi vào đúng nhóm phong cách lãnh đạo."
+    },
+    items: [
+      { en: "Assigns tasks to individuals during the daily stand-up and checks their hours each afternoon", vi: "Giao việc cho từng cá nhân trong daily stand-up và kiểm tra giờ làm mỗi chiều" },
+      { en: "Removes an obstacle that is slowing the team and then steps back", vi: "Gỡ một chướng ngại đang làm chậm nhóm rồi lùi lại" },
+      { en: "Personally approves every technical decision before developers may continue", vi: "Tự mình duyệt mọi quyết định kỹ thuật trước khi developer được tiếp tục" },
+      { en: "Asks the team how it wants to reach the iteration goal and supports the plan it chooses", vi: "Hỏi nhóm muốn đạt mục tiêu iteration bằng cách nào và hỗ trợ kế hoạch nhóm chọn" },
+      { en: "Coaches two members to settle their own disagreement instead of deciding for them", vi: "Kèm hai thành viên tự giải quyết bất đồng thay vì quyết định thay họ" }
+    ],
+    targets: [
+      { en: "Servant leadership", vi: "Lãnh đạo phục vụ" },
+      { en: "Directive command-and-control", vi: "Chỉ huy – kiểm soát" }
+    ],
+    place: [1, 0, 1, 0, 0],
+    exp: "Servant leader đặt nhu cầu của nhóm lên trước, gỡ chướng ngại, hỏi nhóm cách làm và kèm cặp để nhóm tự giải quyết vấn đề, nhờ đó nhóm tự tổ chức (self-organizing) tốt hơn. Giao việc từng người rồi kiểm tra giờ làm, và tự duyệt mọi quyết định kỹ thuật là kiểu chỉ huy – kiểm soát: tập trung quyền quyết định ở trưởng nhóm, làm chậm luồng công việc và giảm quyền tự chủ của nhóm."
+  },
+  {
+    id: "M005", domain: "people", area: "resource", topic: "Ghép hành vi của nhóm với giai đoạn phát triển Tuckman", type: "match",
+    q: {
+      en: "A project manager observes a team over its life cycle. Match each observed behaviour to the Tuckman stage of team development it best describes.",
+      vi: "Một người quản lý dự án quan sát nhóm trong suốt vòng đời. Hãy ghép mỗi hành vi quan sát được với giai đoạn phát triển nhóm của Tuckman mô tả đúng nhất."
+    },
+    items: [
+      { en: "Members are polite, ask many questions about roles and look to the PM for direction.", vi: "Các thành viên lịch sự, hỏi nhiều về vai trò và trông chờ PM chỉ đạo." },
+      { en: "Competing views on the technical approach surface and members dispute who owns which work.", vi: "Quan điểm trái ngược về hướng kỹ thuật nổi lên, thành viên tranh cãi ai phụ trách việc nào." },
+      { en: "The team agrees on working habits, starts to trust one another and adjusts how it collaborates.", vi: "Nhóm thống nhất thói quen làm việc, bắt đầu tin nhau và điều chỉnh cách phối hợp." },
+      { en: "The team makes most decisions itself and solves problems quickly with little help from the PM.", vi: "Nhóm tự đưa ra phần lớn quyết định và giải quyết vấn đề nhanh, ít cần PM giúp." },
+      { en: "Deliverables are handed over, people celebrate, and some feel a sense of loss before moving on.", vi: "Sản phẩm được bàn giao, mọi người ăn mừng, một số thấy hụt hẫng trước khi chuyển việc." }
+    ],
+    targets: [
+      { en: "Performing", vi: "Performing (hiệu suất cao)" },
+      { en: "Forming", vi: "Forming (hình thành)" },
+      { en: "Adjourning", vi: "Adjourning (kết thúc)" },
+      { en: "Norming", vi: "Norming (chuẩn hóa)" },
+      { en: "Storming", vi: "Storming (xung đột)" }
+    ],
+    place: [1, 4, 3, 0, 2],
+    exp: "Forming: thành viên mới gặp nhau, lịch sự, còn dựa vào PM. Storming: xuất hiện bất đồng về cách làm và phân vai. Norming: nhóm thống nhất quy tắc làm việc, tin nhau hơn và phối hợp nhịp nhàng. Performing: nhóm tự chủ, giải quyết vấn đề hiệu quả. Adjourning: bàn giao kết quả, nhóm giải thể hoặc chuyển việc, có thể kèm cảm giác hụt hẫng. Mô hình này giúp PM chọn cách dẫn dắt phù hợp từng giai đoạn."
+  },
+  {
+    id: "M006", domain: "people", area: "resource", topic: "Phân loại trách nhiệm giải trình theo ba vai trò Scrum", type: "sort",
+    q: {
+      en: "A Scrum team is clarifying who is accountable for what. Sort each accountability into the Scrum role that holds it.",
+      vi: "Một nhóm Scrum đang làm rõ ai chịu trách nhiệm giải trình việc gì. Hãy xếp mỗi trách nhiệm vào vai trò Scrum nắm giữ nó."
+    },
+    items: [
+      { en: "Orders the backlog items so that the work best achieves the goals and missions", vi: "Sắp thứ tự các hạng mục backlog để công việc đạt tốt nhất các mục tiêu và sứ mệnh" },
+      { en: "Ensures every Scrum event takes place, is productive and stays within its timebox", vi: "Bảo đảm mọi sự kiện Scrum diễn ra, hiệu quả và nằm trong khung thời gian" },
+      { en: "Creates the plan for the sprint, including the Sprint Backlog", vi: "Lập kế hoạch cho sprint, bao gồm Sprint Backlog" },
+      { en: "Clearly communicates the meaning of each backlog item to the people doing the work", vi: "Truyền đạt rõ ràng ý nghĩa từng hạng mục backlog cho những người thực hiện công việc" },
+      { en: "Adapts the plan each day toward the Sprint Goal", vi: "Điều chỉnh kế hoạch mỗi ngày để hướng tới Sprint Goal" },
+      { en: "Coaches team members in self-management and cross-functionality", vi: "Kèm cặp các thành viên về tự quản lý và đa chức năng" }
+    ],
+    targets: [
+      { en: "Product Owner", vi: "Product Owner" },
+      { en: "Developers", vi: "Developers" },
+      { en: "Scrum Master", vi: "Scrum Master" }
+    ],
+    place: [0, 2, 1, 0, 1, 2],
+    exp: "Product Owner chịu trách nhiệm tối đa hóa giá trị: sắp thứ tự và truyền đạt rõ các hạng mục backlog. Developers chịu trách nhiệm lập kế hoạch sprint (Sprint Backlog) và điều chỉnh kế hoạch hằng ngày hướng tới Sprint Goal. Scrum Master chịu trách nhiệm về hiệu quả của nhóm: bảo đảm các sự kiện Scrum diễn ra đúng khung thời gian và kèm cặp nhóm tự quản lý, đa chức năng. Sự phân chia này (Scrum Guide 2020) giúp nhóm tự tổ chức mà không chồng chéo trách nhiệm."
+  },
+  {
+    id: "M007", domain: "people", area: "stakeholder", topic: "Đánh giá mức gắn kết hiện tại của bên liên quan trong chuyển đổi agile", type: "match",
+    q: {
+      en: "During an agile transformation at a retail bank, the PM assesses current stakeholder engagement. Match each observation to the engagement level it indicates.",
+      vi: "Trong chuyển đổi agile tại một ngân hàng bán lẻ, PM đánh giá mức gắn kết hiện tại của bên liên quan. Hãy ghép mỗi quan sát với mức gắn kết tương ứng."
+    },
+    items: [
+      { en: "The head of procurement has never heard that the new app's backlog will change purchasing approvals.", vi: "Trưởng phòng mua sắm chưa từng nghe việc backlog của ứng dụng mới sẽ thay đổi quy trình phê duyệt mua sắm." },
+      { en: "A branch manager attends sprint reviews, argues the product will fail and urges colleagues not to use it.", vi: "Một giám đốc chi nhánh dự sprint review, khẳng định sản phẩm sẽ thất bại và kêu gọi đồng nghiệp đừng dùng." },
+      { en: "The compliance director reads updates and answers politely, but neither backs nor opposes the work.", vi: "Giám đốc tuân thủ đọc cập nhật, trả lời lịch sự nhưng không ủng hộ cũng không phản đối." },
+      { en: "The sales head knows the changes and speaks well of them, but takes no action to drive them.", vi: "Trưởng khối kinh doanh biết các thay đổi và nói tốt về chúng, nhưng không hành động thúc đẩy." },
+      { en: "The COO clears organisational blockers, recruits other leaders and owns the project's success.", vi: "COO gỡ rào cản tổ chức, lôi kéo lãnh đạo khác và coi thành công dự án là mục tiêu của mình." }
+    ],
+    targets: [
+      { en: "Neutral", vi: "Trung lập (Neutral)" },
+      { en: "Leading", vi: "Dẫn dắt (Leading)" },
+      { en: "Resistant", vi: "Phản kháng (Resistant)" },
+      { en: "High power, low interest quadrant (Keep satisfied)", vi: "Ô quyền lực cao, quan tâm thấp (Keep satisfied)" },
+      { en: "Unaware", vi: "Chưa nhận biết (Unaware)" },
+      { en: "Supportive", vi: "Ủng hộ (Supportive)" }
+    ],
+    place: [4, 2, 0, 5, 1],
+    exp: "Unaware: chưa biết dự án và tác động của nó. Resistant: biết nhưng chống lại thay đổi và tác động xấu đến người khác. Neutral: biết nhưng không ủng hộ cũng không phản đối. Supportive: biết và ủng hộ nhưng chưa chủ động thúc đẩy. Leading: tích cực đảm bảo dự án thành công, gỡ rào cản và lôi kéo người khác. Ô Keep satisfied thuộc lưới quyền lực – quan tâm, là cách phân loại khác (không đo mức gắn kết hiện tại) nên là đích nhiễu."
+  },
+  {
+    id: "M008", domain: "people", area: "stakeholder", topic: "Lưới quyền lực – quan tâm: quản lý chặt hay thông tin định kỳ", type: "sort",
+    q: {
+      en: "All stakeholders below have high interest in a hospital system project. Sort each one into the engagement strategy suggested by the power/interest grid.",
+      vi: "Tất cả bên liên quan dưới đây đều rất quan tâm đến dự án hệ thống bệnh viện. Hãy xếp mỗi bên vào chiến lược gắn kết mà lưới quyền lực – quan tâm gợi ý."
+    },
+    items: [
+      { en: "A group of 200 nurses who will use the system daily but have no say over scope or budget", vi: "Nhóm 200 điều dưỡng sẽ dùng hệ thống hằng ngày nhưng không có tiếng nói về phạm vi hay ngân sách" },
+      { en: "The executive sponsor who funds the project and reviews progress weekly", vi: "Nhà tài trợ điều hành cấp vốn cho dự án và xem xét tiến độ hằng tuần" },
+      { en: "A neighbourhood association that wants updates on construction noise but cannot stop the works", vi: "Hội cư dân muốn nhận cập nhật về tiếng ồn thi công nhưng không thể dừng công trình" },
+      { en: "A health regulator whose approval is required at each milestone and who follows the work closely", vi: "Cơ quan quản lý y tế phải phê duyệt ở mỗi cột mốc và theo dõi sát công việc" },
+      { en: "The chief architect who can veto technical designs and is deeply involved in the details", vi: "Kiến trúc sư trưởng có quyền phủ quyết thiết kế kỹ thuật và tham gia sâu vào chi tiết" }
+    ],
+    targets: [
+      { en: "Manage closely", vi: "Quản lý chặt chẽ" },
+      { en: "Keep informed", vi: "Thông tin định kỳ" }
+    ],
+    place: [1, 0, 1, 0, 0],
+    exp: "Lưới quyền lực – quan tâm: quyền lực cao và quan tâm cao thì quản lý chặt chẽ, gắn kết sâu và cho tham gia quyết định. Quyền lực thấp nhưng quan tâm cao thì thông tin định kỳ, lắng nghe phản hồi. Nhà tài trợ, cơ quan quản lý và kiến trúc sư trưởng đều có quyền quyết định hoặc phủ quyết nên thuộc nhóm đầu. Nhóm điều dưỡng và hội cư dân quan tâm cao nhưng không có quyền quyết định nên thuộc nhóm thông tin định kỳ."
+  },
+  {
+    id: "M009", domain: "people", area: "stakeholder", topic: "Ghép phát biểu của bên liên quan với kênh xử lý phù hợp", type: "match",
+    q: {
+      en: "In a hybrid programme, a fixed-scope contract covers the core platform while agile teams deliver add-on features. At a Sprint Review, stakeholders raise four points. Match each point to the best way to handle it.",
+      vi: "Trong chương trình hybrid, hợp đồng phạm vi cố định bao phủ nền tảng lõi còn các nhóm agile giao các tính năng bổ sung. Tại Sprint Review, bên liên quan nêu bốn ý kiến. Hãy ghép mỗi ý kiến với cách xử lý phù hợp nhất."
+    },
+    items: [
+      { en: "Someone suggests a new dashboard filter, to be built among the agile add-on features.", vi: "Có người đề xuất bộ lọc mới cho dashboard, làm trong các tính năng bổ sung theo agile." },
+      { en: "Someone wants a feature that would alter the signed deliverables of the fixed-scope core.", vi: "Có người muốn một tính năng làm thay đổi sản phẩm bàn giao đã ký của phần lõi phạm vi cố định." },
+      { en: "Someone says the third-party API vendor may withdraw support next quarter.", vi: "Có người cho biết nhà cung cấp API bên thứ ba có thể ngừng hỗ trợ vào quý sau." },
+      { en: "Someone admits their department's slow sign-off is already blocking the team's access to test data.", vi: "Có người thừa nhận phòng họ duyệt chậm đang chặn nhóm truy cập dữ liệu kiểm thử." }
+    ],
+    targets: [
+      { en: "Record it as a risk and plan a response", vi: "Ghi nhận là rủi ro và lập kế hoạch ứng phó" },
+      { en: "Record it as an impediment and ask the Scrum Master to help remove it", vi: "Ghi nhận là trở ngại và nhờ Scrum Master giúp gỡ bỏ" },
+      { en: "Submit a request through integrated change control", vi: "Gửi yêu cầu qua kiểm soát thay đổi tích hợp" },
+      { en: "Add it to the Product Backlog for the Product Owner to refine and order", vi: "Thêm vào Product Backlog để Product Owner tinh chỉnh và sắp thứ tự" }
+    ],
+    place: [3, 2, 0, 1],
+    exp: "Ý tưởng bộ lọc mới nằm trong phần agile nên được thêm vào Product Backlog để Product Owner tinh chỉnh và sắp thứ tự theo giá trị. Thay đổi làm đổi sản phẩm bàn giao đã ký của phần phạm vi cố định phải đi qua kiểm soát thay đổi tích hợp. Việc nhà cung cấp có thể ngừng hỗ trợ là sự kiện bất định trong tương lai nên là rủi ro, cần ghi nhận và lập kế hoạch ứng phó. Việc duyệt chậm đang chặn nhóm đã xảy ra nên là trở ngại, Scrum Master cùng bên liên quan xử lý."
+  },
+  {
+    id: "M010", domain: "people", area: "stakeholder", topic: "Ba bước quản lý bên liên quan: nhận diện, phân tích, gắn kết", type: "sort",
+    q: {
+      en: "Sort each stakeholder-management activity into the stage of stakeholder management it belongs to.",
+      vi: "Hãy xếp mỗi hoạt động quản lý bên liên quan vào giai đoạn quản lý bên liên quan mà nó thuộc về."
+    },
+    items: [
+      { en: "Reading the contract, charter and organisation chart to compile a list of affected people and groups", vi: "Đọc hợp đồng, điều lệ dự án và sơ đồ tổ chức để lập danh sách người và nhóm bị ảnh hưởng" },
+      { en: "Ranking each person by influence, impact and urgency to decide who needs the most attention", vi: "Xếp hạng từng người theo ảnh hưởng, tác động và mức khẩn cấp để quyết định ai cần chú ý nhiều nhất" },
+      { en: "Meeting a sceptical manager monthly and adjusting the approach as her attitude changes", vi: "Gặp một quản lý hoài nghi hằng tháng và điều chỉnh cách tiếp cận khi thái độ bà đổi" },
+      { en: "Brainstorming with the team to name people who might affect or be affected by the work", vi: "Cùng nhóm động não để nêu tên những người có thể tác động hoặc bị tác động bởi công việc" },
+      { en: "Recording each person's current and desired attitude toward the project to see the gaps", vi: "Ghi lại thái độ hiện tại và mong muốn của từng người đối với dự án để thấy khoảng cách" },
+      { en: "Agreeing an action with a regulator to answer a concern, then confirming it was closed", vi: "Thống nhất hành động với cơ quan quản lý để giải đáp mối lo, rồi xác nhận đã đóng" }
+    ],
+    targets: [
+      { en: "Identify", vi: "Nhận diện" },
+      { en: "Analyze and prioritize", vi: "Phân tích và ưu tiên" },
+      { en: "Engage and monitor", vi: "Gắn kết và theo dõi" }
+    ],
+    place: [0, 1, 2, 0, 1, 2],
+    exp: "Nhận diện: lập danh sách bên liên quan từ tài liệu dự án và từ buổi động não với nhóm. Phân tích và ưu tiên: xếp hạng theo ảnh hưởng, tác động, mức khẩn cấp và so sánh thái độ hiện tại với mong muốn để thấy khoảng cách cần thu hẹp. Gắn kết và theo dõi: làm việc trực tiếp với người liên quan, giải quyết mối lo, xác nhận đã đóng và điều chỉnh cách tiếp cận khi thái độ thay đổi. Ba giai đoạn này lặp lại suốt vòng đời dự án chứ không làm một lần."
+  },
+  {
+    id: "M011", domain: "people", area: "integration", topic: "Thuật ngữ chia sẻ tri thức và tầm nhìn chung", type: "match",
+    q: {
+      en: "A growing product team wants to build a shared understanding of the work and keep know-how from living in a few heads. Match each situation to the concept or practice it describes.",
+      vi: "Một nhóm sản phẩm đang lớn dần muốn xây dựng hiểu biết chung về công việc và không để chuyên môn chỉ nằm trong đầu vài người. Hãy ghép mỗi tình huống với khái niệm hoặc thực hành tương ứng."
+    },
+    items: [
+      { en: "A newcomer is assigned a colleague to answer daily questions and explain team norms.", vi: "Người mới được giao một đồng nghiệp trả lời câu hỏi hằng ngày và giải thích quy tắc của nhóm." },
+      { en: "A brief description of who is served, which need is met and the main benefit.", vi: "Một mô tả ngắn về đối tượng được phục vụ, nhu cầu được đáp ứng và lợi ích chính." },
+      { en: "Coding standards, API specifications and the runbook kept in the team repository.", vi: "Chuẩn lập trình, đặc tả API và runbook được lưu trong kho chung của nhóm." },
+      { en: "Developers from several Scrum teams meet monthly to share testing techniques.", vi: "Lập trình viên từ nhiều nhóm Scrum họp hằng tháng để chia sẻ kỹ thuật kiểm thử." },
+      { en: "An engineer fixes outages by instinct but struggles to write down how.", vi: "Một kỹ sư khắc phục sự cố bằng trực giác nhưng khó viết ra cách làm." }
+    ],
+    targets: [
+      { en: "Vision statement", vi: "Tuyên bố tầm nhìn (vision statement)" },
+      { en: "Tacit knowledge", vi: "Tri thức ngầm (tacit knowledge)" },
+      { en: "Community of practice", vi: "Cộng đồng thực hành (community of practice)" },
+      { en: "Explicit knowledge", vi: "Tri thức tường minh (explicit knowledge)" },
+      { en: "Onboarding buddy", vi: "Người đồng hành khi tiếp nhận (onboarding buddy)" }
+    ],
+    place: [4, 0, 3, 2, 1],
+    exp: "Người được giao kèm người mới trong vài tuần đầu là onboarding buddy: hỗ trợ hằng ngày và truyền văn hóa nhóm. Mô tả ngắn về đối tượng, nhu cầu và lợi ích chính là vision statement, giúp mọi người cùng hiểu vì sao làm sản phẩm. Chuẩn lập trình, đặc tả API, runbook đã được ghi lại nên là tri thức tường minh. Các lập trình viên của nhiều nhóm Scrum định kỳ trao đổi kỹ thuật là community of practice. Kỹ sư làm giỏi nhờ trực giác mà khó diễn đạt là tri thức ngầm, loại cần chuyển giao bằng quan sát, kèm cặp và làm cùng nhau."
+  },
+  {
+    id: "M012", domain: "people", area: "integration", topic: "Tri thức ngầm hay tường minh trong nhóm agile", type: "sort",
+    q: {
+      en: "An agile team is planning how to spread knowledge across its members. Sort each activity into the correct category.",
+      vi: "Một nhóm agile đang lên kế hoạch lan tỏa tri thức giữa các thành viên. Hãy phân loại mỗi hoạt động vào đúng nhóm."
+    },
+    items: [
+      { en: "A veteran Product Owner coaches a newly appointed one through live backlog refinement sessions.", vi: "Một Product Owner giàu kinh nghiệm kèm Product Owner mới qua các buổi tinh chỉnh backlog thực tế." },
+      { en: "The Definition of Done is published on the team wiki for new joiners to read.", vi: "Definition of Done được đăng trên wiki của nhóm để người mới đọc." },
+      { en: "Two developers write code together at one workstation, talking through each decision.", vi: "Hai lập trình viên cùng viết mã trên một máy, vừa làm vừa trao đổi từng quyết định." },
+      { en: "Architecture decisions are recorded in a searchable decision log.", vi: "Các quyết định kiến trúc được ghi vào nhật ký quyết định có thể tìm kiếm." },
+      { en: "The whole team works on one tricky defect together in a mob programming session.", vi: "Cả nhóm cùng xử lý một lỗi hóc búa trong một buổi mob programming." }
+    ],
+    targets: [
+      { en: "Explicit: captured in documents", vi: "Tường minh: ghi thành tài liệu" },
+      { en: "Tacit: shared by interaction", vi: "Ngầm: chia sẻ qua tương tác" }
+    ],
+    place: [1, 0, 1, 0, 1],
+    exp: "Tri thức ngầm khó viết ra nên chỉ truyền được qua tương tác trực tiếp: kèm cặp Product Owner mới, pair programming và mob programming đều là làm cùng và quan sát nhau. Tri thức tường minh đã được mã hóa thành văn bản, như Definition of Done trên wiki và nhật ký quyết định kiến trúc, ai cũng đọc lại và tra cứu được. Nhóm nên kết hợp cả hai: tài liệu giữ phần ổn định, tương tác truyền phần phán đoán và kinh nghiệm."
+  },
+  {
+    id: "M013", domain: "people", area: "integration", topic: "Tài liệu và sự kiện tạo hiểu biết chung", type: "match",
+    q: {
+      en: "A project manager is setting up a new project and wants everyone to share the same understanding of the work and to keep knowledge from being lost. Match each artifact or event to its main purpose.",
+      vi: "Một quản lý dự án đang khởi động dự án mới và muốn mọi người hiểu chung về công việc, đồng thời không để mất tri thức. Hãy ghép mỗi tài liệu hoặc sự kiện với mục đích chính của nó."
+    },
+    items: [
+      { en: "Kick-off meeting", vi: "Họp khởi động (kick-off meeting)" },
+      { en: "Lessons learned register", vi: "Sổ bài học kinh nghiệm (lessons learned register)" },
+      { en: "Team charter", vi: "Hiến chương nhóm (team charter)" },
+      { en: "Project charter", vi: "Hiến chương dự án (project charter)" },
+      { en: "Transition plan", vi: "Kế hoạch chuyển giao (transition plan)" }
+    ],
+    targets: [
+      { en: "Records the values and ground rules the team members agree to follow together", vi: "Ghi lại các giá trị và quy tắc làm việc mà các thành viên cùng đồng ý tuân theo" },
+      { en: "Formally authorizes the project and gives the manager authority over resources", vi: "Chính thức phê duyệt dự án và trao cho quản lý quyền sử dụng nguồn lực" },
+      { en: "Brings the team and stakeholders together at the start to meet and review the plan", vi: "Tập hợp nhóm và các bên liên quan lúc bắt đầu để làm quen và rà soát kế hoạch" },
+      { en: "Captures experience so later phases and future projects can reuse it", vi: "Lưu lại kinh nghiệm để các giai đoạn sau và dự án tương lai tái sử dụng" },
+      { en: "Tells the receiving support group what it needs to operate the deliverable", vi: "Cho nhóm hỗ trợ tiếp nhận biết những gì cần để vận hành sản phẩm bàn giao" },
+      { en: "Shows how each requirement links to the deliverable that satisfies it", vi: "Cho thấy mỗi yêu cầu liên kết với sản phẩm bàn giao đáp ứng yêu cầu đó" }
+    ],
+    place: [2, 3, 0, 1, 4],
+    exp: "Họp khởi động tập hợp nhóm và bên liên quan lúc đầu để làm quen và xem lại kế hoạch. Sổ bài học kinh nghiệm lưu kinh nghiệm cho giai đoạn sau và dự án khác. Team charter ghi các giá trị và quy tắc làm việc do chính nhóm thống nhất. Project charter phê duyệt dự án và trao quyền cho quản lý dự án sử dụng nguồn lực. Transition plan giúp nhóm tiếp nhận vận hành có đủ thông tin. Đích còn lại, liên kết yêu cầu với sản phẩm bàn giao, là ma trận truy vết yêu cầu nên là đáp án nhiễu."
+  },
+  {
+    id: "M014", domain: "process", area: "integration", topic: "Đặc trưng của ba cách tiếp cận phát triển", type: "sort",
+    q: {
+      en: "A PMO is documenting how different teams deliver. Sort each description into the approach it best characterizes.",
+      vi: "Một PMO đang ghi lại cách các nhóm khác nhau thực hiện dự án. Hãy phân loại mỗi mô tả vào cách tiếp cận mà nó đặc trưng nhất."
+    },
+    items: [
+      { en: "Regulatory documents follow stage gates while the app is built in two-week sprints.", vi: "Tài liệu pháp lý đi theo các cổng giai đoạn trong khi ứng dụng được xây theo sprint hai tuần." },
+      { en: "Full scope is baselined at the start and changes need change control board approval.", vi: "Toàn bộ phạm vi được chốt đường cơ sở từ đầu và mọi thay đổi cần hội đồng kiểm soát thay đổi duyệt." },
+      { en: "The team pulls work from a prioritized backlog each sprint, adapting the plan to feedback.", vi: "Nhóm lấy việc từ backlog đã ưu tiên mỗi sprint và điều chỉnh kế hoạch theo phản hồi." },
+      { en: "One deliverable is built in sequential phases and handed over once at the end.", vi: "Một sản phẩm được xây qua các giai đoạn tuần tự và bàn giao một lần ở cuối." },
+      { en: "Hardware requirements are frozen early, while software features evolve by iteration.", vi: "Yêu cầu phần cứng được chốt sớm, còn tính năng phần mềm phát triển dần qua các vòng lặp." },
+      { en: "The Product Owner reorders the backlog after each sprint review using customer feedback.", vi: "Product Owner sắp xếp lại backlog sau mỗi sprint review dựa trên phản hồi của khách hàng." }
+    ],
+    targets: [
+      { en: "Predictive", vi: "Dự đoán (predictive)" },
+      { en: "Agile", vi: "Agile" },
+      { en: "Hybrid", vi: "Lai (hybrid)" }
+    ],
+    place: [2, 0, 1, 0, 2, 1],
+    exp: "Cách tiếp cận dự đoán chốt phạm vi sớm, đi theo giai đoạn tuần tự, thay đổi qua kiểm soát thay đổi chính thức và bàn giao một lần: hai mục 2 và 4. Agile phát triển lặp theo timebox, nhóm kéo việc từ backlog được ưu tiên và Product Owner điều chỉnh theo phản hồi: hai mục 3 và 6. Hybrid trộn đặc điểm của cả hai trong cùng sản phẩm, chẳng hạn cổng giai đoạn cho phần pháp lý cùng sprint cho phần mềm, hoặc chốt sớm phần cứng còn phần mềm tiến hóa dần: hai mục 1 và 5."
+  },
+  {
+    id: "M015", domain: "process", area: "integration", topic: "Số liệu trạng thái từ thẻ công việc đến EVM", type: "match",
+    q: {
+      en: "A project manager reviews several status indicators from different teams. Match each observation to the metric or chart that expresses it.",
+      vi: "Một quản lý dự án xem xét nhiều chỉ báo trạng thái từ các nhóm khác nhau. Hãy ghép mỗi quan sát với số liệu hoặc biểu đồ diễn đạt nó."
+    },
+    items: [
+      { en: "On average, a card takes 4 days from the moment work starts until it is finished.", vi: "Trung bình một thẻ mất 4 ngày từ lúc bắt đầu làm đến lúc hoàn tất." },
+      { en: "The team finished 12 items this week and 9 the week before.", vi: "Nhóm hoàn thành 12 hạng mục tuần này và 9 hạng mục tuần trước." },
+      { en: "Work completed so far is worth 80 percent of the work planned to be done by now.", vi: "Công việc đã hoàn thành có giá trị bằng 80 phần trăm khối lượng đáng lẽ đã xong đến giờ." },
+      { en: "A chart shows remaining story points falling sprint by sprint toward zero.", vi: "Một biểu đồ cho thấy số story point còn lại giảm dần qua từng sprint về 0." }
+    ],
+    targets: [
+      { en: "Burndown chart", vi: "Biểu đồ burndown" },
+      { en: "Cycle time", vi: "Cycle time (thời gian chu kỳ)" },
+      { en: "Schedule performance index (SPI)", vi: "Chỉ số hiệu suất tiến độ (SPI)" },
+      { en: "Throughput", vi: "Throughput (thông lượng)" }
+    ],
+    place: [1, 3, 2, 0],
+    exp: "Thời gian trung bình từ lúc bắt đầu làm một thẻ đến lúc xong là cycle time. Số hạng mục hoàn thành trong mỗi khoảng thời gian là throughput. Giá trị đạt được chia giá trị kế hoạch (EV/PV) bằng 0,8 tức SPI = 0,8, nghĩa là chậm tiến độ. Biểu đồ thể hiện công việc còn lại giảm dần theo thời gian là burndown chart. Hai số liệu đầu thuộc cách đo theo luồng, hai số liệu sau thuộc báo cáo tiến độ truyền thống và agile."
+  },
+  {
+    id: "M016", domain: "process", area: "integration", topic: "Hoạt động cuối sprint và cuối dự án", type: "sort",
+    q: {
+      en: "A hybrid project delivers in sprints and also has a formal closing stage. Sort each activity by when it is normally performed.",
+      vi: "Một dự án hybrid giao hàng theo sprint và cũng có giai đoạn đóng chính thức. Hãy phân loại mỗi hoạt động theo thời điểm thường thực hiện."
+    },
+    items: [
+      { en: "Demonstrate the Increment to stakeholders and adjust the backlog based on their feedback.", vi: "Demo Increment cho các bên liên quan và điều chỉnh backlog theo phản hồi của họ." },
+      { en: "Obtain formal acceptance of the final deliverables and release the team members.", vi: "Nhận nghiệm thu chính thức các sản phẩm bàn giao cuối cùng và giải phóng thành viên nhóm." },
+      { en: "The team inspects its own way of working and picks one improvement for the next iteration.", vi: "Nhóm xem lại cách làm việc của mình và chọn một cải tiến cho vòng lặp kế tiếp." },
+      { en: "Archive project records and publish the final lessons learned report.", vi: "Lưu trữ hồ sơ dự án và công bố báo cáo bài học kinh nghiệm cuối cùng." },
+      { en: "Close out remaining supplier contracts and confirm no open claims.", vi: "Đóng các hợp đồng nhà cung cấp còn lại và xác nhận không còn khiếu nại tồn đọng." }
+    ],
+    targets: [
+      { en: "End of every sprint", vi: "Cuối mỗi sprint" },
+      { en: "End of the project", vi: "Cuối dự án" }
+    ],
+    place: [0, 1, 0, 1, 1],
+    exp: "Sprint review (demo Increment, điều chỉnh backlog) và sprint retrospective (chọn cải tiến cho vòng lặp sau) diễn ra ở cuối mỗi sprint để kiểm tra và thích nghi liên tục. Nghiệm thu cuối cùng và giải phóng nhân sự, lưu trữ hồ sơ cùng báo cáo bài học tổng kết, đóng hợp đồng nhà cung cấp là các hoạt động đóng dự án, chỉ làm một lần khi kết thúc."
+  },
+  {
+    id: "M017", domain: "process", area: "integration", topic: "Các thành phần cam kết trong Scrum Guide 2020", type: "match",
+    q: {
+      en: "A new Scrum Master is explaining the Scrum artifacts and their commitments to a team that is moving to Scrum. Match each description to the correct artifact or commitment.",
+      vi: "Một Scrum Master mới giải thích các artifact và cam kết của Scrum cho nhóm đang chuyển sang Scrum. Hãy ghép mỗi mô tả với artifact hoặc cam kết đúng."
+    },
+    items: [
+      { en: "An ordered list of all work known to be needed for what is being built.", vi: "Danh sách có thứ tự mọi công việc đã biết là cần cho thứ đang được xây dựng." },
+      { en: "The objective for the current timebox, the chosen items and the plan to deliver them.", vi: "Mục tiêu của khung thời gian hiện tại, các hạng mục được chọn và kế hoạch để hoàn thành chúng." },
+      { en: "A concrete, usable result that is added to all the results of earlier iterations.", vi: "Một kết quả cụ thể, dùng được, được cộng vào mọi kết quả của các vòng lặp trước." },
+      { en: "A shared quality standard that tells the team when work can be considered finished.", vi: "Chuẩn chất lượng chung cho biết khi nào công việc được coi là đã hoàn tất." },
+      { en: "The long-term objective the Scrum Team commits to and plans against.", vi: "Mục tiêu dài hạn mà Scrum Team cam kết và lập kế hoạch hướng tới." }
+    ],
+    targets: [
+      { en: "Definition of Done", vi: "Definition of Done" },
+      { en: "Sprint Backlog", vi: "Sprint Backlog" },
+      { en: "Product Goal", vi: "Product Goal" },
+      { en: "Increment", vi: "Increment" },
+      { en: "Product Backlog", vi: "Product Backlog" }
+    ],
+    place: [4, 1, 3, 0, 2],
+    exp: "Theo Scrum Guide 2020, mỗi artifact có một cam kết đi kèm. Product Backlog là danh sách có thứ tự, cam kết là Product Goal (mục tiêu dài hạn của Scrum Team). Sprint Backlog gồm Sprint Goal, các hạng mục được chọn và kế hoạch thực hiện. Increment là kết quả cụ thể, dùng được, cộng dồn qua các sprint, cam kết đi kèm là Definition of Done: chuẩn chất lượng xác định khi nào công việc hoàn tất. Phân biệt mô tả mục tiêu dài hạn với mục tiêu của timebox hiện tại là điểm dễ nhầm."
+  },
+  {
+    id: "M018", domain: "process", area: "scope", topic: "Kỹ thuật thu thập yêu cầu: hỏi, quan sát, mô hình", type: "sort",
+    q: {
+      en: "A business analyst is collecting requirements for a new claims system. Sort each technique she uses into the category that best describes how it gathers requirements.",
+      vi: "Một chuyên viên phân tích nghiệp vụ đang thu thập yêu cầu cho hệ thống xử lý bồi thường mới. Hãy phân loại mỗi kỹ thuật vào nhóm mô tả đúng nhất cách nó thu thập yêu cầu."
+    },
+    items: [
+      { en: "A clickable mock-up of the screens that users react to.", vi: "Một bản mock-up bấm được của các màn hình để người dùng phản hồi." },
+      { en: "An online survey sent to several hundred customers.", vi: "Một khảo sát trực tuyến gửi cho vài trăm khách hàng." },
+      { en: "Following a claims clerk through a full working day, noting each step and workaround.", vi: "Đi theo một nhân viên xử lý hồ sơ suốt một ngày làm việc, ghi lại từng bước và cách làm tạm." },
+      { en: "A storyboard of the customer journey reviewed with the sponsor.", vi: "Một storyboard về hành trình khách hàng được xem lại cùng nhà tài trợ." },
+      { en: "A one-on-one conversation with a domain expert about her needs.", vi: "Một cuộc trao đổi riêng với chuyên gia nghiệp vụ về nhu cầu của chị ấy." },
+      { en: "Watching how warehouse staff actually pick orders, without interrupting.", vi: "Quan sát nhân viên kho thực tế lấy hàng theo đơn mà không ngắt lời." }
+    ],
+    targets: [
+      { en: "Asking people", vi: "Hỏi trực tiếp người liên quan" },
+      { en: "Observing work", vi: "Quan sát công việc" },
+      { en: "Prototyping and modeling", vi: "Làm mẫu và mô hình hóa" }
+    ],
+    place: [2, 0, 1, 2, 0, 1],
+    exp: "Khảo sát và phỏng vấn một đối một đều là hỏi người liên quan để lấy yêu cầu. Đi theo nhân viên suốt ngày làm việc (job shadowing) và quan sát nhân viên kho làm việc thực tế là quan sát: thấy được cả những bước mà người làm quên nói hoặc không biết cách diễn đạt. Mock-up bấm được và storyboard là mô hình hoặc bản mẫu để các bên phản hồi, giúp phát hiện yêu cầu sớm trước khi xây dựng."
+  },
+  {
+    id: "M019", domain: "process", area: "scope", topic: "Cấp độ hạng mục trong backlog agile", type: "match",
+    q: {
+      en: "A hybrid team is moving part of its WBS into an agile backlog and needs to name each level of work correctly. Match each description to the right term.",
+      vi: "Một nhóm hybrid đang chuyển một phần WBS sang backlog agile và cần gọi đúng tên từng cấp độ công việc. Hãy ghép mỗi mô tả với thuật ngữ đúng."
+    },
+    items: [
+      { en: "A large body of work, too big for one iteration, to be split into smaller items.", vi: "Một khối công việc lớn, quá to cho một vòng lặp, sẽ được chia thành các hạng mục nhỏ hơn." },
+      { en: "A brief statement of wanted value for a persona, small enough to finish within one iteration.", vi: "Một phát biểu ngắn về giá trị mong muốn cho một persona, đủ nhỏ để xong trong một vòng lặp." },
+      { en: "A time-boxed investigation to reduce uncertainty before committing to a solution.", vi: "Một cuộc tìm hiểu có giới hạn thời gian để giảm bất định trước khi cam kết giải pháp." },
+      { en: "Conditions a backlog item must satisfy before the Product Owner will accept it.", vi: "Các điều kiện một hạng mục backlog phải thỏa trước khi Product Owner chấp nhận." },
+      { en: "A small piece of technical work created to deliver a backlog item, such as a migration script.", vi: "Một phần việc kỹ thuật nhỏ tạo ra để hoàn thành hạng mục backlog, như viết script di chuyển dữ liệu." }
+    ],
+    targets: [
+      { en: "Spike", vi: "Spike" },
+      { en: "Work package", vi: "Gói công việc (work package)" },
+      { en: "Epic", vi: "Epic" },
+      { en: "Task", vi: "Task" },
+      { en: "User story", vi: "User story" },
+      { en: "Acceptance criteria", vi: "Tiêu chí chấp nhận (acceptance criteria)" }
+    ],
+    place: [2, 4, 0, 5, 3],
+    exp: "Epic là khối việc lớn, sẽ chia nhỏ thành các story. User story là phát biểu ngắn về giá trị cho một đối tượng người dùng, đủ nhỏ để xong trong một vòng lặp. Spike là việc tìm hiểu có timebox để giảm bất định. Acceptance criteria là điều kiện để Product Owner chấp nhận hạng mục. Task là phần việc kỹ thuật nhỏ của nhóm để hoàn thành hạng mục. Work package là cấp thấp nhất của WBS trong cách tiếp cận dự đoán, hướng tới sản phẩm bàn giao chứ không thuộc phân cấp backlog nên là đáp án nhiễu."
+  },
+  {
+    id: "M020", domain: "process", area: "scope", topic: "Yêu cầu chức năng hay phi chức năng", type: "sort",
+    q: {
+      en: "A team is writing the requirements for a new online service. Sort each requirement into the correct category.",
+      vi: "Một nhóm đang viết yêu cầu cho một dịch vụ trực tuyến mới. Hãy phân loại mỗi yêu cầu vào đúng nhóm."
+    },
+    items: [
+      { en: "Pages load in under two seconds for 5,000 concurrent users.", vi: "Các trang tải trong dưới hai giây với 5.000 người dùng đồng thời." },
+      { en: "The system sends an email receipt after each completed order.", vi: "Hệ thống gửi biên nhận qua email sau mỗi đơn hàng hoàn tất." },
+      { en: "All patient records are encrypted at rest.", vi: "Mọi hồ sơ bệnh nhân được mã hóa khi lưu trữ." },
+      { en: "Managers can approve leave requests from their dashboard.", vi: "Quản lý có thể duyệt đơn nghỉ phép ngay từ bảng điều khiển của mình." },
+      { en: "The service is available 99.9 percent of every month.", vi: "Dịch vụ sẵn sàng 99,9 phần trăm thời gian mỗi tháng." }
+    ],
+    targets: [
+      { en: "Non-functional: how well it works", vi: "Phi chức năng: hoạt động tốt đến đâu" },
+      { en: "Functional: what it does", vi: "Chức năng: hệ thống làm gì" }
+    ],
+    place: [0, 1, 0, 1, 0],
+    exp: "Yêu cầu chức năng mô tả hành vi cụ thể hệ thống phải thực hiện: gửi biên nhận email sau đơn hàng và cho quản lý duyệt đơn nghỉ phép. Yêu cầu phi chức năng mô tả chất lượng hoặc ràng buộc vận hành: thời gian tải trang dưới hai giây khi có 5.000 người dùng (hiệu năng), mã hóa dữ liệu khi lưu (bảo mật), độ sẵn sàng 99,9 phần trăm (độ tin cậy). Cả hai đều phải có tiêu chí đo được để kiểm thử và nghiệm thu."
+  },
+  {
+    id: "M021", domain: "process", area: "schedule", topic: "Sự kiện Scrum và đầu ra chính", type: "match",
+    q: {
+      en: "Match each Scrum event to the result it is primarily meant to produce.",
+      vi: "Ghép mỗi sự kiện Scrum với kết quả mà sự kiện đó chủ yếu nhằm tạo ra."
+    },
+    items: [
+      { en: "Sprint Planning", vi: "Sprint Planning (lập kế hoạch sprint)" },
+      { en: "Daily Scrum", vi: "Daily Scrum (họp hằng ngày)" },
+      { en: "Sprint Review", vi: "Sprint Review (sơ kết sprint)" },
+      { en: "Sprint Retrospective", vi: "Sprint Retrospective (cải tiến sprint)" }
+    ],
+    targets: [
+      { en: "Feedback from stakeholders on the Increment, used to adapt the Product Backlog", vi: "Phản hồi của các bên liên quan về Increment, dùng để điều chỉnh Product Backlog" },
+      { en: "A forecast of work and an objective for the coming timebox, agreed by the Scrum Team", vi: "Dự báo khối lượng công việc và một mục tiêu cho timebox sắp tới, do Scrum Team thống nhất" },
+      { en: "Improvement actions on how the team works together, to try in the next timebox", vi: "Các hành động cải tiến về cách nhóm làm việc cùng nhau, để thử ở timebox kế tiếp" },
+      { en: "An adjusted plan for the next 24 hours of work toward the objective", vi: "Kế hoạch được điều chỉnh cho 24 giờ làm việc tiếp theo hướng tới mục tiêu" }
+    ],
+    place: [1, 3, 0, 2],
+    exp: "Sprint Planning tạo ra dự báo công việc (Sprint Backlog) cùng Sprint Goal, nên ghép với đích «dự báo khối lượng và mục tiêu cho timebox sắp tới». Daily Scrum là buổi 15 phút để Developers kiểm tra tiến độ so với mục tiêu và điều chỉnh kế hoạch cho 24 giờ tiếp theo. Sprint Review là nơi nhóm và các bên liên quan xem xét Increment và thu phản hồi để điều chỉnh Product Backlog. Sprint Retrospective tập trung vào chính cách làm việc của nhóm (con người, quy trình, công cụ) và đưa ra hành động cải tiến. Dễ nhầm Review với Retrospective: Review nói về sản phẩm, Retrospective nói về cách làm."
+  },
+  {
+    id: "M022", domain: "process", area: "schedule", topic: "Cách lập lịch theo từng cách tiếp cận", type: "sort",
+    q: {
+      en: "Sort each scheduling statement into the delivery approach it best describes.",
+      vi: "Phân loại mỗi phát biểu về lập lịch vào cách tiếp cận phát triển mà nó mô tả đúng nhất."
+    },
+    items: [
+      { en: "The end date is re-forecast every iteration from observed velocity and remaining backlog", vi: "Ngày kết thúc được dự báo lại mỗi iteration dựa trên velocity thực tế và backlog còn lại" },
+      { en: "A network diagram with the critical path sets the planned finish, tracked against an approved baseline", vi: "Sơ đồ mạng với đường găng xác định ngày hoàn thành kế hoạch, theo dõi so với baseline đã duyệt" },
+      { en: "Requirements and design are planned upfront, then build is delivered in short sprints", vi: "Yêu cầu và thiết kế được lập kế hoạch từ đầu, sau đó phần xây dựng được giao theo các sprint ngắn" },
+      { en: "Durations for all work packages are estimated upfront using three-point estimates", vi: "Thời lượng của mọi gói công việc được ước tính từ đầu bằng ước tính ba điểm" },
+      { en: "Fixed-length iterations hold the date constant while the scope in the backlog flexes", vi: "Các iteration có độ dài cố định giữ nguyên ngày, còn phạm vi trong backlog được điều chỉnh linh hoạt" },
+      { en: "Hardware follows phase gates while software runs two-week sprints, synced at joint milestones", vi: "Phần cứng đi theo các cổng giai đoạn còn phần mềm chạy sprint hai tuần, đồng bộ tại các mốc chung" }
+    ],
+    targets: [
+      { en: "Predictive", vi: "Predictive (dự đoán)" },
+      { en: "Agile", vi: "Agile" },
+      { en: "Hybrid", vi: "Hybrid (lai)" }
+    ],
+    place: [1, 0, 2, 0, 1, 2],
+    exp: "Dự báo lại ngày kết thúc mỗi iteration từ velocity, và giữ ngày cố định trong khi phạm vi backlog linh hoạt, là đặc trưng của agile. Sơ đồ mạng với đường găng theo baseline đã duyệt và ước tính ba điểm cho toàn bộ gói công việc ngay từ đầu là cách làm predictive. Hai phát biểu còn lại trộn hai cách: yêu cầu/thiết kế theo kế hoạch rồi build theo sprint, hoặc phần cứng theo cổng giai đoạn song song với phần mềm theo sprint, đều là hybrid. Mẹo phân biệt: chỉ có một cách làm thì là predictive hoặc agile; thấy hai cách cùng tồn tại trong một dự án thì là hybrid."
+  },
+  {
+    id: "M023", domain: "process", area: "cost", topic: "Diễn giải cặp CPI và SPI", type: "match",
+    q: {
+      en: "A project manager reads the performance indexes below. Match each pair of CPI and SPI values to the project status it indicates.",
+      vi: "Một PM đọc các chỉ số hiệu suất dưới đây. Ghép mỗi cặp giá trị CPI và SPI với tình trạng dự án tương ứng."
+    },
+    items: [
+      { en: "CPI = 0.85, SPI = 1.10", vi: "CPI = 0,85; SPI = 1,10" },
+      { en: "CPI = 1.08, SPI = 0.90", vi: "CPI = 1,08; SPI = 0,90" },
+      { en: "CPI = 1.00, SPI = 1.00", vi: "CPI = 1,00; SPI = 1,00" },
+      { en: "CPI = 1.12, SPI = 1.05", vi: "CPI = 1,12; SPI = 1,05" },
+      { en: "CPI = 0.92, SPI = 0.88", vi: "CPI = 0,92; SPI = 0,88" }
+    ],
+    targets: [
+      { en: "On budget and on schedule", vi: "Đúng ngân sách và đúng tiến độ" },
+      { en: "Over budget and behind schedule", vi: "Vượt ngân sách và chậm tiến độ" },
+      { en: "Under budget but behind schedule", vi: "Dưới ngân sách nhưng chậm tiến độ" },
+      { en: "Over budget but ahead of schedule", vi: "Vượt ngân sách nhưng sớm tiến độ" },
+      { en: "Under budget and ahead of schedule", vi: "Dưới ngân sách và sớm tiến độ" }
+    ],
+    place: [3, 2, 0, 4, 1],
+    exp: "CPI = EV/AC: lớn hơn 1 nghĩa là chi ít hơn giá trị thu được (dưới ngân sách), nhỏ hơn 1 là vượt ngân sách. SPI = EV/PV: lớn hơn 1 là sớm tiến độ, nhỏ hơn 1 là chậm. Vậy: (0,85; 1,10) vượt ngân sách nhưng sớm tiến độ; (1,08; 0,90) dưới ngân sách nhưng chậm; (1,00; 1,00) đúng kế hoạch cả hai; (1,12; 1,05) dưới ngân sách và sớm; (0,92; 0,88) vượt ngân sách và chậm. Đọc từng chỉ số riêng rẽ rồi ghép lại là cách tránh nhầm."
+  },
+  {
+    id: "M024", domain: "process", area: "cost", topic: "Chi phí cố định và biến đổi của nhóm sprint", type: "sort",
+    q: {
+      en: "A product team running two-week sprints reviews its cost behavior. Sort each cost item as fixed or variable.",
+      vi: "Một nhóm sản phẩm chạy sprint hai tuần rà soát đặc tính chi phí. Phân loại từng khoản chi phí là cố định hay biến đổi."
+    },
+    items: [
+      { en: "Flat annual licence for the team's backlog-management tool", vi: "Phí bản quyền cố định hằng năm của công cụ quản lý backlog của nhóm" },
+      { en: "Staging environment billed by the hour of actual use", vi: "Môi trường staging tính phí theo giờ sử dụng thực tế" },
+      { en: "Monthly lease of the office space used by the team", vi: "Tiền thuê mặt bằng văn phòng hằng tháng của nhóm" },
+      { en: "Outsourced support vendor charging per ticket resolved", vi: "Nhà cung cấp hỗ trợ thuê ngoài tính phí theo mỗi ticket được xử lý" },
+      { en: "Contract developer paid per hour for extra spike work", vi: "Lập trình viên hợp đồng được trả theo giờ cho công việc spike bổ sung" }
+    ],
+    targets: [
+      { en: "Fixed cost", vi: "Chi phí cố định" },
+      { en: "Variable cost", vi: "Chi phí biến đổi" }
+    ],
+    place: [0, 1, 0, 1, 1],
+    exp: "Chi phí cố định không đổi theo khối lượng công việc trong kỳ: phí bản quyền cố định theo năm và tiền thuê mặt bằng hằng tháng. Chi phí biến đổi thay đổi theo mức sử dụng hoặc khối lượng: staging tính theo giờ dùng, nhà cung cấp tính theo từng ticket và lập trình viên hợp đồng trả theo giờ cho spike. Phân biệt này khác với trực tiếp/gián tiếp; một khoản có thể vừa trực tiếp vừa cố định, nên hãy chỉ xét xem chi phí có đổi theo khối lượng công việc hay không."
+  },
+  {
+    id: "M025", domain: "process", area: "cost", topic: "Chọn công thức dự báo theo giả định", type: "match",
+    q: {
+      en: "Match each forecasting situation to the formula or measure that fits it. One formula will not be used.",
+      vi: "Ghép mỗi tình huống dự báo với công thức hoặc thước đo phù hợp. Có một công thức không được dùng."
+    },
+    items: [
+      { en: "The original estimate proved fundamentally flawed, so remaining work is re-estimated from scratch", vi: "Ước tính ban đầu bị sai về căn bản nên phần việc còn lại được ước tính lại từ đầu" },
+      { en: "Management asks what cost efficiency the remaining work must reach to finish within the original budget", vi: "Lãnh đạo hỏi phần việc còn lại phải đạt hiệu suất chi phí bao nhiêu để hoàn thành trong ngân sách gốc" },
+      { en: "Cost efficiency so far is expected to continue unchanged until the end", vi: "Hiệu suất chi phí từ trước đến nay được kỳ vọng giữ nguyên đến hết dự án" },
+      { en: "Delays will force costly acceleration, so both cost and schedule performance drive the remaining cost", vi: "Chậm trễ sẽ buộc phải đẩy nhanh tốn kém, nên cả hiệu suất chi phí lẫn tiến độ chi phối chi phí còn lại" },
+      { en: "The overrun came from a one-time mistake and the rest will cost what was budgeted", vi: "Khoản vượt chi đến từ một sai sót một lần và phần còn lại sẽ tốn đúng như ngân sách" }
+    ],
+    targets: [
+      { en: "EAC = AC + (BAC − EV)", vi: "EAC = AC + (BAC − EV)" },
+      { en: "EAC = BAC / CPI", vi: "EAC = BAC / CPI" },
+      { en: "EAC = AC + new bottom-up ETC", vi: "EAC = AC + ETC mới lập từ dưới lên" },
+      { en: "EAC = AC + (BAC − EV) / (CPI × SPI)", vi: "EAC = AC + (BAC − EV) / (CPI × SPI)" },
+      { en: "TCPI = (BAC − EV) / (BAC − AC)", vi: "TCPI = (BAC − EV) / (BAC − AC)" },
+      { en: "VAC = BAC − EAC", vi: "VAC = BAC − EAC" }
+    ],
+    place: [2, 4, 1, 3, 0],
+    exp: "Ước tính gốc sai về căn bản thì dùng EAC = AC + ETC lập mới từ dưới lên. Câu hỏi về hiệu suất cần đạt trên phần việc còn lại để nằm trong BAC là TCPI. Nếu hiệu suất hiện tại sẽ tiếp diễn, dùng EAC = BAC/CPI. Khi cả chi phí lẫn tiến độ ảnh hưởng đến phần còn lại, dùng EAC = AC + (BAC − EV)/(CPI × SPI). Nếu chênh lệch chỉ là bất thường một lần, phần còn lại theo ngân sách gốc: EAC = AC + (BAC − EV). VAC = BAC − EAC chỉ cho biết chênh lệch dự kiến khi hoàn thành, không phải cách dự báo EAC nên là đích nhiễu."
+  },
+  {
+    id: "M026", domain: "process", area: "quality", topic: "Phân loại chi phí chất lượng trong nhóm agile", type: "sort",
+    q: {
+      en: "An agile team reviews where its quality money goes each sprint. Sort each activity into the correct cost of quality category.",
+      vi: "Một nhóm agile xem xét tiền dành cho chất lượng đi đâu trong mỗi sprint. Phân loại từng hoạt động vào đúng nhóm chi phí chất lượng."
+    },
+    items: [
+      { en: "Training the team in test-driven development before the sprint starts", vi: "Đào tạo nhóm về test-driven development trước khi sprint bắt đầu" },
+      { en: "Rework in the following sprint to fix a defect caught during testing", vi: "Làm lại ở sprint kế tiếp để sửa lỗi bị phát hiện trong lúc kiểm thử" },
+      { en: "Running the full regression suite at the end of each sprint", vi: "Chạy toàn bộ bộ kiểm thử hồi quy vào cuối mỗi sprint" },
+      { en: "Creating coding standards and templates before work begins", vi: "Xây dựng chuẩn lập trình và biểu mẫu trước khi bắt đầu công việc" },
+      { en: "Warranty repairs and lost customers after a defect reached production", vi: "Chi phí bảo hành và mất khách hàng sau khi lỗi đã lọt lên production" },
+      { en: "Peer inspection of each finished story against its checklist", vi: "Đồng nghiệp kiểm tra từng story đã xong theo danh mục kiểm" }
+    ],
+    targets: [
+      { en: "Prevention", vi: "Phòng ngừa" },
+      { en: "Appraisal", vi: "Thẩm định" },
+      { en: "Failure (internal or external)", vi: "Sai hỏng (nội bộ hoặc bên ngoài)" }
+    ],
+    place: [0, 2, 1, 0, 2, 1],
+    exp: "Chi phí phòng ngừa là chi để lỗi không xảy ra: đào tạo TDD và lập chuẩn lập trình, biểu mẫu từ đầu. Chi phí thẩm định là chi để tìm lỗi trong sản phẩm: chạy hồi quy cuối sprint và kiểm tra chéo từng story. Chi phí sai hỏng gồm làm lại khi lỗi bị phát hiện trước khi giao (nội bộ) và bảo hành, mất khách khi lỗi đã tới tay khách (bên ngoài). Cả ba nhóm đều là chi phí chất lượng; theo nguyên lý chung, đầu tư cho phòng ngừa thường rẻ hơn chi phí sai hỏng về sau."
+  },
+  {
+    id: "M027", domain: "process", area: "quality", topic: "Chọn công cụ chất lượng cho buổi retrospective", type: "match",
+    q: {
+      en: "During a retrospective, a team wants to pick the right quality tool for each question. Match each question to the tool that answers it best.",
+      vi: "Trong buổi retrospective, nhóm muốn chọn đúng công cụ chất lượng cho từng câu hỏi. Ghép mỗi câu hỏi với công cụ trả lời tốt nhất."
+    },
+    items: [
+      { en: "Which few defect categories account for most customer complaints?", vi: "Vài loại lỗi nào gây ra phần lớn khiếu nại của khách hàng?" },
+      { en: "Is the build-failure rate showing only random variation, or a trend that needs action?", vi: "Tỷ lệ build lỗi chỉ dao động ngẫu nhiên hay đang có xu hướng cần xử lý?" },
+      { en: "What might explain repeated failed deployments, grouped under people, tools and process?", vi: "Điều gì có thể giải thích các lần triển khai thất bại lặp lại, nhóm theo con người, công cụ và quy trình?" },
+      { en: "Is higher code complexity associated with more defects across modules?", vi: "Độ phức tạp mã cao hơn có đi kèm nhiều lỗi hơn giữa các module không?" }
+    ],
+    targets: [
+      { en: "Control chart", vi: "Biểu đồ kiểm soát" },
+      { en: "Scatter diagram", vi: "Biểu đồ phân tán" },
+      { en: "Pareto chart", vi: "Biểu đồ Pareto" },
+      { en: "Cause-and-effect diagram", vi: "Sơ đồ nhân quả (xương cá)" }
+    ],
+    place: [2, 0, 3, 1],
+    exp: "Câu hỏi về vài loại lỗi gây phần lớn khiếu nại cần biểu đồ Pareto (xếp hạng nguyên nhân theo mức đóng góp). Câu hỏi về dao động ngẫu nhiên hay xu hướng của tỷ lệ build lỗi theo thời gian cần biểu đồ kiểm soát. Việc động não các nguyên nhân khả dĩ và nhóm theo danh mục là sơ đồ nhân quả (xương cá). Quan hệ giữa độ phức tạp mã và số lỗi là bài toán tương quan của hai biến nên dùng biểu đồ phân tán. Mỗi công cụ trả lời một loại câu hỏi riêng nên cần chọn theo câu hỏi, không theo thói quen."
+  },
+  {
+    id: "M028", domain: "process", area: "procurement", topic: "Tài liệu mua sắm của bên mua và bên bán", type: "sort",
+    q: {
+      en: "Sort each procurement document by the party that prepares it.",
+      vi: "Phân loại mỗi tài liệu mua sắm theo bên soạn thảo."
+    },
+    items: [
+      { en: "Request for proposal", vi: "Request for proposal (yêu cầu đề xuất)" },
+      { en: "Proposal returned by a bidder in response to a request", vi: "Đề xuất do nhà thầu gửi lại để đáp ứng một yêu cầu" },
+      { en: "Procurement statement of work", vi: "Procurement statement of work (mô tả công việc mua sắm)" },
+      { en: "Independent cost estimate used to benchmark incoming bids", vi: "Ước tính chi phí độc lập dùng làm chuẩn so sánh các hồ sơ dự thầu nhận được" },
+      { en: "Price quotation a bidder returns for a quoted item", vi: "Bảng báo giá nhà thầu gửi lại cho hạng mục được yêu cầu báo giá" }
+    ],
+    targets: [
+      { en: "Prepared by the buyer", vi: "Do bên mua soạn" },
+      { en: "Prepared by the seller", vi: "Do bên bán soạn" }
+    ],
+    place: [0, 1, 0, 0, 1],
+    exp: "Bên mua soạn các tài liệu mời thầu và chuẩn đánh giá: request for proposal, procurement statement of work (mô tả phạm vi mua) và ước tính chi phí độc lập để đối chiếu với hồ sơ nhận được. Bên bán soạn các tài liệu phản hồi: đề xuất của nhà thầu và bảng báo giá gửi lại. Quy tắc nhớ nhanh: tài liệu đi ra để mời và định nghĩa nhu cầu là của bên mua; tài liệu đi vào để đáp ứng là của bên bán."
+  },
+  {
+    id: "M029", domain: "process", area: "procurement", topic: "Thuật ngữ hợp đồng khi thuê nhóm sprint bên ngoài", type: "match",
+    q: {
+      en: "A company is engaging an external vendor to provide Scrum teams. Match each procurement description to the correct term.",
+      vi: "Một công ty thuê nhà cung cấp bên ngoài để cung cấp các nhóm Scrum. Ghép mỗi mô tả mua sắm với thuật ngữ đúng."
+    },
+    items: [
+      { en: "Buyer rates each competing vendor against criteria such as technical approach and team experience, using numbers that reflect each criterion's importance", vi: "Bên mua chấm điểm từng nhà cung cấp theo các tiêu chí như phương pháp kỹ thuật và kinh nghiệm nhóm, dùng các hệ số phản ánh tầm quan trọng của từng tiêu chí" },
+      { en: "Uptime target and response times the vendor commits to for the hosted backlog tool, with remedies if missed", vi: "Mục tiêu uptime và thời gian phản hồi mà nhà cung cấp cam kết cho công cụ backlog trên nền đám mây, kèm biện pháp xử lý nếu không đạt" },
+      { en: "Standing legal terms signed once on liability, IP and payment, so each new sprint-based engagement starts without renegotiation", vi: "Các điều khoản pháp lý nền ký một lần về trách nhiệm, sở hữu trí tuệ và thanh toán, để mỗi đợt thuê theo sprint mới bắt đầu mà không đàm phán lại" },
+      { en: "A preliminary, non-final statement that the buyer intends to contract, letting the vendor start early discovery work", vi: "Văn bản sơ bộ, chưa phải hợp đồng chính thức, nêu ý định ký hợp đồng của bên mua để nhà cung cấp bắt đầu sớm phần khảo sát" },
+      { en: "Narrative describing what the vendor is to supply for this one engagement, so bidders can judge whether they can respond", vi: "Mô tả bằng lời những gì nhà cung cấp phải cung ứng cho đợt thuê này, để các nhà thầu đánh giá có đáp ứng được hay không" }
+    ],
+    targets: [
+      { en: "Letter of intent", vi: "Thư ý định" },
+      { en: "Source selection scoring", vi: "Chấm điểm lựa chọn nhà cung cấp" },
+      { en: "Master services agreement", vi: "Hợp đồng dịch vụ khung" },
+      { en: "Procurement statement of work", vi: "Mô tả công việc mua sắm" },
+      { en: "Service level agreement", vi: "Thỏa thuận mức dịch vụ" }
+    ],
+    place: [1, 4, 2, 0, 3],
+    exp: "Chấm điểm các nhà thầu theo tiêu chí có hệ số là phương pháp chấm điểm lựa chọn nhà cung cấp. Cam kết uptime, thời gian phản hồi và chế tài nếu vi phạm là nội dung của thỏa thuận mức dịch vụ (SLA). Điều khoản pháp lý nền ký một lần để các đợt thuê sau chỉ cần phụ lục là hợp đồng dịch vụ khung. Văn bản sơ bộ chưa ràng buộc thể hiện ý định ký là thư ý định. Phần mô tả những gì cần cung ứng cho một đợt thuê cụ thể là procurement statement of work."
+  },
+  {
+    id: "M030", domain: "process", area: "resource", topic: "Trách nhiệm theo vai trò trong Scrum Team", type: "sort",
+    q: {
+      en: "Sort each accountability into the Scrum role that holds it according to the Scrum Guide 2020.",
+      vi: "Phân loại mỗi trách nhiệm vào vai trò Scrum nắm giữ nó theo Scrum Guide 2020."
+    },
+    items: [
+      { en: "Coaches the team in self-management and cross-functionality", vi: "Huấn luyện nhóm về tự quản lý và đa chức năng" },
+      { en: "Orders Product Backlog items to best achieve the Product Goal", vi: "Sắp xếp thứ tự các mục Product Backlog để đạt Product Goal tốt nhất" },
+      { en: "Creates the plan for the Sprint", vi: "Lập kế hoạch cho Sprint" },
+      { en: "Causes the removal of impediments to the team's progress", vi: "Thúc đẩy việc loại bỏ các trở ngại đối với tiến độ của nhóm" },
+      { en: "Adheres to a Definition of Done to instill quality in the Increment", vi: "Tuân thủ Definition of Done để đưa chất lượng vào Increment" },
+      { en: "Is accountable for maximizing the value of the product from the team's work", vi: "Chịu trách nhiệm tối đa hóa giá trị sản phẩm từ công sức của nhóm" }
+    ],
+    targets: [
+      { en: "Product Owner", vi: "Product Owner" },
+      { en: "Scrum Master", vi: "Scrum Master" },
+      { en: "Developers", vi: "Developers" }
+    ],
+    place: [1, 0, 2, 1, 2, 0],
+    exp: "Product Owner chịu trách nhiệm tối đa hóa giá trị sản phẩm và sắp xếp thứ tự Product Backlog. Scrum Master phục vụ nhóm và tổ chức: huấn luyện nhóm về tự quản lý, đa chức năng và thúc đẩy loại bỏ trở ngại. Developers lập kế hoạch cho Sprint (Sprint Backlog) và tuân thủ Definition of Done để mỗi Increment có chất lượng. Lưu ý Scrum Master không giao việc và Product Owner không chỉ định cách Developers thực hiện công việc."
+  },
+  {
+    id: "M031", domain: "business", area: "integration", topic: "Cơ chế quản trị và cải tiến trong chương trình lai", type: "match",
+    q: {
+      en: "A hybrid program uses several governance and improvement mechanisms. Match each mechanism to the purpose it primarily serves.",
+      vi: "Một chương trình hybrid dùng nhiều cơ chế quản trị và cải tiến. Hãy ghép mỗi cơ chế với mục đích chính mà nó phục vụ."
+    },
+    items: [
+      { en: "Steering committee that meets quarterly", vi: "Ban chỉ đạo họp hằng quý" },
+      { en: "Change control board (CCB)", vi: "Hội đồng kiểm soát thay đổi (CCB)" },
+      { en: "Sprint Retrospective", vi: "Sprint Retrospective" },
+      { en: "Definition of Done", vi: "Definition of Done" },
+      { en: "Internal quality audit", vi: "Kiểm toán chất lượng nội bộ" }
+    ],
+    targets: [
+      { en: "Independently checks whether work follows the organization's policies and procedures", vi: "Kiểm tra độc lập xem công việc có tuân theo chính sách và quy trình của tổ chức không" },
+      { en: "Lets the team examine how it works and pick an improvement for the next iteration", vi: "Giúp nhóm xem lại cách làm việc và chọn một cải tiến cho vòng lặp kế tiếp" },
+      { en: "Decides whether proposed modifications to approved baselines are accepted", vi: "Quyết định có chấp nhận các sửa đổi đề xuất đối với baseline đã duyệt hay không" },
+      { en: "Gives the team a shared, testable standard for judging whether an item is finished", vi: "Cho nhóm một chuẩn chung, kiểm chứng được để đánh giá một hạng mục đã hoàn tất chưa" },
+      { en: "Forum for funding, direction and escalations beyond the project manager's authority", vi: "Diễn đàn quyết định nguồn vốn, hướng đi và các vấn đề leo thang vượt thẩm quyền của PM" },
+      { en: "Captures what the whole project learned for the organizational repository at closure", vi: "Ghi lại những gì cả dự án học được vào kho tri thức tổ chức khi đóng dự án" }
+    ],
+    place: [4, 2, 1, 3, 0],
+    exp: "Ban chỉ đạo là cấp quản trị quyết định vốn, định hướng và xử lý vấn đề leo thang vượt thẩm quyền PM. CCB quyết định chấp nhận hay từ chối thay đổi đối với baseline đã duyệt. Sprint Retrospective là nơi nhóm tự rà soát cách làm việc và chọn một cải tiến cho vòng lặp tiếp theo. Definition of Done là chuẩn chung để xác định một hạng mục đã xong. Kiểm toán chất lượng nội bộ kiểm tra độc lập sự tuân thủ chính sách và quy trình. Mục nhiễu là thu thập bài học kinh nghiệm toàn dự án khi đóng dự án, khác với cải tiến theo từng vòng lặp của retrospective."
+  },
+  {
+    id: "M032", domain: "business", area: "integration", topic: "Nhịp của nhóm Scrum và lớp quản trị tổ chức", type: "sort",
+    q: {
+      en: "In a hybrid organization, sort each item into the correct category: the Scrum team's own inspect-and-adapt cadence, or the organizational governance layer.",
+      vi: "Trong một tổ chức hybrid, hãy phân loại từng mục vào đúng nhóm: nhịp tự kiểm tra và thích nghi của nhóm Scrum, hoặc lớp quản trị của tổ chức."
+    },
+    items: [
+      { en: "Portfolio review board deciding whether to keep funding the product", vi: "Hội đồng rà soát danh mục quyết định có tiếp tục tài trợ sản phẩm hay không" },
+      { en: "Sprint Retrospective", vi: "Sprint Retrospective" },
+      { en: "Annual audit by the internal audit function", vi: "Cuộc kiểm toán hằng năm của bộ phận kiểm toán nội bộ" },
+      { en: "Daily Scrum", vi: "Daily Scrum" },
+      { en: "Sprint Review with the Product Owner and stakeholders", vi: "Sprint Review với Product Owner và các bên liên quan" }
+    ],
+    targets: [
+      { en: "Scrum team cadence", vi: "Nhịp của nhóm Scrum" },
+      { en: "Organizational governance", vi: "Quản trị tổ chức" }
+    ],
+    place: [1, 0, 1, 0, 0],
+    exp: "Sprint Retrospective, Daily Scrum và Sprint Review là các sự kiện Scrum nằm trong nhịp tự kiểm tra và thích nghi của nhóm. Hội đồng rà soát danh mục quyết định tiếp tục hay dừng tài trợ nên thuộc quản trị tổ chức. Kiểm toán nội bộ hằng năm cũng là cơ chế quản trị và đảm bảo tuân thủ do tổ chức vận hành, không phải sự kiện của nhóm. Trong chương trình hybrid, hai lớp này cần phối hợp nhưng không thay thế nhau."
+  },
+  {
+    id: "M033", domain: "business", area: "integration", topic: "Các bước xử lý một yêu cầu thay đổi", type: "match",
+    q: {
+      en: "Match each situation to the step of the change control process it illustrates.",
+      vi: "Hãy ghép mỗi tình huống với bước của quy trình kiểm soát thay đổi mà nó minh họa."
+    },
+    items: [
+      { en: "The designated reviewers read the analysis and sign the request off, subject to extra funding.", vi: "Các người rà soát được chỉ định đọc phân tích và ký chấp thuận yêu cầu, kèm điều kiện bổ sung vốn." },
+      { en: "A tester asks for an extra report; the PM captures it on the standard form with a tracking number.", vi: "Một tester xin thêm báo cáo; PM ghi vào biểu mẫu chuẩn và gán số theo dõi." },
+      { en: "After approval, the PM updates the cost baseline and informs the affected stakeholders.", vi: "Sau khi được duyệt, PM cập nhật baseline chi phí và thông báo cho các bên liên quan bị ảnh hưởng." },
+      { en: "The PM asks the owners how the extra report would shift the end date, budget and risk exposure.", vi: "PM hỏi các chủ công việc báo cáo thêm làm dịch ngày kết thúc, ngân sách và mức rủi ro ra sao." }
+    ],
+    targets: [
+      { en: "Document the request and enter it in the change log", vi: "Lập hồ sơ yêu cầu và đưa vào nhật ký thay đổi" },
+      { en: "Analyze effects on scope, schedule, cost, quality and risk", vi: "Phân tích tác động lên phạm vi, tiến độ, chi phí, chất lượng và rủi ro" },
+      { en: "Reach a decision through the approval authority defined for the project", vi: "Ra quyết định qua cấp có thẩm quyền phê duyệt đã định cho dự án" },
+      { en: "Carry out the approved change, update baselines and plans, and communicate", vi: "Thực hiện thay đổi đã duyệt, cập nhật baseline và kế hoạch, và truyền thông" }
+    ],
+    place: [2, 0, 3, 1],
+    exp: "Một yêu cầu thay đổi đi qua các bước: ghi nhận, phân tích tác động, quyết định, rồi thực hiện và truyền thông. Việc điền biểu mẫu và gán số theo dõi là bước lập hồ sơ vào nhật ký thay đổi. Hỏi các chủ công việc về ảnh hưởng tới ngày kết thúc, ngân sách và rủi ro là bước phân tích tác động. Người rà soát có thẩm quyền ký chấp thuận là bước ra quyết định. Cập nhật baseline và thông báo cho các bên liên quan là bước triển khai thay đổi đã duyệt. Phân tích tác động phải đi trước quyết định để người duyệt có đủ thông tin."
+  },
+  {
+    id: "M034", domain: "business", area: "risk", topic: "Phân biệt đe dọa, cơ hội và vấn đề trong sprint", type: "sort",
+    q: {
+      en: "During sprint planning and daily stand-ups, a Scrum team collects items for its risk discussion. Sort each item into the correct category.",
+      vi: "Trong buổi sprint planning và daily stand-up, một nhóm Scrum thu thập các mục để bàn về rủi ro. Hãy phân loại từng mục vào đúng nhóm."
+    },
+    items: [
+      { en: "A key vendor may retire its sandbox next quarter, which could stall two sprints.", vi: "Nhà cung cấp chủ chốt có thể ngừng sandbox vào quý sau, làm đình trệ hai sprint." },
+      { en: "The test environment has been down since Monday and two stories cannot be finished.", vi: "Môi trường kiểm thử hỏng từ thứ Hai và hai story không thể hoàn thành." },
+      { en: "A regulator may approve a faster certification path, which would allow release three sprints early.", vi: "Cơ quan quản lý có thể duyệt lộ trình chứng nhận nhanh hơn, cho phép phát hành sớm ba sprint." },
+      { en: "The only developer who knows the payment module has hinted she may resign.", vi: "Lập trình viên duy nhất nắm module thanh toán đã ngụ ý có thể nghỉ việc." },
+      { en: "The customer formally rejected the last increment because it failed an agreed acceptance criterion.", vi: "Khách hàng chính thức từ chối increment gần nhất vì không đạt một tiêu chí nghiệm thu đã thống nhất." },
+      { en: "A spike suggests an open-source library could replace a custom module, saving a third of effort.", vi: "Một spike cho thấy thư viện mã nguồn mở có thể thay module tự viết, tiết kiệm một phần ba công sức." }
+    ],
+    targets: [
+      { en: "Threat", vi: "Đe dọa" },
+      { en: "Opportunity", vi: "Cơ hội" },
+      { en: "Issue", vi: "Vấn đề (issue)" }
+    ],
+    place: [0, 2, 1, 0, 2, 1],
+    exp: "Rủi ro là sự kiện bất định trong tương lai: nếu tác động xấu thì là đe dọa, nếu tác động tốt thì là cơ hội. Việc nhà cung cấp có thể ngừng sandbox và việc lập trình viên chủ chốt có thể nghỉ việc đều chưa xảy ra và gây hại, nên là đe dọa. Lộ trình chứng nhận nhanh hơn và thư viện mã nguồn mở thay thế module là các sự kiện bất định có lợi, nên là cơ hội. Môi trường kiểm thử đã hỏng và increment đã bị từ chối là những việc đã xảy ra, đang cản trở công việc, nên là issue cần xử lý ngay."
+  },
+  {
+    id: "M035", domain: "business", area: "risk", topic: "Năm chiến lược ứng phó đe dọa qua tình huống thực tế", type: "match",
+    q: {
+      en: "Match each situation to the response strategy for threats that it best demonstrates.",
+      vi: "Hãy ghép mỗi tình huống với chiến lược ứng phó đe dọa mà nó thể hiện rõ nhất."
+    },
+    items: [
+      { en: "A builder drops an unproven cladding material and specifies a standard certified one instead.", vi: "Nhà thầu bỏ vật liệu ốp chưa được kiểm chứng và chỉ định loại tiêu chuẩn đã chứng nhận." },
+      { en: "A logistics firm buys cargo insurance for a high-value shipment of laboratory equipment.", vi: "Một công ty logistics mua bảo hiểm hàng hóa cho lô thiết bị phòng thí nghiệm giá trị cao." },
+      { en: "A team adds a second power feed and a backup generator to cut the odds of a data center outage.", vi: "Nhóm thêm nguồn điện thứ hai và máy phát dự phòng để giảm khả năng trung tâm dữ liệu ngừng." },
+      { en: "The PM notes a possible two-day supplier delay, takes no action, and reacts only if it happens.", vi: "PM ghi nhận khả năng nhà cung cấp trễ hai ngày, không làm gì và chỉ xử lý nếu nó xảy ra." },
+      { en: "A threat to vendor selection lies in the program director's area, so the PM hands it over.", vi: "Một đe dọa với việc chọn nhà cung cấp thuộc phạm vi giám đốc chương trình, nên PM chuyển lên." }
+    ],
+    targets: [
+      { en: "Mitigate: reduce the probability or impact", vi: "Giảm thiểu: giảm xác suất hoặc tác động" },
+      { en: "Accept: acknowledge it and act only if it occurs", vi: "Chấp nhận: thừa nhận và chỉ hành động nếu xảy ra" },
+      { en: "Avoid: remove the cause of the threat", vi: "Tránh: loại bỏ nguyên nhân của đe dọa" },
+      { en: "Escalate: pass it to the level that owns it", vi: "Leo thang: chuyển lên cấp sở hữu nó" },
+      { en: "Transfer: shift the impact to a third party", vi: "Chuyển giao: dồn tác động sang bên thứ ba" }
+    ],
+    place: [2, 4, 0, 1, 3],
+    exp: "Thay vật liệu chưa kiểm chứng bằng loại đã chứng nhận là tránh, vì loại bỏ nguyên nhân của đe dọa. Mua bảo hiểm là chuyển giao, vì tác động tài chính dồn sang bên thứ ba. Thêm nguồn điện và máy phát giảm khả năng xảy ra sự cố, nên là giảm thiểu. Ghi nhận mà không làm gì, chỉ xử lý khi xảy ra, là chấp nhận. Chuyển đe dọa nằm ngoài thẩm quyền dự án lên giám đốc chương trình là leo thang, khác với chuyển giao vì không giao cho bên thứ ba chịu tác động."
+  },
+  {
+    id: "M036", domain: "business", area: "risk", topic: "Thực hành rủi ro kiểu agile và kiểu predictive", type: "sort",
+    q: {
+      en: "A hybrid program uses both agile and predictive ways of handling risk. Sort each practice into the approach it belongs to.",
+      vi: "Một chương trình hybrid dùng cả cách xử lý rủi ro kiểu agile lẫn kiểu predictive. Hãy phân loại từng thực hành vào cách tiếp cận mà nó thuộc về."
+    },
+    items: [
+      { en: "Setting a contingency reserve in the cost baseline from a Monte Carlo analysis done during planning", vi: "Đặt dự phòng trong baseline chi phí dựa trên phân tích Monte Carlo thực hiện lúc lập kế hoạch" },
+      { en: "Keeping top risks on a team wall board and reviewing them briefly at the daily stand-up", vi: "Treo các rủi ro hàng đầu trên bảng của nhóm và điểm nhanh trong daily stand-up" },
+      { en: "Using each sprint review to test assumptions with stakeholders on a working increment", vi: "Dùng mỗi sprint review để kiểm chứng giả định với bên liên quan trên increment chạy được" },
+      { en: "Updating a formal risk register with scored probability and impact at each monthly gate", vi: "Cập nhật sổ rủi ro chính thức với xác suất và tác động chấm điểm ở mỗi kỳ rà soát cổng hằng tháng" },
+      { en: "Reordering the backlog so the most uncertain stories are tackled in the earliest sprints", vi: "Sắp lại backlog để các story bất định nhất được làm trong những sprint đầu tiên" }
+    ],
+    targets: [
+      { en: "Agile-style practice", vi: "Thực hành kiểu agile" },
+      { en: "Predictive-style practice", vi: "Thực hành kiểu predictive" }
+    ],
+    place: [1, 0, 0, 1, 0],
+    exp: "Cách agile quản lý rủi ro bằng tính minh bạch và vòng phản hồi ngắn: bảng rủi ro hiển thị và điểm nhanh ở daily stand-up, kiểm chứng giả định ở sprint review trên increment chạy được, và đưa các story bất định lên làm sớm trong backlog để học sớm. Cách predictive dựa trên phân tích chính thức ở giai đoạn lập kế hoạch và rà soát theo cổng: dự phòng tính từ Monte Carlo đưa vào baseline chi phí, và sổ đăng ký rủi ro chấm điểm cập nhật mỗi kỳ rà soát cổng."
+  },
+  {
+    id: "M037", domain: "business", area: "scope", topic: "Năm biến động bên ngoài, năm cách xử lý Product Backlog", type: "match",
+    q: {
+      en: "The Product Owner is reviewing the Product Backlog after several external changes. Match each external change to the most appropriate backlog response. One response will not be used.",
+      vi: "Product Owner đang rà soát Product Backlog sau một số biến động bên ngoài. Hãy ghép mỗi biến động với cách xử lý backlog phù hợp nhất. Có một cách xử lý sẽ không được dùng."
+    },
+    items: [
+      { en: "A new privacy regulation will become enforceable in four months.", vi: "Một quy định bảo mật dữ liệu mới sẽ có hiệu lực thi hành sau bốn tháng." },
+      { en: "A rival launches a capability that customers begin to treat as a basic expectation.", vi: "Đối thủ ra mắt một tính năng mà khách hàng bắt đầu coi là điều tối thiểu phải có." },
+      { en: "A payment partner announces it will switch off its current integration interface in six months.", vi: "Một đối tác thanh toán thông báo sẽ ngừng giao diện tích hợp hiện tại sau sáu tháng." },
+      { en: "A sharp currency fall makes imported cloud services 25% more expensive for the rest of the project.", vi: "Đồng tiền mất giá mạnh khiến dịch vụ cloud nhập khẩu đắt hơn 25% trong phần còn lại của dự án." },
+      { en: "Market data shows a customer segment targeted by a planned epic has largely left the market.", vi: "Dữ liệu thị trường cho thấy nhóm khách hàng mà một epic dự kiến nhắm tới đã rời thị trường gần hết." }
+    ],
+    targets: [
+      { en: "Remove or defer that epic and redirect capacity to items still delivering value", vi: "Bỏ hoặc hoãn epic đó và chuyển năng lực sang các hạng mục còn tạo giá trị" },
+      { en: "Re-rank by a new value assessment and pull a comparable item toward the top", vi: "Xếp hạng lại theo đánh giá giá trị mới và đưa hạng mục tương đương lên gần đầu" },
+      { en: "Freeze the backlog until the end of the quarter and keep to the current plan", vi: "Đóng băng backlog đến hết quý và giữ nguyên kế hoạch hiện tại" },
+      { en: "Add must-have compliance stories and rank them above optional features", vi: "Thêm các story tuân thủ bắt buộc và xếp chúng trên các tính năng tùy chọn" },
+      { en: "Re-assess lower-value items against their higher cost and trim or swap some", vi: "Đánh giá lại hạng mục giá trị thấp so với chi phí đã tăng và cắt hoặc thay một số" },
+      { en: "Add technical migration items and order them to finish before the old connection stops", vi: "Thêm các hạng mục di chuyển kỹ thuật và sắp xếp để xong trước khi kết nối cũ ngừng" }
+    ],
+    place: [3, 1, 5, 4, 0],
+    exp: "Backlog là tài liệu sống nên Product Owner điều chỉnh theo thay đổi bên ngoài thay vì đóng băng. Quy định mới là ràng buộc bắt buộc theo thời hạn, nên thêm story tuân thủ và xếp trên tính năng tùy chọn. Tính năng đối thủ tạo ra kỳ vọng mới, nên đánh giá lại giá trị và đưa hạng mục tương ứng lên cao. Đối tác ngừng giao diện cũ cần các hạng mục di chuyển hoàn tất trước hạn đó. Chi phí cloud tăng buộc cân nhắc lại hạng mục giá trị thấp. Nhóm khách hàng rời thị trường làm epic mất giá trị nên bỏ hoặc hoãn. Đóng băng backlog là mục nhiễu, trái với tinh thần thích ứng."
+  },
+  {
+    id: "M038", domain: "business", area: "quality", topic: "Kiểm soát phòng ngừa, phát hiện và khắc phục trong tuân thủ", type: "sort",
+    q: {
+      en: "A project in a regulated industry must keep evidence of compliance. Sort each compliance activity into the type of control it represents.",
+      vi: "Một dự án trong ngành bị quản lý chặt phải lưu bằng chứng tuân thủ. Hãy phân loại từng hoạt động tuân thủ vào loại kiểm soát mà nó thể hiện."
+    },
+    items: [
+      { en: "Repeating a test cycle with proper approvals after an auditor found it ran without any", vi: "Chạy lại một đợt kiểm thử với phê duyệt đầy đủ sau khi kiểm toán viên thấy nó chạy thiếu phê duyệt" },
+      { en: "Role-based access that stops unauthorized staff from editing validated records", vi: "Phân quyền theo vai trò để ngăn nhân sự không có thẩm quyền sửa hồ sơ đã được xác nhận" },
+      { en: "Quarterly sampling of completed batch records by an internal auditor to find missing sign-offs", vi: "Kiểm toán nội bộ lấy mẫu hồ sơ lô đã hoàn tất hằng quý để tìm chữ ký duyệt còn thiếu" },
+      { en: "Mandatory regulation training completed before staff can join the project", vi: "Đào tạo bắt buộc về quy định phải hoàn thành trước khi nhân sự được tham gia dự án" },
+      { en: "Issuing a documented deviation and restoring a configuration that drifted from its validated state", vi: "Lập biên bản sai lệch và khôi phục cấu hình đã lệch khỏi trạng thái được xác nhận" },
+      { en: "Automatic alert when a regulated document is changed without a change-ticket number", vi: "Cảnh báo tự động khi tài liệu chịu quản lý bị sửa mà không có số phiếu thay đổi" }
+    ],
+    targets: [
+      { en: "Preventive", vi: "Phòng ngừa" },
+      { en: "Detective", vi: "Phát hiện" },
+      { en: "Corrective", vi: "Khắc phục" }
+    ],
+    place: [2, 0, 1, 0, 2, 1],
+    exp: "Kiểm soát phòng ngừa chặn sai phạm trước khi xảy ra: phân quyền theo vai trò và đào tạo bắt buộc trước khi tham gia. Kiểm soát phát hiện tìm ra sai phạm đã xảy ra: lấy mẫu hồ sơ của kiểm toán viên và cảnh báo khi tài liệu bị sửa không có phiếu thay đổi. Kiểm soát khắc phục sửa hậu quả sau khi phát hiện: chạy lại đợt kiểm thử với phê duyệt đúng và lập biên bản sai lệch rồi khôi phục cấu hình. Ba loại này bổ sung cho nhau và đều tạo ra bằng chứng cho cơ quan quản lý."
+  },
+  {
+    id: "M039", domain: "business", area: "procurement", topic: "Điều khoản bảo vệ khi thuê nhà cung cấp làm việc theo sprint", type: "match",
+    q: {
+      en: "A company engages a vendor whose team delivers in two-week sprints. The Product Owner and legal counsel list four concerns. Match each concern to the contract clause that best addresses it.",
+      vi: "Một công ty thuê nhà cung cấp có nhóm giao hàng theo sprint hai tuần. Product Owner và bộ phận pháp chế nêu bốn mối lo. Hãy ghép mỗi mối lo với điều khoản hợp đồng giải quyết tốt nhất."
+    },
+    items: [
+      { en: "A regulator may ask the buyer to prove the vendor follows its security controls.", vi: "Cơ quan quản lý có thể yêu cầu bên mua chứng minh nhà cung cấp tuân thủ các biện pháp bảo mật." },
+      { en: "Rotating vendor developers will see unreleased product plans and pricing strategy.", vi: "Lập trình viên luân phiên của nhà cung cấp sẽ thấy kế hoạch sản phẩm chưa công bố và chiến lược giá." },
+      { en: "Personal data of overseas customers might end up stored in a different country.", vi: "Dữ liệu cá nhân của khách hàng nước ngoài có thể bị lưu trữ ở một quốc gia khác." },
+      { en: "The small vendor could go bankrupt midway, leaving the product code out of reach.", vi: "Nhà cung cấp nhỏ có thể phá sản giữa chừng, khiến mã nguồn sản phẩm không thể tiếp cận." }
+    ],
+    targets: [
+      { en: "Obliges the vendor and every person it assigns to keep shared information undisclosed", vi: "Buộc nhà cung cấp và mọi người được phân công giữ kín thông tin được chia sẻ" },
+      { en: "Places the code with a neutral party for release under agreed conditions", vi: "Gửi mã nguồn cho bên trung lập để trao lại theo các điều kiện đã thỏa thuận" },
+      { en: "Fixes where data may be stored and processed and when it may be moved", vi: "Quy định nơi dữ liệu được lưu trữ, xử lý và khi nào được chuyển đi" },
+      { en: "Lets the buyer or a regulator inspect the vendor's records and facilities", vi: "Cho phép bên mua hoặc cơ quan quản lý kiểm tra hồ sơ và cơ sở của nhà cung cấp" }
+    ],
+    place: [3, 0, 2, 1],
+    exp: "Điều khoản quyền kiểm toán cho phép bên mua hoặc cơ quan quản lý kiểm tra hồ sơ và cơ sở của nhà cung cấp, phù hợp với yêu cầu chứng minh tuân thủ bảo mật. Thỏa thuận bảo mật thông tin (NDA) ràng buộc nhà cung cấp và từng cá nhân được phân công, kể cả nhân sự luân phiên. Điều khoản về nơi lưu trữ và xử lý dữ liệu giải quyết lo ngại dữ liệu cá nhân bị đưa ra nước khác. Ký quỹ mã nguồn (escrow) giúp bên mua vẫn tiếp cận được mã nếu nhà cung cấp phá sản."
+  },
+  {
+    id: "M040", domain: "business", area: "stakeholder", topic: "Lực thúc đẩy và lực cản khi triển khai thay đổi tổ chức", type: "sort",
+    q: {
+      en: "An organization is preparing to adopt a new way of working. In a force field analysis, sort each factor into the correct category.",
+      vi: "Một tổ chức đang chuẩn bị áp dụng cách làm việc mới. Trong phân tích trường lực, hãy phân loại từng yếu tố vào đúng nhóm."
+    },
+    items: [
+      { en: "Staff fear their roles will be eliminated", vi: "Nhân viên lo vai trò của mình sẽ bị xóa bỏ" },
+      { en: "Competitors' faster delivery is eroding market share and creating urgency", vi: "Đối thủ giao nhanh hơn đang làm mất thị phần và tạo cảm giác cấp bách" },
+      { en: "Years of rewards based on individual output discourage collaboration", vi: "Nhiều năm thưởng theo sản lượng cá nhân làm giảm hợp tác" },
+      { en: "Executives publicly sponsor the change and fund training", vi: "Ban lãnh đạo công khai bảo trợ thay đổi và tài trợ đào tạo" },
+      { en: "Frontline managers volunteer as champions to pilot the new approach", vi: "Quản lý tuyến đầu tình nguyện làm người tiên phong để thí điểm cách làm mới" }
+    ],
+    targets: [
+      { en: "Driving force", vi: "Lực thúc đẩy" },
+      { en: "Restraining force", vi: "Lực cản" }
+    ],
+    place: [1, 0, 1, 0, 0],
+    exp: "Phân tích trường lực của Lewin tách các yếu tố đẩy thay đổi tiến lên (lực thúc đẩy) khỏi các yếu tố kìm hãm (lực cản). Áp lực cạnh tranh, sự bảo trợ công khai của lãnh đạo cùng ngân sách đào tạo, và quản lý tuyến đầu tình nguyện làm người tiên phong là lực thúc đẩy. Nỗi lo mất vai trò và hệ thống thưởng theo sản lượng cá nhân là lực cản, vì cả hai khiến nhân viên né tránh hoặc phản đối thay đổi. Biết rõ cả hai nhóm giúp nhà quản lý tăng lực thúc đẩy và giảm lực cản."
   },
 ];
