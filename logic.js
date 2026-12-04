@@ -25,9 +25,13 @@ const Logic = (() => {
     integration: "🧩", scope: "📐", schedule: "📅", cost: "💰", quality: "✅", resource: "👷", communications: "📣", risk: "⚠️", procurement: "🤝", stakeholder: "🎯"
   };
   const MOCK_SETS = 10;    // số bộ đề thi thử cố định
-  // Giờ nghỉ của đề đầy đủ: pmi.org ghi "gồm hai lần nghỉ 10 phút". Vị trí (sau câu 60 và 120) và việc đồng hồ thi dừng
-  // khi nghỉ lấy từ các hướng dẫn thứ ba, chưa có trong trang PMI. Sửa ở đây nếu PMI công bố khác.
+  // Giờ nghỉ của đề đầy đủ. Đề cương PMP (ECO, tháng 07/2026) ghi: hai lần nghỉ 10 phút; lần đầu sau phần case study,
+  // lần hai khoảng giữa phần câu hỏi độc lập; đã bắt đầu nghỉ thì không quay lại phần trước; "in total, 240 minutes to
+  // respond to 180 questions". App chia 3 phần 60 câu (không có case study) nên vị trí nghỉ chỉ gần đúng.
+  // Văn bản PMI không nói rõ đồng hồ có dừng khi nghỉ hay không; em hiểu 240 phút đã gồm cả giờ nghỉ (đồng hồ vẫn chạy),
+  // là cách khắt khe hơn. Đổi BREAK_PAUSES_CLOCK thành true nếu muốn đồng hồ dừng khi nghỉ.
   const BREAK_SECONDS = 600;
+  const BREAK_PAUSES_CLOCK = false;
   const FULL_EXAMS = 3;    // số đề thi đầy đủ 180 câu
   const MOCK_KEEP = 40;    // số bài thi thử giữ trong lịch sử
 
@@ -436,7 +440,7 @@ const Logic = (() => {
   }
 
   return {
-    DOMAINS, DOMAIN_NAME, DOMAIN_SHORT, DOMAIN_ICON, DOMAIN_WEIGHT, AREAS, AREA_NAME, AREA_SHORT, AREA_ICON, MOCK_SETS, FULL_EXAMS, MOCK_KEEP, BREAK_SECONDS, EXAM, NODE_SIZE, LEVEL_XP, BOX_DAYS, MASTER_BOX, BADGES,
+    DOMAINS, DOMAIN_NAME, DOMAIN_SHORT, DOMAIN_ICON, DOMAIN_WEIGHT, AREAS, AREA_NAME, AREA_SHORT, AREA_ICON, MOCK_SETS, FULL_EXAMS, MOCK_KEEP, BREAK_SECONDS, BREAK_PAUSES_CLOCK, EXAM, NODE_SIZE, LEVEL_XP, BOX_DAYS, MASTER_BOX, BADGES,
     dateKey, parseKey, addDays, daysBetween, levelInfo, applyAnswer, dueIds, stars, nodesOf, nodeUnlocked,
     shuffle, streak, mockCounts, pickMock, mockSize, mockSeconds, mockSets, fullExams, sectionBounds, pickArea, areaStats, emptyState, normalizeState, parseImport, mergeStates, stableStringify,
     totalAnswered, totalCorrect, domainStats, earnedBadges, validateBank, isMulti, correctSet, isCorrect

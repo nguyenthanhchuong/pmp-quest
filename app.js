@@ -244,9 +244,10 @@ function resumeCardHtml() {
   if (!o) return "";
   const brk = Logic.BREAK_SECONDS * 1000;
   const onBreak = o.breakStart && Date.now() - o.breakStart < brk;                 // đang trong giờ nghỉ: đồng hồ thi dừng
-  const eff = o.deadline + (o.breakStart ? Math.min(brk, Date.now() - o.breakStart) : 0);   // giờ nghỉ đã qua cộng lại vào hạn thi
-  const left = Math.round(((onBreak ? o.deadline + (Date.now() - o.breakStart) : eff) - Date.now()) / 1000);
-  const status = onBreak ? "đang nghỉ giải lao, còn " + Math.max(1, Math.ceil((brk - (Date.now() - o.breakStart)) / 60000)) + " phút nghỉ, giờ thi còn " + Math.max(1, Math.ceil(left / 60)) + " phút (đang dừng)"
+  const pauses = Logic.BREAK_PAUSES_CLOCK;
+  const eff = o.deadline + (pauses && o.breakStart ? Math.min(brk, Date.now() - o.breakStart) : 0);   // nếu đồng hồ dừng khi nghỉ thì cộng giờ nghỉ vào hạn thi
+  const left = Math.round(((onBreak && pauses ? o.deadline + (Date.now() - o.breakStart) : eff) - Date.now()) / 1000);
+  const status = onBreak ? "đang nghỉ giải lao, còn " + Math.max(1, Math.ceil((brk - (Date.now() - o.breakStart)) / 60000)) + " phút nghỉ, giờ thi còn " + Math.max(0, Math.ceil(left / 60)) + " phút" + (pauses ? " (đang dừng)" : " (vẫn chạy)")
     : left > 0 ? "còn " + Math.max(1, Math.ceil(left / 60)) + " phút (đồng hồ vẫn chạy khi anh thoát ra)" : "đã hết giờ";
   return `<section class="card resume">
     <h2 class="section-title">⏱ Bài thi đang dở</h2>
@@ -267,7 +268,7 @@ function resumeMock() {
   $("quiz").hidden = false;
   document.body.classList.add("noscroll");
   if (s.breakStart && Date.now() - s.breakStart >= Logic.BREAK_SECONDS * 1000) {   // giờ nghỉ đã hết trong lúc anh thoát ra
-    s.deadline += Logic.BREAK_SECONDS * 1000;
+    if (Logic.BREAK_PAUSES_CLOCK) s.deadline += Logic.BREAK_SECONDS * 1000;
     s.breakStart = 0;
     saveMockSession();
   }
@@ -309,7 +310,7 @@ function viewMock() {
         <div class="fact"><b>${fullAvail.people} · ${fullAvail.process} · ${fullAvail.business}</b><span>People · Process · Business</span></div>
       </div>
       <div class="node-grid set-grid">${fulls}</div>
-      <p class="note">${Logic.FULL_EXAMS} đề cố định, trộn từ cả ngân hàng nên mỗi câu có thể nằm ở nhiều đề. Đề chia 3 phần 60 câu. Trong mỗi phần anh quay lại câu trước, đổi đáp án, đánh dấu câu để xem lại (🔖) và mở lưới ▦ để nhảy tới câu bất kỳ. Hết phần thì bấm "Kết thúc phần" để vào giờ nghỉ tối đa 10 phút (đồng hồ thi dừng, nghỉ xong hoặc bấm "Làm tiếp ngay" là bài thi chạy tiếp); sang phần sau thì không quay lại phần trước được. Nộp bài ở phần cuối mới chấm. Trang PMI chỉ ghi đề "gồm hai lần nghỉ 10 phút"; vị trí nghỉ sau câu 60 và 120 và việc đồng hồ dừng khi nghỉ lấy từ các hướng dẫn thứ ba, chưa có trong trang PMI.</p>
+      <p class="note">${Logic.FULL_EXAMS} đề cố định, trộn từ cả ngân hàng nên mỗi câu có thể nằm ở nhiều đề. Đề chia 3 phần 60 câu. Trong mỗi phần anh quay lại câu trước, đổi đáp án, đánh dấu câu để xem lại (🔖) và mở lưới ▦ để nhảy tới câu bất kỳ. Hết phần thì bấm "Kết thúc phần" để vào giờ nghỉ tối đa 10 phút (nghỉ xong hoặc bấm "Làm tiếp ngay" là bài thi chạy tiếp); sang phần sau thì không quay lại phần trước được. Nộp bài ở phần cuối mới chấm. Đề cương PMI (07/2026): hai lần nghỉ 10 phút, 240 phút tính chung cho 180 câu; app hiểu 240 phút đã gồm cả giờ nghỉ nên đồng hồ vẫn chạy khi nghỉ. Đề thật nghỉ lần đầu sau phần case study và lần hai khoảng giữa phần còn lại; app không có case study nên chia 3 phần 60 câu.</p>
     </section>
     <section class="card">
       <h2 class="section-title">📝 Thi thử rút gọn</h2>
@@ -643,10 +644,13 @@ function startArea(a) {
 function tick() {
   if (!session || session.mode !== "mock") return;
   if (session.breakStart) {                       // đang nghỉ: chỉ đếm giờ nghỉ, đồng hồ thi đứng yên
+    if (!Logic.BREAK_PAUSES_CLOCK && Date.now() >= session.deadline) { finishMock(); return; }   // hết giờ thi ngay trong giờ nghỉ
     const rest = Logic.BREAK_SECONDS * 1000 - (Date.now() - session.breakStart);
     if (rest <= 0) { endBreak(); return; }
     const b = $("q-break");
     if (b) b.textContent = fmtClock(Math.ceil(rest / 1000));
+    const bl = $("q-break-left");
+    if (bl && !Logic.BREAK_PAUSES_CLOCK) bl.textContent = fmtClock(Math.max(0, Math.round((session.deadline - Date.now()) / 1000)));
     return;
   }
   const left = Math.max(0, Math.round((session.deadline - Date.now()) / 1000));
@@ -898,7 +902,7 @@ function endSection() {
 function endBreak() {
   const s = session;
   if (!s || s.mode !== "mock" || !s.breakStart) return;
-  s.deadline += Math.min(Logic.BREAK_SECONDS * 1000, Date.now() - s.breakStart);   // thời gian nghỉ không tính vào giờ làm bài
+  if (Logic.BREAK_PAUSES_CLOCK) s.deadline += Math.min(Logic.BREAK_SECONDS * 1000, Date.now() - s.breakStart);   // chỉ cộng giờ nghỉ vào hạn thi nếu đồng hồ dừng khi nghỉ
   s.breakStart = 0;
   saveMockSession();
   renderQuestion();
@@ -907,12 +911,12 @@ function endBreak() {
 function renderBreak() {
   const s = session, sec = mockSection(s);
   const rest = Math.max(0, Math.ceil((Logic.BREAK_SECONDS * 1000 - (Date.now() - s.breakStart)) / 1000));
-  const left = Math.max(0, Math.round((s.deadline - s.breakStart) / 1000));
+  const left = Math.max(0, Math.round((s.deadline - (Logic.BREAK_PAUSES_CLOCK ? s.breakStart : Date.now())) / 1000));
   $("quiz").innerHTML = `<div class="quiz-inner"><div class="result">
     <div class="big">☕</div>
     <h2>Giờ nghỉ</h2>
     <div class="score" id="q-break">${fmtClock(rest)}</div>
-    <p class="sub">Đồng hồ thi đang dừng. Thời gian làm bài còn lại: <b>${fmtClock(left)}</b>.</p>
+    <p class="sub">${Logic.BREAK_PAUSES_CLOCK ? "Đồng hồ thi đang dừng." : "Đồng hồ thi vẫn chạy (240 phút đã gồm cả giờ nghỉ)."} Thời gian làm bài còn lại: <b id="q-break-left">${fmtClock(left)}</b>.</p>
     <p class="sub">Hết giờ nghỉ bài thi tự tiếp tục. Tiếp theo là phần ${sec.k + 1}/${sec.n} (câu ${sec.lo + 1} đến ${sec.hi + 1}); không quay lại các phần trước được.</p>
     <div class="result-actions"><button type="button" class="btn primary" data-q="endbreak">▶ Làm tiếp ngay</button></div>
   </div></div>`;
@@ -943,7 +947,7 @@ function renderGrid() {
         </div>
         <div class="grid-cells">${cells}</div>
         <p class="grid-legend"><span class="cell done">&nbsp;</span> đã làm · <span class="cell">&nbsp;</span> chưa làm · 🔖 đánh dấu xem lại · viền đậm là câu đang xem</p>
-        ${multiSec && !sec.final ? '<p class="grid-legend">Kết thúc phần để vào giờ nghỉ tối đa ' + Math.round(Logic.BREAK_SECONDS / 60) + " phút (đồng hồ thi dừng). Sau đó không quay lại phần này được.</p>" : ""}
+        ${multiSec && !sec.final ? '<p class="grid-legend">Kết thúc phần để vào giờ nghỉ tối đa ' + Math.round(Logic.BREAK_SECONDS / 60) + " phút (" + (Logic.BREAK_PAUSES_CLOCK ? "đồng hồ thi dừng" : "đồng hồ thi vẫn chạy") + "). Sau đó không quay lại phần này được.</p>" : ""}
       </div>
       <div class="quiz-foot">
         <button type="button" class="btn ghost" data-q="grid">Quay lại làm tiếp</button>
