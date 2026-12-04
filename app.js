@@ -4,7 +4,7 @@
 const $ = id => document.getElementById(id);
 const KEY = "pmpq_state";
 // Đường dẫn Apps Script để đồng bộ giữa các máy (xem apps-script.gs). Để trống = chưa bật tính năng.
-const API_URL = "";
+const API_URL = "https://script.google.com/macros/s/AKfycbxNoXOEK0M2VkXp4bvRTI5lGw8Jlh4juRH-3U5GpzXuAOY04yuZETPtwdMeMEKjP--p/exec";
 const SYNC_KEY = "pmpq_sync";
 const LETTERS = ["A", "B", "C", "D"];
 
