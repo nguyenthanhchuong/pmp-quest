@@ -182,10 +182,10 @@
     bad[0].opts.pop();
     yes(Logic.validateBank(bad).some(e => e.includes("đúng 4")), "không báo thiếu đáp án");
   });
-  test("Đối chứng: validateBank bắt được tiền tố id sai domain", () => {
+  test("Đối chứng: validateBank bắt được id sai dạng", () => {
     const bad = JSON.parse(JSON.stringify(QUESTIONS.slice(0, 1)));
-    bad[0].domain = "process";
-    yes(Logic.validateBank(bad).some(e => e.includes("tiền tố")), "không báo sai tiền tố");
+    bad[0].id = "p-1";
+    yes(Logic.validateBank(bad).some(e => e.includes("id sai dạng")), "không báo id sai dạng");
   });
   test("Đối chứng: validateBank bắt được thiếu bản dịch tiếng Việt", () => {
     const bad = JSON.parse(JSON.stringify(QUESTIONS.slice(0, 1)));
@@ -504,9 +504,12 @@
   // ---------- Thống kê và huy hiệu ----------
   test("domainStats: đếm đúng số câu đã làm, đúng/sai và số câu đã thuộc", () => {
     const s = Logic.emptyState();
-    s.cards.P01 = { box: 5, due: "2026-12-20", r: 4, w: 1 };
-    s.cards.P02 = { box: 2, due: "2026-12-11", r: 1, w: 0 };
-    s.cards.R01 = { box: 1, due: "2026-12-10", r: 0, w: 2 };
+    // chọn id theo domain hiện tại của câu (domain có thể đổi khi gắn lại theo đề cương)
+    const ids = d => QUESTIONS.filter(q => q.domain === d).map(q => q.id);
+    const [p1, p2] = ids("people"), [r1] = ids("process");
+    s.cards[p1] = { box: 5, due: "2026-12-20", r: 4, w: 1 };
+    s.cards[p2] = { box: 2, due: "2026-12-11", r: 1, w: 0 };
+    s.cards[r1] = { box: 1, due: "2026-12-10", r: 0, w: 2 };
     const st = Logic.domainStats(s, QUESTIONS);
     const total = d => QUESTIONS.filter(q => q.domain === d).length;
     eq(st.people, { total: total("people"), seen: 2, right: 5, wrong: 1, mastered: 1 });

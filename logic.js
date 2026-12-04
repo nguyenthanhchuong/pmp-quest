@@ -8,7 +8,6 @@ const Logic = (() => {
   };
   const DOMAIN_SHORT = { people: "People", process: "Process", business: "Business Env." };
   const DOMAIN_ICON = { people: "👥", process: "⚙️", business: "🏢" };
-  const ID_PREFIX = { people: "P", process: "R", business: "B" };
 
   // 10 Knowledge Area của PMBOK: mỗi câu gắn đúng một area để ôn theo chủ đề.
   const AREAS = ["integration", "scope", "schedule", "cost", "quality", "resource", "communications", "risk", "procurement", "stakeholder"];
@@ -411,8 +410,9 @@ const Logic = (() => {
       if (!q || !text(q.id)) { errors.push(at + ": thiếu id"); return; }
       if (seen.has(q.id)) errors.push(at + ": id bị trùng");
       seen.add(q.id);
+      // id chỉ là mã định danh (một chữ cái + số), KHÔNG mã hoá domain: domain có thể đổi khi đề cương PMI đổi
+      if (!/^[A-Z]\d{2,3}$/.test(q.id)) errors.push(at + ": id sai dạng (một chữ cái và 2-3 chữ số)");
       if (!DOMAINS.includes(q.domain)) errors.push(at + ": domain không hợp lệ");
-      else if (q.id.charAt(0) !== ID_PREFIX[q.domain]) errors.push(at + ": tiền tố id không khớp domain");
       if (!AREAS.includes(q.area)) errors.push(at + ": area (PM Area) không hợp lệ");
       if (!text(q.topic)) errors.push(at + ": thiếu topic");
       if (!q.q || !text(q.q.en) || !text(q.q.vi)) errors.push(at + ": đề bài thiếu en hoặc vi");
