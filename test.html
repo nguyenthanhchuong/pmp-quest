@@ -26,12 +26,14 @@
 
 <script src="questions.js"></script>
 <script src="logic.js"></script>
+<script src="sync.js"></script>
 <script>
 (function () {
   const results = [];
+  const pending = [];   // test có thể bất đồng bộ (đồng bộ qua mạng giả): đợi xong hết mới tổng kết
   function test(name, fn) {
-    try { fn(); results.push({ name, ok: true }); }
-    catch (e) { results.push({ name, ok: false, msg: e.message }); }
+    pending.push(Promise.resolve().then(fn)
+      .then(() => ({ name, ok: true }), e => ({ name, ok: false, msg: e && e.message ? e.message : String(e) })));
   }
   function eq(actual, expected, label) {
     const a = JSON.stringify(actual), b = JSON.stringify(expected);
@@ -222,7 +224,7 @@
   });
   test("normalizeState: giá trị cài đặt sai bị thay bằng mặc định", () => {
     const s = Logic.normalizeState({ settings: { goal: 7, exam: "mai thi", vi: "co" } });
-    eq(s.settings, { vi: true, goal: 10, exam: "2027-01-26" });
+    eq(s.settings, { vi: true, goal: 10, exam: "2027-01-26", t: 0 });
   });
   test("parseImport: bản xuất ra rồi nhập lại giữ nguyên dữ liệu", () => {
     const s = Logic.emptyState();
@@ -269,15 +271,372 @@
     yes(got.includes("c100") && got.includes("streak7") && got.includes("streak3"), "thiếu huy hiệu: " + got.join(","));
   });
 
+  // ---------- Gộp tiến độ hai thiết bị (mergeStates) ----------
+  const ST = Logic.stableStringify;
+  const IDS = ["P01", "P02", "R01", "R02", "B01"];
+  function randState(rnd) {
+    const r = n => Math.floor(rnd() * n);
+    const s = Logic.emptyState();
+    s.epoch = rnd() < 0.15 ? 7 : 0;
+    s.xp = r(500);
+    IDS.forEach(id => {
+      if (rnd() < 0.7) s.cards[id] = { box: 1 + r(5), due: "2026-12-" + (10 + r(10)), r: r(6), w: r(3), t: r(4) * 1000 };
+    });
+    for (let i = 0; i < 6; i++) if (rnd() < 0.6) {
+      const d = { answered: r(30), correct: r(20) };
+      if (rnd() < 0.3) d.bonus = true;
+      s.days["2026-12-" + (10 + i)] = d;
+    }
+    ["people-0", "people-1", "process-0"].forEach(id => { if (rnd() < 0.6) s.nodes[id] = { stars: 1 + r(3), date: "2026-12-" + (10 + r(5)) }; });
+    ["first", "c25", "mock"].forEach(id => { if (rnd() < 0.5) s.badges[id] = "2026-12-" + (10 + r(10)); });
+    IDS.forEach(id => { if (rnd() < 0.3) s.flagged.push(id); });
+    for (let i = 0, n = r(14); i < n; i++) s.mocks.push({ date: "2026-12-" + (10 + r(15)), total: 30, correct: r(30), secs: r(3) * 100 });
+    s.settings = { vi: rnd() < 0.5, goal: [10, 20, 30][r(3)], exam: "2027-01-" + (20 + r(8)), t: r(4) * 1000 };
+    return s;
+  }
+  // Kiểm một hàm gộp có đủ 3 tính chất không; trả về mô tả lỗi đầu tiên hoặc null.
+  function lawsViolation(merge, N) {
+    const rnd = seeded(12345);
+    for (let i = 0; i < N; i++) {
+      const a = randState(rnd), b = randState(rnd), c = randState(rnd);
+      const ab = merge(a, b);
+      if (ST(ab) !== ST(merge(b, a))) return "không giao hoán (lần " + i + ")";
+      if (ST(merge(ab, ab)) !== ST(ab)) return "không lũy đẳng (lần " + i + ")";
+      if (ST(merge(ab, b)) !== ST(ab)) return "gộp lại lần nữa làm đổi kết quả (lần " + i + ")";
+      if (ST(merge(merge(a, b), c)) !== ST(merge(a, merge(b, c)))) return "không kết hợp (lần " + i + ")";
+    }
+    return null;
+  }
+  test("mergeStates: giao hoán, lũy đẳng, kết hợp trên 300 bộ dữ liệu ngẫu nhiên", () => {
+    const v = lawsViolation(Logic.mergeStates, 300);
+    if (v) throw new Error(v);
+  });
+  test("Đối chứng: bộ kiểm luật gộp bắt được hàm gộp sai (giữ bên trái / cộng dồn)", () => {
+    yes(lawsViolation((a, b) => Logic.normalizeState(a), 50), "hàm 'giữ bên trái' lọt qua bộ kiểm");
+    yes(lawsViolation((a, b) => { const o = Logic.mergeStates(a, b); o.xp = a.xp + b.xp; return o; }, 50), "hàm cộng dồn xp lọt qua bộ kiểm");
+  });
+  test("mergeStates: câu trả lời mới hơn (t lớn hơn) quyết định hộp ôn, đúng/sai lấy số lớn", () => {
+    const a = Logic.emptyState(), b = Logic.emptyState();
+    a.cards.P01 = { box: 4, due: "2026-12-20", r: 5, w: 1, t: 1000 };
+    b.cards.P01 = { box: 1, due: "2026-12-05", r: 4, w: 3, t: 2000 };
+    const m = Logic.mergeStates(a, b).cards.P01;
+    eq([m.box, m.due, m.t, m.r, m.w], [1, "2026-12-05", 2000, 5, 3]);
+  });
+  test("mergeStates: thẻ chỉ có ở một bên thì giữ nguyên, thẻ hỏng bị bỏ", () => {
+    const a = Logic.emptyState(), b = Logic.emptyState();
+    a.cards.P01 = { box: 2, due: "2026-12-05", r: 1, w: 0, t: 1 };
+    b.cards.P02 = { box: 9, due: 5 };   // hỏng
+    const m = Logic.mergeStates(a, b);
+    eq(Object.keys(m.cards), ["P01"]);
+  });
+  test("mergeStates: ngày học lấy số lớn hơn, KHÔNG cộng (gộp với chính nó không nhân đôi)", () => {
+    const a = Logic.emptyState();
+    a.days["2026-12-10"] = { answered: 12, correct: 9 };
+    a.xp = 100;
+    const m = Logic.mergeStates(a, a);
+    eq(m.days["2026-12-10"], { answered: 12, correct: 9 });
+    eq(m.xp, 100);
+  });
+  test("mergeStates: sao lấy số cao hơn, huy hiệu lấy ngày sớm hơn, câu báo sai lấy hợp", () => {
+    const a = Logic.emptyState(), b = Logic.emptyState();
+    a.nodes["people-0"] = { stars: 1, date: "2026-12-08" };
+    b.nodes["people-0"] = { stars: 3, date: "2026-12-11" };
+    a.badges.first = "2026-12-09"; b.badges.first = "2026-12-04"; b.badges.mock = "2026-12-12";
+    a.flagged = ["P02"]; b.flagged = ["P01", "P02"];
+    const m = Logic.mergeStates(a, b);
+    eq(m.nodes["people-0"].stars, 3);
+    eq(m.badges, { first: "2026-12-04", mock: "2026-12-12" });
+    eq(m.flagged, ["P01", "P02"]);
+  });
+  test("mergeStates: bài thi thử gộp bỏ trùng, giữ 20 bài mới nhất", () => {
+    const a = Logic.emptyState(), b = Logic.emptyState();
+    for (let i = 0; i < 15; i++) a.mocks.push({ date: "2026-12-" + String(10 + i).padStart(2, "0"), total: 30, correct: 20, secs: 100 });
+    b.mocks = a.mocks.slice(0, 5).concat([{ date: "2026-12-30", total: 30, correct: 25, secs: 90 }]);
+    const m = Logic.mergeStates(a, b);
+    eq(m.mocks.length, 16);
+    for (let i = 0; i < 12; i++) b.mocks.push({ date: "2027-01-" + String(10 + i), total: 30, correct: 1, secs: 1 });
+    eq(Logic.mergeStates(a, b).mocks.length, 20);
+  });
+  test("mergeStates: cài đặt chỉnh sau (t lớn hơn) thắng", () => {
+    const a = Logic.emptyState(), b = Logic.emptyState();
+    a.settings = { vi: false, goal: 20, exam: "2027-01-26", t: 500 };
+    b.settings = { vi: true, goal: 30, exam: "2027-02-01", t: 900 };
+    eq(Logic.mergeStates(a, b).settings, b.settings);
+  });
+  test("mergeStates: xóa toàn bộ (epoch mới) thắng, dữ liệu cũ không sống lại", () => {
+    const old = Logic.emptyState();
+    old.xp = 900; old.cards.P01 = { box: 5, due: "2027-01-01", r: 9, w: 0, t: 5 };
+    old.days["2026-12-10"] = { answered: 50, correct: 40 };
+    const reset = Logic.emptyState();
+    reset.epoch = 1700000000000;
+    eq(Logic.mergeStates(old, reset).xp, 0);
+    eq(Object.keys(Logic.mergeStates(reset, old).cards), []);
+    // học tiếp sau khi xóa trên máy đã xóa: giữ phần mới, không lẫn phần cũ
+    reset.cards.R01 = { box: 2, due: "2026-12-12", r: 1, w: 0, t: 9 };
+    eq(Object.keys(Logic.mergeStates(old, reset).cards), ["R01"]);
+  });
+  test("normalizeState giữ epoch, mốc cài đặt và mốc t của thẻ", () => {
+    const s = Logic.emptyState();
+    s.epoch = 42; s.settings.t = 77; s.cards.P01 = { box: 2, due: "2026-12-05", r: 1, w: 0, t: 99 };
+    eq(Logic.normalizeState(JSON.parse(JSON.stringify(s))), s);
+    eq(Logic.normalizeState({ epoch: -5, settings: { t: "x" } }).epoch, 0);
+  });
+  test("stableStringify: cùng nội dung khác thứ tự khóa ra cùng chuỗi", () => {
+    eq(Logic.stableStringify({ b: 1, a: [{ d: 1, c: 2 }] }), Logic.stableStringify({ a: [{ c: 2, d: 1 }], b: 1 }));
+  });
+
+  // ---------- Đồng bộ: giao thức với máy chủ giả ----------
+  function fakeServer(pin) {
+    const srv = { rev: 0, data: null, calls: [], injectBeforePut: null, alwaysConflict: false };
+    srv.handle = body => {
+      srv.calls.push(body.action);
+      if (body.pin !== pin) return { ok: false, error: "PIN không đúng" };
+      if (body.action === "get") return { ok: true, rev: srv.rev, data: srv.data };
+      if (body.action === "put") {
+        if (srv.injectBeforePut) { const f = srv.injectBeforePut; srv.injectBeforePut = null; f(srv); }
+        if (srv.alwaysConflict) { srv.rev++; return { ok: false, conflict: true, rev: srv.rev, data: srv.data }; }
+        if (body.baseRev !== srv.rev) return { ok: false, conflict: true, rev: srv.rev, data: srv.data };
+        srv.data = body.data; srv.rev++;
+        return { ok: true, rev: srv.rev };
+      }
+      return { ok: false, error: "Không rõ yêu cầu" };
+    };
+    srv.fetch = async (url, init) => ({ ok: true, status: 200, json: async () => srv.handle(JSON.parse(init.body)) });
+    return srv;
+  }
+  const dev = (mut) => { const s = Logic.emptyState(); mut(s); return s; };
+  const syncOpts = (srv, st, pin) => ({ url: "http://x", pin: pin || "1234", getLocal: () => st, fetchFn: srv.fetch });
+
+  test("Sync: máy đầu tiên đẩy dữ liệu lên khi Google còn trống", async () => {
+    const srv = fakeServer("1234");
+    const a = dev(s => { s.xp = 50; s.cards.P01 = { box: 2, due: "2026-12-05", r: 1, w: 0, t: 1 }; });
+    const r = await Sync.run(syncOpts(srv, a));
+    yes(r.pushed && srv.rev === 1, "không đẩy lên");
+    eq(JSON.parse(srv.data).xp, 50);
+  });
+  test("Sync: hai máy học khác nhau rồi đồng bộ lần lượt thì cuối cùng giống hệt nhau", async () => {
+    const srv = fakeServer("1234");
+    const a = dev(s => { s.xp = 50; s.cards.P01 = { box: 2, due: "2026-12-05", r: 1, w: 0, t: 1000 }; s.days["2026-12-10"] = { answered: 5, correct: 4 }; });
+    const b = dev(s => { s.xp = 80; s.cards.R01 = { box: 1, due: "2026-12-04", r: 0, w: 1, t: 2000 }; s.days["2026-12-11"] = { answered: 7, correct: 3 }; });
+    const ra = await Sync.run(syncOpts(srv, a));
+    const rb = await Sync.run(syncOpts(srv, b));
+    const ra2 = await Sync.run(syncOpts(srv, ra.merged));
+    eq(ST(rb.merged), ST(ra2.merged));
+    eq(Object.keys(rb.merged.cards).sort(), ["P01", "R01"]);
+    eq(rb.merged.xp, 80);
+    eq(Object.keys(rb.merged.days).sort(), ["2026-12-10", "2026-12-11"]);
+  });
+  test("Sync: máy khác ghi xen vào giữa lúc đọc và ghi thì tự đọc lại, gộp lại, không mất dữ liệu", async () => {
+    const srv = fakeServer("1234");
+    const b = dev(s => { s.xp = 10; s.cards.R01 = { box: 2, due: "2026-12-05", r: 1, w: 0, t: 5 }; });
+    await Sync.run(syncOpts(srv, b));
+    srv.calls.length = 0;
+    const other = dev(s => { s.xp = 99; s.cards.B01 = { box: 3, due: "2026-12-09", r: 2, w: 0, t: 6 }; });
+    srv.injectBeforePut = x => { x.data = JSON.stringify(Logic.mergeStates(JSON.parse(x.data), other)); x.rev++; };
+    const a = dev(s => { s.cards.P01 = { box: 2, due: "2026-12-05", r: 1, w: 0, t: 7 }; });
+    const r = await Sync.run(syncOpts(srv, a));
+    eq(Object.keys(r.merged.cards).sort(), ["B01", "P01", "R01"]);
+    eq(Object.keys(JSON.parse(srv.data).cards).sort(), ["B01", "P01", "R01"]);
+    yes(srv.calls.filter(c => c === "put").length === 2, "phải ghi 2 lần (lần 1 bị từ chối)");
+  });
+  test("Sync: không có gì mới thì không ghi lên", async () => {
+    const srv = fakeServer("1234");
+    const a = dev(s => { s.xp = 5; });
+    await Sync.run(syncOpts(srv, a));
+    const rev = srv.rev;
+    const r = await Sync.run(syncOpts(srv, a));
+    yes(!r.pushed && srv.rev === rev, "ghi thừa");
+  });
+  test("Sync: sai PIN báo lỗi rõ", async () => {
+    const srv = fakeServer("1234");
+    let msg = "";
+    try { await Sync.run(syncOpts(srv, Logic.emptyState(), "0000")); } catch (e) { msg = e.message; }
+    yes(msg.includes("PIN"), "thông báo: " + msg);
+  });
+  test("Sync: mất mạng và phản hồi hỏng báo lỗi rõ", async () => {
+    const srv = fakeServer("1234");
+    let m1 = "", m2 = "";
+    try { await Sync.run(Object.assign(syncOpts(srv, Logic.emptyState()), { fetchFn: async () => { throw new TypeError("Failed to fetch"); } })); } catch (e) { m1 = e.message; }
+    try { await Sync.run(Object.assign(syncOpts(srv, Logic.emptyState()), { fetchFn: async () => ({ ok: true, status: 200, json: async () => { throw new Error("html"); } }) })); } catch (e) { m2 = e.message; }
+    eq(m1, "Không có kết nối");
+    yes(m2.includes("không đọc được"), "thông báo: " + m2);
+  });
+  test("Sync: bị xen ngang liên tục thì dừng sau vài lần, không lặp vô hạn", async () => {
+    const srv = fakeServer("1234");
+    srv.alwaysConflict = true;
+    let msg = "";
+    try { await Sync.run(syncOpts(srv, dev(s => { s.xp = 1; }))); } catch (e) { msg = e.message; }
+    yes(msg.includes("liên tục"), "thông báo: " + msg);
+    yes(srv.calls.filter(c => c === "put").length === 4, "số lần thử: " + srv.calls.filter(c => c === "put").length);
+  });
+  test("Sync: sau khi xóa toàn bộ trên máy A, máy B đồng bộ vào cũng bị xóa theo", async () => {
+    const srv = fakeServer("1234");
+    const b = dev(s => { s.xp = 300; s.cards.P01 = { box: 3, due: "2026-12-09", r: 3, w: 0, t: 5 }; });
+    await Sync.run(syncOpts(srv, b));
+    const a = Logic.emptyState(); a.epoch = Date.now();
+    await Sync.run(syncOpts(srv, a));
+    const rb = await Sync.run(syncOpts(srv, b));
+    eq(rb.merged.xp, 0);
+    eq(Object.keys(rb.merged.cards), []);
+  });
+
+  // ---------- Script Google thật (apps-script.gs) chạy trên Google giả ----------
+  // Giả lập đủ các dịch vụ Google mà script dùng, kể cả việc Sheet tự đổi chuỗi toàn chữ số
+  // thành số và chuỗi bắt đầu bằng "=" thành công thức — chính là cái bẫy mà dấu "~" đầu mảnh tránh.
+  function makeGoogle(pin) {
+    const props = pin === null ? {} : { PIN: pin };
+    const cache = {};
+    const cells = {};
+    const coerce = v => {
+      if (typeof v !== "string") return v;
+      if (/^=/.test(v)) return "#FORMULA";
+      if (/^-?\d+(\.\d+)?$/.test(v)) return Number(v);
+      return v;
+    };
+    const sheets = {};
+    const mkSheet = () => ({
+      getRange(r, c, nr, nc) {
+        nr = nr || 1; nc = nc || 1;
+        const each = f => { for (let i = 0; i < nr; i++) for (let j = 0; j < nc; j++) f(i, j, (r + i) + "," + (c + j)); };
+        return {
+          getValues() { const out = []; for (let i = 0; i < nr; i++) { out.push([]); for (let j = 0; j < nc; j++) { const k = (r + i) + "," + (c + j); out[i].push(k in cells ? cells[k] : ""); } } return out; },
+          getValue() { const k = r + "," + c; return k in cells ? cells[k] : ""; },
+          setValues(v) { each((i, j, k) => { cells[k] = coerce(v[i][j]); }); return this; },
+          setValue(v) { cells[r + "," + c] = coerce(v); return this; },
+          clearContent() { each((i, j, k) => { delete cells[k]; }); return this; },
+          setFontWeight() { return this; }
+        };
+      },
+      setFrozenRows() {}
+    });
+    const g = {
+      cells, props, cache,
+      PropertiesService: { getScriptProperties: () => ({ getProperty: k => (k in props ? props[k] : null) }) },
+      CacheService: { getScriptCache: () => ({ get: k => (k in cache ? cache[k] : null), put: (k, v) => { cache[k] = v; }, removeAll: ks => ks.forEach(k => delete cache[k]) }) },
+      LockService: { getScriptLock: () => ({ waitLock() {}, releaseLock() {} }) },
+      SpreadsheetApp: { getActiveSpreadsheet: () => ({ getSheetByName: n => sheets[n] || null, insertSheet: n => (sheets[n] = mkSheet()) }) },
+      ContentService: { MimeType: { JSON: "json", TEXT: "text" }, createTextOutput: s => ({ s, setMimeType() { return this; } }) },
+      Logger: { log() {} }
+    };
+    return g;
+  }
+  let gsSource = null;
+  async function loadGs() {
+    if (gsSource === null) {
+      const res = await fetch("apps-script.gs?nocache=" + Date.now());
+      if (!res.ok) throw new Error("Không đọc được apps-script.gs (mở test.html qua http, không phải file://)");
+      gsSource = await res.text();
+    }
+    return gsSource;
+  }
+  async function gasServer(pin) {
+    const src = await loadGs();
+    const g = makeGoogle(pin);
+    const mod = new Function("PropertiesService", "CacheService", "LockService", "SpreadsheetApp", "ContentService", "Logger",
+      src + "\n;return { doPost, doGet, thuQuyen };")(g.PropertiesService, g.CacheService, g.LockService, g.SpreadsheetApp, g.ContentService, g.Logger);
+    const call = body => JSON.parse(mod.doPost({ postData: { contents: JSON.stringify(body) } }).s);
+    const fetchFn = async (url, init) => ({ ok: true, status: 200, json: async () => call(JSON.parse(init.body)) });
+    return { g, mod, call, fetchFn };
+  }
+
+  test("Script Google: kho trống trả rev 0 và không có dữ liệu", async () => {
+    const s = await gasServer("1234");
+    eq(s.call({ pin: "1234", action: "get" }), { ok: true, rev: 0, data: null });
+  });
+  test("Script Google: ghi rồi đọc lại đúng nguyên văn, kể cả dữ liệu dài nhiều mảnh bắt đầu bằng chữ số", async () => {
+    const s = await gasServer("1234");
+    // 130.000 ký tự cắt làm 4 mảnh: mảnh 2 toàn chữ số (Sheet sẽ đổi thành số nếu thiếu dấu ~), mảnh 3 bắt đầu bằng "=" (thành công thức), mảnh 4 toàn chữ số.
+    const big = "x".repeat(40000) + "1".repeat(40000) + "=" + "z".repeat(39999) + "7".repeat(10000);
+    eq(big.length, 130000);
+    const w = s.call({ pin: "1234", action: "put", baseRev: 0, data: big });
+    eq(w, { ok: true, rev: 1 });
+    const r = s.call({ pin: "1234", action: "get" });
+    yes(r.data === big, "dữ liệu đọc lại khác dữ liệu đã ghi");
+    eq(r.rev, 1);
+  });
+  test("Đối chứng: không có dấu ~ thì Sheet giả làm hỏng mảnh bắt đầu bằng chữ số (bẫy có thật)", async () => {
+    const s = await gasServer("1234");
+    const sh = s.g.SpreadsheetApp.getActiveSpreadsheet().insertSheet("thu");
+    sh.getRange(1, 1, 1, 1).setValues([["0042"]]);
+    yes(sh.getRange(1, 1).getValue() === 42, "Sheet giả không mô phỏng được việc đổi chuỗi số");
+    sh.getRange(2, 1, 1, 1).setValues([["=SUM(1)"]]);
+    yes(sh.getRange(2, 1).getValue() === "#FORMULA", "Sheet giả không mô phỏng công thức");
+  });
+  test("Script Google: ghi bản ngắn hơn thì không còn sót mảnh cũ", async () => {
+    const s = await gasServer("1234");
+    s.call({ pin: "1234", action: "put", baseRev: 0, data: "a".repeat(90000) });
+    s.call({ pin: "1234", action: "put", baseRev: 1, data: "{\"ngan\":1}" });
+    const r = s.call({ pin: "1234", action: "get" });
+    eq(r, { ok: true, rev: 2, data: "{\"ngan\":1}" });
+    const sheetCells = Object.keys(s.g.cells).filter(k => +k.split(",")[0] >= 5);
+    eq(sheetCells.length, 1);
+  });
+  test("Script Google: ghi với baseRev cũ bị từ chối kèm bản mới nhất", async () => {
+    const s = await gasServer("1234");
+    s.call({ pin: "1234", action: "put", baseRev: 0, data: "{\"v\":1}" });
+    const c = s.call({ pin: "1234", action: "put", baseRev: 0, data: "{\"v\":2}" });
+    eq(c, { ok: false, conflict: true, rev: 1, data: "{\"v\":1}" });
+    eq(s.call({ pin: "1234", action: "get" }).data, "{\"v\":1}");
+  });
+  test("Script Google: sai PIN bị từ chối; sai 5 lần thì khoá, kể cả khi sau đó gõ đúng", async () => {
+    const s = await gasServer("1234");
+    eq(s.call({ pin: "9999", action: "get" }).error, "PIN không đúng");
+    for (let i = 0; i < 3; i++) s.call({ pin: "9999", action: "get" });
+    const fifth = s.call({ pin: "9999", action: "get" });
+    yes(/khoá/.test(fifth.error), "lần sai thứ 5 phải báo khoá: " + fifth.error);
+    const right = s.call({ pin: "1234", action: "get" });
+    yes(right.ok === false && /khoá/.test(right.error), "đang khoá mà PIN đúng vẫn phải bị chặn: " + JSON.stringify(right));
+  });
+  test("Script Google: gõ đúng PIN thì xoá bộ đếm sai", async () => {
+    const s = await gasServer("1234");
+    s.call({ pin: "9999", action: "get" });
+    s.call({ pin: "9999", action: "get" });
+    yes(s.call({ pin: "1234", action: "get" }).ok, "PIN đúng bị từ chối");
+    for (let i = 0; i < 3; i++) s.call({ pin: "9999", action: "get" });
+    yes(s.call({ pin: "1234", action: "get" }).ok, "bộ đếm không được xoá sau khi gõ đúng");
+  });
+  test("Script Google: chưa cài PIN thì khoá hẳn, không cho đi qua với pin rỗng", async () => {
+    const s = await gasServer(null);
+    yes(!s.call({ pin: "", action: "get" }).ok && !s.call({ action: "get" }).ok, "để lọt khi chưa có PIN");
+  });
+  test("Script Google: yêu cầu hỏng hoặc hành động lạ trả lỗi chứ không văng", async () => {
+    const s = await gasServer("1234");
+    yes(!s.call({ pin: "1234", action: "xoa-het" }).ok, "hành động lạ phải bị từ chối");
+    yes(!s.call({ pin: "1234", action: "put", baseRev: 0 }).ok, "put thiếu data phải bị từ chối");
+    const bad = JSON.parse(s.mod.doPost({ postData: { contents: "không phải json" } }).s);
+    yes(bad.ok === false, "JSON hỏng phải trả lỗi");
+  });
+  test("Script Google: doGet và thuQuyen chạy được", async () => {
+    const s = await gasServer("1234");
+    yes(s.mod.doGet().s.includes("sẵn sàng"), "doGet");
+    yes(s.mod.thuQuyen().includes("Quyền đã thông"), "thuQuyen");
+  });
+  test("Đầu cuối: hai thiết bị đồng bộ qua script Google thật (trên Google giả) rồi khớp nhau", async () => {
+    const s = await gasServer("1234");
+    const mk = (st) => ({ url: "http://x", pin: "1234", getLocal: () => st, fetchFn: s.fetchFn });
+    const a = dev(x => { x.xp = 40; x.cards.P01 = { box: 2, due: "2026-12-05", r: 1, w: 0, t: 1000 }; x.flagged = ["P01"]; });
+    const b = dev(x => { x.xp = 70; x.cards.R01 = { box: 1, due: "2026-12-04", r: 0, w: 1, t: 2000 }; x.mocks.push({ date: "2026-12-10", total: 30, correct: 20, secs: 100 }); });
+    const ra = await Sync.run(mk(a));
+    const rb = await Sync.run(mk(b));
+    const ra2 = await Sync.run(mk(ra.merged));
+    eq(ST(ra2.merged), ST(rb.merged));
+    eq([Object.keys(rb.merged.cards).sort(), rb.merged.xp, rb.merged.flagged, rb.merged.mocks.length], [["P01", "R01"], 70, ["P01"], 1]);
+    const again = await Sync.run(mk(ra2.merged));
+    yes(!again.pushed, "đồng bộ lần nữa không có gì mới mà vẫn ghi lên");
+  });
+
   // ---------- Hiển thị ----------
-  const failed = results.filter(r => !r.ok).length;
-  const sum = document.getElementById("summary");
-  sum.textContent = failed ? failed + " / " + results.length + " test THẤT BẠI" : "Tất cả " + results.length + " test đều đạt";
-  sum.className = failed ? "bad" : "ok";
-  document.getElementById("out").innerHTML = results.map(r =>
-    '<div class="row' + (r.ok ? "" : " fail") + '">' + (r.ok ? "✅ " : "❌ ") + r.name.replace(/</g, "&lt;") +
-    (r.ok ? "" : '<span class="msg">' + String(r.msg).replace(/</g, "&lt;") + "</span>") + "</div>").join("");
-  window.__results = results;
+  Promise.all(pending).then(rs => {
+    rs.forEach(r => results.push(r));
+    const failed = results.filter(r => !r.ok).length;
+    const sum = document.getElementById("summary");
+    sum.textContent = failed ? failed + " / " + results.length + " test THẤT BẠI" : "Tất cả " + results.length + " test đều đạt";
+    sum.className = failed ? "bad" : "ok";
+    document.getElementById("out").innerHTML = results.map(r =>
+      '<div class="row' + (r.ok ? "" : " fail") + '">' + (r.ok ? "✅ " : "❌ ") + r.name.replace(/</g, "&lt;") +
+      (r.ok ? "" : '<span class="msg">' + String(r.msg).replace(/</g, "&lt;") + "</span>") + "</div>").join("");
+    window.__results = results;
+  });
 })();
 </script>
 </body>

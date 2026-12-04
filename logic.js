@@ -145,16 +145,18 @@ const Logic = (() => {
   // ===== Trạng thái lưu trên máy =====
   function emptyState() {
     return {
-      v: 1, xp: 0, days: {}, cards: {}, nodes: {}, badges: {}, flagged: [], mocks: [],
-      settings: { vi: true, goal: 10, exam: "2027-01-26" }
+      v: 1, epoch: 0, xp: 0, days: {}, cards: {}, nodes: {}, badges: {}, flagged: [], mocks: [],
+      settings: { vi: true, goal: 10, exam: "2027-01-26", t: 0 }
     };
   }
 
   const isObj = x => x && typeof x === "object" && !Array.isArray(x);
+  const num = x => (typeof x === "number" && isFinite(x) && x >= 0 ? x : 0);
 
   function normalizeState(raw) {
     const s = emptyState();
     if (!isObj(raw)) return s;
+    s.epoch = num(raw.epoch);
     if (typeof raw.xp === "number" && raw.xp >= 0) s.xp = raw.xp;
     ["days", "cards", "nodes", "badges"].forEach(k => { if (isObj(raw[k])) s[k] = raw[k]; });
     if (Array.isArray(raw.flagged)) s.flagged = raw.flagged.filter(x => typeof x === "string");
@@ -163,8 +165,91 @@ const Logic = (() => {
       if (typeof raw.settings.vi === "boolean") s.settings.vi = raw.settings.vi;
       if ([10, 20, 30].includes(raw.settings.goal)) s.settings.goal = raw.settings.goal;
       if (typeof raw.settings.exam === "string" && /^\d{4}-\d{2}-\d{2}$/.test(raw.settings.exam)) s.settings.exam = raw.settings.exam;
+      s.settings.t = num(raw.settings.t);
     }
     return s;
+  }
+
+  // ===== Gộp tiến độ từ hai thiết bị (đồng bộ) =====
+  // Gộp theo kiểu "chỉ tiến lên, không lùi": giao hoán (gộp A với B ra cùng kết quả gộp B với A),
+  // lũy đẳng (gộp lại lần nữa không đổi gì) và kết hợp. Nhờ vậy máy nào đồng bộ trước hay sau,
+  // bao nhiêu lần, kết quả cuối cùng vẫn như nhau.
+  //
+  // Quy tắc từng phần:
+  //  - epoch: lần xóa toàn bộ / nhập tệp. Bên có epoch lớn hơn thắng TOÀN BỘ, nếu không thì
+  //    máy kia đồng bộ vào sẽ làm dữ liệu cũ đã xóa sống lại.
+  //  - cards: bên trả lời gần nhất (t) quyết định hộp và hạn ôn; số đúng/sai lấy số lớn hơn.
+  //  - days: từng trường lấy số lớn hơn (không cộng, vì cộng sẽ nhân đôi dữ liệu đã đồng bộ).
+  //  - xp: lấy số lớn hơn. Hai máy cùng học offline rồi mới đồng bộ thì chỉ giữ máy nhiều hơn.
+  //  - nodes: nhiều sao hơn thắng. badges, flagged: hợp của hai bên. mocks: hợp, giữ 20 bài mới nhất.
+  //  - settings: bên chỉnh sau (t) thắng.
+  // Chỉ so các trường KHÔNG bị gộp theo "lấy số lớn" (t, box, due). Nếu so cả tổng đúng+sai thì
+  // tổng đó đổi theo từng lần gộp (r và w lấy max riêng nên tổng có thể vượt cả hai bên),
+  // làm kết quả phụ thuộc thứ tự gộp ba máy trở lên. Thẻ cũ chưa có t thì so theo hộp rồi hạn.
+  function cmpCard(a, b) {
+    return (num(a.t) - num(b.t)) || (num(a.box) - num(b.box)) || String(a.due).localeCompare(String(b.due));
+  }
+  const validCard = c => isObj(c) && Number.isInteger(c.box) && c.box >= 1 && c.box <= MASTER_BOX && typeof c.due === "string";
+
+  function mergeStates(a, b) {
+    a = normalizeState(a);
+    b = normalizeState(b);
+    if (a.epoch !== b.epoch) { const w = a.epoch > b.epoch ? a : b; return mergeStates(w, w); }
+    const out = emptyState();
+    out.epoch = a.epoch;
+    out.xp = Math.max(a.xp, b.xp);
+
+    const ids = new Set(Object.keys(a.cards).concat(Object.keys(b.cards)));
+    ids.forEach(id => {
+      const x = a.cards[id], y = b.cards[id];
+      const vx = validCard(x), vy = validCard(y);
+      if (!vx && !vy) return;
+      if (!vx || !vy) { out.cards[id] = Object.assign({}, vx ? x : y); return; }
+      const win = cmpCard(x, y) >= 0 ? x : y;
+      const c = Object.assign({}, win);
+      c.r = Math.max(num(x.r), num(y.r));
+      c.w = Math.max(num(x.w), num(y.w));
+      out.cards[id] = c;
+    });
+
+    new Set(Object.keys(a.days).concat(Object.keys(b.days))).forEach(k => {
+      const x = isObj(a.days[k]) ? a.days[k] : {}, y = isObj(b.days[k]) ? b.days[k] : {};
+      const d = { answered: Math.max(num(x.answered), num(y.answered)), correct: Math.max(num(x.correct), num(y.correct)) };
+      if (x.bonus || y.bonus) d.bonus = true;
+      out.days[k] = d;
+    });
+
+    new Set(Object.keys(a.nodes).concat(Object.keys(b.nodes))).forEach(k => {
+      const x = isObj(a.nodes[k]) ? a.nodes[k] : null, y = isObj(b.nodes[k]) ? b.nodes[k] : null;
+      if (!x || !y) { out.nodes[k] = Object.assign({}, x || y); return; }
+      const d = num(x.stars) - num(y.stars) || String(y.date).localeCompare(String(x.date));
+      out.nodes[k] = Object.assign({}, d >= 0 ? x : y);
+    });
+
+    new Set(Object.keys(a.badges).concat(Object.keys(b.badges))).forEach(k => {
+      const x = a.badges[k], y = b.badges[k];
+      out.badges[k] = !x ? y : !y ? x : (String(x) <= String(y) ? x : y);
+    });
+
+    out.flagged = Array.from(new Set(a.flagged.concat(b.flagged))).sort();
+
+    const seen = new Set();
+    out.mocks = a.mocks.concat(b.mocks)
+      .filter(m => { const k = stableStringify(m); if (seen.has(k)) return false; seen.add(k); return true; })
+      .sort((m, n) => String(m.date).localeCompare(String(n.date)) || stableStringify(m).localeCompare(stableStringify(n)))
+      .slice(-20);
+
+    const sa = a.settings, sb = b.settings;
+    const pick = sa.t !== sb.t ? (sa.t > sb.t ? sa : sb) : (stableStringify(sa) >= stableStringify(sb) ? sa : sb);
+    out.settings = Object.assign({}, pick);
+    return out;
+  }
+
+  // JSON có khóa sắp xếp: hai trạng thái giống nhau luôn ra cùng một chuỗi, dù khóa thêm theo thứ tự nào.
+  function stableStringify(v) {
+    if (Array.isArray(v)) return "[" + v.map(stableStringify).join(",") + "]";
+    if (isObj(v)) return "{" + Object.keys(v).sort().map(k => JSON.stringify(k) + ":" + stableStringify(v[k])).join(",") + "}";
+    return JSON.stringify(v);
   }
 
   function parseImport(text) {
@@ -231,7 +316,7 @@ const Logic = (() => {
   return {
     DOMAINS, DOMAIN_NAME, DOMAIN_SHORT, DOMAIN_ICON, DOMAIN_WEIGHT, EXAM, NODE_SIZE, MAX_MISTAKES, LEVEL_XP, BOX_DAYS, MASTER_BOX, BADGES,
     dateKey, parseKey, addDays, daysBetween, levelInfo, applyAnswer, dueIds, stars, nodesOf, nodeUnlocked,
-    shuffle, streak, mockCounts, pickMock, mockSize, mockSeconds, emptyState, normalizeState, parseImport,
+    shuffle, streak, mockCounts, pickMock, mockSize, mockSeconds, emptyState, normalizeState, parseImport, mergeStates, stableStringify,
     totalAnswered, totalCorrect, domainStats, earnedBadges, validateBank
   };
 })();

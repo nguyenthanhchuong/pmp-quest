@@ -3,6 +3,9 @@
 
 const $ = id => document.getElementById(id);
 const KEY = "pmpq_state";
+// Đường dẫn Apps Script để đồng bộ giữa các máy (xem apps-script.gs). Để trống = chưa bật tính năng.
+const API_URL = "";
+const SYNC_KEY = "pmpq_sync";
 const LETTERS = ["A", "B", "C", "D"];
 
 const BANK = {};
@@ -28,10 +31,14 @@ function load() {
   try { return Logic.normalizeState(JSON.parse(localStorage.getItem(KEY))); }
   catch (e) { return Logic.emptyState(); }
 }
-function save() {
+function persist() {
   try { localStorage.setItem(KEY, JSON.stringify(state)); }
   catch (e) { toast("Không lưu được tiến độ: trình duyệt đang chặn bộ nhớ."); }
 }
+// Mọi lần lưu do người dùng gây ra đều hẹn một lần đồng bộ (gộp lại nếu lưu liên tiếp).
+function save() { persist(); scheduleSync(); }
+// Ghi mốc thời gian khi đổi cài đặt: đồng bộ dùng mốc này để biết máy nào chỉnh sau.
+function touchSettings() { state.settings.t = Date.now(); }
 
 let state = load();
 let view = "home";
@@ -266,15 +273,109 @@ function viewStats() {
       ${flagged ? '<div class="btn-row" style="margin-top:10px"><button type="button" class="btn small" data-act="clear-flags">Xóa danh sách</button></div>' : ""}
     </section>
 
+    ${syncCardHtml()}
+
     <section class="card">
       <h2 class="section-title">Sao lưu tiến độ</h2>
-      <p class="muted" style="margin-bottom:10px">Tiến độ chỉ lưu trong trình duyệt này. Xuất ra tệp để chuyển sang thiết bị khác hoặc phòng khi xóa dữ liệu trình duyệt.</p>
+      <p class="muted" style="margin-bottom:10px">Xuất ra tệp để chuyển thủ công sang thiết bị khác hoặc phòng khi xóa dữ liệu trình duyệt.</p>
       <div class="btn-row">
         <button type="button" class="btn small" data-act="export">⬇️ Xuất tiến độ</button>
         <button type="button" class="btn small" data-act="import">⬆️ Nhập tiến độ</button>
         <button type="button" class="btn small danger" data-act="reset">Xóa toàn bộ</button>
       </div>
     </section>`;
+}
+
+// ===== Đồng bộ giữa các thiết bị =====
+// Luật gộp nằm ở Logic.mergeStates, giao thức mạng ở sync.js; ở đây chỉ nối vào giao diện.
+const syncInfo = { busy: false, pending: false, err: "", timer: null };
+
+function syncCfg() {
+  try { return JSON.parse(localStorage.getItem(SYNC_KEY)) || {}; } catch (e) { return {}; }
+}
+function saveSyncCfg(c) {
+  try { localStorage.setItem(SYNC_KEY, JSON.stringify(c)); } catch (e) { /* trình duyệt chặn bộ nhớ: bỏ qua */ }
+}
+function syncEnabled() { return !!(API_URL && syncCfg().pin); }
+
+function syncStatusText() {
+  if (syncInfo.busy) return "Đang đồng bộ...";
+  const last = syncCfg().last;
+  const when = last ? new Date(last) : null;
+  const p = n => String(n).padStart(2, "0");
+  const lastTxt = when ? " Lần cuối thành công: " + p(when.getHours()) + ":" + p(when.getMinutes()) + " " + p(when.getDate()) + "/" + p(when.getMonth() + 1) + "." : "";
+  if (syncInfo.err) return "⚠️ Chưa đồng bộ được: " + syncInfo.err + "." + lastTxt;
+  return when ? "✅ Đã đồng bộ lúc " + p(when.getHours()) + ":" + p(when.getMinutes()) + " " + p(when.getDate()) + "/" + p(when.getMonth() + 1) + "." : "Chưa đồng bộ lần nào.";
+}
+function updateSyncUi() { const el = $("sync-status"); if (el) el.textContent = syncStatusText(); }
+
+function syncCardHtml() {
+  const head = '<section class="card"><h2 class="section-title">Đồng bộ giữa các thiết bị</h2>';
+  if (!API_URL) return head + '<p class="muted">Chưa bật. Cần cài một lần phần lưu trữ trên Google (xem README), sau đó học trên máy nào cũng tự khớp tiến độ.</p></section>';
+  if (!syncEnabled()) {
+    return head + `<p class="muted" style="margin-bottom:10px">Nhập cùng một mã PIN trên mọi thiết bị để tiến độ tự khớp nhau. PIN chỉ lưu trên máy này.</p>
+      <div class="btn-row"><input type="password" id="sync-pin" class="sync-pin" placeholder="Mã PIN" autocomplete="off" aria-label="Mã PIN đồng bộ">
+      <button type="button" class="btn small primary" data-act="sync-on">Bật đồng bộ</button></div>
+      ${syncInfo.err ? '<p class="muted" id="sync-status" style="margin-top:8px">⚠️ ' + esc(syncInfo.err) + "</p>" : ""}</section>`;
+  }
+  return head + `<p class="muted" id="sync-status" style="margin-bottom:10px">${esc(syncStatusText())}</p>
+    <p class="muted" style="margin-bottom:10px;font-size:.85rem">Tự đồng bộ khi mở app và sau mỗi lần học. Mất mạng vẫn học bình thường, có mạng lại sẽ tự khớp.</p>
+    <div class="btn-row"><button type="button" class="btn small" data-act="sync-now">🔄 Đồng bộ ngay</button>
+    <button type="button" class="btn small" data-act="sync-off">Tắt trên máy này</button></div></section>`;
+}
+
+function enableSync() {
+  const el = $("sync-pin");
+  const pin = el ? el.value.trim() : "";
+  if (!pin) { toast("Nhập mã PIN trước."); return; }
+  syncInfo.err = "";
+  saveSyncCfg({ pin });
+  render();
+  runSync(true);
+}
+
+// Hẹn đồng bộ sau 4 giây kể từ lần lưu cuối, để một buổi học 20 câu chỉ gọi mạng một lần.
+function scheduleSync() {
+  if (!syncEnabled()) return;
+  clearTimeout(syncInfo.timer);
+  syncInfo.timer = setTimeout(() => runSync(false), 4000);
+}
+
+async function runSync(manual) {
+  const cfg = syncCfg();
+  if (!API_URL || !cfg.pin) return;
+  if (syncInfo.busy) { syncInfo.pending = true; return; }
+  syncInfo.busy = true;
+  syncInfo.err = "";
+  updateSyncUi();
+  try {
+    const r = await Sync.run({ url: API_URL, pin: cfg.pin, getLocal: () => state });
+    // Trong lúc chờ mạng người dùng có thể đã trả lời thêm câu: gộp vào trạng thái HIỆN TẠI chứ không thay thế.
+    const merged = Logic.mergeStates(state, r.merged);
+    const sMerged = Logic.stableStringify(merged);
+    const changed = sMerged !== Logic.stableStringify(state);
+    if (changed) {
+      state = merged;
+      persist();
+      applyVi();
+      renderTop();
+      const typing = document.activeElement && document.activeElement.id === "sync-pin";
+      if (!session && !typing) render();
+    }
+    // Máy này có thêm thứ mà bản vừa đẩy lên chưa có -> đồng bộ thêm một lượt.
+    if (sMerged !== Logic.stableStringify(r.merged)) syncInfo.pending = true;
+    saveSyncCfg(Object.assign({}, syncCfg(), { last: Date.now() }));
+    if (manual) toast(changed ? "Đã cập nhật tiến độ từ thiết bị khác." : "Đã đồng bộ.");
+  } catch (e) {
+    syncInfo.err = e && e.message ? e.message : "lỗi không rõ";
+    if (/PIN/.test(syncInfo.err)) saveSyncCfg({});   // sai PIN thì bỏ PIN đã lưu để nhập lại
+    if (manual) toast("Đồng bộ lỗi: " + syncInfo.err);
+    if (!syncEnabled() && view === "stats" && !session) render();
+  } finally {
+    syncInfo.busy = false;
+    updateSyncUi();
+    if (syncInfo.pending) { syncInfo.pending = false; scheduleSync(); }
+  }
 }
 
 // ===== Sự kiện các mục chính =====
@@ -293,16 +394,21 @@ document.addEventListener("click", e => {
     if (!Logic.nodeUnlocked(n, NODES, state.nodes)) toast("🔒 Qua màn trước (ít nhất 1 sao) để mở màn này.");
     else startNode(n);
   }
-  else if (act === "vi") { state.settings.vi = el.dataset.v === "1"; applyVi(); save(); render(); }
-  else if (act === "goal") { state.settings.goal = Number(el.dataset.v); save(); render(); }
+  else if (act === "vi") { state.settings.vi = el.dataset.v === "1"; touchSettings(); applyVi(); save(); render(); }
+  else if (act === "goal") { state.settings.goal = Number(el.dataset.v); touchSettings(); save(); render(); }
   else if (act === "clear-flags") { state.flagged = []; save(); render(); }
+  else if (act === "sync-on") enableSync();
+  else if (act === "sync-now") runSync(true);
+  else if (act === "sync-off") { saveSyncCfg({}); syncInfo.err = ""; render(); toast("Đã tắt đồng bộ trên máy này."); }
   else if (act === "export") exportProgress();
   else if (act === "import") importProgress();
   else if (act === "reset") {
-    if (confirm("Xóa toàn bộ tiến độ (XP, chuỗi ngày, màn đã qua, câu ôn tập, huy hiệu)? Không thể hoàn tác.")) {
+    if (confirm("Xóa toàn bộ tiến độ (XP, chuỗi ngày, màn đã qua, câu ôn tập, huy hiệu)? Không thể hoàn tác." + (syncCfg().pin ? " Các thiết bị đã bật đồng bộ cũng sẽ bị xóa." : ""))) {
       const keep = state.settings;
       state = Logic.emptyState();
       state.settings = keep;
+      // epoch mới: các máy khác khi đồng bộ sẽ bỏ dữ liệu cũ thay vì làm nó sống lại.
+      state.epoch = Date.now();
       save(); render(); toast("Đã xóa tiến độ.");
     }
   }
@@ -310,7 +416,7 @@ document.addEventListener("click", e => {
 
 document.addEventListener("change", e => {
   if (e.target.id !== "exam-date") return;
-  if (/^\d{4}-\d{2}-\d{2}$/.test(e.target.value)) { state.settings.exam = e.target.value; save(); render(); }
+  if (/^\d{4}-\d{2}-\d{2}$/.test(e.target.value)) { state.settings.exam = e.target.value; touchSettings(); save(); render(); }
 });
 
 function exportProgress() {
@@ -335,8 +441,9 @@ function importProgress() {
     reader.onload = () => {
       const imported = Logic.parseImport(String(reader.result));
       if (!imported) { toast("Tệp không đúng định dạng PMP Quest."); return; }
-      if (confirm("Thay toàn bộ tiến độ hiện tại bằng tiến độ trong tệp này?")) {
+      if (confirm("Thay toàn bộ tiến độ hiện tại bằng tiến độ trong tệp này?" + (syncCfg().pin ? " Các thiết bị đã bật đồng bộ cũng sẽ bị thay." : ""))) {
         state = imported;
+        state.epoch = Date.now();   // nhập tệp = thay thế, kể cả trên các máy khác khi đồng bộ
         save(); applyVi(); render(); toast("Đã nhập tiến độ.");
       }
     };
@@ -455,6 +562,7 @@ function recordAnswer(q, correct) {
   day.answered++;
   if (correct) day.correct++;
   state.cards[q.id] = Logic.applyAnswer(state.cards[q.id], correct, t);
+  state.cards[q.id].t = Date.now();
 }
 
 function answerNow(q, orig) {
@@ -628,7 +736,7 @@ document.addEventListener("click", e => {
   if (act === "opt") pickOption(Number(el.dataset.i));
   else if (act === "next") goNext(false);
   else if (act === "skip") goNext(true);
-  else if (act === "vi") { state.settings.vi = !state.settings.vi; applyVi(); save(); }
+  else if (act === "vi") { state.settings.vi = !state.settings.vi; touchSettings(); applyVi(); save(); }
   else if (act === "flag") {
     const id = el.dataset.id;
     if (id && !state.flagged.includes(id)) state.flagged.push(id);
@@ -663,4 +771,9 @@ document.addEventListener("keydown", e => {
   if (errs.length) console.warn("Ngân hàng câu hỏi có lỗi:\n" + errs.join("\n"));
   applyVi();
   render();
+  if (syncEnabled()) runSync(false);
+  document.addEventListener("visibilitychange", () => {
+    if (document.visibilityState === "visible" && syncEnabled() && Date.now() - (syncCfg().last || 0) > 60000) runSync(false);
+  });
+  window.addEventListener("online", () => { if (syncEnabled()) runSync(false); });
 })();

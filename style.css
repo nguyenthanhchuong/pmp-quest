@@ -407,3 +407,6 @@ body.noscroll .toast { top: calc(66px + env(safe-area-inset-top)); bottom: auto;
   .hero { padding: 22px 24px; }
   .hero-num { font-size: 3.2rem; min-width: 100px; }
 }
+
+/* Ô nhập mã PIN đồng bộ */
+.sync-pin { flex: 1; min-width: 140px; font: inherit; padding: 8px 12px; border-radius: 10px; border: 1px solid var(--line); background: var(--card); color: var(--text); }

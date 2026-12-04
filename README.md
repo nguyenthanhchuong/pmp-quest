@@ -39,12 +39,41 @@ PMI hay các khoá luyện thi, và chưa được PMI kiểm duyệt. Câu nghi
   đối chiếu.
 - Mốc 70% trong kết quả thi thử là mốc tự đặt để theo dõi, không phải điểm chuẩn của PMI.
 
+## Đồng bộ giữa các thiết bị
+
+Tiến độ mặc định chỉ nằm trong trình duyệt từng máy. Bật đồng bộ thì mọi máy dùng chung một
+bản tiến độ lưu trên Google Sheet riêng của anh (qua Google Apps Script, cùng cách với hai sổ chi tiêu).
+
+**Cài một lần:** làm theo hướng dẫn ở đầu file `apps-script.gs` (tạo Sheet mới, dán script, đặt PIN
+trong Script Properties, chạy `thuQuyen`, deploy Web app), rồi dán URL vào `API_URL` ở đầu `app.js`,
+tăng `?v=` của `app.js` trong `index.html` và `sw.js`, tăng `CACHE_VERSION`. Mỗi thiết bị vào mục
+Tiến độ, nhập PIN, bấm "Bật đồng bộ".
+
+**Cách gộp** (`Logic.mergeStates`, có test giao hoán / lũy đẳng / kết hợp trong `test.html`):
+
+| Dữ liệu | Khi hai máy khác nhau |
+|---|---|
+| Câu ôn tập | máy trả lời câu đó gần nhất quyết định hộp và hạn ôn; số đúng/sai lấy số lớn hơn |
+| Ngày học | từng số lấy số lớn hơn (không cộng, để khỏi nhân đôi) |
+| XP | lấy số lớn hơn |
+| Sao các màn | lấy số sao cao hơn |
+| Huy hiệu, câu báo sai, bài thi thử | hợp của hai bên (thi thử giữ 20 bài mới nhất) |
+| Cài đặt (ngôn ngữ, mục tiêu, ngày thi) | máy chỉnh sau thắng |
+| Xóa toàn bộ / nhập tệp | thắng tất cả, kể cả trên các máy khác; dữ liệu cũ không sống lại |
+
+**Giới hạn đã biết:** hai máy cùng học lúc mất mạng rồi mới đồng bộ thì XP và số câu trong ngày chỉ
+giữ máy nhiều hơn chứ không cộng dồn. "Xóa danh sách" câu báo sai không lan sang máy khác (câu báo sai
+là phép hợp nên sẽ hiện lại). Ai biết URL Apps Script và đoán được PIN thì đọc được tiến độ học; nhập sai
+nhiều lần bị khóa tạm 1 / 5 / 30 phút.
+
 ## Cấu trúc
 
 - `questions.js` — ngân hàng câu hỏi.
 - `logic.js` — toàn bộ luật chơi (ôn ngắt quãng, XP, sao, chuỗi ngày, chọn câu thi thử,
   kiểm tra ngân hàng), không đụng DOM.
-- `test.html` — mở là chạy hơn 40 phép thử, gồm cả phép thử đối chứng cho bộ kiểm tra.
+- `sync.js` — vòng đồng bộ (đọc, gộp, ghi có kiểm tra phiên bản) với Google, không đụng DOM.
+- `apps-script.gs` — phần chạy trên Google, dán vào Apps Script (chỉ lưu và trả dữ liệu, không gộp).
+- `test.html` — mở qua http là chạy hơn 70 phép thử, gồm phép thử đối chứng và chạy thử chính `apps-script.gs` trên Google giả.
 - `app.js` / `index.html` / `style.css` — giao diện, sáng/tối theo hệ thống.
 - `sw.js` — service worker ưu tiên mạng, cache chỉ dự phòng khi mất mạng.
 
