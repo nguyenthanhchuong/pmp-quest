@@ -17,7 +17,6 @@ const Logic = (() => {
   const DOMAIN_WEIGHT = { people: 0.42, process: 0.50, business: 0.08 };
 
   const NODE_SIZE = 5;
-  const MAX_MISTAKES = 3;
   const LEVEL_XP = 150;
   const TITLES = ["Thực tập sinh", "Điều phối viên", "Trưởng nhóm", "Quản lý dự án", "Giám đốc dự án", "Chuyên gia PMP"];
   const BOX_DAYS = { 1: 0, 2: 1, 3: 3, 4: 7, 5: 14 };
@@ -64,7 +63,9 @@ const Logic = (() => {
   }
 
   // ===== Màn chơi =====
-  function stars(mistakes) { return mistakes >= MAX_MISTAKES ? 0 : 3 - mistakes; }
+  // Không có mạng: sai bao nhiêu câu cũng được làm hết màn. Làm xong màn luôn được ít nhất 1 sao
+  // (đủ để mở màn kế tiếp); sai càng ít càng nhiều sao: 0 sai = 3 sao, 1 sai = 2 sao, từ 2 sai = 1 sao.
+  function stars(mistakes) { return Math.max(1, 3 - mistakes); }
 
   function nodesOf(questions) {
     const nodes = [];
@@ -314,7 +315,7 @@ const Logic = (() => {
   }
 
   return {
-    DOMAINS, DOMAIN_NAME, DOMAIN_SHORT, DOMAIN_ICON, DOMAIN_WEIGHT, EXAM, NODE_SIZE, MAX_MISTAKES, LEVEL_XP, BOX_DAYS, MASTER_BOX, BADGES,
+    DOMAINS, DOMAIN_NAME, DOMAIN_SHORT, DOMAIN_ICON, DOMAIN_WEIGHT, EXAM, NODE_SIZE, LEVEL_XP, BOX_DAYS, MASTER_BOX, BADGES,
     dateKey, parseKey, addDays, daysBetween, levelInfo, applyAnswer, dueIds, stars, nodesOf, nodeUnlocked,
     shuffle, streak, mockCounts, pickMock, mockSize, mockSeconds, emptyState, normalizeState, parseImport, mergeStates, stableStringify,
     totalAnswered, totalCorrect, domainStats, earnedBadges, validateBank

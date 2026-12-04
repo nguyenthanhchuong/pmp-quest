@@ -169,8 +169,9 @@
   });
 
   // ---------- Màn chơi ----------
-  test("stars: số sao theo số câu sai, sai 3 câu là thua", () => {
-    eq([0, 1, 2, 3, 4].map(Logic.stars), [3, 2, 1, 0, 0]);
+  test("stars: không có mạng, làm xong màn luôn được ít nhất 1 sao", () => {
+    eq([0, 1, 2, 3, 4, 5].map(Logic.stars), [3, 2, 1, 1, 1, 1]);
+    eq(Logic.MAX_MISTAKES, undefined);   // luật mạng đã bỏ hẳn, không để sót hằng số
   });
   test("nodesOf: chia màn 5 câu theo từng domain từ ngân hàng thật", () => {
     const nodes = Logic.nodesOf(QUESTIONS);

@@ -10,7 +10,7 @@ Mở: https://nguyenthanhchuong.github.io/pmp-quest/
 
 | Mục | Mô tả |
 |---|---|
-| **Bản đồ** | Chia theo 3 domain (People, Process, Business Environment). Mỗi màn 5 câu, 3 mạng: sai 3 câu là thua. Không sai câu nào được 3 sao. Qua màn (từ 1 sao) mở màn kế tiếp |
+| **Bản đồ** | Chia theo 3 domain (People, Process, Business Environment). Mỗi màn 5 câu, không có mạng: làm hết là qua màn và mở màn kế tiếp. Sao theo số câu sai: 0 sai = 3 sao, 1 sai = 2 sao, từ 2 sai = 1 sao; chơi lại màn để lấy thêm sao |
 | **Ôn tập** | Câu sai quay lại theo hộp Leitner 1-5 (hạn 0, 1, 3, 7, 14 ngày). Câu mới trả lời đúng vào hộp 2, sai về hộp 1; chỉ lên hộp khi đúng và đã đến hạn |
 | **Thi thử** | Bấm giờ, không có đáp án giữa chừng, nộp bài mới xem kết quả theo domain kèm giải thích các câu sai |
 | **Thưởng** | XP (10/câu đúng ở màn, 5 khi ôn, 3 khi thi thử, 10/sao, 20 khi đạt mục tiêu ngày), cấp độ, chuỗi ngày học, huy hiệu |

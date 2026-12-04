@@ -201,7 +201,7 @@ function viewMap() {
         <p class="domain-sub">${st.seen}/${st.total} câu đã làm · ${st.mastered} câu đã thuộc</p>
         <div class="node-grid">${nodes}</div>
       </section>`;
-  }).join("") + `<p class="note">Qua màn (ít nhất 1 sao) để mở màn kế tiếp. Mỗi màn có ${Logic.MAX_MISTAKES} mạng: sai ${Logic.MAX_MISTAKES} câu là thua; không sai câu nào được 3 sao. Tỷ lệ domain là ước tính, chưa đối chiếu với đề cương PMP hiện hành.</p>`;
+  }).join("") + `<p class="note">Làm hết 5 câu là qua màn và mở màn kế tiếp, sai bao nhiêu câu cũng không bị loại. Sai càng ít càng nhiều sao: không sai câu nào được 3 sao, sai 1 câu được 2 sao, sai từ 2 câu được 1 sao. Muốn thêm sao thì chơi lại màn. Tỷ lệ domain là ước tính, chưa đối chiếu với đề cương PMP hiện hành.</p>`;
 }
 
 function viewMock() {
@@ -456,7 +456,6 @@ function importProgress() {
 function startSession(opts) {
   const s = Object.assign({ idx: 0, mistakes: 0, correct: 0, answers: [], locked: false, picked: -1, xp: 0, order: [], timer: null }, opts);
   s.startedAt = Date.now();
-  if (s.mode === "node") s.hearts = Logic.MAX_MISTAKES;
   if (s.mode === "mock") {
     s.limit = Logic.mockSeconds(s.qids.length);
     s.deadline = s.startedAt + s.limit * 1000;
@@ -497,7 +496,8 @@ function tick() {
   if (left <= 0) finishMock();
 }
 
-const heartsHtml = n => "❤️".repeat(n) + "🖤".repeat(Logic.MAX_MISTAKES - n);
+// Màn bản đồ không có mạng: góc trên chỉ hiện số câu đúng / sai tới giờ.
+const scoreHtml = s => "✅ " + s.correct + " · ❌ " + s.mistakes;
 
 function renderQuestion() {
   const s = session, q = BANK[s.qids[s.idx]];
@@ -506,7 +506,7 @@ function renderQuestion() {
   s.picked = -1;
   const last = s.idx === s.qids.length - 1;
   const left = s.mode === "mock" ? Math.max(0, Math.round((s.deadline - Date.now()) / 1000)) : 0;
-  const meta = s.mode === "node" ? heartsHtml(s.hearts)
+  const meta = s.mode === "node" ? scoreHtml(s)
     : s.mode === "mock" ? '<span id="q-timer">' + fmtClock(left) + "</span>"
     : (s.idx + 1) + "/" + s.qids.length;
 
@@ -574,7 +574,7 @@ function answerNow(q, orig) {
 
   let gained = 0;
   if (correct) { s.correct++; gained = s.mode === "node" ? 10 : 5; }
-  else { s.mistakes++; if (s.mode === "node") s.hearts--; }
+  else s.mistakes++;
   state.xp += gained;
   s.xp += gained;
   s.xp += checkDailyGoal();
@@ -597,8 +597,7 @@ function answerNow(q, orig) {
     </div>`);
 
   const next = $("q-next");
-  const out = s.mode === "node" && s.hearts <= 0;
-  next.textContent = out ? "Hết mạng — xem kết quả" : s.idx === s.qids.length - 1 ? "Xem kết quả" : "Tiếp tục";
+  next.textContent = s.idx === s.qids.length - 1 ? "Xem kết quả" : "Tiếp tục";
   next.disabled = false;
   next.focus();
   $("quiz").querySelector(".feedback").scrollIntoView({ block: "nearest", behavior: "smooth" });
@@ -615,9 +614,8 @@ function goNext(skipped) {
     s.idx >= s.qids.length ? finishMock() : renderQuestion();
     return;
   }
-  if (s.mode === "node" && s.hearts <= 0) { finishNode(false); return; }
   s.idx++;
-  if (s.idx >= s.qids.length) s.mode === "node" ? finishNode(true) : finishReview();
+  if (s.idx >= s.qids.length) s.mode === "node" ? finishNode() : finishReview();
   else renderQuestion();
 }
 
@@ -626,9 +624,9 @@ function resultShell(inner) {
   $("quiz").scrollTop = 0;
 }
 
-function finishNode(win) {
+function finishNode() {
   const s = session;
-  const stars = win ? Logic.stars(s.mistakes) : 0;
+  const stars = Logic.stars(s.mistakes);
   const prev = (state.nodes[s.nodeId] && state.nodes[s.nodeId].stars) || 0;
   if (stars > prev) {
     const bonus = (stars - prev) * 10;
@@ -641,13 +639,13 @@ function finishNode(win) {
   renderTop();
 
   const node = NODE_BY_ID[s.nodeId];
-  const nextN = win ? NODES.find(n => n.domain === node.domain && n.index === node.index + 1) : null;
+  const nextN = NODES.find(n => n.domain === node.domain && n.index === node.index + 1);
   resultShell(`
-    <div class="big">${win ? "🎉" : "💔"}</div>
-    <h2>${win ? "Hoàn thành màn!" : "Hết mạng"}</h2>
-    ${win ? '<div class="result-stars">' + starsHtml(stars) + "</div>" : ""}
+    <div class="big">🎉</div>
+    <h2>Hoàn thành màn!</h2>
+    <div class="result-stars">${starsHtml(stars)}</div>
     <p class="sub">${esc(s.title)} · ${s.correct}/${s.answers.length} câu đúng · +${s.xp} XP</p>
-    ${win ? "" : '<p class="sub">Xem lại giải thích rồi thử lại — câu sai đã được thêm vào mục Ôn tập.</p>'}
+    ${stars < 3 ? '<p class="sub">Chơi lại màn này để lấy thêm sao. Câu sai đã được thêm vào mục Ôn tập.</p>' : ""}
     <div class="result-actions">
       ${nextN ? '<button type="button" class="btn primary" data-q="nextnode" data-id="' + nextN.id + '">▶ Màn tiếp theo</button>' : ""}
       <button type="button" class="btn${nextN ? "" : " primary"}" data-q="again">🔁 Chơi lại màn này</button>
