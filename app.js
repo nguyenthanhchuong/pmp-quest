@@ -104,7 +104,7 @@ function render() {
     b.classList.toggle("on", on);
     if (on) b.setAttribute("aria-current", "page"); else b.removeAttribute("aria-current");
   });
-  $("view").innerHTML = ({ home: viewHome, map: viewMap, mock: viewMock, stats: viewStats })[view]();
+  $("view").innerHTML = ({ home: viewHome, map: viewMap, area: viewArea, mock: viewMock, stats: viewStats })[view]();
   renderTop();
 }
 
@@ -204,6 +204,13 @@ function viewMap() {
   }).join("") + `<p class="note">Làm hết 5 câu là qua màn và mở màn kế tiếp, sai bao nhiêu câu cũng không bị loại. Sai càng ít càng nhiều sao: không sai câu nào được 3 sao, sai 1 câu được 2 sao, sai từ 2 câu được 1 sao. Muốn thêm sao thì chơi lại màn. Tỷ lệ domain là ước tính, chưa đối chiếu với đề cương PMP hiện hành.</p>`;
 }
 
+function setBest(no) {
+  const rs = state.mocks.filter(m => m.set === no);
+  if (!rs.length) return null;
+  const best = Math.max.apply(null, rs.map(m => pct(m.correct, m.total) || 0));
+  return { n: rs.length, best };
+}
+
 function viewMock() {
   const n = Logic.mockSize(QUESTIONS.length);
   const avail = {};
@@ -211,7 +218,13 @@ function viewMock() {
   const c = Logic.mockCounts(n, avail);
   const hist = state.mocks.slice(-5).reverse().map(m => {
     const p = pct(m.correct, m.total);
-    return `<li><span>${fmtDate(m.date)}</span><b>${p}% (${m.correct}/${m.total})</b><span class="muted">${Math.max(1, Math.round(m.secs / 60))} phút</span></li>`;
+    return `<li><span>${fmtDate(m.date)}${m.set ? " · Bộ " + m.set : ""}</span><b>${p}% (${m.correct}/${m.total})</b><span class="muted">${Math.max(1, Math.round(m.secs / 60))} phút</span></li>`;
+  }).join("");
+  const sets = Array.from({ length: Logic.MOCK_SETS }, (_, i) => {
+    const no = i + 1, b = setBest(no);
+    return `<button type="button" class="node ${b ? "done" : "open"}" data-act="mock-set" data-n="${no}" aria-label="Bộ đề ${no}${b ? ", điểm cao nhất " + b.best + "%" : ", chưa làm"}">
+      <span class="no">${no}</span>
+      <span class="meta">${b ? b.best + "% · " + b.n + " lần" : "Chưa làm"}</span></button>`;
   }).join("");
   return `
     <section class="card">
@@ -222,13 +235,38 @@ function viewMock() {
         <div class="fact"><b>${Math.round(Logic.mockSeconds(n) / 60)} phút</b><span>thời gian</span></div>
         <div class="fact"><b>${c.people} · ${c.process} · ${c.business}</b><span>People · Process · Business</span></div>
       </div>
-      <button type="button" class="btn primary block" data-act="mock-start">Bắt đầu thi thử</button>
+      <button type="button" class="btn primary block" data-act="mock-start">Đề ngẫu nhiên mới</button>
       <p class="note">Đề thật có ${Logic.EXAM.questions} câu trong ${Logic.EXAM.minutes} phút; bài thi thử chia thời gian theo cùng tỷ lệ. Tỷ lệ People/Process/Business (42/50/8) là ước tính chưa kiểm chứng với đề cương hiện hành.</p>
+    </section>
+    <section class="card">
+      <h2 class="section-title">Bộ đề cố định</h2>
+      <p class="muted" style="font-size:.85rem;margin-bottom:10px">${Logic.MOCK_SETS} bộ, mỗi bộ ${n} câu, cùng tỷ lệ domain. Câu được chia đều giữa các bộ, mỗi câu chỉ xuất hiện ở một vài bộ. Làm lại cùng một bộ vẫn ra đúng các câu đó (thứ tự đáp án được xáo lại). Thêm câu hỏi mới vào ngân hàng thì các bộ sẽ xáo lại.</p>
+      <div class="node-grid set-grid">${sets}</div>
     </section>
     <section class="card">
       <h2 class="section-title">Lịch sử thi thử</h2>
       ${hist ? '<ul class="hist">' + hist + "</ul>" : '<p class="muted">Chưa có bài thi thử nào.</p>'}
     </section>`;
+}
+
+function viewArea() {
+  const as = Logic.areaStats(state, QUESTIONS);
+  const rows = Logic.AREAS.map(a => {
+    const s = as[a], n = s.right + s.wrong, acc = pct(s.right, n);
+    const due = QUESTIONS.filter(q => q.area === a && state.cards[q.id] && state.cards[q.id].due <= today()).length;
+    return `<div class="dom-row area-row">
+      <div class="top-line"><span>${Logic.AREA_ICON[a]} ${esc(Logic.AREA_NAME[a])}</span><span>${acc === null ? "—" : acc + "% đúng"}</span></div>
+      <div class="bar"><i style="width:${pct(s.seen, s.total) || 0}%"></i></div>
+      <div class="sub">${s.seen}/${s.total} câu đã làm · ${s.mastered} đã thuộc${due ? " · " + due + " đến hạn ôn" : ""}</div>
+      <div class="btn-row" style="margin-top:8px"><button type="button" class="btn small primary" data-act="area" data-id="${a}" ${s.total ? "" : "disabled"}>Luyện ${Math.min(10, s.total)} câu</button></div>
+    </div>`;
+  }).join("");
+  return `
+    <section class="card">
+      <h2 class="section-title">🧭 Ôn theo PM Area</h2>
+      <p class="muted" style="font-size:.85rem">10 Knowledge Area của PMBOK. Mỗi lượt luyện 10 câu của một area, ưu tiên câu đang sai hoặc đến hạn ôn, rồi câu chưa làm. Có đáp án và giải thích ngay sau mỗi câu, không bị loại. Phân loại area là của app, đề thi thật chia theo 3 domain.</p>
+    </section>
+    <section class="card">${rows}</section>`;
 }
 
 function viewStats() {
@@ -389,6 +427,8 @@ document.addEventListener("click", e => {
   if (act === "next-node") { const n = nextNode(); n ? startNode(n) : setView("map"); }
   else if (act === "review") startReview();
   else if (act === "mock" || act === "mock-start") { act === "mock" ? setView("mock") : startMock(); }
+  else if (act === "mock-set") startMock(Number(el.dataset.n));
+  else if (act === "area") startArea(el.dataset.id);
   else if (act === "node") {
     const n = NODE_BY_ID[el.dataset.id];
     if (!Logic.nodeUnlocked(n, NODES, state.nodes)) toast("🔒 Qua màn trước (ít nhất 1 sao) để mở màn này.");
@@ -484,8 +524,19 @@ function startReview() {
   startSession({ mode: "review", title: "Ôn tập", qids: ids });
 }
 
-function startMock() {
-  startSession({ mode: "mock", title: "Thi thử", qids: Logic.pickMock(QUESTIONS, Logic.mockSize(QUESTIONS.length)) });
+function startMock(setNo) {
+  if (setNo) {
+    const ids = Logic.mockSets(QUESTIONS)[setNo - 1];
+    startSession({ mode: "mock", title: "Thi thử · Bộ đề " + setNo, qids: ids, setNo });
+  } else {
+    startSession({ mode: "mock", title: "Thi thử", qids: Logic.pickMock(QUESTIONS, Logic.mockSize(QUESTIONS.length)) });
+  }
+}
+
+function startArea(a) {
+  const ids = Logic.pickArea(state, QUESTIONS, a, 10, today());
+  if (!ids.length) { toast("Area này chưa có câu hỏi."); return; }
+  startSession({ mode: "area", title: Logic.AREA_SHORT[a], qids: ids, area: a });
 }
 
 function tick() {
@@ -521,6 +572,7 @@ function renderQuestion() {
       <div class="quiz-body">
         <div class="q-tags">
           <span class="tag dom-${q.domain}">${Logic.DOMAIN_ICON[q.domain]} ${esc(Logic.DOMAIN_SHORT[q.domain])}</span>
+          <span class="tag">${Logic.AREA_ICON[q.area]} ${esc(Logic.AREA_SHORT[q.area])}</span>
           <span class="tag">${esc(q.topic)}</span>
           <span class="muted" style="font-size:0.8rem">Câu ${s.idx + 1}/${s.qids.length} · ${esc(s.title)}</span>
         </div>
@@ -615,7 +667,7 @@ function goNext(skipped) {
     return;
   }
   s.idx++;
-  if (s.idx >= s.qids.length) s.mode === "node" ? finishNode() : finishReview();
+  if (s.idx >= s.qids.length) s.mode === "node" ? finishNode() : s.mode === "area" ? finishArea() : finishReview();
   else renderQuestion();
 }
 
@@ -670,6 +722,23 @@ function finishReview() {
     </div>`);
 }
 
+function finishArea() {
+  const s = session;
+  checkBadges();
+  save();
+  renderTop();
+  const as = Logic.areaStats(state, QUESTIONS)[s.area];
+  resultShell(`
+    <div class="big">${Logic.AREA_ICON[s.area]}</div>
+    <h2>Xong lượt luyện ${esc(Logic.AREA_SHORT[s.area])}</h2>
+    <p class="sub">${s.correct}/${s.answers.length} câu đúng · +${s.xp} XP</p>
+    <p class="sub">Area này: đã làm ${as.seen}/${as.total} câu, đã thuộc ${as.mastered}. Câu sai đã được thêm vào mục Ôn tập.</p>
+    <div class="result-actions">
+      <button type="button" class="btn primary" data-q="area-again">Luyện tiếp area này</button>
+      <button type="button" class="btn" data-q="to-area">🧭 Chọn area khác</button>
+    </div>`);
+}
+
 function finishMock() {
   const s = session;
   if (!s) return;
@@ -691,8 +760,10 @@ function finishMock() {
   const xp = correct * 3;
   state.xp += xp;
   const secs = Math.min(s.limit, Math.round((Date.now() - s.startedAt) / 1000));
-  state.mocks.push({ date: today(), total: s.answers.length, correct, secs, byDomain });
-  state.mocks = state.mocks.slice(-20);
+  const rec = { date: today(), total: s.answers.length, correct, secs, byDomain };
+  if (s.setNo) rec.set = s.setNo;
+  state.mocks.push(rec);
+  state.mocks = state.mocks.slice(-Logic.MOCK_KEEP);
   s.xp = xp + checkDailyGoal();
   checkBadges();
   save();
@@ -750,7 +821,9 @@ document.addEventListener("click", e => {
   else if (act === "again") { const n = NODE_BY_ID[session.nodeId]; closeSession(); startNode(n); }
   else if (act === "nextnode") { const n = NODE_BY_ID[el.dataset.id]; closeSession(); startNode(n); }
   else if (act === "review-again") { closeSession(); startReview(); }
-  else if (act === "mock-again") { closeSession(); startMock(); }
+  else if (act === "mock-again") { const sn = session.setNo; closeSession(); startMock(sn); }
+  else if (act === "area-again") { const a = session.area; closeSession(); startArea(a); }
+  else if (act === "to-area") { closeSession(); setView("area"); }
   else if (act === "to-map") { closeSession(); setView("map"); }
   else if (act === "to-home") { closeSession(); setView("home"); }
 });

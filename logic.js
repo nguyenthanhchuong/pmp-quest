@@ -10,6 +10,23 @@ const Logic = (() => {
   const DOMAIN_ICON = { people: "👥", process: "⚙️", business: "🏢" };
   const ID_PREFIX = { people: "P", process: "R", business: "B" };
 
+  // 10 Knowledge Area của PMBOK: mỗi câu gắn đúng một area để ôn theo chủ đề.
+  const AREAS = ["integration", "scope", "schedule", "cost", "quality", "resource", "communications", "risk", "procurement", "stakeholder"];
+  const AREA_NAME = {
+    integration: "Tích hợp (Integration)", scope: "Phạm vi (Scope)", schedule: "Tiến độ (Schedule)", cost: "Chi phí (Cost)",
+    quality: "Chất lượng (Quality)", resource: "Nguồn lực (Resource)", communications: "Truyền thông (Communications)",
+    risk: "Rủi ro (Risk)", procurement: "Mua sắm (Procurement)", stakeholder: "Bên liên quan (Stakeholder)"
+  };
+  const AREA_SHORT = {
+    integration: "Tích hợp", scope: "Phạm vi", schedule: "Tiến độ", cost: "Chi phí", quality: "Chất lượng",
+    resource: "Nguồn lực", communications: "Truyền thông", risk: "Rủi ro", procurement: "Mua sắm", stakeholder: "Bên liên quan"
+  };
+  const AREA_ICON = {
+    integration: "🧩", scope: "📐", schedule: "📅", cost: "💰", quality: "✅", resource: "👷", communications: "📣", risk: "⚠️", procurement: "🤝", stakeholder: "🎯"
+  };
+  const MOCK_SETS = 10;    // số bộ đề thi thử cố định
+  const MOCK_KEEP = 40;    // số bài thi thử giữ trong lịch sử
+
   // Số câu và thời gian thi: đọc từ trang pmi.org ngày 03/12/2026.
   const EXAM = { questions: 180, minutes: 240 };
   // Tỷ lệ domain dùng để chọn câu thi thử. CHƯA kiểm chứng với đề cương hiện hành
@@ -143,6 +160,74 @@ const Logic = (() => {
   function mockSize(total) { return Math.min(60, total); }
   function mockSeconds(n) { return Math.round(n * EXAM.minutes * 60 / EXAM.questions); }
 
+  // ===== Bộ đề thi thử cố định =====
+  // Bộ đề được TÍNH từ ngân hàng bằng bộ sinh số ngẫu nhiên có hạt giống cố định, nên máy nào cũng ra
+  // cùng một bộ đề mà không phải lưu gì. Mỗi bộ đúng tỷ lệ domain; câu được chia đều nhất có thể giữa
+  // các bộ (câu ít được dùng nhất vào trước) nên mỗi câu xuất hiện tối đa ceil(số chỗ / số câu) lần và
+  // không câu nào lặp trong cùng một bộ. Thêm hoặc bớt câu hỏi sẽ làm các bộ đề xáo lại.
+  function seededRng(seed) {
+    let a = seed >>> 0;
+    return () => {
+      a = (a + 0x6D2B79F5) >>> 0;
+      let t = a;
+      t = Math.imul(t ^ (t >>> 15), t | 1);
+      t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
+      return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+    };
+  }
+
+  function mockSets(questions, n, size) {
+    n = n || MOCK_SETS;
+    const rnd = seededRng(20261204);
+    const byDomain = {}, avail = {};
+    DOMAINS.forEach(d => {
+      byDomain[d] = questions.filter(q => q.domain === d).map(q => q.id).sort();
+      avail[d] = byDomain[d].length;
+    });
+    const counts = mockCounts(size || mockSize(questions.length), avail);
+    const rank = {}, used = {};
+    DOMAINS.forEach(d => shuffle(byDomain[d], rnd).forEach((id, i) => { rank[id] = i; used[id] = 0; }));
+    const sets = [];
+    for (let s = 0; s < n; s++) {
+      let picked = [];
+      DOMAINS.forEach(d => {
+        const take = byDomain[d].slice().sort((x, y) => used[x] - used[y] || rank[x] - rank[y]).slice(0, counts[d]);
+        take.forEach(id => { used[id]++; });
+        picked = picked.concat(take);
+      });
+      sets.push(shuffle(picked, rnd));
+    }
+    return sets;
+  }
+
+  // ===== Ôn theo PM Area =====
+  // Ưu tiên câu từng sai và đã đến hạn, rồi câu chưa làm, rồi câu đã làm đúng (hộp thấp trước).
+  function pickArea(s, questions, area, n, today, rnd) {
+    const tier = q => {
+      const c = s.cards[q.id];
+      if (c && c.due <= today) return 0;
+      if (!c) return 1;
+      return 2 + (c.box || 1) / 10;
+    };
+    const items = shuffle(questions.filter(q => q.area === area), rnd)
+      .map((q, i) => ({ id: q.id, t: tier(q), i }));
+    items.sort((a, b) => a.t - b.t || a.i - b.i);
+    return shuffle(items.slice(0, n).map(x => x.id), rnd);
+  }
+
+  function areaStats(s, questions) {
+    const out = {};
+    AREAS.forEach(a => { out[a] = { total: 0, seen: 0, right: 0, wrong: 0, mastered: 0 }; });
+    questions.forEach(q => {
+      const o = out[q.area];
+      if (!o) return;
+      const c = s.cards[q.id];
+      o.total++;
+      if (c) { o.seen++; o.right += c.r; o.wrong += c.w; if (c.box >= MASTER_BOX) o.mastered++; }
+    });
+    return out;
+  }
+
   // ===== Trạng thái lưu trên máy =====
   function emptyState() {
     return {
@@ -238,7 +323,7 @@ const Logic = (() => {
     out.mocks = a.mocks.concat(b.mocks)
       .filter(m => { const k = stableStringify(m); if (seen.has(k)) return false; seen.add(k); return true; })
       .sort((m, n) => String(m.date).localeCompare(String(n.date)) || stableStringify(m).localeCompare(stableStringify(n)))
-      .slice(-20);
+      .slice(-MOCK_KEEP);
 
     const sa = a.settings, sb = b.settings;
     const pick = sa.t !== sb.t ? (sa.t > sb.t ? sa : sb) : (stableStringify(sa) >= stableStringify(sb) ? sa : sb);
@@ -301,6 +386,7 @@ const Logic = (() => {
       seen.add(q.id);
       if (!DOMAINS.includes(q.domain)) errors.push(at + ": domain không hợp lệ");
       else if (q.id.charAt(0) !== ID_PREFIX[q.domain]) errors.push(at + ": tiền tố id không khớp domain");
+      if (!AREAS.includes(q.area)) errors.push(at + ": area (PM Area) không hợp lệ");
       if (!text(q.topic)) errors.push(at + ": thiếu topic");
       if (!q.q || !text(q.q.en) || !text(q.q.vi)) errors.push(at + ": đề bài thiếu en hoặc vi");
       if (!Array.isArray(q.opts) || q.opts.length !== 4) errors.push(at + ": phải có đúng 4 đáp án");
@@ -315,9 +401,9 @@ const Logic = (() => {
   }
 
   return {
-    DOMAINS, DOMAIN_NAME, DOMAIN_SHORT, DOMAIN_ICON, DOMAIN_WEIGHT, EXAM, NODE_SIZE, LEVEL_XP, BOX_DAYS, MASTER_BOX, BADGES,
+    DOMAINS, DOMAIN_NAME, DOMAIN_SHORT, DOMAIN_ICON, DOMAIN_WEIGHT, AREAS, AREA_NAME, AREA_SHORT, AREA_ICON, MOCK_SETS, MOCK_KEEP, EXAM, NODE_SIZE, LEVEL_XP, BOX_DAYS, MASTER_BOX, BADGES,
     dateKey, parseKey, addDays, daysBetween, levelInfo, applyAnswer, dueIds, stars, nodesOf, nodeUnlocked,
-    shuffle, streak, mockCounts, pickMock, mockSize, mockSeconds, emptyState, normalizeState, parseImport, mergeStates, stableStringify,
+    shuffle, streak, mockCounts, pickMock, mockSize, mockSeconds, mockSets, pickArea, areaStats, emptyState, normalizeState, parseImport, mergeStates, stableStringify,
     totalAnswered, totalCorrect, domainStats, earnedBadges, validateBank
   };
 })();

@@ -254,6 +254,84 @@
       yes(Math.abs(by(d) - n * Logic.DOMAIN_WEIGHT[d]) <= 1 || by(d) === have, d + " lệch tỷ lệ: " + by(d) + " / " + n);
     });
   });
+  // ---------- Bộ đề cố định và ôn theo PM Area ----------
+  test("PM Area: mọi câu có area hợp lệ, và mỗi area đủ câu để luyện (>= 20 câu)", () => {
+    const by = {};
+    QUESTIONS.forEach(q => { by[q.area] = (by[q.area] || 0) + 1; });
+    Logic.AREAS.forEach(a => yes((by[a] || 0) >= 20, "area " + a + " chỉ có " + (by[a] || 0) + " câu"));
+    eq(Object.keys(by).sort(), Logic.AREAS.slice().sort(), "có area ngoài danh sách");
+  });
+  test("PM Area: đối chứng, validateBank bắt được area sai hoặc thiếu", () => {
+    const bad = JSON.parse(JSON.stringify(QUESTIONS.slice(0, 3)));
+    bad[0].area = "khong-co"; delete bad[1].area;
+    const errs = Logic.validateBank(bad);
+    eq(errs.filter(e => e.includes("area")).length, 2);
+  });
+  test("areaStats: đếm theo area, tổng bằng cả ngân hàng", () => {
+    const s = Logic.emptyState(), q0 = QUESTIONS[0];
+    s.cards[q0.id] = { box: 5, due: "2026-12-20", r: 3, w: 1 };
+    const st = Logic.areaStats(s, QUESTIONS);
+    eq(Logic.AREAS.reduce((t, a) => t + st[a].total, 0), QUESTIONS.length);
+    eq([st[q0.area].seen, st[q0.area].right, st[q0.area].wrong, st[q0.area].mastered], [1, 3, 1, 1]);
+  });
+  test("pickArea: chỉ lấy câu của area, không trùng, ưu tiên câu đến hạn rồi câu chưa làm", () => {
+    const area = "scope", T = "2026-12-04";
+    const ofArea = QUESTIONS.filter(q => q.area === area).map(q => q.id);
+    const s = Logic.emptyState();
+    s.cards[ofArea[0]] = { box: 1, due: T, r: 0, w: 1 };            // đến hạn: phải được chọn
+    s.cards[ofArea[1]] = { box: 5, due: "2027-01-01", r: 4, w: 0 }; // đã thuộc, chưa đến hạn: chọn sau cùng
+    const ids = Logic.pickArea(s, QUESTIONS, area, 10, T, seeded(7));
+    eq(ids.length, 10);
+    eq(new Set(ids).size, 10, "trùng câu");
+    yes(ids.every(id => ofArea.includes(id)), "lấy câu ngoài area");
+    yes(ids.includes(ofArea[0]), "câu đến hạn phải được ưu tiên");
+    yes(!ids.includes(ofArea[1]), "câu đã thuộc không được lấy khi còn nhiều câu chưa làm");
+    eq(Logic.pickArea(s, QUESTIONS, area, 10000, T, seeded(1)).length, ofArea.length, "xin nhiều hơn số câu có thì lấy hết");
+  });
+  test("mockSets: 10 bộ, mỗi bộ đúng cỡ, không câu nào lặp trong một bộ, đúng id có thật", () => {
+    const sets = Logic.mockSets(QUESTIONS), n = Logic.mockSize(QUESTIONS.length);
+    eq(sets.length, 10);
+    sets.forEach((ids, i) => {
+      eq(ids.length, n, "bộ " + (i + 1) + " sai cỡ");
+      eq(new Set(ids).size, n, "bộ " + (i + 1) + " có câu lặp");
+      yes(ids.every(id => QUESTIONS.some(q => q.id === id)), "id không tồn tại");
+    });
+  });
+  test("mockSets: mỗi bộ đúng tỷ lệ domain như thi thử thường", () => {
+    const n = Logic.mockSize(QUESTIONS.length), avail = {};
+    Logic.DOMAINS.forEach(d => { avail[d] = QUESTIONS.filter(q => q.domain === d).length; });
+    const want = Logic.mockCounts(n, avail);
+    Logic.mockSets(QUESTIONS).forEach((ids, i) => {
+      Logic.DOMAINS.forEach(d => {
+        eq(ids.filter(id => QUESTIONS.find(q => q.id === id).domain === d).length, want[d], "bộ " + (i + 1) + " domain " + d);
+      });
+    });
+  });
+  test("mockSets: cố định (gọi lại ra y hệt), dùng hết ngân hàng và chia đều (mỗi câu tối đa 2 lần khi ngân hàng đủ lớn)", () => {
+    const a = Logic.mockSets(QUESTIONS), b = Logic.mockSets(QUESTIONS);
+    eq(a, b, "gọi lại ra khác");
+    const use = {};
+    a.forEach(ids => ids.forEach(id => { use[id] = (use[id] || 0) + 1; }));
+    yes(QUESTIONS.every(q => use[q.id] >= 1), "có câu không bộ nào dùng");
+    const total = a.length * a[0].length, cap = Math.ceil(total / QUESTIONS.length) + 1;
+    yes(Math.max(...Object.values(use)) <= Math.max(2, cap), "có câu lặp quá nhiều: " + Math.max(...Object.values(use)));
+    // chia đều theo từng domain: chênh lệch số lần dùng giữa hai câu cùng domain không quá 1
+    Logic.DOMAINS.forEach(d => {
+      const u = QUESTIONS.filter(q => q.domain === d).map(q => use[q.id] || 0);
+      yes(Math.max(...u) - Math.min(...u) <= 1, "domain " + d + " chia không đều");
+    });
+  });
+  test("mockSets: các bộ khác nhau, không phải một bộ lặp lại", () => {
+    const sets = Logic.mockSets(QUESTIONS).map(ids => ids.slice().sort().join());
+    yes(new Set(sets).size === sets.length, "có hai bộ giống hệt nhau");
+  });
+  test("mockSets: ngân hàng nhỏ vẫn chạy (cỡ bộ bị chặn theo số câu có)", () => {
+    const small = QUESTIONS.slice(0, 20);
+    const sets = Logic.mockSets(small, 3);
+    eq(sets.length, 3);
+    sets.forEach(ids => { eq(ids.length, Logic.mockSize(20)); eq(new Set(ids).size, ids.length); });
+  });
+
   test("mockSize và mockSeconds theo 180 câu / 240 phút", () => {
     eq(Logic.mockSize(30), 30);
     eq(Logic.mockSize(100), 60);
@@ -394,14 +472,15 @@
     eq(m.badges, { first: "2026-12-04", mock: "2026-12-12" });
     eq(m.flagged, ["P01", "P02"]);
   });
-  test("mergeStates: bài thi thử gộp bỏ trùng, giữ 20 bài mới nhất", () => {
+  test("mergeStates: bài thi thử gộp bỏ trùng, giữ 40 bài mới nhất", () => {
     const a = Logic.emptyState(), b = Logic.emptyState();
     for (let i = 0; i < 15; i++) a.mocks.push({ date: "2026-12-" + String(10 + i).padStart(2, "0"), total: 30, correct: 20, secs: 100 });
     b.mocks = a.mocks.slice(0, 5).concat([{ date: "2026-12-30", total: 30, correct: 25, secs: 90 }]);
     const m = Logic.mergeStates(a, b);
     eq(m.mocks.length, 16);
-    for (let i = 0; i < 12; i++) b.mocks.push({ date: "2027-01-" + String(10 + i), total: 30, correct: 1, secs: 1 });
-    eq(Logic.mergeStates(a, b).mocks.length, 20);
+    for (let i = 0; i < 30; i++) b.mocks.push({ date: "2027-01-" + String(10 + i), total: 30, correct: 1, secs: 1 });
+    eq(Logic.mergeStates(a, b).mocks.length, Logic.MOCK_KEEP);
+    eq(Logic.MOCK_KEEP, 40);
   });
   test("mergeStates: cài đặt chỉnh sau (t lớn hơn) thắng", () => {
     const a = Logic.emptyState(), b = Logic.emptyState();
