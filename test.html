@@ -406,6 +406,46 @@
     sets.forEach(ids => { eq(ids.length, Logic.mockSize(20)); eq(new Set(ids).size, ids.length); });
   });
 
+  // ---------- Đề thi đầy đủ 180 câu / 240 phút ----------
+  test("fullExams: đúng số đề, mỗi đề 180 câu, không câu nào lặp trong một đề, id có thật", () => {
+    const ex = Logic.fullExams(QUESTIONS);
+    eq(ex.length, Logic.FULL_EXAMS);
+    ex.forEach((ids, i) => {
+      eq(ids.length, Logic.EXAM.questions, "đề " + (i + 1) + " sai cỡ");
+      eq(new Set(ids).size, ids.length, "đề " + (i + 1) + " có câu lặp");
+      yes(ids.every(id => QUESTIONS.some(q => q.id === id)), "id không tồn tại");
+    });
+  });
+  test("fullExams: mỗi đề đúng tỷ lệ domain của đề thật, và thời gian là 240 phút", () => {
+    const avail = {};
+    Logic.DOMAINS.forEach(d => { avail[d] = QUESTIONS.filter(q => q.domain === d).length; });
+    const want = Logic.mockCounts(Logic.EXAM.questions, avail);
+    Logic.fullExams(QUESTIONS).forEach((ids, i) => {
+      Logic.DOMAINS.forEach(d => {
+        eq(ids.filter(id => QUESTIONS.find(q => q.id === id).domain === d).length, want[d], "đề " + (i + 1) + " domain " + d);
+      });
+    });
+    eq(Logic.mockSeconds(Logic.EXAM.questions) / 60, 240, "phút");
+  });
+  test("fullExams: cố định, dùng hết ngân hàng, câu chia đều giữa các đề, các đề khác nhau", () => {
+    const a = Logic.fullExams(QUESTIONS);
+    eq(a, Logic.fullExams(QUESTIONS), "gọi lại ra khác");
+    const use = {};
+    a.forEach(ids => ids.forEach(id => { use[id] = (use[id] || 0) + 1; }));
+    yes(QUESTIONS.every(q => use[q.id] >= 1), "có câu không đề nào dùng");
+    Logic.DOMAINS.forEach(d => {
+      const u = QUESTIONS.filter(q => q.domain === d).map(q => use[q.id] || 0);
+      yes(Math.max(...u) - Math.min(...u) <= 1, "domain " + d + " chia không đều");
+    });
+    yes(new Set(a.map(ids => ids.slice().sort().join())).size === a.length, "có hai đề giống hệt nhau");
+    yes(a[0].join() !== Logic.mockSets(QUESTIONS, 3, 180)[0].join(), "đề đầy đủ dùng cùng hạt giống với bộ đề 60 câu");
+  });
+  test("fullExams: ngân hàng nhỏ hơn 180 câu thì cỡ đề bị chặn theo số câu có", () => {
+    const ex = Logic.fullExams(QUESTIONS.slice(0, 40), 2);
+    eq(ex.length, 2);
+    ex.forEach(ids => { eq(ids.length, 40); eq(new Set(ids).size, 40); });
+  });
+
   test("mockSize và mockSeconds theo 180 câu / 240 phút", () => {
     eq(Logic.mockSize(30), 30);
     eq(Logic.mockSize(100), 60);

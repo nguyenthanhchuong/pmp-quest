@@ -134,6 +134,7 @@ function viewHome() {
   });
 
   return `
+    ${resumeCardHtml()}
     <section class="card hero">
       <div class="hero-num">${heroNum}<small>NGÀY</small></div>
       <div>
@@ -204,11 +205,59 @@ function viewMap() {
   }).join("") + `<p class="note">Làm hết 5 câu là qua màn và mở màn kế tiếp, sai bao nhiêu câu cũng không bị loại. Sai càng ít càng nhiều sao: không sai câu nào được 3 sao, sai 1 câu được 2 sao, sai từ 2 câu được 1 sao. Muốn thêm sao thì chơi lại màn. Tỷ lệ domain là ước tính, chưa đối chiếu với đề cương PMP hiện hành.</p>`;
 }
 
-function setBest(no) {
-  const rs = state.mocks.filter(m => m.set === no);
+function setBest(no, key) {
+  key = key || "set";
+  const rs = state.mocks.filter(m => m[key] === no);
   if (!rs.length) return null;
   const best = Math.max.apply(null, rs.map(m => pct(m.correct, m.total) || 0));
   return { n: rs.length, best };
+}
+
+// ===== Bài thi dở (lưu trên máy để làm tiếp sau khi tải lại trang hoặc đóng app) =====
+// Đồng hồ tính theo giờ kết thúc cố định (deadline): đóng app thì đồng hồ vẫn chạy, như thi thật.
+const MOCK_SAVE_KEY = "pmpq_mock_session";
+function saveMockSession() {
+  const s = session;
+  if (!s || s.mode !== "mock") return;
+  try {
+    localStorage.setItem(MOCK_SAVE_KEY, JSON.stringify({ v: 1, title: s.title, qids: s.qids, setNo: s.setNo || 0, fullNo: s.fullNo || 0,
+      idx: s.idx, answers: s.answers, startedAt: s.startedAt, deadline: s.deadline, limit: s.limit }));
+  } catch (e) { /* bộ nhớ đầy hoặc bị chặn: vẫn thi được, chỉ không làm tiếp được sau khi tải lại */ }
+}
+function clearMockSession() { try { localStorage.removeItem(MOCK_SAVE_KEY); } catch (e) { /* bỏ qua */ } }
+function loadMockSession() {
+  try {
+    const o = JSON.parse(localStorage.getItem(MOCK_SAVE_KEY) || "null");
+    if (!o || o.v !== 1 || !Array.isArray(o.qids) || !o.qids.length || !o.qids.every(id => BANK[id])) return null;
+    if (!Array.isArray(o.answers) || !Number.isInteger(o.idx) || o.idx < 0 || o.idx > o.qids.length || o.answers.length !== o.idx) return null;
+    if (![o.startedAt, o.deadline, o.limit].every(x => typeof x === "number" && isFinite(x))) return null;
+    return o;
+  } catch (e) { return null; }
+}
+function resumeCardHtml() {
+  const o = loadMockSession();
+  if (!o) return "";
+  const left = Math.round((o.deadline - Date.now()) / 1000);
+  return `<section class="card resume">
+    <h2 class="section-title">⏱ Bài thi đang dở</h2>
+    <p><b>${esc(o.title)}</b> · đã làm ${o.answers.length}/${o.qids.length} câu · ${left > 0 ? "còn " + Math.max(1, Math.ceil(left / 60)) + " phút (đồng hồ vẫn chạy khi anh thoát ra)" : "đã hết giờ"}.</p>
+    <div class="btn-row"><button type="button" class="btn primary" data-act="mock-resume">${left > 0 ? "Làm tiếp" : "Xem kết quả"}</button>
+    <button type="button" class="btn small danger" data-act="mock-drop">Bỏ bài này</button></div>
+  </section>`;
+}
+function resumeMock() {
+  const o = loadMockSession();
+  if (!o) { render(); return; }
+  const s = { idx: o.idx, mistakes: 0, correct: 0, answers: o.answers, locked: false, picked: -1, picks: [], xp: 0, order: [], timer: null,
+    mode: "mock", title: o.title, qids: o.qids, startedAt: o.startedAt, deadline: o.deadline, limit: o.limit };
+  if (o.setNo) s.setNo = o.setNo;
+  if (o.fullNo) s.fullNo = o.fullNo;
+  session = s;
+  $("quiz").hidden = false;
+  document.body.classList.add("noscroll");
+  if (Date.now() >= s.deadline || s.idx >= s.qids.length) { finishMock(); return; }
+  s.timer = setInterval(tick, 1000);
+  renderQuestion();
 }
 
 function viewMock() {
@@ -218,7 +267,7 @@ function viewMock() {
   const c = Logic.mockCounts(n, avail);
   const hist = state.mocks.slice(-5).reverse().map(m => {
     const p = pct(m.correct, m.total);
-    return `<li><span>${fmtDate(m.date)}${m.set ? " · Bộ " + m.set : ""}</span><b>${p}% (${m.correct}/${m.total})</b><span class="muted">${Math.max(1, Math.round(m.secs / 60))} phút</span></li>`;
+    return `<li><span>${fmtDate(m.date)}${m.full ? " · Thi thật " + m.full : m.set ? " · Bộ " + m.set : ""}</span><b>${p}% (${m.correct}/${m.total})</b><span class="muted">${Math.max(1, Math.round(m.secs / 60))} phút</span></li>`;
   }).join("");
   const sets = Array.from({ length: Logic.MOCK_SETS }, (_, i) => {
     const no = i + 1, b = setBest(no);
@@ -226,9 +275,28 @@ function viewMock() {
       <span class="no">${no}</span>
       <span class="meta">${b ? b.best + "% · " + b.n + " lần" : "Chưa làm"}</span></button>`;
   }).join("");
+  const fullAvail = Logic.mockCounts(Logic.EXAM.questions, avail);
+  const fulls = Array.from({ length: Logic.FULL_EXAMS }, (_, i) => {
+    const no = i + 1, b = setBest(no, "full");
+    return `<button type="button" class="node ${b ? "done" : "open"}" data-act="mock-full" data-n="${no}" aria-label="Đề thi đầy đủ ${no}${b ? ", điểm cao nhất " + b.best + "%" : ", chưa làm"}">
+      <span class="no">Đề ${no}</span>
+      <span class="meta">${b ? b.best + "% · " + b.n + " lần" : "Chưa làm"}</span></button>`;
+  }).join("");
   return `
+    ${resumeCardHtml()}
     <section class="card">
-      <h2 class="section-title">📝 Thi thử</h2>
+      <h2 class="section-title">🎓 Thi thử như thi thật</h2>
+      <p>Đề đầy đủ <b>${Logic.EXAM.questions} câu trong ${Logic.EXAM.minutes} phút</b> (4 giờ), không có đáp án giữa chừng, nộp bài mới xem kết quả. Đồng hồ chạy liên tục; nếu anh tải lại trang hoặc thoát app, vào lại sẽ làm tiếp được nhưng giờ vẫn trôi như thi thật.</p>
+      <div class="facts">
+        <div class="fact"><b>${Logic.EXAM.questions}</b><span>câu hỏi</span></div>
+        <div class="fact"><b>${Logic.EXAM.minutes} phút</b><span>thời gian</span></div>
+        <div class="fact"><b>${fullAvail.people} · ${fullAvail.process} · ${fullAvail.business}</b><span>People · Process · Business</span></div>
+      </div>
+      <div class="node-grid set-grid">${fulls}</div>
+      <p class="note">${Logic.FULL_EXAMS} đề cố định, trộn từ cả ngân hàng nên mỗi câu có thể nằm ở nhiều đề. App chưa mô phỏng giờ nghỉ giữa bài và chưa cho quay lại câu trước; số giờ nghỉ và cách chia phần của kỳ thi thật chưa được đối chiếu với PMI.</p>
+    </section>
+    <section class="card">
+      <h2 class="section-title">📝 Thi thử rút gọn</h2>
       <p>Làm một lượt câu hỏi bấm giờ như thi thật: không có đáp án giữa chừng, nộp bài mới xem kết quả và giải thích.</p>
       <div class="facts">
         <div class="fact"><b>${n}</b><span>câu hỏi</span></div>
@@ -428,6 +496,11 @@ document.addEventListener("click", e => {
   else if (act === "review") startReview();
   else if (act === "mock" || act === "mock-start") { act === "mock" ? setView("mock") : startMock(); }
   else if (act === "mock-set") startMock(Number(el.dataset.n));
+  else if (act === "mock-full") {
+    if (confirm("Đây là đề " + Logic.EXAM.questions + " câu, " + Logic.EXAM.minutes + " phút (4 giờ). Đồng hồ chạy ngay khi bắt đầu. Bắt đầu?")) startMock(0, Number(el.dataset.n));
+  }
+  else if (act === "mock-resume") resumeMock();
+  else if (act === "mock-drop") { if (confirm("Bỏ bài thi đang dở? Kết quả sẽ không được lưu.")) { clearMockSession(); render(); } }
   else if (act === "area") startArea(el.dataset.id);
   else if (act === "node") {
     const n = NODE_BY_ID[el.dataset.id];
@@ -504,11 +577,13 @@ function startSession(opts) {
   session = s;
   $("quiz").hidden = false;
   document.body.classList.add("noscroll");
+  saveMockSession();
   renderQuestion();
 }
 
 function closeSession() {
   if (session && session.timer) clearInterval(session.timer);
+  if (session && session.mode === "mock") clearMockSession();
   session = null;
   $("quiz").hidden = true;
   $("quiz").innerHTML = "";
@@ -524,8 +599,12 @@ function startReview() {
   startSession({ mode: "review", title: "Ôn tập", qids: ids });
 }
 
-function startMock(setNo) {
-  if (setNo) {
+function startMock(setNo, fullNo) {
+  if (loadMockSession() && !confirm("Đang có một bài thi dở. Bắt đầu bài mới sẽ bỏ bài đó. Tiếp tục?")) return;
+  if (fullNo) {
+    const ids = Logic.fullExams(QUESTIONS)[fullNo - 1];
+    startSession({ mode: "mock", title: "Thi thật · Đề " + fullNo, qids: ids, fullNo });
+  } else if (setNo) {
     const ids = Logic.mockSets(QUESTIONS)[setNo - 1];
     startSession({ mode: "mock", title: "Thi thử · Bộ đề " + setNo, qids: ids, setNo });
   } else {
@@ -691,6 +770,7 @@ function goNext(skipped) {
     const chosen = skipped ? (multi ? [] : -1) : multi ? s.picks.slice() : s.picked;
     s.answers.push({ id: q.id, chosen, correct: Logic.isCorrect(q, chosen) });
     s.idx++;
+    saveMockSession();
     s.idx >= s.qids.length ? finishMock() : renderQuestion();
     return;
   }
@@ -793,6 +873,8 @@ function finishMock() {
   const secs = Math.min(s.limit, Math.round((Date.now() - s.startedAt) / 1000));
   const rec = { date: today(), total: s.answers.length, correct, secs, byDomain };
   if (s.setNo) rec.set = s.setNo;
+  if (s.fullNo) rec.full = s.fullNo;
+  clearMockSession();
   state.mocks.push(rec);
   state.mocks = state.mocks.slice(-Logic.MOCK_KEEP);
   s.xp = xp + checkDailyGoal();
@@ -852,7 +934,7 @@ document.addEventListener("click", e => {
   else if (act === "again") { const n = NODE_BY_ID[session.nodeId]; closeSession(); startNode(n); }
   else if (act === "nextnode") { const n = NODE_BY_ID[el.dataset.id]; closeSession(); startNode(n); }
   else if (act === "review-again") { closeSession(); startReview(); }
-  else if (act === "mock-again") { const sn = session.setNo; closeSession(); startMock(sn); }
+  else if (act === "mock-again") { const sn = session.setNo, fn = session.fullNo; closeSession(); startMock(sn, fn); }
   else if (act === "area-again") { const a = session.area; closeSession(); startArea(a); }
   else if (act === "to-area") { closeSession(); setView("area"); }
   else if (act === "to-map") { closeSession(); setView("map"); }

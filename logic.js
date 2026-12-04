@@ -25,6 +25,7 @@ const Logic = (() => {
     integration: "🧩", scope: "📐", schedule: "📅", cost: "💰", quality: "✅", resource: "👷", communications: "📣", risk: "⚠️", procurement: "🤝", stakeholder: "🎯"
   };
   const MOCK_SETS = 10;    // số bộ đề thi thử cố định
+  const FULL_EXAMS = 3;    // số đề thi đầy đủ 180 câu
   const MOCK_KEEP = 40;    // số bài thi thử giữ trong lịch sử
 
   // Số câu và thời gian thi: đọc từ trang pmi.org ngày 03/12/2026.
@@ -176,9 +177,9 @@ const Logic = (() => {
     };
   }
 
-  function mockSets(questions, n, size) {
+  function mockSets(questions, n, size, seed) {
     n = n || MOCK_SETS;
-    const rnd = seededRng(20261204);
+    const rnd = seededRng(seed || 20261204);
     const byDomain = {}, avail = {};
     DOMAINS.forEach(d => {
       byDomain[d] = questions.filter(q => q.domain === d).map(q => q.id).sort();
@@ -199,6 +200,11 @@ const Logic = (() => {
     }
     return sets;
   }
+
+  // ===== Đề thi đầy đủ như thi thật (180 câu, 240 phút) =====
+  // Cùng cách tính với bộ đề 60 câu nhưng cỡ 180 câu và hạt giống khác. Ngân hàng chưa đủ lớn để các đề
+  // không trùng câu nào, nên mỗi câu có thể nằm ở nhiều đề nhất là ceil(số chỗ / số câu) lần.
+  function fullExams(questions, n) { return mockSets(questions, n || FULL_EXAMS, EXAM.questions, 20270126); }
 
   // ===== Ôn theo PM Area =====
   // Ưu tiên câu từng sai và đã đến hạn, rồi câu chưa làm, rồi câu đã làm đúng (hộp thấp trước).
@@ -423,9 +429,9 @@ const Logic = (() => {
   }
 
   return {
-    DOMAINS, DOMAIN_NAME, DOMAIN_SHORT, DOMAIN_ICON, DOMAIN_WEIGHT, AREAS, AREA_NAME, AREA_SHORT, AREA_ICON, MOCK_SETS, MOCK_KEEP, EXAM, NODE_SIZE, LEVEL_XP, BOX_DAYS, MASTER_BOX, BADGES,
+    DOMAINS, DOMAIN_NAME, DOMAIN_SHORT, DOMAIN_ICON, DOMAIN_WEIGHT, AREAS, AREA_NAME, AREA_SHORT, AREA_ICON, MOCK_SETS, FULL_EXAMS, MOCK_KEEP, EXAM, NODE_SIZE, LEVEL_XP, BOX_DAYS, MASTER_BOX, BADGES,
     dateKey, parseKey, addDays, daysBetween, levelInfo, applyAnswer, dueIds, stars, nodesOf, nodeUnlocked,
-    shuffle, streak, mockCounts, pickMock, mockSize, mockSeconds, mockSets, pickArea, areaStats, emptyState, normalizeState, parseImport, mergeStates, stableStringify,
+    shuffle, streak, mockCounts, pickMock, mockSize, mockSeconds, mockSets, fullExams, pickArea, areaStats, emptyState, normalizeState, parseImport, mergeStates, stableStringify,
     totalAnswered, totalCorrect, domainStats, earnedBadges, validateBank, isMulti, correctSet, isCorrect
   };
 })();

@@ -13,7 +13,7 @@ Mở: https://nguyenthanhchuong.github.io/pmp-quest/
 | **Bản đồ** | Chia theo 3 domain (People, Process, Business Environment). Mỗi màn 5 câu, không có mạng: làm hết là qua màn và mở màn kế tiếp. Sao theo số câu sai: 0 sai = 3 sao, 1 sai = 2 sao, từ 2 sai = 1 sao; chơi lại màn để lấy thêm sao |
 | **Ôn tập** | Câu sai quay lại theo hộp Leitner 1-5 (hạn 0, 1, 3, 7, 14 ngày). Câu mới trả lời đúng vào hộp 2, sai về hộp 1; chỉ lên hộp khi đúng và đã đến hạn |
 | **PM Area** | Ôn theo 10 Knowledge Area của PMBOK (Tích hợp, Phạm vi, Tiến độ, Chi phí, Chất lượng, Nguồn lực, Truyền thông, Rủi ro, Mua sắm, Bên liên quan). Mỗi lượt 10 câu của một area, ưu tiên câu đang sai hoặc đến hạn ôn rồi câu chưa làm; có đáp án ngay, không bị loại. Phân loại area là của app, đề thi thật chia theo 3 domain |
-| **Thi thử** | Bấm giờ, không có đáp án giữa chừng, nộp bài mới xem kết quả theo domain kèm giải thích các câu sai. Có đề ngẫu nhiên mới và **10 bộ đề cố định** (60 câu, cùng tỷ lệ domain, câu chia đều giữa các bộ, làm lại bộ nào cũng ra đúng câu đó); app nhớ điểm cao nhất từng bộ |
+| **Thi thử** | Bấm giờ, không có đáp án giữa chừng, nộp bài mới xem kết quả theo domain kèm giải thích các câu sai. Có **3 đề thi đầy đủ như thi thật (180 câu, 240 phút)**, **10 bộ đề cố định rút gọn** (60 câu, cùng tỷ lệ domain, câu chia đều giữa các bộ, làm lại bộ nào cũng ra đúng câu đó); app nhớ điểm cao nhất từng bộ |
 | **Thưởng** | XP (10/câu đúng ở màn, 5 khi ôn, 3 khi thi thử, 10/sao, 20 khi đạt mục tiêu ngày), cấp độ, chuỗi ngày học, huy hiệu |
 
 Phím tắt trên máy tính: A-F hoặc 1-6 để chọn đáp án, Enter để đi tiếp.
@@ -69,7 +69,11 @@ giữ máy nhiều hơn chứ không cộng dồn. "Xóa danh sách" câu báo s
 là phép hợp nên sẽ hiện lại). Ai biết URL Apps Script và đoán được PIN thì đọc được tiến độ học; nhập sai
 nhiều lần bị khóa tạm 1 / 5 / 30 phút.
 
-## Bộ đề cố định
+## Đề thi đầy đủ 180 câu, 240 phút
+
+Trong tab Thi thử: 3 đề cố định, mỗi đề 180 câu đúng tỷ lệ domain (76 People, 90 Process, 14 Business), đồng hồ 4 giờ (số câu và số phút lấy từ pmi.org). Ngân hàng chưa đủ lớn để 3 đề không trùng câu nào, nên mỗi câu nằm ở tối đa 2 đề. **Bài thi được lưu trên máy sau mỗi câu**: tải lại trang hoặc đóng app thì vào lại thấy thẻ "Bài thi đang dở" ở trang chủ và tab Thi thử để làm tiếp. Đồng hồ tính theo giờ kết thúc cố định nên vẫn trôi khi thoát ra, như thi thật; hết giờ thì nút thành "Xem kết quả" và các câu chưa làm tính là sai. Chưa có: giờ nghỉ giữa bài, quay lại câu trước, đánh dấu câu để xem lại (lịch nghỉ và cách chia phần của đề thật chưa được đối chiếu với PMI).
+
+## Bộ đề cố định rút gọn
 
 Bộ đề không lưu thành file mà được **tính từ ngân hàng** bằng bộ sinh số ngẫu nhiên có hạt giống cố định (`Logic.mockSets`), nên máy nào cũng ra cùng một bộ đề. Mỗi bộ có đúng tỷ lệ domain; câu ít được dùng nhất vào trước nên mỗi câu chỉ xuất hiện ở một vài bộ và không câu nào lặp trong cùng một bộ. **Thêm hoặc bớt câu hỏi thì các bộ đề xáo lại** (điểm cũ của từng bộ vẫn giữ nhưng bộ đã đổi câu).
 
