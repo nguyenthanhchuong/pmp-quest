@@ -373,6 +373,16 @@ const Logic = (() => {
 
   function earnedBadges(s, today) { return BADGES.filter(b => b.check(s, today)).map(b => b.id); }
 
+  // ===== Câu chọn nhiều đáp án =====
+  // q.a là số (một đáp án) hoặc mảng vị trí (chọn nhiều). Chấm theo kiểu được-hoặc-mất: phải chọn ĐÚNG và ĐỦ.
+  const isMulti = q => Array.isArray(q.a);
+  const correctSet = q => (isMulti(q) ? q.a : [q.a]).slice();
+  function isCorrect(q, chosen) {
+    const got = (Array.isArray(chosen) ? chosen : [chosen]).filter(i => Number.isInteger(i) && i >= 0);
+    const want = correctSet(q);
+    return got.length === want.length && want.every(i => got.includes(i)) && new Set(got).size === got.length;
+  }
+
   // ===== Kiểm tra ngân hàng câu hỏi (chạy trong test.html) =====
   function validateBank(questions) {
     const errors = [];
@@ -389,12 +399,24 @@ const Logic = (() => {
       if (!AREAS.includes(q.area)) errors.push(at + ": area (PM Area) không hợp lệ");
       if (!text(q.topic)) errors.push(at + ": thiếu topic");
       if (!q.q || !text(q.q.en) || !text(q.q.vi)) errors.push(at + ": đề bài thiếu en hoặc vi");
-      if (!Array.isArray(q.opts) || q.opts.length !== 4) errors.push(at + ": phải có đúng 4 đáp án");
+      // Câu một đáp án: đúng 4 lựa chọn, a là số 0-3. Câu chọn nhiều đáp án: a là mảng 2-3 vị trí khác nhau,
+      // có 5 hoặc 6 lựa chọn (chọn 2/5 hoặc chọn 3/6 như đề thật).
+      const multi = Array.isArray(q.a);
+      const nOk = n => multi ? (n === 5 || n === 6) : n === 4;
+      if (!Array.isArray(q.opts) || !nOk(q.opts.length)) errors.push(at + (multi ? ": câu chọn nhiều đáp án phải có 5 hoặc 6 lựa chọn" : ": phải có đúng 4 đáp án"));
       else {
         q.opts.forEach((o, k) => { if (!o || !text(o.en) || !text(o.vi)) errors.push(at + ": đáp án " + (k + 1) + " thiếu en hoặc vi"); });
-        if (new Set(q.opts.map(o => o && o.en)).size !== 4) errors.push(at + ": có đáp án tiếng Anh trùng nhau");
+        if (new Set(q.opts.map(o => o && o.en)).size !== q.opts.length) errors.push(at + ": có đáp án tiếng Anh trùng nhau");
       }
-      if (!Number.isInteger(q.a) || q.a < 0 || q.a > 3) errors.push(at + ": đáp án đúng (a) phải là 0-3");
+      const top = Array.isArray(q.opts) ? q.opts.length : 4;
+      if (multi) {
+        const okIdx = q.a.length >= 2 && q.a.length <= 3 && new Set(q.a).size === q.a.length
+          && q.a.every(i => Number.isInteger(i) && i >= 0 && i < top);
+        if (!okIdx) errors.push(at + ": đáp án đúng (a) phải là 2-3 vị trí khác nhau, trong phạm vi các lựa chọn");
+        else if (q.a.length >= top - 1) errors.push(at + ": phải có ít nhất 2 lựa chọn sai");
+        else if (!/Choose (TWO|THREE)/.test(q.q && q.q.en || "") || !/Chọn (HAI|BA)/.test(q.q && q.q.vi || "")) errors.push(at + ": đề phải ghi rõ số đáp án cần chọn (Choose TWO/THREE, Chọn HAI/BA)");
+        else if ((q.a.length === 2) !== /Choose TWO/.test(q.q.en)) errors.push(at + ": số đáp án ghi trong đề không khớp với a");
+      } else if (!Number.isInteger(q.a) || q.a < 0 || q.a > 3) errors.push(at + ": đáp án đúng (a) phải là 0-3");
       if (!text(q.exp)) errors.push(at + ": thiếu giải thích");
     });
     return errors;
@@ -404,6 +426,6 @@ const Logic = (() => {
     DOMAINS, DOMAIN_NAME, DOMAIN_SHORT, DOMAIN_ICON, DOMAIN_WEIGHT, AREAS, AREA_NAME, AREA_SHORT, AREA_ICON, MOCK_SETS, MOCK_KEEP, EXAM, NODE_SIZE, LEVEL_XP, BOX_DAYS, MASTER_BOX, BADGES,
     dateKey, parseKey, addDays, daysBetween, levelInfo, applyAnswer, dueIds, stars, nodesOf, nodeUnlocked,
     shuffle, streak, mockCounts, pickMock, mockSize, mockSeconds, mockSets, pickArea, areaStats, emptyState, normalizeState, parseImport, mergeStates, stableStringify,
-    totalAnswered, totalCorrect, domainStats, earnedBadges, validateBank
+    totalAnswered, totalCorrect, domainStats, earnedBadges, validateBank, isMulti, correctSet, isCorrect
   };
 })();

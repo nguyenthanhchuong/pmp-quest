@@ -16,12 +16,14 @@ Mở: https://nguyenthanhchuong.github.io/pmp-quest/
 | **Thi thử** | Bấm giờ, không có đáp án giữa chừng, nộp bài mới xem kết quả theo domain kèm giải thích các câu sai. Có đề ngẫu nhiên mới và **10 bộ đề cố định** (60 câu, cùng tỷ lệ domain, câu chia đều giữa các bộ, làm lại bộ nào cũng ra đúng câu đó); app nhớ điểm cao nhất từng bộ |
 | **Thưởng** | XP (10/câu đúng ở màn, 5 khi ôn, 3 khi thi thử, 10/sao, 20 khi đạt mục tiêu ngày), cấp độ, chuỗi ngày học, huy hiệu |
 
-Phím tắt trên máy tính: A-D hoặc 1-4 để chọn đáp án, Enter để đi tiếp.
+Phím tắt trên máy tính: A-F hoặc 1-6 để chọn đáp án, Enter để đi tiếp.
+
+**Câu chọn nhiều đáp án** (giống dạng "select all that apply" của đề thật): đề ghi rõ cần chọn 2 hoặc 3 đáp án. Bấm để chọn hoặc bỏ chọn, đủ số lượng thì bấm "Xác nhận". Chấm theo kiểu được hoặc mất: phải chọn đúng và đủ, thiếu hoặc thừa một đáp án là sai (đề thật của PMI có thể chấm điểm riêng phần, app thì không). Khi trả lời xong, đáp án đúng bạn bỏ sót hiện viền nét đứt xanh. Trong thi thử, câu chọn nhiều chỉ cần chọn tùy ý rồi sang câu tiếp.
 
 ## Thêm câu hỏi
 
 Sửa `questions.js` (mẫu cấu trúc ở đầu file): mã `P` = People, `R` = Process,
-`B` = Business Environment; đúng 4 đáp án; `area` là một trong 10 Knowledge Area (integration, scope, schedule, cost, quality, resource, communications, risk, procurement, stakeholder); `a` là vị trí đáp án đúng (0-3); mọi chữ
+`B` = Business Environment; đúng 4 đáp án (câu một đáp án) hoặc **câu chọn nhiều đáp án**: 5 lựa chọn chọn 2 hoặc 6 lựa chọn chọn 3, khi đó `a` là mảng vị trí đúng, ví dụ `a: [1, 3]`, và đề phải ghi `(Choose TWO.)` / `(Chọn HAI.)` (hoặc THREE / BA); `area` là một trong 10 Knowledge Area (integration, scope, schedule, cost, quality, resource, communications, risk, procurement, stakeholder); `a` là vị trí đáp án đúng (0-3); mọi chữ
 đều có cả `en` và `vi`. Xong mở `test.html` — nó kiểm tra cấu trúc cả ngân hàng và
 báo câu nào sai. Rồi **tăng số `?v=` của `questions.js`** trong `index.html` và `sw.js`,
 tăng `CACHE_VERSION` trong `sw.js`.

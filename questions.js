@@ -11,6 +11,8 @@
 //   q       { en, vi } đề bài
 //   opts    đúng 4 đáp án, mỗi đáp án { en, vi }
 //   a       vị trí đáp án đúng trong opts (0-3). App tự xáo thứ tự khi hiển thị.
+//           Câu CHỌN NHIỀU đáp án: opts có 5 hoặc 6 lựa chọn, a là MẢNG 2-3 vị trí (vd [1, 3]) và đề
+//           phải ghi "(Choose TWO.)" / "(Chọn HAI.)" (hoặc THREE / BA). Chấm đúng và đủ mới tính đúng.
 //   exp     giải thích tiếng Việt: vì sao đúng và vì sao các đáp án kia sai
 // Thêm câu mới: chép một khối bên dưới, đổi id, rồi mở test.html để kiểm tra cấu trúc.
 const QUESTIONS = [
@@ -4615,5 +4617,494 @@ const QUESTIONS = [
       ],
       a: 1,
       exp: "Đáp án đúng: cơ quan quản lý là bên liên quan bên ngoài, tuân thủ là bắt buộc; PM đánh giá yêu cầu, đưa tham vấn vào kế hoạch và minh bạch với nhà tài trợ về tác động và lựa chọn. Ra mắt trước rồi tham vấn sau là vi phạm quy định, dù chỉ là thí điểm. Âm thầm sửa thiết kế để né quy định là thiếu trung thực và nguy cơ pháp lý. Để nhà tài trợ tự quyết mà không có phân tích tuân thủ chuyển rủi ro sang người thiếu thông tin chuyên môn."
+    },
+  // ===================== CÂU CHỌN NHIỀU ĐÁP ÁN (04/12/2026): a là mảng vị trí đúng =====================
+    {
+      id: "P129", domain: "people", area: "stakeholder", topic: "Bên liên quan vắng mặt ở sprint review",
+      q: {
+        en: "In a Scrum project, a key business stakeholder has missed the last four sprint reviews and then complained that the product does not match her needs. Which THREE actions should the project manager take to re-engage her? (Choose THREE.)",
+        vi: "Trong một dự án Scrum, một bên liên quan nghiệp vụ quan trọng đã vắng bốn buổi sprint review liên tiếp rồi phàn nàn rằng sản phẩm không đúng nhu cầu của bà. Quản lý dự án nên thực hiện BA hành động nào để gắn kết lại với bà? (Chọn BA.)"
+      },
+      opts: [
+        { en: "Ask her which time and format would let her give feedback regularly, and adjust the review schedule where possible.", vi: "Hỏi bà khung giờ và hình thức nào giúp bà góp ý đều đặn, và điều chỉnh lịch review nếu có thể." },
+        { en: "Share a short recorded demo and a written summary after each review so she can respond asynchronously.", vi: "Chia sẻ video demo ngắn và bản tóm tắt sau mỗi buổi review để bà phản hồi không đồng bộ." },
+        { en: "Link each review's content to the outcomes she cares about so her attendance has a clear purpose.", vi: "Gắn nội dung mỗi buổi review với kết quả bà quan tâm để việc tham dự có mục đích rõ ràng." },
+        { en: "Show her the product only at the final release, so that review time is not wasted on her availability.", vi: "Chỉ cho bà xem sản phẩm ở bản phát hành cuối, để thời gian review không bị lãng phí vì lịch của bà." },
+        { en: "Ask the sponsor to issue a directive making sprint review attendance mandatory for all stakeholders.", vi: "Đề nghị nhà tài trợ ra chỉ thị bắt buộc mọi bên liên quan phải dự sprint review." },
+        { en: "Drop her from the invitation list and let the team assume what she needs from earlier feedback.", vi: "Bỏ bà khỏi danh sách mời và để nhóm tự suy đoán nhu cầu của bà từ các phản hồi trước đó." }
+      ],
+      a: [0, 1, 2],
+      exp: "Câu hỏi yêu cầu chọn đủ BA đáp án đúng. Đúng: hỏi bà về thời gian và hình thức phù hợp, gửi bản demo ghi hình kèm tóm tắt để phản hồi không đồng bộ, và gắn nội dung review với kết quả bà quan tâm. Cả ba cách đều tìm hiểu nhu cầu của bên liên quan và giảm rào cản tham gia, đúng tinh thần gắn kết (engagement) trong agile. Chỉ cho xem ở bản phát hành cuối làm mất vòng phản hồi sớm, đi ngược nguyên tắc agile. Yêu cầu nhà tài trợ ra chỉ thị bắt buộc là leo thang quá sớm trong khi chưa tìm hiểu nguyên nhân. Bỏ bà khỏi danh sách mời rồi tự suy đoán nhu cầu làm lặp lại đúng vấn đề đã gây ra phàn nàn."
+    },
+    {
+      id: "P130", domain: "people", area: "stakeholder", topic: "Ma trận đánh giá mức gắn kết",
+      q: {
+        en: "A project manager uses a stakeholder engagement assessment matrix to plan engagement for a construction-permit project. Which TWO uses of the matrix are appropriate? (Choose TWO.)",
+        vi: "Một quản lý dự án dùng ma trận đánh giá mức độ gắn kết của bên liên quan để lên kế hoạch gắn kết cho dự án xin giấy phép xây dựng. Hai cách dùng nào của ma trận là phù hợp? (Chọn HAI.)"
+      },
+      opts: [
+        { en: "Record each stakeholder's current and desired engagement level to reveal where gaps exist.", vi: "Ghi lại mức gắn kết hiện tại và mong muốn của từng bên liên quan để thấy chỗ nào còn khoảng cách." },
+        { en: "Prioritise engagement actions for stakeholders whose current level is furthest from the desired level.", vi: "Ưu tiên các hành động gắn kết cho những bên liên quan có mức hiện tại cách xa mức mong muốn nhất." },
+        { en: "Calculate each stakeholder's schedule float to decide whose approvals are needed on the critical path.", vi: "Tính độ trễ cho phép (float) của từng bên liên quan để quyết định phê duyệt của ai nằm trên đường găng." },
+        { en: "Replace the communications management plan, since the matrix already defines every report and meeting.", vi: "Thay thế kế hoạch quản lý giao tiếp, vì ma trận đã quy định mọi báo cáo và cuộc họp." },
+        { en: "Document each stakeholder's contractual obligations and the penalties for missing approval dates.", vi: "Ghi lại nghĩa vụ hợp đồng của từng bên liên quan và mức phạt khi trễ hạn phê duyệt." }
+      ],
+      a: [0, 1],
+      exp: "Câu hỏi yêu cầu chọn đủ HAI đáp án đúng. Ma trận đánh giá mức gắn kết so sánh mức hiện tại (C) với mức mong muốn (D) của từng bên liên quan (không biết, kháng cự, trung lập, ủng hộ, dẫn dắt), nhờ đó thấy khoảng cách và ưu tiên hành động cho những người lệch nhiều nhất. Float là khái niệm của tiến độ, áp dụng cho hoạt động chứ không cho bên liên quan. Ma trận không thay thế kế hoạch quản lý giao tiếp, vì nó không quy định báo cáo hay cuộc họp nào. Nghĩa vụ hợp đồng và tiền phạt thuộc về hợp đồng, không phải nội dung của ma trận này."
+    },
+    {
+      id: "P131", domain: "people", area: "stakeholder", topic: "Mô hình salience",
+      q: {
+        en: "For a regulated product launch, a project manager prioritises stakeholders with the salience model and has already rated each stakeholder's power. Which TWO additional attributes does the model use? (Choose TWO.)",
+        vi: "Với một đợt ra mắt sản phẩm chịu quản lý của cơ quan chức năng, quản lý dự án xếp thứ tự ưu tiên bên liên quan bằng mô hình salience và đã đánh giá quyền lực (power) của từng người. Mô hình còn dùng HAI thuộc tính bổ sung nào? (Chọn HAI.)"
+      },
+      opts: [
+        { en: "Urgency: how strongly the stakeholder needs immediate attention to their claim or demand.", vi: "Tính cấp bách (urgency): mức độ bên liên quan cần được chú ý ngay đến yêu sách hoặc đòi hỏi của họ." },
+        { en: "Interest: how much the stakeholder personally cares about the project outcome.", vi: "Mức quan tâm (interest): mức độ cá nhân bên liên quan để tâm đến kết quả dự án." },
+        { en: "Impact: how much the stakeholder's own work will change if the project succeeds.", vi: "Tác động (impact): mức độ công việc của chính bên liên quan thay đổi nếu dự án thành công." },
+        { en: "Attitude: whether the stakeholder is supportive of, or resistant to, the project.", vi: "Thái độ (attitude): bên liên quan ủng hộ hay kháng cự dự án." },
+        { en: "Legitimacy: how appropriate the stakeholder's involvement and claim on the project is.", vi: "Tính chính đáng (legitimacy): mức độ phù hợp của việc tham gia và yêu sách của bên liên quan đối với dự án." }
+      ],
+      a: [0, 4],
+      exp: "Câu hỏi yêu cầu chọn đủ HAI đáp án đúng. Mô hình salience phân loại bên liên quan theo ba thuộc tính: quyền lực (power), tính cấp bách (urgency) và tính chính đáng (legitimacy). Đề đã cho sẵn quyền lực nên hai thuộc tính còn lại là urgency và legitimacy. Mức quan tâm (interest) thuộc lưới quyền lực/quan tâm, không phải mô hình salience. Tác động (impact) thuộc lưới ảnh hưởng/tác động. Thái độ (attitude) được dùng khi đánh giá mức gắn kết, không phải một trục của salience."
+    },
+    {
+      id: "P132", domain: "people", area: "resource", topic: "Khen thưởng và ghi nhận",
+      q: {
+        en: "A project manager designs a recognition and rewards plan for an international project team. Which THREE principles should guide the plan? (Choose THREE.)",
+        vi: "Một quản lý dự án thiết kế kế hoạch khen thưởng và ghi nhận cho nhóm dự án quốc tế. Nên dựa vào BA nguyên tắc nào? (Chọn BA.)"
+      },
+      opts: [
+        { en: "Reward behaviours that support the project objectives and that team members can actually influence.", vi: "Thưởng cho các hành vi hỗ trợ mục tiêu dự án và thành viên thực sự có thể tác động được." },
+        { en: "Offer a single top-performer prize so team members compete, which raises everyone's output.", vi: "Đặt một giải duy nhất cho người xuất sắc nhất để các thành viên cạnh tranh, từ đó nâng năng suất của mọi người." },
+        { en: "Apply the same form of recognition to everyone, ignoring cultural preferences, to keep treatment consistent.", vi: "Áp dụng cùng một hình thức ghi nhận cho tất cả, bỏ qua sở thích văn hóa, để đối xử nhất quán." },
+        { en: "Make rewards attainable by every team member, so one person's success does not reduce another's chance.", vi: "Làm cho phần thưởng ai cũng có thể đạt được, để thành công của người này không làm giảm cơ hội của người khác." },
+        { en: "Account for cultural norms, such as whether public individual praise or group recognition is valued.", vi: "Tính đến chuẩn mực văn hóa, chẳng hạn khen công khai cá nhân hay ghi nhận tập thể được coi trọng hơn." },
+        { en: "Hold all recognition until project closure so the rewards are tied to the final results only.", vi: "Dồn mọi ghi nhận đến lúc đóng dự án để phần thưởng chỉ gắn với kết quả cuối cùng." }
+      ],
+      a: [0, 3, 4],
+      exp: "Câu hỏi yêu cầu chọn đủ BA đáp án đúng. Khen thưởng hiệu quả khi gắn với hành vi hỗ trợ mục tiêu dự án và nằm trong tầm kiểm soát của thành viên, khi ai cũng có thể đạt được (win-win) và khi tính đến khác biệt văn hóa. Giải duy nhất cho một người tạo ra thế thắng-thua (win-lose), làm giảm tinh thần hợp tác của nhóm. Áp dụng một hình thức cho mọi người bất chấp văn hóa có thể khiến người nhận thấy khó chịu hoặc không được trân trọng. Dồn ghi nhận đến lúc đóng dự án làm mất tác dụng khích lệ, vì ghi nhận cần kịp thời trong suốt vòng đời dự án."
+    },
+    {
+      id: "P133", domain: "people", area: "resource", topic: "Nhân sự dùng chung với vận hành",
+      q: {
+        en: "Several members of a project team will spend half of their time on operational support for their functional manager. How should the project manager plan their availability? (Choose TWO.)",
+        vi: "Một số thành viên nhóm dự án sẽ dành một nửa thời gian hỗ trợ vận hành cho quản lý chức năng của họ. Quản lý dự án nên lập kế hoạch về khả năng sẵn sàng của họ như thế nào? (Chọn HAI.)"
+      },
+      opts: [
+        { en: "Plan each shared member at full capacity in the schedule and let the functional manager reconcile it later.", vi: "Lập lịch với mỗi thành viên dùng chung ở công suất 100% và để quản lý chức năng điều chỉnh sau." },
+        { en: "Agree committed availability with the functional managers and capture it in the resource calendars.", vi: "Thỏa thuận với các quản lý chức năng về mức sẵn sàng cam kết và ghi vào lịch nguồn lực (resource calendars)." },
+        { en: "Wait until overallocation delays the work, then ask for extra budget to hire contractors.", vi: "Chờ đến khi quá tải nguồn lực gây chậm việc rồi mới xin thêm ngân sách thuê nhân sự ngoài." },
+        { en: "Keep availability informal, so functional managers feel free to reassign people whenever they wish.", vi: "Để khả năng sẵn sàng ở dạng không chính thức, để các quản lý chức năng thoải mái điều động người khi muốn." },
+        { en: "Review a resource histogram while scheduling to spot overallocated periods and level them early.", vi: "Xem biểu đồ nguồn lực (resource histogram) khi lập lịch để phát hiện giai đoạn quá tải và cân bằng sớm." }
+      ],
+      a: [1, 4],
+      exp: "Câu hỏi yêu cầu chọn đủ HAI đáp án đúng. Cần thỏa thuận mức sẵn sàng cam kết với quản lý chức năng và ghi vào lịch nguồn lực, đồng thời dùng biểu đồ nguồn lực để phát hiện sớm giai đoạn quá tải rồi cân bằng nguồn lực. Lập lịch ở công suất 100% bỏ qua thực tế người đó chỉ còn một nửa thời gian nên lịch sẽ sai ngay từ đầu. Chờ đến khi chậm việc mới xin thêm tiền là bị động, thay vì xử lý trong khâu lập kế hoạch. Để khả năng sẵn sàng không chính thức làm mất cơ sở dự báo và dễ gây xung đột giữa dự án và vận hành."
+    },
+    {
+      id: "P134", domain: "people", area: "communications", topic: "Xác nhận thông điệp được hiểu",
+      q: {
+        en: "A project manager sends complex change instructions to a distributed team and later finds that two groups interpreted them differently. Which THREE practices will best ensure messages are understood in future? (Choose THREE.)",
+        vi: "Một quản lý dự án gửi hướng dẫn thay đổi phức tạp cho nhóm làm việc phân tán rồi phát hiện hai nhóm hiểu khác nhau. Ba thực hành nào giúp đảm bảo thông điệp được hiểu đúng trong tương lai? (Chọn BA.)"
+      },
+      opts: [
+        { en: "Send every message to the full distribution list so that nobody can say they were not informed.", vi: "Gửi mọi thông điệp cho toàn bộ danh sách phân phối để không ai nói là mình không được thông báo." },
+        { en: "Ask recipients to paraphrase critical instructions, and clarify any differences in understanding.", vi: "Yêu cầu người nhận diễn đạt lại các chỉ dẫn quan trọng bằng lời của họ và làm rõ chỗ hiểu khác nhau." },
+        { en: "Treat the absence of questions after a message as confirmation that the instructions were understood.", vi: "Coi việc không có câu hỏi sau thông điệp là xác nhận rằng chỉ dẫn đã được hiểu." },
+        { en: "Choose the medium by message complexity, using a short call or meeting for nuanced instructions.", vi: "Chọn phương tiện theo độ phức tạp của thông điệp, dùng cuộc gọi hoặc họp ngắn cho các chỉ dẫn tinh tế." },
+        { en: "Use the same technical wording for every audience so the message stays consistent and precise.", vi: "Dùng cùng một cách diễn đạt kỹ thuật cho mọi đối tượng để thông điệp nhất quán và chính xác." },
+        { en: "Follow up verbal agreements with a brief written confirmation that recipients can check and correct.", vi: "Sau các thỏa thuận bằng lời, gửi xác nhận bằng văn bản ngắn để người nhận kiểm tra và chỉnh lại." }
+      ],
+      a: [1, 3, 5],
+      exp: "Câu hỏi yêu cầu chọn đủ BA đáp án đúng. Trong mô hình giao tiếp, người nhận phải giải mã đúng thông điệp, nên cần phản hồi (feedback) như nhờ diễn đạt lại, chọn phương tiện hợp với độ phức tạp, và xác nhận bằng văn bản sau trao đổi miệng. Gửi cho cả danh sách chỉ làm tăng nhiễu, không bảo đảm hiểu đúng. Cho rằng im lặng nghĩa là đã hiểu là sai, vì người nhận có thể hiểu nhầm mà không nhận ra. Dùng chung cách diễn đạt kỹ thuật cho mọi đối tượng bỏ qua khác biệt về nền tảng và trình độ của người nhận."
+    },
+    {
+      id: "P135", domain: "people", area: "communications", topic: "Bảng thông tin trực quan",
+      q: {
+        en: "A co-located agile team wants its sprint progress to be transparent to visitors and stakeholders without scheduling extra meetings. Which TWO characteristics make an information radiator effective? (Choose TWO.)",
+        vi: "Một nhóm agile làm việc cùng chỗ muốn tiến độ sprint minh bạch với khách ghé thăm và các bên liên quan mà không phải thêm cuộc họp. Hai đặc điểm nào làm cho bảng thông tin trực quan (information radiator) hiệu quả? (Chọn HAI.)"
+      },
+      opts: [
+        { en: "It holds detailed narrative status reports, which are issued only to the sponsor once a month.", vi: "Nó chứa các báo cáo tình hình diễn giải chi tiết, chỉ phát hành cho nhà tài trợ mỗi tháng một lần." },
+        { en: "It sits behind a login on the project server, visible only to approved team members and managers.", vi: "Nó nằm sau màn hình đăng nhập trên máy chủ dự án, chỉ thành viên nhóm và quản lý được duyệt mới xem được." },
+        { en: "It is refreshed by the project manager before steering meetings, so the figures shown look polished.", vi: "Nó được quản lý dự án làm mới trước các buổi họp ban chỉ đạo để số liệu hiển thị trông gọn gàng." },
+        { en: "It is placed where people pass by, and shows progress clearly enough to be understood at a glance.", vi: "Nó được đặt nơi mọi người đi ngang qua và thể hiện tiến độ đủ rõ để hiểu ngay chỉ bằng một cái nhìn." },
+        { en: "It is updated by the team as work changes, so it always reflects the current state of the work.", vi: "Nó được nhóm cập nhật khi công việc thay đổi nên luôn phản ánh tình trạng hiện tại của công việc." }
+      ],
+      a: [3, 4],
+      exp: "Câu hỏi yêu cầu chọn đủ HAI đáp án đúng. Bảng thông tin trực quan hiệu quả khi đặt ở nơi dễ thấy, đọc nhanh chỉ bằng một cái nhìn và được nhóm cập nhật liên tục để luôn phản ánh hiện trạng. Báo cáo diễn giải dài gửi hằng tháng cho nhà tài trợ là giao tiếp đẩy, không phải bảng trực quan. Đặt sau màn hình đăng nhập làm mất tính tự nhiên, ai đi ngang cũng thấy. Chỉ làm mới trước buổi họp ban chỉ đạo khiến thông tin lỗi thời phần lớn thời gian và mang tính trình diễn."
+    },
+    {
+      id: "P136", domain: "people", area: "integration", topic: "Họp rà soát cuối giai đoạn",
+      q: {
+        en: "A project manager is preparing the steering committee for the end-of-phase review of a predictive project. The committee must decide whether the project moves to the next phase. Which TWO actions should the project manager take? (Choose TWO.)",
+        vi: "Quản lý dự án đang chuẩn bị cho ban chỉ đạo buổi rà soát cuối giai đoạn của một dự án dự đoán (predictive). Ban chỉ đạo phải quyết định dự án có sang giai đoạn tiếp theo hay không. Quản lý dự án nên thực hiện HAI hành động nào? (Chọn HAI.)"
+      },
+      opts: [
+        { en: "Present deliverable acceptance status and performance against baselines, including the variances and their causes.", vi: "Trình bày tình trạng nghiệm thu sản phẩm và kết quả so với đường cơ sở, gồm cả các chênh lệch và nguyên nhân." },
+        { en: "Skip the review when the phase finished on schedule, because the committee has no decisions to make.", vi: "Bỏ qua buổi rà soát khi giai đoạn xong đúng tiến độ, vì ban chỉ đạo không có quyết định nào cần đưa ra." },
+        { en: "Present only the favourable results first, and disclose variances after the next phase has started.", vi: "Chỉ trình bày kết quả thuận lợi trước và công bố các chênh lệch sau khi giai đoạn tiếp theo đã bắt đầu." },
+        { en: "Ask the committee for an explicit decision to continue, modify or stop, and record it formally.", vi: "Đề nghị ban chỉ đạo ra quyết định rõ ràng là tiếp tục, điều chỉnh hay dừng, và ghi nhận chính thức." },
+        { en: "Request approval of scope changes already built during the phase, as a routine part of the gate.", vi: "Xin phê duyệt các thay đổi phạm vi đã được làm trong giai đoạn, như một phần thường lệ của cổng rà soát." }
+      ],
+      a: [0, 3],
+      exp: "Câu hỏi yêu cầu chọn đủ HAI đáp án đúng. Rà soát cuối giai đoạn cần thông tin minh bạch và đầy đủ (nghiệm thu, so với đường cơ sở, chênh lệch và nguyên nhân) để ban chỉ đạo ra quyết định, và quyết định tiếp tục, điều chỉnh hay dừng phải được ghi nhận chính thức. Bỏ qua buổi rà soát chỉ vì đúng tiến độ làm mất cơ hội kiểm soát giá trị và rủi ro. Che giấu chênh lệch là thiếu trung thực và làm sai lệch quyết định. Xin phê duyệt hợp thức hóa các thay đổi phạm vi đã làm sẵn là vi phạm kiểm soát thay đổi, vì thay đổi phải được duyệt trước khi thực hiện."
+    },
+    {
+      id: "P137", domain: "people", area: "quality", topic: "Chất lượng là trách nhiệm chung",
+      q: {
+        en: "An agile team's escaped defects keep rising as release dates approach. The project manager wants quality to become a shared responsibility. Which TWO actions will best support that? (Choose TWO.)",
+        vi: "Số lỗi lọt ra môi trường thật của một nhóm agile cứ tăng khi gần ngày phát hành. Quản lý dự án muốn chất lượng trở thành trách nhiệm chung. Hai hành động nào hỗ trợ tốt nhất? (Chọn HAI.)"
+      },
+      opts: [
+        { en: "Make the QA specialist the only owner of quality and have that person inspect every item before release.", vi: "Giao chuyên viên QA làm người duy nhất chịu trách nhiệm chất lượng và kiểm tra mọi hạng mục trước khi phát hành." },
+        { en: "Build peer reviews or pairing into the daily workflow so defects are found while work is under way.", vi: "Đưa review chéo hoặc làm việc theo cặp vào quy trình hằng ngày để lỗi được phát hiện ngay khi đang làm." },
+        { en: "Publish a ranking of developers by defects traced to their code to motivate more careful work.", vi: "Công bố bảng xếp hạng lập trình viên theo số lỗi truy về mã của họ để thúc đẩy làm việc cẩn thận hơn." },
+        { en: "Run blameless root-cause reviews of escaped defects and turn the findings into process improvements.", vi: "Tổ chức các buổi phân tích nguyên nhân gốc không quy lỗi cho lỗi lọt và biến kết quả thành cải tiến quy trình." },
+        { en: "Relax the agreed quality standards near release dates so the team can protect delivery commitments.", vi: "Nới lỏng các tiêu chuẩn chất lượng đã thống nhất khi gần ngày phát hành để bảo vệ cam kết giao hàng." }
+      ],
+      a: [1, 3],
+      exp: "Câu hỏi yêu cầu chọn đủ HAI đáp án đúng. Chất lượng được xây dựng ngay trong quá trình làm việc (review chéo, làm việc theo cặp) và được cải thiện nhờ phân tích nguyên nhân gốc không đổ lỗi, nhờ đó cả nhóm cùng sở hữu chất lượng. Giao cho riêng QA là đưa chất lượng về kiểm tra cuối, đi ngược tư duy chung trách nhiệm. Xếp hạng công khai theo số lỗi khiến người ta giấu lỗi và sợ báo cáo. Nới tiêu chuẩn khi gần hạn là đánh đổi chất lượng, làm lỗi lọt tăng thêm."
+    },
+    {
+      id: "P138", domain: "people", area: "risk", topic: "Văn hóa nêu rủi ro trong nhóm",
+      q: {
+        en: "In a retrospective, a project manager learns that team members noticed several technical risks weeks ago but never raised them, fearing blame if the risks did not occur. Which TWO actions should the project manager take? (Choose TWO.)",
+        vi: "Trong buổi retrospective, quản lý dự án biết rằng các thành viên đã nhận ra nhiều rủi ro kỹ thuật từ vài tuần trước nhưng không nêu ra vì sợ bị quy lỗi nếu rủi ro không xảy ra. Quản lý dự án nên thực hiện HAI hành động nào? (Chọn HAI.)"
+      },
+      opts: [
+        { en: "Ask only senior members to report risks, so that the register stays short and free of noise.", vi: "Chỉ yêu cầu thành viên cấp cao báo cáo rủi ro, để sổ rủi ro ngắn gọn và ít nhiễu." },
+        { en: "Tell the team that any raised risk which does not materialise will be noted in their performance reviews.", vi: "Báo với nhóm rằng rủi ro nào được nêu ra mà không xảy ra sẽ được ghi vào đánh giá hiệu suất của họ." },
+        { en: "Make clear that raising a risk is valued and never blamed, and respond constructively when it is raised.", vi: "Nói rõ rằng việc nêu rủi ro được coi trọng và không bị quy lỗi, và phản hồi mang tính xây dựng khi có người nêu." },
+        { en: "Take over risk identification personally, and tell the team to focus on development tasks only.", vi: "Tự mình đảm nhận việc nhận diện rủi ro và bảo nhóm chỉ tập trung vào các công việc phát triển." },
+        { en: "Add a short risk check as a standing item in regular team meetings so raising risks becomes routine.", vi: "Thêm mục kiểm tra rủi ro ngắn thành nội dung cố định trong các cuộc họp nhóm để việc nêu rủi ro thành thói quen." }
+      ],
+      a: [2, 4],
+      exp: "Câu hỏi yêu cầu chọn đủ HAI đáp án đúng. Nhận diện rủi ro là việc của cả nhóm, nên cần môi trường an toàn tâm lý, nơi nêu rủi ro được trân trọng và không bị quy lỗi, cùng một thói quen đều đặn như mục kiểm tra rủi ro trong họp nhóm. Chỉ cho thành viên cấp cao báo cáo bỏ sót hiểu biết của những người trực tiếp làm việc. Đưa rủi ro không xảy ra vào đánh giá hiệu suất làm nỗi sợ tăng thêm. Quản lý dự án tự nhận diện hết rủi ro vừa không khả thi vừa loại nhóm ra khỏi quá trình."
+    },
+    {
+      id: "P139", domain: "people", area: "cost", topic: "Ước tính chi phí khi yêu cầu chưa rõ",
+      q: {
+        en: "At project initiation, a sponsor asks the project manager for a single exact figure for the total cost of a new warehouse system, although requirements are still unclear. Which TWO responses are appropriate? (Choose TWO.)",
+        vi: "Ở giai đoạn khởi động, nhà tài trợ yêu cầu quản lý dự án đưa ra một con số chính xác duy nhất cho tổng chi phí hệ thống kho mới, dù yêu cầu vẫn chưa rõ. Hai cách phản hồi nào là phù hợp? (Chọn HAI.)"
+      },
+      opts: [
+        { en: "Give a rough order of magnitude range, stating the assumptions and that its accuracy is limited.", vi: "Đưa ra khoảng ước tính sơ bộ (ROM), nêu rõ các giả định và rằng độ chính xác còn hạn chế." },
+        { en: "Commit to one precise figure now, so the sponsor can approve the funding without any further discussion.", vi: "Cam kết một con số chính xác ngay bây giờ để nhà tài trợ duyệt kinh phí mà không cần thảo luận thêm." },
+        { en: "Explain that estimates will be refined as requirements become clearer, and agree when updates will occur.", vi: "Giải thích rằng ước tính sẽ được tinh chỉnh khi yêu cầu rõ hơn và thống nhất thời điểm cập nhật." },
+        { en: "Decline to give any figure until the detailed scope has been completely defined and approved.", vi: "Từ chối đưa bất kỳ con số nào cho đến khi phạm vi chi tiết được xác định đầy đủ và phê duyệt." },
+        { en: "Add a large undisclosed margin to each work package, so that the single figure will certainly be sufficient.", vi: "Cộng một khoản đệm lớn không công khai vào từng gói công việc để con số duy nhất chắc chắn đủ." }
+      ],
+      a: [0, 2],
+      exp: "Câu hỏi yêu cầu chọn đủ HAI đáp án đúng. Ở giai đoạn đầu, ước tính chỉ có thể là khoảng sơ bộ (ROM) kèm giả định, và độ chính xác tăng dần khi yêu cầu rõ hơn (làm rõ dần, progressive elaboration), nên cần thống nhất lịch cập nhật với nhà tài trợ. Cam kết một con số chính xác khi thông tin còn thiếu là không trung thực và dễ vượt ngân sách. Từ chối cung cấp bất kỳ con số nào khiến nhà tài trợ không có cơ sở ra quyết định đầu tư. Cộng khoản đệm ngầm làm sai lệch ước tính và vi phạm tính minh bạch, vì dự phòng phải được nêu rõ và quản lý."
+    },
+    {
+      id: "P140", domain: "people", area: "procurement", topic: "Đối xử công bằng với nhà thầu",
+      q: {
+        en: "A prospective seller that the sponsor favours asks to put a question to the project manager privately before the bidders conference for a software contract. Which TWO actions are appropriate? (Choose TWO.)",
+        vi: "Một nhà thầu tiềm năng được nhà tài trợ ưa chuộng xin hỏi riêng quản lý dự án một câu hỏi trước hội nghị nhà thầu của hợp đồng phần mềm. Hai hành động nào là phù hợp? (Chọn HAI.)"
+      },
+      opts: [
+        { en: "Answer the question privately now, as a good relationship with the seller will help later negotiations.", vi: "Trả lời riêng ngay bây giờ, vì quan hệ tốt với nhà thầu sẽ giúp ích cho đàm phán sau này." },
+        { en: "Ask the seller to submit the question in writing, so that it is handled through the formal Q&A process.", vi: "Đề nghị nhà thầu gửi câu hỏi bằng văn bản để được xử lý qua quy trình hỏi đáp chính thức." },
+        { en: "Share the question and the answer with all prospective sellers, for example through a written addendum.", vi: "Chia sẻ câu hỏi và câu trả lời cho tất cả nhà thầu tiềm năng, chẳng hạn qua phụ lục bằng văn bản." },
+        { en: "Tell the seller what other bidders have asked, so that its proposal can be better aligned to theirs.", vi: "Cho nhà thầu biết các nhà thầu khác đã hỏi gì để đề xuất của họ phù hợp hơn với các bên kia." },
+        { en: "Limit questions to sellers who have worked for the organisation before, to reduce the number of queries.", vi: "Giới hạn việc đặt câu hỏi cho các nhà thầu đã từng làm việc với tổ chức để giảm số lượng thắc mắc." }
+      ],
+      a: [1, 2],
+      exp: "Câu hỏi yêu cầu chọn đủ HAI đáp án đúng. Trong đấu thầu, mọi nhà thầu phải có cơ hội và thông tin như nhau: câu hỏi đi qua kênh hỏi đáp chính thức bằng văn bản, và câu trả lời được chia sẻ cho tất cả, ví dụ bằng phụ lục. Trả lời riêng để vun đắp quan hệ tạo lợi thế không công bằng và xung đột lợi ích. Tiết lộ câu hỏi hay hướng đi của nhà thầu khác làm lộ thông tin cạnh tranh. Chỉ cho nhà thầu từng làm việc với tổ chức đặt câu hỏi là phân biệt đối xử, làm sai lệch cạnh tranh."
+    },
+    {
+      id: "R153", domain: "process", area: "scope", topic: "Đầu vào Thu thập yêu cầu",
+      q: {
+        en: "A project manager is starting the planning of a predictive project and is about to run the Collect Requirements process. Which THREE of the following are inputs to this process? (Choose THREE.)",
+        vi: "Một quản lý dự án bắt đầu lập kế hoạch cho dự án predictive và sắp thực hiện quy trình Thu thập yêu cầu (Collect Requirements). Trong các mục sau, BA mục nào là đầu vào của quy trình này? (Chọn BA.)"
+      },
+      opts: [
+        { en: "Business case describing the business need and the benefits that justify starting the project.", vi: "Business case mô tả nhu cầu kinh doanh và các lợi ích biện minh cho việc khởi động dự án." },
+        { en: "Stakeholder register listing the people who hold requirements and how much influence they have.", vi: "Sổ đăng ký bên liên quan liệt kê những người nắm giữ yêu cầu và mức độ ảnh hưởng của họ." },
+        { en: "Requirements traceability matrix linking each requirement to its source and to a deliverable.", vi: "Ma trận truy vết yêu cầu liên kết từng yêu cầu với nguồn gốc và với một sản phẩm bàn giao." },
+        { en: "Project charter containing high-level requirements and the approval requirements for the project.", vi: "Điều lệ dự án chứa các yêu cầu cấp cao và các yêu cầu phê duyệt của dự án." },
+        { en: "Accepted deliverables that the customer has already formally signed off during earlier phases.", vi: "Các sản phẩm bàn giao đã được chấp nhận mà khách hàng đã chính thức ký duyệt ở các giai đoạn trước." },
+        { en: "Project scope statement listing the detailed deliverables, exclusions and acceptance criteria.", vi: "Bản tuyên bố phạm vi dự án liệt kê sản phẩm bàn giao chi tiết, loại trừ và tiêu chí chấp nhận." }
+      ],
+      a: [0, 1, 3],
+      exp: "Câu này yêu cầu chọn đủ BA đáp án đúng. Business case, sổ đăng ký bên liên quan và điều lệ dự án đều là đầu vào của Thu thập yêu cầu: business case cho biết nhu cầu và lợi ích, sổ đăng ký cho biết cần thu thập yêu cầu từ ai, điều lệ chứa yêu cầu cấp cao. Ma trận truy vết yêu cầu là đầu ra của chính quy trình này (được tạo ra sau khi thu thập), nên không thể là đầu vào. Sản phẩm bàn giao đã chấp nhận là đầu ra của Xác nhận phạm vi, xảy ra muộn hơn nhiều. Bản tuyên bố phạm vi là đầu ra của quy trình Xác định phạm vi và chính nó được xây dựng từ tài liệu yêu cầu, nên đến sau Thu thập yêu cầu."
+    },
+    {
+      id: "R154", domain: "process", area: "scope", topic: "Tách user story lớn (epic)",
+      q: {
+        en: "An agile team has an epic, 'Customer can manage a subscription online', that is too large for one iteration. Which TWO ways of splitting it produce thin slices that each deliver working value end to end? (Choose TWO.)",
+        vi: "Một nhóm agile có epic 'Khách hàng quản lý gói đăng ký trực tuyến' quá lớn cho một iteration. Hai cách tách nào tạo ra các lát mỏng, mỗi lát đều mang lại giá trị chạy được từ đầu đến cuối? (Chọn HAI.)"
+      },
+      opts: [
+        { en: "Split by technical layer: one story for the database tables, one for the service logic, one for the screens.", vi: "Tách theo tầng kỹ thuật: một story cho bảng cơ sở dữ liệu, một cho logic dịch vụ, một cho màn hình." },
+        { en: "Split by role: one story for the designer's work, one for the developer's work and one for the tester's work.", vi: "Tách theo vai trò: một story cho việc của nhà thiết kế, một cho việc của lập trình viên và một cho việc của người kiểm thử." },
+        { en: "Split by workflow step: start a subscription first, then pause it, then cancel it, each usable end to end.", vi: "Tách theo bước quy trình: trước hết bắt đầu gói đăng ký, rồi tạm dừng, rồi hủy, mỗi bước dùng được từ đầu đến cuối." },
+        { en: "Split by business rule variation: monthly plans first, then annual plans with a discount, each working end to end.", vi: "Tách theo biến thể quy tắc nghiệp vụ: gói theo tháng trước, rồi gói theo năm có chiết khấu, mỗi lát chạy được từ đầu đến cuối." },
+        { en: "Split by phase: a design story first, then a build story, then a testing story delivered at the very end.", vi: "Tách theo giai đoạn: một story thiết kế trước, rồi một story xây dựng, rồi một story kiểm thử giao ở tận cuối." }
+      ],
+      a: [2, 3],
+      exp: "Câu này yêu cầu chọn đủ HAI đáp án đúng. Tách theo bước quy trình và tách theo biến thể quy tắc nghiệp vụ đều là cách tách theo lát dọc (vertical slice): mỗi story đi qua đủ giao diện, logic và dữ liệu nên có thể demo và nhận phản hồi ngay. Tách theo tầng kỹ thuật là lát ngang, không story nào dùng được cho đến khi ghép đủ các tầng. Tách theo vai trò chỉ chia việc cho người, không chia giá trị cho khách hàng. Tách theo giai đoạn biến story thành các bước waterfall thu nhỏ, giá trị chỉ xuất hiện ở cuối."
+    },
+    {
+      id: "R155", domain: "process", area: "schedule", topic: "Lập kế hoạch cuốn chiếu",
+      q: {
+        en: "A predictive infrastructure project will run 14 months, but vendor designs for the later stages are not final, so activities cannot be defined beyond the next quarter. Which TWO actions apply rolling wave planning here? (Choose TWO.)",
+        vi: "Một dự án hạ tầng predictive kéo dài 14 tháng, nhưng thiết kế của nhà cung cấp cho các giai đoạn sau chưa chốt nên chưa thể xác định hoạt động quá quý tới. Hai hành động nào áp dụng lập kế hoạch cuốn chiếu (rolling wave planning) trong tình huống này? (Chọn HAI.)"
+      },
+      opts: [
+        { en: "Detail the activities for the next quarter now and keep later work at the work package or planning package level.", vi: "Chi tiết hóa hoạt động của quý tới ngay bây giờ và giữ công việc sau đó ở mức gói công việc hoặc gói kế hoạch." },
+        { en: "Return to each planning package as it approaches and decompose it into activities once more design information exists.", vi: "Quay lại từng gói kế hoạch khi đến gần thời điểm thực hiện và phân rã thành hoạt động khi đã có thêm thông tin thiết kế." },
+        { en: "Defer all scheduling until every vendor design is complete so that the baseline never has to be revised later.", vi: "Hoãn toàn bộ việc lập tiến độ cho đến khi mọi thiết kế của nhà cung cấp hoàn tất để đường cơ sở không phải điều chỉnh về sau." },
+        { en: "Define every activity for all 14 months now, using placeholder durations, and freeze them to protect the baseline.", vi: "Xác định mọi hoạt động cho cả 14 tháng ngay bây giờ bằng thời lượng tạm và đóng băng để bảo vệ đường cơ sở." },
+        { en: "Pass the planning of distant work to the vendor so the project manager is no longer accountable for that part.", vi: "Giao việc lập kế hoạch cho phần công việc xa cho nhà cung cấp để quản lý dự án không còn chịu trách nhiệm phần đó." }
+      ],
+      a: [0, 1],
+      exp: "Câu này yêu cầu chọn đủ HAI đáp án đúng. Lập kế hoạch cuốn chiếu là một dạng chi tiết hóa dần (progressive elaboration): công việc gần được lập chi tiết, công việc xa giữ ở mức tổng quát, rồi quay lại phân rã khi thông tin đã đủ. Hoãn toàn bộ tiến độ cho đến khi hết bất định là bỏ qua việc lập kế hoạch và làm mất khả năng điều phối trong thời gian chờ. Xác định hết hoạt động bằng thời lượng tạm rồi đóng băng trái với tinh thần của kỹ thuật này vì giả định chưa vững bị khóa cứng. Giao kế hoạch cho nhà cung cấp là đẩy trách nhiệm; quản lý dự án vẫn chịu trách nhiệm về tiến độ tích hợp."
+    },
+    {
+      id: "R156", domain: "process", area: "schedule", topic: "Chuỗi găng (critical chain)",
+      q: {
+        en: "A predictive software project keeps missing dates even though each task owner pads their own estimate. The project manager considers the critical chain method. Which TWO statements describe how the method works? (Choose TWO.)",
+        vi: "Một dự án phần mềm predictive liên tục trễ hạn dù mỗi người phụ trách đều tự cộng thêm dự phòng vào ước tính của mình. Quản lý dự án cân nhắc phương pháp chuỗi găng (critical chain). Hai phát biểu nào mô tả đúng cách phương pháp này vận hành? (Chọn HAI.)"
+      },
+      opts: [
+        { en: "Safety margin is taken out of individual activity estimates and pooled into buffers placed at key points in the schedule.", vi: "Phần dự phòng được rút khỏi ước tính của từng hoạt động và gom vào các vùng đệm đặt tại những điểm then chốt trong tiến độ." },
+        { en: "Each task owner keeps a private contingency on every activity so that individual finish dates stay protected.", vi: "Mỗi người phụ trách giữ một khoản dự phòng riêng trên mọi hoạt động để bảo vệ ngày hoàn thành của cá nhân." },
+        { en: "Resource availability is considered only after the critical path is fixed, and it never alters the path.", vi: "Khả năng sẵn có của nguồn lực chỉ được xét sau khi đường găng đã cố định và không bao giờ làm thay đổi đường này." },
+        { en: "Buffers are added after baselining to absorb scope changes that stakeholders request during execution.", vi: "Các vùng đệm được thêm sau khi chốt đường cơ sở để hấp thụ thay đổi phạm vi mà bên liên quan yêu cầu trong lúc thực hiện." },
+        { en: "Resource limits are built into the network so the longest path accounts for who is available and when.", vi: "Giới hạn nguồn lực được đưa vào mạng tiến độ để đường dài nhất tính đến việc ai sẵn sàng và vào lúc nào." }
+      ],
+      a: [0, 4],
+      exp: "Câu này yêu cầu chọn đủ HAI đáp án đúng. Chuỗi găng gom phần an toàn của từng hoạt động thành các vùng đệm (buffer) đặt ở cuối chuỗi hoặc nơi các nhánh phụ nhập vào, và đưa ràng buộc nguồn lực vào mạng nên chuỗi găng là đường dài nhất có xét nguồn lực. Giữ dự phòng riêng cho từng hoạt động chính là hành vi mà phương pháp này muốn loại bỏ. Xét nguồn lực sau khi đường găng đã cố định là cách làm của CPM thông thường, không phải của chuỗi găng. Vùng đệm bảo vệ trước biến thiên về thời lượng được lập ngay từ khi lập kế hoạch, không phải để hấp thụ thay đổi phạm vi; thay đổi phạm vi phải qua kiểm soát thay đổi."
+    },
+    {
+      id: "R157", domain: "process", area: "cost", topic: "Xác định ngân sách",
+      q: {
+        en: "A project manager has approved activity cost estimates and now builds the cost baseline for a predictive project. The sponsor can fund only a fixed amount each quarter. Which TWO activities belong to the Determine Budget process? (Choose TWO.)",
+        vi: "Một quản lý dự án đã có ước tính chi phí hoạt động được duyệt và đang xây dựng đường cơ sở chi phí cho dự án predictive. Nhà tài trợ chỉ có thể cấp một khoản cố định mỗi quý. Hai hoạt động nào thuộc quy trình Xác định ngân sách (Determine Budget)? (Chọn HAI.)"
+      },
+      opts: [
+        { en: "Estimate each activity cost using analogous estimating based on a similar project completed last year.", vi: "Ước tính chi phí từng hoạt động bằng phương pháp tương tự dựa trên một dự án giống đã hoàn thành năm ngoái." },
+        { en: "Aggregate activity cost estimates into work packages, then roll them up into control accounts and the project total.", vi: "Cộng gộp ước tính chi phí hoạt động thành gói công việc, rồi cộng dồn lên tài khoản kiểm soát và tổng của dự án." },
+        { en: "Calculate CPI and a new estimate at completion from the actual costs recorded in the current reporting period.", vi: "Tính CPI và ước tính mới khi hoàn thành từ chi phí thực tế ghi nhận trong kỳ báo cáo hiện tại." },
+        { en: "Collect vendor quotations to replace assumptions in the activity cost estimates before the baseline is built.", vi: "Thu thập báo giá của nhà cung cấp để thay các giả định trong ước tính chi phí hoạt động trước khi xây dựng đường cơ sở." },
+        { en: "Reconcile planned spending with the sponsor's quarterly funding limits and adjust the schedule if needed.", vi: "Đối chiếu chi tiêu theo kế hoạch với hạn mức cấp vốn theo quý của nhà tài trợ và điều chỉnh tiến độ nếu cần." }
+      ],
+      a: [1, 4],
+      exp: "Câu này yêu cầu chọn đủ HAI đáp án đúng. Cộng gộp chi phí (cost aggregation) và đối chiếu hạn mức cấp vốn (funding limit reconciliation, có thể phải dời công việc) là hai kỹ thuật điển hình của Xác định ngân sách để tạo đường cơ sở chi phí. Ước tính tương tự và thu thập báo giá nhà cung cấp thuộc quy trình Ước tính chi phí, xảy ra trước khi lập ngân sách. Tính CPI và EAC từ chi phí thực tế là việc của Kiểm soát chi phí (Control Costs) trong giai đoạn theo dõi, sau khi đã có đường cơ sở."
+    },
+    {
+      id: "R158", domain: "process", area: "cost", topic: "Ngân sách agile theo đợt",
+      q: {
+        en: "A product company funds a long-running agile product built by a stable, dedicated team. Finance asks how cost should be planned and controlled. Which TWO approaches fit this context? (Choose TWO.)",
+        vi: "Một công ty sản phẩm tài trợ cho một sản phẩm agile dài hạn do nhóm ổn định, chuyên trách thực hiện. Phòng tài chính hỏi nên lập kế hoạch và kiểm soát chi phí thế nào. Hai cách tiếp cận nào phù hợp với bối cảnh này? (Chọn HAI.)"
+      },
+      opts: [
+        { en: "Fix a detailed cost for every backlog item at the start and treat any later reprioritisation as a cost variance to correct.", vi: "Cố định chi phí chi tiết cho từng hạng mục backlog ngay từ đầu và coi mọi lần sắp xếp lại ưu tiên sau này là chênh lệch chi phí cần khắc phục." },
+        { en: "Release the entire product budget up front and review spending only when the product is finally retired from service.", vi: "Giải ngân toàn bộ ngân sách sản phẩm ngay từ đầu và chỉ xem xét chi tiêu khi sản phẩm cuối cùng được ngừng sử dụng." },
+        { en: "Add contractors at the end of any sprint where velocity dips, so that the cost per story point stays constant every time.", vi: "Thêm nhà thầu vào cuối bất kỳ sprint nào có velocity giảm để chi phí trên mỗi story point luôn không đổi." },
+        { en: "Forecast spend by multiplying the stable team's cost per iteration by the iterations expected for the remaining scope.", vi: "Dự báo chi tiêu bằng cách nhân chi phí mỗi iteration của nhóm ổn định với số iteration dự kiến cho phạm vi còn lại." },
+        { en: "Release funding in increments tied to releases and review continued investment against the value already delivered.", vi: "Giải ngân theo từng đợt gắn với các bản phát hành và xem xét việc tiếp tục đầu tư dựa trên giá trị đã giao." }
+      ],
+      a: [3, 4],
+      exp: "Câu này yêu cầu chọn đủ HAI đáp án đúng. Với nhóm ổn định, chi phí mỗi iteration gần như cố định nên dự báo bằng chi phí mỗi iteration nhân số iteration còn lại là hợp lý; tài trợ theo đợt gắn với bản phát hành cho phép cân nhắc lại đầu tư dựa trên giá trị đã tạo ra. Cố định chi phí từng hạng mục backlog và coi việc đổi ưu tiên là chênh lệch đi ngược tinh thần thích ứng của agile. Giải ngân hết từ đầu và chỉ rà soát khi kết thúc làm mất cơ hội kiểm soát và điều chỉnh. Thêm nhà thầu mỗi khi velocity giảm làm mất tính ổn định của nhóm và thường làm chậm thêm chứ không giữ được chi phí trên mỗi story point."
+    },
+    {
+      id: "R159", domain: "process", area: "quality", topic: "Xây dựng chất lượng trong agile",
+      q: {
+        en: "An agile team keeps finding defects late in each iteration and wants to build quality in rather than inspect it afterwards. Which THREE practices should the project manager encourage? (Choose THREE.)",
+        vi: "Một nhóm agile liên tục phát hiện lỗi muộn trong mỗi iteration và muốn xây dựng chất lượng ngay từ đầu thay vì kiểm tra sau. Quản lý dự án nên khuyến khích BA thực hành nào? (Chọn BA.)"
+      },
+      opts: [
+        { en: "Test-driven development, where automated tests are written before the code they are meant to verify.", vi: "Phát triển hướng kiểm thử (TDD), trong đó các kiểm thử tự động được viết trước đoạn mã mà chúng dùng để xác minh." },
+        { en: "A dedicated end-of-release test phase in which a separate group finds and logs all defects.", vi: "Một giai đoạn kiểm thử riêng vào cuối bản phát hành, trong đó một nhóm tách biệt tìm và ghi nhận mọi lỗi." },
+        { en: "Marking stories done once coding finishes and leaving regression testing for a hardening sprint at the end.", vi: "Đánh dấu story là xong khi viết mã xong và để kiểm thử hồi quy cho một sprint củng cố ở cuối." },
+        { en: "Continuous integration with automated builds, so that every commit is verified within minutes of being made.", vi: "Tích hợp liên tục với bản dựng tự động, để mỗi lần commit được xác minh trong vài phút sau khi thực hiện." },
+        { en: "Giving testers sole ownership of quality so that developers can concentrate on writing code faster.", vi: "Giao toàn quyền sở hữu chất lượng cho người kiểm thử để lập trình viên tập trung viết mã nhanh hơn." },
+        { en: "Pair programming and peer code review, so defects are caught while the code is still being written.", vi: "Lập trình cặp và đánh giá mã ngang hàng, để lỗi được bắt ngay khi mã còn đang được viết." }
+      ],
+      a: [0, 3, 5],
+      exp: "Câu này yêu cầu chọn đủ BA đáp án đúng. TDD, tích hợp liên tục và lập trình cặp kèm đánh giá mã đều là thực hành kỹ thuật đưa chất lượng vào ngay trong lúc làm, giúp phát hiện lỗi sớm và rẻ. Giai đoạn kiểm thử riêng ở cuối bản phát hành vẫn là kiểu kiểm tra sau, lỗi bị phát hiện muộn. Đánh dấu xong khi mới viết mã và để hồi quy cho sprint củng cố trái với Definition of Done và tạo nợ chất lượng. Giao chất lượng riêng cho người kiểm thử đi ngược nguyên tắc cả nhóm cùng chịu trách nhiệm về chất lượng trong agile."
+    },
+    {
+      id: "R160", domain: "process", area: "quality", topic: "Đầu ra Kiểm soát chất lượng",
+      q: {
+        en: "After the team finishes testing a batch of deliverables, the project manager records the results and prepares next steps. Which TWO are outputs of the Control Quality process? (Choose TWO.)",
+        vi: "Sau khi nhóm kiểm thử xong một lô sản phẩm bàn giao, quản lý dự án ghi nhận kết quả và chuẩn bị các bước tiếp theo. Hai mục nào là đầu ra của quy trình Kiểm soát chất lượng (Control Quality)? (Chọn HAI.)"
+      },
+      opts: [
+        { en: "Verified deliverables that meet the quality criteria and are ready for formal customer acceptance.", vi: "Sản phẩm bàn giao đã được xác minh, đạt tiêu chí chất lượng và sẵn sàng để khách hàng chính thức chấp nhận." },
+        { en: "Accepted deliverables that the customer has formally signed off after reviewing the verified results.", vi: "Sản phẩm bàn giao đã được chấp nhận, do khách hàng chính thức ký duyệt sau khi xem xét kết quả đã xác minh." },
+        { en: "Quality reports summarising audit findings and recommendations for process improvement across the project.", vi: "Báo cáo chất lượng tóm tắt kết quả đánh giá và khuyến nghị cải tiến quy trình trong toàn dự án." },
+        { en: "Quality control measurements documenting the results of the control activities in a format for analysis.", vi: "Số đo kiểm soát chất lượng ghi lại kết quả các hoạt động kiểm soát theo định dạng phục vụ phân tích." },
+        { en: "Approved change requests authorising the defect repairs, issued after the change control board has decided.", vi: "Yêu cầu thay đổi đã được phê duyệt cho phép sửa lỗi, ban hành sau khi ban kiểm soát thay đổi quyết định." }
+      ],
+      a: [0, 3],
+      exp: "Câu này yêu cầu chọn đủ HAI đáp án đúng. Sản phẩm bàn giao đã xác minh (verified deliverables) và số đo kiểm soát chất lượng (quality control measurements) đều được tạo ra trực tiếp từ Kiểm soát chất lượng. Sản phẩm bàn giao đã chấp nhận là đầu ra của Xác nhận phạm vi, bước khách hàng ký duyệt diễn ra sau khi đã xác minh. Báo cáo chất lượng là đầu ra của Quản lý chất lượng (Manage Quality), dựa trên các đánh giá quy trình. Yêu cầu thay đổi đã phê duyệt là đầu ra của Thực hiện kiểm soát thay đổi tích hợp và là đầu vào của Kiểm soát chất lượng, không phải đầu ra."
+    },
+    {
+      id: "B27", domain: "business", area: "integration", topic: "Thay đổi chiến lược giữa dự án",
+      q: {
+        en: "Midway through a predictive ERP rollout, senior leadership announces a shift in company strategy that may reduce the importance of the project's main benefit. Which THREE actions are appropriate for the project manager? (Choose THREE.)",
+        vi: "Giữa chừng triển khai ERP theo phương pháp predictive, ban lãnh đạo thông báo chuyển hướng chiến lược công ty, có thể làm giảm tầm quan trọng của lợi ích chính của dự án. Quản lý dự án nên thực hiện BA hành động nào? (Chọn BA.)"
+      },
+      opts: [
+        { en: "Continue executing the approved plan unchanged until closure, since the charter was signed under the earlier strategy.", vi: "Tiếp tục thực hiện kế hoạch đã duyệt không đổi đến khi đóng dự án vì điều lệ được ký theo chiến lược trước đó." },
+        { en: "Work with the sponsor to re-check whether the business case and expected benefits still support the new direction.", vi: "Cùng nhà tài trợ rà soát lại xem business case và lợi ích kỳ vọng còn phù hợp với định hướng mới hay không." },
+        { en: "Pause the project on your own authority and release the team to other work until leadership clarifies its priorities.", vi: "Tự quyết định tạm dừng dự án và cho nhóm sang việc khác cho đến khi lãnh đạo làm rõ các ưu tiên." },
+        { en: "Redirect the unspent budget toward the new strategic priority and inform the sponsor once the move is complete.", vi: "Chuyển phần ngân sách chưa chi sang ưu tiên chiến lược mới và báo nhà tài trợ sau khi đã làm xong." },
+        { en: "Analyse how the shift affects scope, schedule, cost and benefits, and take any proposed change to integrated change control.", vi: "Phân tích tác động của sự chuyển hướng lên phạm vi, tiến độ, chi phí và lợi ích, và đưa mọi đề xuất thay đổi vào kiểm soát thay đổi tích hợp." },
+        { en: "Update the plans only after an approved decision and tell stakeholders what the strategic shift means for the project.", vi: "Chỉ cập nhật kế hoạch sau khi có quyết định được phê duyệt và thông báo cho các bên liên quan ý nghĩa của sự chuyển hướng với dự án." }
+      ],
+      a: [1, 4, 5],
+      exp: "Câu này yêu cầu chọn đủ BA đáp án đúng. Dự án tồn tại để mang lại lợi ích phù hợp chiến lược, nên quản lý dự án cần cùng nhà tài trợ rà soát lại business case, phân tích tác động và đưa thay đổi qua kiểm soát thay đổi tích hợp, rồi chỉ cập nhật kế hoạch sau khi có quyết định phê duyệt và thông tin cho các bên liên quan. Cứ chạy tiếp như cũ mà không đánh giá có thể tạo ra sản phẩm không còn giá trị. Tự tạm dừng dự án vượt thẩm quyền, chỉ nhà tài trợ hoặc cấp có thẩm quyền mới quyết định. Tự chuyển ngân sách sang ưu tiên mới và báo sau là bỏ qua kiểm soát thay đổi và thẩm quyền phê duyệt."
+    },
+    {
+      id: "B28", domain: "business", area: "procurement", topic: "Hội nghị nhà thầu",
+      q: {
+        en: "A public-sector organisation is soliciting bids for a project, and fair competition rules apply. The project manager is preparing the bidder conference. Which TWO practices should be followed? (Choose TWO.)",
+        vi: "Một tổ chức khu vực công đang mời thầu cho dự án và các quy tắc cạnh tranh công bằng được áp dụng. Quản lý dự án chuẩn bị hội nghị nhà thầu (bidder conference). Hai thực hành nào cần tuân thủ? (Chọn HAI.)"
+      },
+      opts: [
+        { en: "Answer a bidder's pricing question in a private call so the other bidders do not learn about the clarification.", vi: "Trả lời câu hỏi về giá của một nhà thầu trong cuộc gọi riêng để các nhà thầu khác không biết về phần làm rõ đó." },
+        { en: "Give every prospective seller the same briefing and take questions in the open session so all share one understanding.", vi: "Cung cấp cho mọi nhà thầu tiềm năng cùng một buổi giới thiệu và nhận câu hỏi trong phiên công khai để tất cả có chung một cách hiểu." },
+        { en: "Invite only the vendors the team already prefers so that the session stays focused and no preparation time is wasted.", vi: "Chỉ mời những nhà cung cấp mà nhóm đã ưu tiên để buổi họp tập trung và không lãng phí thời gian chuẩn bị." },
+        { en: "Issue a written addendum with all questions and answers to every bidder so that no one gains an information advantage.", vi: "Phát hành phụ lục bằng văn bản gồm mọi câu hỏi và trả lời cho tất cả nhà thầu để không ai có lợi thế về thông tin." },
+        { en: "Let bidders revise their submitted prices during the session after seeing how the clarified requirements are received.", vi: "Cho phép nhà thầu chỉnh giá đã nộp ngay trong phiên họp sau khi thấy phản ứng với các yêu cầu đã được làm rõ." }
+      ],
+      a: [1, 3],
+      exp: "Câu này yêu cầu chọn đủ HAI đáp án đúng. Mục đích của hội nghị nhà thầu là để mọi nhà thầu có hiểu biết chung và bình đẳng về yêu cầu, nên cần cùng một buổi giới thiệu cho tất cả và phát hành phụ lục bằng văn bản chứa mọi câu hỏi, trả lời. Trả lời riêng cho một nhà thầu tạo lợi thế thông tin không công bằng và vi phạm nguyên tắc cạnh tranh. Chỉ mời nhà cung cấp ưa thích làm mất tính cạnh tranh và có thể vi phạm quy định mua sắm công. Cho chỉnh giá sau khi quan sát phản ứng làm sai lệch quy trình đấu thầu đã công bố."
+    },
+    {
+      id: "B29", domain: "business", area: "risk", topic: "Rủi ro tỷ giá",
+      q: {
+        en: "A predictive project signs a contract with an overseas supplier that invoices in a foreign currency, with payments spread over 18 months. The sponsor worries about exchange rate swings. Which TWO responses are appropriate? (Choose TWO.)",
+        vi: "Một dự án predictive ký hợp đồng với nhà cung cấp nước ngoài xuất hóa đơn bằng ngoại tệ, thanh toán rải trong 18 tháng. Nhà tài trợ lo ngại biến động tỷ giá. Hai biện pháp nào là phù hợp? (Chọn HAI.)"
+      },
+      opts: [
+        { en: "Log it as an issue now and hand it to the finance department, since exchange rates are outside the project's control.", vi: "Ghi nhận ngay là vấn đề (issue) và giao cho phòng tài chính vì tỷ giá nằm ngoài tầm kiểm soát của dự án." },
+        { en: "Wait until rates move enough to cause an overrun, then ask the sponsor for additional budget through a change request.", vi: "Chờ đến khi tỷ giá biến động đủ gây vượt chi phí rồi xin nhà tài trợ thêm ngân sách qua yêu cầu thay đổi." },
+        { en: "Ask treasury or procurement about hedging, or about pricing the contract in the project currency, to transfer the exposure.", vi: "Hỏi bộ phận ngân quỹ hoặc mua sắm về phòng ngừa rủi ro tỷ giá hoặc định giá hợp đồng bằng tiền tệ của dự án để chuyển giao phần rủi ro." },
+        { en: "Tell the team to absorb any overrun from the budgets of their own activities so the baseline never changes.", vi: "Yêu cầu nhóm tự hấp thụ phần vượt chi từ ngân sách các hoạt động của mình để đường cơ sở không bao giờ thay đổi." },
+        { en: "Estimate the potential exposure and include it in the contingency reserve, with a named risk owner to monitor rates.", vi: "Ước tính mức rủi ro có thể xảy ra và đưa vào dự phòng ứng phó rủi ro, với một chủ sở hữu rủi ro được chỉ định để theo dõi tỷ giá." }
+      ],
+      a: [2, 4],
+      exp: "Câu này yêu cầu chọn đủ HAI đáp án đúng. Biến động tỷ giá là rủi ro (sự kiện bất định trong tương lai), nên cần chủ động ứng phó: chuyển giao qua phòng ngừa tỷ giá hoặc định giá bằng tiền tệ dự án, và định lượng mức phơi nhiễm để đưa vào dự phòng với chủ sở hữu rủi ro rõ ràng. Ghi là issue và giao hết cho tài chính nhầm bản chất vì chưa xảy ra và dự án vẫn chịu tác động nên vẫn cần quản lý. Chờ xảy ra rồi mới xin thêm ngân sách là bị động, không phân tích trước. Bắt nhóm tự hấp thụ chi phí vượt là đẩy rủi ro sang người không có quyền kiểm soát và làm sai lệch việc theo dõi chi phí."
+    },
+    {
+      id: "R161", domain: "process", area: "risk", topic: "Đánh giá mức độ khẩn cấp của rủi ro",
+      q: {
+        en: "During qualitative risk analysis, a project manager wants to rank risks by how soon each one needs a response. Which factors are used in a risk urgency assessment? (Choose THREE.)",
+        vi: "Trong phân tích rủi ro định tính, quản lý dự án muốn xếp hạng các rủi ro theo mức độ cần ứng phó sớm đến đâu. Những yếu tố nào được dùng trong đánh giá mức độ khẩn cấp của rủi ro (risk urgency assessment)? (Chọn BA.)"
+      },
+      opts: [
+        { en: "The time left before the risk could occur compared with the lead time the response needs", vi: "Thời gian còn lại trước khi rủi ro có thể xảy ra so với thời gian chuẩn bị mà biện pháp ứng phó cần" },
+        { en: "Warning signs or symptoms suggesting that the risk event is getting closer", vi: "Các dấu hiệu cảnh báo hoặc triệu chứng cho thấy sự kiện rủi ro đang đến gần" },
+        { en: "The job grade of the team member who first recorded the risk in the register", vi: "Cấp bậc công việc của thành viên đã ghi nhận rủi ro đầu tiên vào sổ đăng ký" },
+        { en: "The number of stakeholders who have mentioned the risk during recent status meetings", vi: "Số lượng bên liên quan đã nhắc đến rủi ro trong các cuộc họp tình hình gần đây" },
+        { en: "The overall risk rating produced by the probability and impact assessment", vi: "Điểm xếp hạng rủi ro tổng thể từ đánh giá xác suất và tác động" },
+        { en: "How long ago the risk was first added to the register, since older risks are always urgent", vi: "Rủi ro được thêm vào sổ đăng ký cách đây bao lâu, vì rủi ro càng cũ thì càng luôn khẩn cấp" }
+      ],
+      a: [0, 1, 4],
+      exp: "Câu này yêu cầu chọn đủ BA đáp án đúng. Đánh giá mức độ khẩn cấp (urgency assessment) dựa trên ba yếu tố: thời gian cần để ứng phó so với thời điểm rủi ro có thể xảy ra, các dấu hiệu cảnh báo (triggers/symptoms) và điểm xếp hạng rủi ro từ ma trận xác suất - tác động. Cấp bậc người ghi nhận rủi ro không liên quan đến tính khẩn cấp của chính rủi ro đó. Số bên liên quan nhắc đến rủi ro chỉ phản ánh mức độ chú ý, không phản ánh thời điểm xảy ra. Tuổi của rủi ro trong sổ đăng ký cũng không quyết định độ khẩn cấp: rủi ro cũ có thể đã hết hiệu lực, còn rủi ro mới có thể cần ứng phó ngay."
+    },
+    {
+      id: "R162", domain: "process", area: "risk", topic: "Giảm rủi ro kỹ thuật bằng spike",
+      q: {
+        en: "An agile team depends on a third-party payment API whose performance under peak load is unknown, and a failure would threaten the release. Which actions should the team take? (Choose TWO.)",
+        vi: "Một nhóm agile phụ thuộc vào API thanh toán của bên thứ ba mà hiệu năng khi tải cao điểm chưa rõ, và nếu lỗi thì bản phát hành bị đe dọa. Nhóm nên thực hiện những hành động nào? (Chọn HAI.)"
+      },
+      opts: [
+        { en: "Schedule a time-boxed spike in the next sprint to test the API under realistic load.", vi: "Lên lịch một spike có giới hạn thời gian ở sprint kế tiếp để thử nghiệm API dưới tải thực tế." },
+        { en: "Defer all integration testing to a hardening sprint just before release so feature work is not disrupted.", vi: "Dời toàn bộ kiểm thử tích hợp sang sprint hoàn thiện ngay trước phát hành để công việc tính năng không bị gián đoạn." },
+        { en: "Add risk-reduction items to the product backlog and order them by risk and value with the product owner.", vi: "Đưa các hạng mục giảm rủi ro vào product backlog và cùng product owner sắp thứ tự theo rủi ro và giá trị." },
+        { en: "Add a flat 30 percent buffer to every story estimate and treat the uncertainty as covered.", vi: "Cộng thêm một khoản đệm cố định 30 phần trăm vào mọi ước tính story và coi như sự bất định đã được xử lý." },
+        { en: "Drop the integration from the release scope without consulting the product owner.", vi: "Loại tích hợp này khỏi phạm vi phát hành mà không hỏi ý kiến product owner." }
+      ],
+      a: [0, 2],
+      exp: "Câu này yêu cầu chọn đủ HAI đáp án đúng. Spike có giới hạn thời gian giúp giải quyết sự bất định kỹ thuật sớm bằng dữ kiện thật, và đưa việc giảm rủi ro vào backlog, sắp theo rủi ro và giá trị cùng product owner, giúp rủi ro được xử lý minh bạch ngay trong nhịp làm việc. Dồn kiểm thử tích hợp đến sprint hoàn thiện sát phát hành là phát hiện vấn đề quá muộn, khi chi phí sửa đã cao. Khoản đệm cố định cho mọi story không phân tích gì về nguyên nhân bất định nên không giảm được rủi ro. Tự loại tích hợp khỏi phạm vi là vượt thẩm quyền, vì thứ tự ưu tiên và phạm vi thuộc về product owner."
+    },
+    {
+      id: "R163", domain: "process", area: "procurement", topic: "Hội nghị nhà thầu",
+      q: {
+        en: "A buying organisation issues a request for proposal for a fixed-price software build and plans a bidder conference. Which practices should the project manager apply? (Choose TWO.)",
+        vi: "Một tổ chức mua phát hành yêu cầu đề xuất (RFP) cho việc xây dựng phần mềm giá cố định và dự định tổ chức hội nghị nhà thầu (bidder conference). Quản lý dự án nên áp dụng những thực hành nào? (Chọn HAI.)"
+      },
+      opts: [
+        { en: "Hold separate private sessions with each seller so they can raise commercially sensitive questions.", vi: "Tổ chức các buổi riêng với từng nhà cung cấp để họ nêu các câu hỏi nhạy cảm về thương mại." },
+        { en: "Give every prospective seller the same clarification of requirements and terms at the same time.", vi: "Cung cấp cho mọi nhà cung cấp tiềm năng cùng một nội dung làm rõ về yêu cầu và điều khoản, vào cùng một thời điểm." },
+        { en: "Issue the recorded answers to questions in writing to all invited sellers as an amendment.", vi: "Phát hành câu trả lời đã ghi nhận bằng văn bản tới tất cả nhà cung cấp được mời dưới dạng bản sửa đổi." },
+        { en: "Disclose the internal budget ceiling so that sellers can prepare proposals that fit within it.", vi: "Tiết lộ mức trần ngân sách nội bộ để nhà cung cấp chuẩn bị đề xuất phù hợp với mức đó." },
+        { en: "Invite only the sellers the team expects to select so that the session stays short.", vi: "Chỉ mời những nhà cung cấp mà nhóm dự kiến sẽ chọn để buổi họp ngắn gọn." }
+      ],
+      a: [1, 2],
+      exp: "Câu này yêu cầu chọn đủ HAI đáp án đúng. Mục đích của hội nghị nhà thầu là bảo đảm mọi nhà cung cấp hiểu cùng một cách về yêu cầu và điều khoản, nên thông tin phải đến tất cả cùng lúc và câu trả lời phải được phát hành bằng văn bản cho mọi bên để bảo đảm công bằng. Họp riêng với từng nhà cung cấp làm thông tin không đồng đều và có thể bị xem là thiên vị. Tiết lộ trần ngân sách nội bộ làm suy yếu cạnh tranh giá và vị thế đàm phán. Chỉ mời nhà cung cấp mà nhóm dự kiến chọn đi ngược nguyên tắc cạnh tranh công bằng của quá trình lựa chọn."
+    },
+    {
+      id: "R164", domain: "process", area: "procurement", topic: "Đóng mua sắm",
+      q: {
+        en: "A fixed-price contract for data-centre cabling is nearing its end, and the seller reports that the work is finished. Which actions belong in closing the procurement? (Choose TWO.)",
+        vi: "Hợp đồng giá cố định đi cáp cho trung tâm dữ liệu sắp kết thúc, và nhà cung cấp báo rằng công việc đã hoàn tất. Những hành động nào thuộc về việc đóng mua sắm? (Chọn HAI.)"
+      },
+      opts: [
+        { en: "Release the final payment as soon as the seller says the work is finished and check acceptance later.", vi: "Thanh toán đợt cuối ngay khi nhà cung cấp nói đã xong việc rồi kiểm tra nghiệm thu sau." },
+        { en: "Agree the contract closure verbally with the seller to avoid delays caused by paperwork.", vi: "Thỏa thuận đóng hợp đồng bằng lời với nhà cung cấp để tránh chậm trễ do thủ tục giấy tờ." },
+        { en: "Confirm that all contracted deliverables were formally accepted and that open items are resolved.", vi: "Xác nhận mọi sản phẩm bàn giao theo hợp đồng đã được nghiệm thu chính thức và các tồn đọng đã được giải quyết." },
+        { en: "Give the seller formal written notice that the contract is complete and archive the procurement records.", vi: "Gửi nhà cung cấp thông báo chính thức bằng văn bản rằng hợp đồng đã hoàn tất và lưu trữ hồ sơ mua sắm." },
+        { en: "Keep the procurement file with the seller's account manager so the project archive stays small.", vi: "Để hồ sơ mua sắm ở chỗ quản lý khách hàng của nhà cung cấp để kho lưu trữ dự án gọn nhẹ." }
+      ],
+      a: [2, 3],
+      exp: "Câu này yêu cầu chọn đủ HAI đáp án đúng. Khi đóng mua sắm (Close Procurements), người mua xác minh mọi sản phẩm bàn giao đã được nghiệm thu và các tồn đọng đã xử lý, sau đó thông báo chính thức bằng văn bản cho nhà cung cấp rằng hợp đồng đã hoàn tất và lưu trữ hồ sơ làm tài sản tổ chức. Thanh toán cuối trước khi xác minh nghiệm thu làm mất đòn bẩy xử lý các tồn đọng. Thỏa thuận đóng bằng lời không có giá trị chứng cứ và dễ gây tranh chấp. Để hồ sơ ở phía nhà cung cấp làm mất quyền kiểm soát hồ sơ mà tổ chức cần giữ cho kiểm toán và bài học kinh nghiệm."
+    },
+    {
+      id: "R165", domain: "process", area: "integration", topic: "Đầu ra của Chỉ đạo và quản lý công việc dự án",
+      q: {
+        en: "A project manager is documenting the flow of information through the Direct and Manage Project Work process in a predictive project. Which items are outputs of this process? (Choose THREE.)",
+        vi: "Một quản lý dự án đang ghi lại dòng thông tin qua quy trình Chỉ đạo và quản lý công việc dự án (Direct and Manage Project Work) trong dự án dự đoán. Những mục nào là đầu ra của quy trình này? (Chọn BA.)"
+      },
+      opts: [
+        { en: "Deliverables produced by the project work, which later go through quality control and validation", vi: "Các sản phẩm bàn giao do công việc dự án tạo ra, sau đó sẽ qua kiểm soát chất lượng và xác nhận" },
+        { en: "Work performance reports comparing actual progress with the baselines, prepared for stakeholders", vi: "Báo cáo hiệu suất công việc so sánh tiến độ thực tế với đường cơ sở, soạn cho các bên liên quan" },
+        { en: "Approved change requests that are already authorised and ready to be implemented by the team", vi: "Các yêu cầu thay đổi đã được phê duyệt, đã được cho phép và sẵn sàng để nhóm thực hiện" },
+        { en: "Accepted deliverables that the customer has formally signed off during scope validation", vi: "Các sản phẩm bàn giao được chấp nhận mà khách hàng đã ký duyệt chính thức khi xác nhận phạm vi" },
+        { en: "Work performance data such as completed activities, actual start dates and costs incurred", vi: "Dữ liệu hiệu suất công việc như hoạt động đã hoàn thành, ngày bắt đầu thực tế và chi phí phát sinh" },
+        { en: "Change requests for corrective or preventive actions and defect repairs identified in the work", vi: "Các yêu cầu thay đổi cho hành động khắc phục hoặc phòng ngừa và sửa lỗi phát hiện trong quá trình làm việc" }
+      ],
+      a: [0, 4, 5],
+      exp: "Câu này yêu cầu chọn đủ BA đáp án đúng. Đầu ra của Direct and Manage Project Work gồm sản phẩm bàn giao (deliverables), dữ liệu hiệu suất công việc (work performance data) và yêu cầu thay đổi (change requests), cùng sổ vấn đề và các cập nhật kế hoạch, tài liệu. Báo cáo hiệu suất công việc được lập ở quy trình Giám sát và kiểm soát công việc dự án bằng cách phân tích dữ liệu, nên không phải đầu ra ở đây. Yêu cầu thay đổi đã được phê duyệt là đầu vào của quy trình này, đến từ kiểm soát thay đổi tích hợp. Sản phẩm bàn giao được chấp nhận là đầu ra của Xác nhận phạm vi, xảy ra sau kiểm soát chất lượng."
+    },
+    {
+      id: "R166", domain: "process", area: "communications", topic: "Bảng thông tin trực quan (information radiator)",
+      q: {
+        en: "A distributed agile team wants to share progress transparently with stakeholders in several offices, using a physical or digital board. Which are characteristics of an effective information radiator? (Choose TWO.)",
+        vi: "Một nhóm agile phân tán muốn chia sẻ tiến độ minh bạch với các bên liên quan ở nhiều văn phòng, bằng bảng vật lý hoặc bảng số. Những đặc điểm nào là của một bảng thông tin trực quan (information radiator) hiệu quả? (Chọn HAI.)"
+      },
+      opts: [
+        { en: "It is placed where the team and stakeholders can see it without having to ask for it.", vi: "Nó được đặt ở nơi nhóm và các bên liên quan nhìn thấy được mà không cần phải hỏi xin." },
+        { en: "It is kept up to date by the team so that it reflects the real state of the work.", vi: "Nó được nhóm cập nhật liên tục để phản ánh đúng tình trạng thực tế của công việc." },
+        { en: "It is compiled each month by the project manager and sent only to the sponsor.", vi: "Nó được quản lý dự án tổng hợp mỗi tháng và chỉ gửi cho nhà tài trợ." },
+        { en: "It contains dense technical detail that only the specialists who built the work can interpret.", vi: "Nó chứa chi tiết kỹ thuật dày đặc mà chỉ các chuyên gia đã làm ra sản phẩm mới đọc hiểu được." },
+        { en: "It is stored in a restricted repository that requires an access request for every viewer.", vi: "Nó được lưu trong kho hạn chế, mỗi người xem phải gửi yêu cầu cấp quyền." }
+      ],
+      a: [0, 1],
+      exp: "Câu này yêu cầu chọn đủ HAI đáp án đúng. Bảng thông tin trực quan hiệu quả phải dễ thấy, không cần chủ động hỏi xin (giao tiếp kiểu đẩy ra môi trường chung), và được cập nhật thường xuyên để luôn phản ánh sự thật. Bản tổng hợp hằng tháng chỉ gửi nhà tài trợ trái với tính minh bạch và quá chậm để hữu ích cho nhóm. Chi tiết kỹ thuật dày đặc làm người ngoài chuyên môn không hiểu, mất mục đích truyền thông. Kho hạn chế phải xin quyền biến thông tin thành kiểu kéo có rào cản, nên không còn là bảng tự lan tỏa thông tin."
+    },
+    {
+      id: "R167", domain: "process", area: "stakeholder", topic: "Gắn kết bên liên quan liên tục trong agile",
+      q: {
+        en: "Business stakeholders on an agile project complain that they only see the product when it is nearly finished. Which practices would best keep them engaged continuously? (Choose TWO.)",
+        vi: "Các bên liên quan phía kinh doanh trong dự án agile phàn nàn rằng họ chỉ thấy sản phẩm khi nó gần xong. Những thực hành nào giúp giữ họ gắn kết liên tục tốt nhất? (Chọn HAI.)"
+      },
+      opts: [
+        { en: "Invite them to sprint reviews so they can inspect working increments and give feedback early.", vi: "Mời họ dự sprint review để xem xét các phần sản phẩm chạy được và góp ý sớm." },
+        { en: "Collect all their requirements in one signed document in the first sprint and contact them again at release.", vi: "Thu thập mọi yêu cầu của họ trong một tài liệu có ký ở sprint đầu và chỉ liên hệ lại khi phát hành." },
+        { en: "Route all their comments through the sponsor so the team is not interrupted during sprints.", vi: "Chuyển mọi ý kiến của họ qua nhà tài trợ để nhóm không bị gián đoạn trong sprint." },
+        { en: "Share a progress summary only when a milestone is formally reached, to avoid distracting them.", vi: "Chỉ chia sẻ bản tóm tắt tiến độ khi chính thức đạt một cột mốc, để tránh làm họ phân tâm." },
+        { en: "Agree a regular cadence for backlog refinement sessions where they help clarify and prioritise stories.", vi: "Thống nhất nhịp họp tinh chỉnh backlog định kỳ, nơi họ giúp làm rõ và ưu tiên các story." }
+      ],
+      a: [0, 4],
+      exp: "Câu này yêu cầu chọn đủ HAI đáp án đúng. Sprint review cho bên liên quan thấy sản phẩm chạy được và phản hồi sớm, còn các buổi tinh chỉnh backlog định kỳ giúp họ tham gia làm rõ và ưu tiên yêu cầu, nên sự gắn kết diễn ra liên tục theo nhịp sprint. Thu thập yêu cầu một lần rồi chỉ liên hệ lại khi phát hành là cách làm kiểu dự đoán, đúng vấn đề họ đang phàn nàn. Chuyển mọi ý kiến qua nhà tài trợ tạo thêm tầng trung gian và làm chậm phản hồi. Chỉ báo cáo khi đạt cột mốc cũng khiến họ thiếu thông tin thường xuyên."
     }
 ];

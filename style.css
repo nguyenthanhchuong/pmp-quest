@@ -323,6 +323,8 @@ input[type="date"] { font: inherit; padding: 7px 10px; border-radius: 10px; bord
 .opt-en { display: block; font-weight: 600; }
 .opt-vi { display: block; margin-top: 3px; color: var(--muted); font-size: 0.88rem; }
 .opt.picked { border-color: var(--accent); background: var(--accent-soft); }
+.opt.correct.missed { border-style: dashed; }
+.tag.multi { color: var(--accent); background: var(--accent-soft); font-weight: 700; }
 .opt.correct { border-color: var(--ok); background: var(--ok-soft); }
 .opt.correct .opt-letter { background: var(--ok); color: #fff; }
 .opt.wrong { border-color: var(--bad); background: var(--bad-soft); }

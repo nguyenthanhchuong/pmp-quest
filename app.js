@@ -6,7 +6,7 @@ const KEY = "pmpq_state";
 // Đường dẫn Apps Script để đồng bộ giữa các máy (xem apps-script.gs). Để trống = chưa bật tính năng.
 const API_URL = "https://script.google.com/macros/s/AKfycbxNoXOEK0M2VkXp4bvRTI5lGw8Jlh4juRH-3U5GpzXuAOY04yuZETPtwdMeMEKjP--p/exec";
 const SYNC_KEY = "pmpq_sync";
-const LETTERS = ["A", "B", "C", "D"];
+const LETTERS = ["A", "B", "C", "D", "E", "F"];
 
 const BANK = {};
 QUESTIONS.forEach(q => { BANK[q.id] = q; });
@@ -552,9 +552,11 @@ const scoreHtml = s => "✅ " + s.correct + " · ❌ " + s.mistakes;
 
 function renderQuestion() {
   const s = session, q = BANK[s.qids[s.idx]];
-  s.order = Logic.shuffle([0, 1, 2, 3]);
+  s.order = Logic.shuffle(q.opts.map((_, i) => i));
   s.locked = false;
   s.picked = -1;
+  s.picks = [];
+  const multi = Logic.isMulti(q), need = multi ? q.a.length : 0;
   const last = s.idx === s.qids.length - 1;
   const left = s.mode === "mock" ? Math.max(0, Math.round((s.deadline - Date.now()) / 1000)) : 0;
   const meta = s.mode === "node" ? scoreHtml(s)
@@ -574,13 +576,14 @@ function renderQuestion() {
           <span class="tag dom-${q.domain}">${Logic.DOMAIN_ICON[q.domain]} ${esc(Logic.DOMAIN_SHORT[q.domain])}</span>
           <span class="tag">${Logic.AREA_ICON[q.area]} ${esc(Logic.AREA_SHORT[q.area])}</span>
           <span class="tag">${esc(q.topic)}</span>
+          ${multi ? '<span class="tag multi">☑ Chọn ' + need + " đáp án</span>" : ""}
           <span class="muted" style="font-size:0.8rem">Câu ${s.idx + 1}/${s.qids.length} · ${esc(s.title)}</span>
         </div>
         <h2 class="q-en">${esc(q.q.en)}</h2>
         <p class="q-vi vi">${esc(q.q.vi)}</p>
         <div class="opts">
           ${s.order.map((orig, di) => `
-            <button type="button" class="opt" data-q="opt" data-i="${di}">
+            <button type="button" class="opt" data-q="opt" data-i="${di}"${multi ? ' aria-pressed="false"' : ""}>
               <span class="opt-letter">${LETTERS[di]}</span>
               <span class="opt-text"><span class="opt-en">${esc(q.opts[orig].en)}</span><span class="opt-vi vi">${esc(q.opts[orig].vi)}</span></span>
             </button>`).join("")}
@@ -588,7 +591,7 @@ function renderQuestion() {
       </div>
       <div class="quiz-foot">
         ${s.mode === "mock" ? '<button type="button" class="btn ghost" data-q="skip">Bỏ qua</button>' : ""}
-        <button type="button" class="btn primary" id="q-next" data-q="next" disabled>${s.mode === "mock" ? (last ? "Nộp bài" : "Câu tiếp") : "Tiếp tục"}</button>
+        <button type="button" class="btn primary" id="q-next" data-q="next" disabled>${s.mode === "mock" ? (last ? "Nộp bài" : "Câu tiếp") : multi ? "Xác nhận (0/" + need + ")" : "Tiếp tục"}</button>
       </div>
     </div>`;
   $("quiz").scrollTop = 0;
@@ -596,8 +599,24 @@ function renderQuestion() {
 
 function pickOption(di) {
   const s = session;
-  if (!s || s.locked || !(di >= 0 && di < 4) || !$("q-next")) return;
-  const q = BANK[s.qids[s.idx]], orig = s.order[di];
+  if (!s || s.locked || !$("q-next")) return;
+  const q = BANK[s.qids[s.idx]];
+  if (!(di >= 0 && di < q.opts.length)) return;
+  const orig = s.order[di];
+  if (Logic.isMulti(q)) {
+    // Chọn nhiều đáp án: bấm để chọn / bỏ chọn, xác nhận khi đã chọn đủ (thi thử thì chọn tùy ý rồi sang câu tiếp).
+    const at = s.picks.indexOf(orig);
+    if (at >= 0) s.picks.splice(at, 1); else s.picks.push(orig);
+    document.querySelectorAll("#quiz .opt").forEach((b, i) => {
+      const on = s.picks.includes(s.order[i]);
+      b.classList.toggle("picked", on);
+      b.setAttribute("aria-pressed", on ? "true" : "false");
+    });
+    const nb = $("q-next"), need = q.a.length;
+    if (s.mode === "mock") nb.disabled = s.picks.length === 0;
+    else { nb.disabled = s.picks.length !== need; nb.textContent = "Xác nhận (" + s.picks.length + "/" + need + ")"; }
+    return;
+  }
   if (s.mode === "mock") {
     s.picked = orig;
     document.querySelectorAll("#quiz .opt").forEach((b, i) => b.classList.toggle("picked", i === di));
@@ -617,11 +636,12 @@ function recordAnswer(q, correct) {
   state.cards[q.id].t = Date.now();
 }
 
-function answerNow(q, orig) {
+function answerNow(q, chosen) {
   const s = session;
   s.locked = true;
-  const correct = orig === q.a;
-  s.answers.push({ id: q.id, chosen: orig, correct });
+  const chosenArr = Array.isArray(chosen) ? chosen : [chosen];
+  const correct = Logic.isCorrect(q, chosen);
+  s.answers.push({ id: q.id, chosen, correct });
   recordAnswer(q, correct);
 
   let gained = 0;
@@ -634,16 +654,19 @@ function answerNow(q, orig) {
   save();
   renderTop();
 
-  const correctDi = s.order.indexOf(q.a);
+  const want = Logic.correctSet(q);
+  const correctDis = want.map(o => s.order.indexOf(o)).sort((x, y) => x - y);
   document.querySelectorAll("#quiz .opt").forEach((b, i) => {
     b.disabled = true;
-    if (i === correctDi) b.classList.add("correct");
-    else if (s.order[i] === orig) b.classList.add("wrong");
+    const isWant = want.includes(s.order[i]), isPicked = chosenArr.includes(s.order[i]);
+    if (isWant) b.classList.add("correct");
+    if (isWant && !isPicked) b.classList.add("missed");      // đáp án đúng mà bạn bỏ sót
+    else if (!isWant && isPicked) b.classList.add("wrong");
   });
   const flagged = state.flagged.includes(q.id);
   $("quiz").querySelector(".quiz-body").insertAdjacentHTML("beforeend", `
     <div class="feedback ${correct ? "ok" : "bad"}" role="status">
-      <div class="fb-title">${correct ? "✅ Chính xác! +" + gained + " XP" : "❌ Chưa đúng. Đáp án đúng là " + LETTERS[correctDi]}</div>
+      <div class="fb-title">${correct ? "✅ Chính xác! +" + gained + " XP" : "❌ Chưa đúng. Đáp án đúng là " + correctDis.map(i => LETTERS[i]).join(", ") + (want.length > 1 ? " (phải chọn đúng và đủ " + want.length + " đáp án)" : "")}</div>
       <div class="exp">${esc(q.exp)}</div>
       <div class="fb-actions"><button type="button" class="btn small" data-q="flag" data-id="${q.id}" ${flagged ? "disabled" : ""}>${flagged ? "🚩 Đã báo" : "🚩 Báo câu sai"}</button></div>
     </div>`);
@@ -658,10 +681,15 @@ function answerNow(q, orig) {
 function goNext(skipped) {
   const s = session;
   if (!s) return;
+  const cur = BANK[s.qids[s.idx]];
+  if (s.mode !== "mock" && Logic.isMulti(cur) && !s.locked) {
+    if (s.picks.length === cur.a.length) answerNow(cur, s.picks.slice());   // nút Xác nhận
+    return;
+  }
   if (s.mode === "mock") {
-    const q = BANK[s.qids[s.idx]];
-    const chosen = skipped ? -1 : s.picked;
-    s.answers.push({ id: q.id, chosen, correct: chosen === q.a });
+    const q = cur, multi = Logic.isMulti(q);
+    const chosen = skipped ? (multi ? [] : -1) : multi ? s.picks.slice() : s.picked;
+    s.answers.push({ id: q.id, chosen, correct: Logic.isCorrect(q, chosen) });
     s.idx++;
     s.idx >= s.qids.length ? finishMock() : renderQuestion();
     return;
@@ -739,6 +767,9 @@ function finishArea() {
     </div>`);
 }
 
+// Câu đã được trả lời: một đáp án (số >= 0) hoặc chọn nhiều (mảng không rỗng).
+const hasAnswer = a => Array.isArray(a.chosen) ? a.chosen.length > 0 : a.chosen >= 0;
+
 function finishMock() {
   const s = session;
   if (!s) return;
@@ -755,7 +786,7 @@ function finishMock() {
     const q = BANK[a.id];
     byDomain[q.domain].t++;
     if (a.correct) { byDomain[q.domain].c++; correct++; }
-    if (a.chosen >= 0) recordAnswer(q, a.correct);
+    if (hasAnswer(a)) recordAnswer(q, a.correct);
   });
   const xp = correct * 3;
   state.xp += xp;
@@ -777,8 +808,8 @@ function finishMock() {
     return `<details><summary>${esc(q.id)} · ${esc(q.topic)}</summary>
       <p class="q-en" style="font-size:0.95rem;margin-top:8px">${esc(q.q.en)}</p>
       <p class="q-vi vi">${esc(q.q.vi)}</p>
-      <p class="ans"><span class="no">Bạn chọn:</span> ${a.chosen >= 0 ? esc(q.opts[a.chosen].en) : "(bỏ qua / chưa làm)"}</p>
-      <p class="ans"><span class="yes">Đáp án đúng:</span> ${esc(q.opts[q.a].en)}</p>
+      <p class="ans"><span class="no">Bạn chọn:</span> ${hasAnswer(a) ? [].concat(a.chosen).map(i => esc(q.opts[i].en)).join("; ") : "(bỏ qua / chưa làm)"}</p>
+      <p class="ans"><span class="yes">Đáp án đúng:</span> ${Logic.correctSet(q).map(i => esc(q.opts[i].en)).join("; ")}</p>
       <p class="ans">${esc(q.exp)}</p>
       <p class="ans"><button type="button" class="btn small" data-q="flag" data-id="${q.id}" ${state.flagged.includes(q.id) ? "disabled" : ""}>🚩 Báo câu sai</button></p>
     </details>`;
@@ -832,8 +863,8 @@ document.addEventListener("click", e => {
 document.addEventListener("keydown", e => {
   if (!session || e.target.matches("input,textarea,select") || e.ctrlKey || e.metaKey || e.altKey) return;
   const k = e.key.toLowerCase();
-  if ("abcd".includes(k) && k.length === 1) pickOption("abcd".indexOf(k));
-  else if ("1234".includes(k) && k.length === 1) pickOption(Number(k) - 1);
+  if ("abcdef".includes(k) && k.length === 1) pickOption("abcdef".indexOf(k));
+  else if ("123456".includes(k) && k.length === 1) pickOption(Number(k) - 1);
   else if (k === "enter" && e.target.tagName !== "BUTTON") { const nb = $("q-next"); if (nb && !nb.disabled) nb.click(); }
 });
 

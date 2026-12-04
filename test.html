@@ -56,7 +56,7 @@
   // Thiên lệch độ dài: nếu đáp án đúng luôn là câu dài nhất thì người học đoán đúng mà không cần kiến thức,
   // và đề thật không có thiên lệch này. Lần đầu em đo ra 71% (đoán bừa chỉ khoảng 25%).
   function lengthBias(bank) {
-    const rows = bank.map(q => {
+    const rows = bank.filter(q => !Array.isArray(q.a)).map(q => {
       const l = q.opts.map(o => o.en.length), c = l[q.a];
       const mo = Math.max(...l.filter((_, k) => k !== q.a));
       return { longest: c > mo, ratio: c / mo };
@@ -75,11 +75,85 @@
     yes(b.share > 0.9 && b.maxRatio >= 1.3, "bộ kiểm không bắt được thiên lệch: " + JSON.stringify(b));
   });
   test("Ngân hàng: vị trí đáp án đúng không dồn về một chỗ (mỗi vị trí ≤ 40% số câu)", () => {
+    const single = QUESTIONS.filter(q => !Array.isArray(q.a));
     for (let k = 0; k < 4; k++) {
-      const share = QUESTIONS.filter(q => q.a === k).length / QUESTIONS.length;
+      const share = single.filter(q => q.a === k).length / single.length;
       yes(share <= 0.40, "vị trí " + k + " chiếm " + Math.round(share * 100) + "%");
     }
   });
+  // ---------- Câu chọn nhiều đáp án ----------
+  const MULTI = () => QUESTIONS.filter(q => Array.isArray(q.a));
+  // Với câu chọn nhiều, "dài nhất" không còn ý nghĩa; so độ dài trung bình các đáp án đúng với các đáp án sai.
+  function multiBias(bank) {
+    const rows = bank.filter(q => Array.isArray(q.a)).map(q => {
+      const len = q.opts.map(o => o.en.length);
+      const good = q.a.map(i => len[i]), bad = len.filter((_, i) => !q.a.includes(i));
+      const avg = x => x.reduce((t, v) => t + v, 0) / x.length;
+      return { mean: avg(good) / avg(bad), max: Math.max(...good) / Math.max(...bad) };
+    });
+    return { mean: rows.reduce((t, r) => t + r.mean, 0) / rows.length, maxRatio: Math.max(...rows.map(r => r.max)) };
+  }
+  test("Câu chọn nhiều đáp án: có đủ số lượng, mỗi câu chọn 2 hoặc 3 trên 5 hoặc 6 lựa chọn", () => {
+    const m = MULTI();
+    yes(m.length >= 25, "chỉ có " + m.length + " câu chọn nhiều đáp án");
+    m.forEach(q => {
+      yes((q.a.length === 2 && q.opts.length === 5) || (q.a.length === 3 && q.opts.length === 6), q.id + ": chọn " + q.a.length + "/" + q.opts.length);
+    });
+    yes(m.some(q => q.a.length === 3), "chưa có câu chọn 3 đáp án");
+  });
+  test("Câu chọn nhiều đáp án: các domain và nhiều area đều có câu", () => {
+    const m = MULTI();
+    Logic.DOMAINS.forEach(d => yes(m.some(q => q.domain === d), "thiếu domain " + d));
+    yes(new Set(m.map(q => q.area)).size >= 8, "area quá ít: " + new Set(m.map(q => q.area)).size);
+  });
+  test("Câu chọn nhiều đáp án: đáp án đúng không lộ qua độ dài (trung bình 0,9-1,1, không câu nào quá 1,3 lần)", () => {
+    const b = multiBias(QUESTIONS);
+    yes(b.mean > 0.9 && b.mean < 1.1, "đáp án đúng dài trung bình gấp " + b.mean.toFixed(2) + " lần đáp án sai");
+    yes(b.maxRatio < 1.3, "có câu mà đáp án đúng dài gấp " + b.maxRatio.toFixed(2) + " lần đáp án sai dài nhất");
+  });
+  test("Đối chứng: bộ kiểm độ dài bắt được câu chọn nhiều mà đáp án đúng luôn dài hơn", () => {
+    const biased = JSON.parse(JSON.stringify(MULTI()));
+    biased.forEach(q => q.a.forEach(i => { q.opts[i].en += " and then some additional words that make this option clearly longer than the others"; }));
+    const b = multiBias(biased);
+    yes(b.mean >= 1.1 || b.maxRatio >= 1.3, "không bắt được: " + JSON.stringify(b));
+  });
+  test("Câu chọn nhiều đáp án: vị trí đáp án đúng trải đều trên các lựa chọn (không vị trí nào > 60% số câu)", () => {
+    const m = MULTI();
+    for (let k = 0; k < 6; k++) {
+      const share = m.filter(q => q.a.includes(k)).length / m.length;
+      yes(share <= 0.6, "vị trí " + k + " là đáp án đúng ở " + Math.round(share * 100) + "% số câu");
+    }
+  });
+  test("isCorrect: câu một đáp án và câu chọn nhiều (đúng và đủ, không phụ thuộc thứ tự)", () => {
+    const one = { a: 2 }, two = { a: [1, 3] }, three = { a: [0, 2, 5] };
+    eq([Logic.isCorrect(one, 2), Logic.isCorrect(one, 1), Logic.isCorrect(one, -1), Logic.isCorrect(one, [2])], [true, false, false, true]);
+    eq([Logic.isCorrect(two, [1, 3]), Logic.isCorrect(two, [3, 1])], [true, true]);
+    eq([Logic.isCorrect(two, [1]), Logic.isCorrect(two, [1, 2]), Logic.isCorrect(two, [1, 3, 4]), Logic.isCorrect(two, []), Logic.isCorrect(two, -1)], [false, false, false, false, false], "thiếu / sai / thừa / bỏ trống");
+    eq([Logic.isCorrect(three, [5, 0, 2]), Logic.isCorrect(three, [0, 2]), Logic.isCorrect(three, [0, 2, 4])], [true, false, false]);
+    eq(Logic.isCorrect(two, [1, 1]), false, "chọn trùng một đáp án không được tính là đủ");
+    eq([Logic.isMulti(one), Logic.isMulti(two)], [false, true]);
+    eq(Logic.correctSet(one), [2]);
+    eq(Logic.correctSet(three), [0, 2, 5]);
+  });
+  test("Mọi câu trong ngân hàng thật: chọn đúng đáp án theo a thì isCorrect, chọn lệch thì không", () => {
+    QUESTIONS.forEach(q => {
+      yes(Logic.isCorrect(q, Array.isArray(q.a) ? q.a : q.a), q.id + ": đáp án đúng bị chấm sai");
+      const wrongPick = Array.isArray(q.a) ? q.a.slice(1) : (q.a + 1) % 4;
+      yes(!Logic.isCorrect(q, wrongPick), q.id + ": đáp án lệch vẫn được chấm đúng");
+    });
+  });
+  test("Đối chứng: validateBank kiểm câu chọn nhiều đáp án", () => {
+    const base = MULTI()[0];
+    const clone = f => { const q = JSON.parse(JSON.stringify(base)); f(q); return Logic.validateBank([q]); };
+    eq(Logic.validateBank([base]), [], "câu hợp lệ bị báo lỗi");
+    yes(clone(q => { q.a = [q.a[0]]; }).some(e => e.includes("(a)")), "không bắt a chỉ có 1 phần tử");
+    yes(clone(q => { q.a = [q.a[0], q.a[0]]; }).some(e => e.includes("(a)")), "không bắt a trùng");
+    yes(clone(q => { q.a = [0, 9]; }).some(e => e.includes("(a)")), "không bắt a ngoài phạm vi");
+    yes(clone(q => { q.opts = q.opts.slice(0, 4); q.a = q.a.filter(i => i < 4); if (q.a.length < 2) q.a = [0, 1]; }).some(e => e.includes("5 hoặc 6")), "không bắt thiếu lựa chọn");
+    yes(clone(q => { q.q.en = q.q.en.replace(/Choose (TWO|THREE)/, "Pick some"); }).some(e => e.includes("ghi rõ")), "không bắt thiếu ghi chú số đáp án");
+    yes(clone(q => { q.q.en = q.q.en.replace(/Choose (TWO|THREE)/, q.a.length === 2 ? "Choose THREE" : "Choose TWO"); }).some(e => e.includes("không khớp")), "không bắt ghi sai số đáp án");
+  });
+
   test("Đối chứng: validateBank bắt được id trùng", () => {
     const bad = JSON.parse(JSON.stringify(QUESTIONS.slice(0, 2)));
     bad[1].id = bad[0].id;
