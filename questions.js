@@ -10556,4 +10556,1518 @@ const QUESTIONS = [
     a: 3,
     exp: "Trong dự án predictive, yêu cầu mới phải đi qua kiểm soát thay đổi tích hợp: ghi nhận, phân tích tác động toàn diện (kể cả dữ liệu và rủi ro của tính năng AI) rồi trình người có thẩm quyền phê duyệt. Nhận việc không chính thức tạo phình phạm vi (scope creep) ngoài kiểm soát. Từ chối thẳng mà không xét là cứng nhắc và bỏ qua quy trình thay đổi hợp lệ. Làm nguyên mẫu ngầm tiêu tốn nguồn lực chưa được phê duyệt và gây kỳ vọng sai."
   },
+  // ===================== ĐỢT 05/12/2026 (2): 100 câu agile / hybrid để đạt 60% theo ECO 07/2026 =====================
+  {
+    id: "N261", domain: "people", area: "communications", topic: "Quyết định từ sprint review không vào hồ sơ hợp đồng",
+    q: {
+      en: "A smart-building project in Singapore uses a hybrid approach: stage-gate milestones are tied to the contract, while the firmware team works in two-week sprints. In a sprint review, the facility owner's engineer agreed to change the sensor communication protocol, but the contract file and the gate documents were not updated. The owner's legal counsel now questions the change before the next gate. What should the project manager do to prevent this gap in the future?",
+      vi: "Một dự án tòa nhà thông minh tại Singapore dùng cách tiếp cận hybrid: các mốc stage-gate gắn với hợp đồng, còn nhóm firmware làm việc theo sprint hai tuần. Trong một sprint review, kỹ sư của chủ tòa nhà đồng ý đổi giao thức truyền thông của cảm biến, nhưng hồ sơ hợp đồng và tài liệu cổng không được cập nhật. Cố vấn pháp lý của chủ tòa nhà nay chất vấn thay đổi này trước cổng tiếp theo. Project manager nên làm gì để tránh khoảng trống này trong tương lai?"
+    },
+    opts: [
+      { en: "Agree that sprint review decisions affecting gate scope or contract terms are logged and routed through the agreed change channel to the right recipients.", vi: "Thống nhất rằng các quyết định ở sprint review ảnh hưởng đến phạm vi cổng hoặc điều khoản hợp đồng phải được ghi lại và chuyển qua kênh thay đổi đã thống nhất tới đúng người nhận." },
+      { en: "Ask the firmware team to stop taking decisions in sprint reviews and to move all protocol discussions to the monthly stage-gate meetings with legal present.", vi: "Yêu cầu nhóm firmware ngừng ra quyết định trong sprint review và chuyển mọi thảo luận về giao thức sang các cuộc họp stage-gate hằng tháng có bộ phận pháp lý tham dự." },
+      { en: "Send the legal counsel full recordings of every sprint review so that she can find any decision relevant to the contract by herself.", vi: "Gửi cho cố vấn pháp lý toàn bộ bản ghi của mọi sprint review để bà tự tìm các quyết định liên quan đến hợp đồng." },
+      { en: "Update the contract file once, at the final gate, when the protocol and all other changes are known and no more discussion is expected.", vi: "Chỉ cập nhật hồ sơ hợp đồng một lần ở cổng cuối, khi giao thức và mọi thay đổi khác đã rõ và không còn thảo luận nào nữa." }
+    ],
+    a: 0,
+    exp: "Trong dự án hybrid, một quyết định đưa ra ở sprint review có thể ảnh hưởng đến baseline hoặc hợp đồng, nên cần một đường đi thông tin rõ ràng: ghi nhận và chuyển qua kênh thay đổi đã thống nhất tới đúng người nhận, đúng nguyên tắc lập kế hoạch giao tiếp theo nhu cầu của từng bên liên quan (A đúng). B làm mất lợi ích phản hồi nhanh của sprint và dồn quyết định sang một cuộc họp hằng tháng. C đẩy việc tìm kiếm sang người nhận, thiếu minh bạch và dễ bỏ sót. D để quá muộn nên rủi ro tranh chấp tăng lên trong suốt thời gian dự án chạy."
+  },
+  {
+    id: "N262", domain: "people", area: "communications", topic: "Tài liệu đọc trước cho hội đồng cổng duyệt",
+    q: {
+      en: "A logistics company in Vietnam runs a hybrid program: a nine-member steering board decides at stage gates, while the product team delivers in sprints. Board members complain that gate packs arrive the evening before and do not show the working increment, so the meetings turn into long explanations. What should the project manager do?",
+      vi: "Một công ty logistics tại Việt Nam chạy chương trình hybrid: ban chỉ đạo chín thành viên ra quyết định tại các cổng stage-gate, còn nhóm sản phẩm giao theo sprint. Các thành viên ban chỉ đạo phàn nàn rằng bộ hồ sơ cổng đến vào tối hôm trước và không cho thấy increment chạy được, nên cuộc họp biến thành những phần giải thích dài. Project manager nên làm gì?"
+    },
+    opts: [
+      { en: "Move each gate meeting to a later date so that the team has enough time to finish the standard document pack in full before the board meets.", vi: "Dời mỗi cuộc họp cổng sang ngày muộn hơn để nhóm có đủ thời gian hoàn thành trọn bộ hồ sơ tiêu chuẩn trước khi ban chỉ đạo họp." },
+      { en: "Agree with the board on a pre-read calendar and a short, standard format with a link to the latest increment demo, issued several days before each gate.", vi: "Thống nhất với ban chỉ đạo lịch gửi tài liệu đọc trước và một định dạng ngắn, chuẩn, kèm liên kết tới bản demo increment mới nhất, gửi vài ngày trước mỗi cổng." },
+      { en: "Ask the Product Owner to present all sprint review details live at each gate meeting so that no written material needs to be prepared at all.", vi: "Yêu cầu Product Owner trình bày trực tiếp mọi chi tiết sprint review tại mỗi cuộc họp cổng để không cần chuẩn bị tài liệu viết nào." },
+      { en: "Send the board a much longer document with every technical detail from each sprint so that nobody can claim that information was missing.", vi: "Gửi ban chỉ đạo một tài liệu dài hơn nhiều với mọi chi tiết kỹ thuật của từng sprint để không ai có thể nói là thiếu thông tin." }
+    ],
+    a: 1,
+    exp: "Giao tiếp hiệu quả là gửi đúng thông tin, đúng định dạng, đúng thời điểm theo nhu cầu của người nhận. Thống nhất lịch tài liệu đọc trước, định dạng ngắn gọn và liên kết tới increment thật giúp ban chỉ đạo ra quyết định có căn cứ mà không tăng gánh nặng cho nhóm (B đúng). A chỉ dời lịch mà không giải quyết vấn đề nội dung và định dạng. C bỏ tài liệu viết nên ban chỉ đạo vẫn không có thời gian đọc trước. D gây quá tải thông tin, làm họ khó nắm điều quan trọng hơn."
+  },
+  {
+    id: "N263", domain: "people", area: "communications", topic: "Tiêu chí nghiệm thu song ngữ hiểu khác nhau",
+    q: {
+      en: "A Vietnamese government agency contracts a hybrid project: acceptance happens at formal gates with documents in Vietnamese, while the vendor's team writes backlog items and acceptance criteria in English in two-week sprints. After the second gate, the agency rejected a module because its reading of one criterion differed from the team's. What should the project manager do to prevent more misunderstandings?",
+      vi: "Một cơ quan nhà nước tại Việt Nam ký hợp đồng một dự án hybrid: nghiệm thu diễn ra ở các cổng chính thức với tài liệu tiếng Việt, trong khi nhóm của nhà cung cấp viết backlog item và tiêu chí chấp nhận bằng tiếng Anh theo sprint hai tuần. Sau cổng thứ hai, cơ quan từ chối một module vì cách hiểu một tiêu chí khác với nhóm. Project manager nên làm gì để tránh thêm hiểu lầm?"
+    },
+    opts: [
+      { en: "Ask the vendor team to write all backlog items and acceptance criteria only in Vietnamese so that no translation is needed at any point in the project.", vi: "Yêu cầu nhóm nhà cung cấp viết mọi backlog item và tiêu chí chấp nhận chỉ bằng tiếng Việt để không cần dịch ở bất kỳ khâu nào của dự án." },
+      { en: "Ask the agency's representative to attend only the gate reviews, because sprint-level criteria are an internal matter of the team.", vi: "Đề nghị đại diện cơ quan chỉ dự các buổi rà soát cổng, vì tiêu chí ở mức sprint là việc nội bộ của nhóm." },
+      { en: "Build a shared bilingual glossary and have the agency's representative review key acceptance criteria in both languages before each sprint.", vi: "Xây dựng bảng thuật ngữ song ngữ dùng chung và để đại diện cơ quan rà soát các tiêu chí chấp nhận quan trọng bằng cả hai ngôn ngữ trước mỗi sprint." },
+      { en: "Hire a certified translator to translate all gate documents after they are signed so that the written record is complete and ready for audit.", vi: "Thuê một biên dịch viên có chứng chỉ dịch toàn bộ tài liệu cổng sau khi ký để hồ sơ đầy đủ và sẵn sàng cho kiểm toán." }
+    ],
+    a: 2,
+    exp: "Nguyên nhân là hiểu khác nhau về cùng một tiêu chí, nên cách tốt nhất là thống nhất thuật ngữ và xác nhận cách hiểu với đại diện khách hàng trước khi làm, giữ được tính linh hoạt của sprint mà vẫn phù hợp với cổng nghiệm thu (C đúng). A đổi ngôn ngữ làm việc của nhóm gây tốn kém và không bảo đảm hiểu đúng. B loại khách hàng khỏi các tiêu chí ở mức sprint, đúng chỗ phát sinh hiểu lầm. D chỉ dịch sau khi đã ký, quá muộn để ngăn hiểu lầm."
+  },
+  {
+    id: "N264", domain: "people", area: "communications", topic: "Ghi chú phát hành dùng thuật ngữ kỹ thuật cho giáo viên",
+    q: {
+      en: "A learning platform team in Germany releases every sprint. Teachers using the platform say that the release notes are full of technical terms and they cannot tell what changed for them, so the support desk receives many questions. The Product Owner asks the project manager how to improve this. What is the BEST action?",
+      vi: "Một nhóm nền tảng học tập tại Đức phát hành mỗi sprint. Giáo viên dùng nền tảng nói rằng ghi chú phát hành đầy thuật ngữ kỹ thuật và họ không biết điều gì đã thay đổi với mình, nên bộ phận hỗ trợ nhận rất nhiều câu hỏi. Product Owner hỏi project manager cách cải thiện. Hành động TỐT NHẤT là gì?"
+    },
+    opts: [
+      { en: "Move to quarterly releases so that there are fewer release notes for teachers to read and fewer questions for the support desk.", vi: "Chuyển sang phát hành theo quý để giáo viên có ít ghi chú phát hành hơn phải đọc và bộ phận hỗ trợ nhận ít câu hỏi hơn." },
+      { en: "Add a glossary of technical terms at the end of every release note and ask teachers to consult it before contacting support.", vi: "Thêm bảng thuật ngữ kỹ thuật ở cuối mỗi ghi chú phát hành và yêu cầu giáo viên tra trước khi liên hệ hỗ trợ." },
+      { en: "Let the developers keep writing the release notes because they know the changes best, and train the support desk to answer the resulting questions.", vi: "Để các developer tiếp tục viết ghi chú phát hành vì họ hiểu thay đổi nhất, và huấn luyện bộ phận hỗ trợ trả lời các câu hỏi phát sinh." },
+      { en: "Write the notes in plain language with support staff and a few teachers, focus on what changes for users, and check ticket volume next sprint.", vi: "Cùng nhân viên hỗ trợ và vài giáo viên viết ghi chú bằng ngôn ngữ dễ hiểu, tập trung vào điều thay đổi với người dùng, và kiểm tra lượng ticket ở sprint kế tiếp." }
+    ],
+    a: 3,
+    exp: "Giao tiếp phải phù hợp với người nhận. Cùng viết với bộ phận hỗ trợ và người dùng thật, tập trung vào tác động với người dùng rồi đo kết quả bằng lượng ticket tạo thành một vòng phản hồi ngắn đúng tinh thần agile (D đúng). A phá nhịp phát hành và làm mất giá trị của việc giao thường xuyên. B vẫn đẩy gánh nặng cho người dùng. C giữ nguyên nguyên nhân gốc là người viết và người đọc không cùng ngôn ngữ."
+  },
+  {
+    id: "N265", domain: "people", area: "communications", topic: "Quá tải thông báo kênh chat nhóm phân tán",
+    q: {
+      en: "A distributed Scrum team of 11 people across Malaysia and Australia uses one chat channel for everything. Members report that urgent blockers are lost among hundreds of daily messages, and some have stopped reading the channel. The Scrum Master wants to improve communication. Which TWO actions are BEST? (Choose TWO.)",
+      vi: "Một nhóm Scrum phân tán gồm 11 người ở Malaysia và Úc dùng một kênh chat cho mọi việc. Các thành viên báo rằng blocker khẩn cấp bị chìm giữa hàng trăm tin nhắn mỗi ngày và một số người đã thôi đọc kênh. Scrum Master muốn cải thiện giao tiếp. Hai hành động nào là TỐT NHẤT? (Chọn HAI.)"
+    },
+    opts: [
+      { en: "Agree in the working agreement which channel is used for which purpose, with a clear way to flag an urgent blocker.", vi: "Thống nhất trong working agreement kênh nào dùng cho mục đích nào, kèm cách đánh dấu rõ ràng một blocker khẩn cấp." },
+      { en: "Review in the next retrospective how the new channel rules work and adjust them based on the team's feedback.", vi: "Rà soát ở retrospective kế tiếp các quy tắc kênh mới hoạt động ra sao và điều chỉnh dựa trên phản hồi của nhóm." },
+      { en: "Ask every member to read and acknowledge each message within an hour of posting so that nothing in the channel is ever missed.", vi: "Yêu cầu mọi thành viên đọc và xác nhận từng tin nhắn trong vòng một giờ sau khi đăng để không bỏ sót điều gì trong kênh." },
+      { en: "Replace all chat communication with a weekly email summary written by the Scrum Master for the whole team to read on Fridays.", vi: "Thay toàn bộ giao tiếp qua chat bằng một email tóm tắt hằng tuần do Scrum Master viết cho cả nhóm đọc vào thứ Sáu." },
+      { en: "Mute the channel for everyone and rely on the daily stand-up to learn about any problems that arise between meetings.", vi: "Tắt thông báo kênh cho mọi người và dựa vào daily stand-up để biết các vấn đề phát sinh giữa các cuộc họp." }
+    ],
+    a: [0, 1],
+    exp: "Câu hỏi yêu cầu chọn đủ HAI đáp án đúng. Nhóm tự thống nhất quy tắc dùng kênh trong working agreement (A đúng) rồi kiểm tra và điều chỉnh bằng retrospective (B đúng) là cách để nhóm tự tổ chức và cải tiến giao tiếp. C tạo thêm áp lực và không lọc được thông tin quan trọng. D thay một kênh thời gian thực bằng email hằng tuần, quá chậm cho blocker khẩn cấp. E làm blocker khẩn có thể phải chờ đến hôm sau, đi ngược với mục tiêu."
+  },
+  {
+    id: "N266", domain: "people", area: "communications", topic: "Phản hồi beta tester rải rác trên nhóm chat",
+    q: {
+      en: "A fintech startup in Singapore invites 60 beta testers to a messaging group to try a new savings feature. Feedback arrives as unstructured messages, the team has missed several bug reports, and testers complain that nobody replies. The Product Owner asks the project manager for advice. What should be done?",
+      vi: "Một startup fintech ở Singapore mời 60 beta tester vào một nhóm nhắn tin để dùng thử tính năng tiết kiệm mới. Phản hồi đến dưới dạng tin nhắn rời rạc, nhóm đã bỏ sót nhiều báo cáo lỗi và tester phàn nàn không ai trả lời. Product Owner hỏi project manager lời khuyên. Nên làm gì?"
+    },
+    opts: [
+      { en: "Close the messaging group and send all testers one long survey at the end of the beta period to collect feedback in a structured way.", vi: "Đóng nhóm nhắn tin và gửi cho mọi tester một khảo sát dài vào cuối giai đoạn beta để thu phản hồi có cấu trúc." },
+      { en: "Ask developers to read the group every day and fix any problem they spot, without involving the Product Owner in the decisions.", vi: "Yêu cầu developer đọc nhóm mỗi ngày và sửa mọi vấn đề họ thấy, mà không cần Product Owner tham gia quyết định." },
+      { en: "Set up one intake form that feeds the backlog, let the Product Owner triage items every sprint, and tell testers what happened to their input.", vi: "Lập một biểu mẫu tiếp nhận duy nhất đưa vào backlog, để Product Owner phân loại mỗi sprint, và báo cho tester biết điều gì đã xảy ra với đóng góp của họ." },
+      { en: "Reduce the beta group to the ten most active testers so that the volume of messages becomes manageable for the whole team.", vi: "Thu hẹp nhóm beta còn mười tester tích cực nhất để lượng tin nhắn nằm trong tầm xử lý của cả nhóm." }
+    ],
+    a: 2,
+    exp: "Vòng phản hồi chỉ có giá trị khi phản hồi được thu về một chỗ, được Product Owner sắp thứ tự trong backlog và được báo lại cho người đóng góp. Một cửa tiếp nhận, phân loại mỗi sprint và phản hồi lại tạo niềm tin và minh bạch (C đúng). A bỏ mất phản hồi liên tục trong suốt beta và đến quá muộn. B bỏ qua vai trò của Product Owner trong việc xếp thứ tự ưu tiên. D bớt tester chứ không giải quyết cách tiếp nhận, và mất đa dạng người dùng."
+  },
+  {
+    id: "N267", domain: "people", area: "communications", topic: "Quản lý đòi biên bản retrospective có tên người",
+    q: {
+      en: "A department head at a Vietnamese retailer asks the Scrum Master of an e-commerce team for the full retrospective minutes, including who said what, so that he can evaluate people before the annual review. Team members have already started to speak less in retrospectives. What should the Scrum Master do?",
+      vi: "Một trưởng phòng tại một nhà bán lẻ Việt Nam đề nghị Scrum Master của nhóm thương mại điện tử cung cấp đầy đủ biên bản retrospective, gồm cả ai nói gì, để đánh giá nhân sự trước kỳ đánh giá năm. Các thành viên đã bắt đầu ít phát biểu hơn trong retrospective. Scrum Master nên làm gì?"
+    },
+    opts: [
+      { en: "Explain that retrospectives need a safe space, and offer to share the themes and improvement actions without naming who said what.", vi: "Giải thích rằng retrospective cần một không gian an toàn, và đề nghị chia sẻ các chủ đề cùng hành động cải tiến mà không nêu ai đã nói gì." },
+      { en: "Hand over the minutes as requested, because the department head is accountable for the people and has the right to complete information.", vi: "Giao biên bản như được yêu cầu, vì trưởng phòng chịu trách nhiệm về nhân sự và có quyền được biết đầy đủ thông tin." },
+      { en: "Stop recording anything in retrospectives so that no minutes exist, and tell the department head that there is nothing to share.", vi: "Ngừng ghi lại bất cứ điều gì trong retrospective để không có biên bản, và nói với trưởng phòng rằng không có gì để chia sẻ." },
+      { en: "Ask the department head to attend the retrospectives in person so that he can hear the comments directly from each team member.", vi: "Mời trưởng phòng trực tiếp dự các buổi retrospective để nghe ý kiến thẳng từ từng thành viên." }
+    ],
+    a: 0,
+    exp: "Retrospective chỉ hiệu quả khi nhóm thấy an toàn để nói thẳng. Chia sẻ chủ đề và hành động cải tiến đáp ứng nhu cầu minh bạch của quản lý mà không dùng nội dung buổi họp để đánh giá cá nhân (A đúng). B phá vỡ an toàn tâm lý và khiến nhóm im lặng hơn. C che giấu thông tin và thiếu minh bạch với tổ chức. D đưa một người có quyền đánh giá vào buổi họp, gây tác động tương tự như B."
+  },
+  {
+    id: "N268", domain: "people", area: "communications", topic: "Thành viên mạng yếu bị bỏ lại trong họp video",
+    q: {
+      en: "A Scrum team has a developer working from a rural area in Vietnam with an unstable connection. He often drops out of video ceremonies and later learns about decisions from colleagues, and he feels excluded. The other members are in a city office. What should the Scrum Master do?",
+      vi: "Một nhóm Scrum có một developer làm việc từ vùng nông thôn ở Việt Nam với đường truyền không ổn định. Anh thường bị rớt khỏi các buổi họp video và sau đó mới biết các quyết định từ đồng nghiệp, và anh cảm thấy bị loại trừ. Các thành viên còn lại ở văn phòng thành phố. Scrum Master nên làm gì?"
+    },
+    opts: [
+      { en: "Ask the developer to work from the city office or to buy a better connection, since every member must attend all ceremonies live in real time.", vi: "Yêu cầu developer làm việc tại văn phòng thành phố hoặc mua đường truyền tốt hơn, vì mọi thành viên phải dự trực tiếp theo thời gian thực tất cả các buổi họp." },
+      { en: "Hold the ceremonies without him and send the minutes afterwards, as his input can be given later in writing if needed.", vi: "Tiến hành các buổi họp mà không có anh và gửi biên bản sau đó, vì ý kiến của anh có thể góp bằng văn bản khi cần." },
+      { en: "Excuse the developer from the daily scrum and planning, and assign him only tasks that need no discussion with the team.", vi: "Miễn cho developer khỏi daily scrum và planning, và chỉ giao cho anh các việc không cần thảo luận với nhóm." },
+      { en: "Agree on async-friendly practices: written updates before the daily scrum, recorded sessions, and decisions captured on the board.", vi: "Thống nhất các thực hành thân thiện với làm việc không đồng thời: cập nhật bằng văn bản trước daily scrum, ghi lại buổi họp, và ghi quyết định lên bảng." }
+    ],
+    a: 3,
+    exp: "Giao tiếp trong nhóm phân tán phải bao gồm mọi thành viên. Nhóm cùng thống nhất các thực hành bất đồng bộ như cập nhật viết, bản ghi và quyết định hiển thị trên bảng giúp anh tham gia thực chất mà không bắt anh chịu trách nhiệm một mình (D đúng). A đẩy vấn đề sang cá nhân. B tiếp tục loại anh khỏi quyết định. C làm anh mất vai trò trong nhóm đa chức năng và làm giảm sự hợp tác."
+  },
+  {
+    id: "N269", domain: "people", area: "resource", topic: "Đổi phong cách lãnh đạo khi chuyển pha trong dự án lai",
+    q: {
+      en: "A project manager leads a hybrid manufacturing execution system project. During the design phase, the PM directed the work and approved each deliverable. The project now enters build sprints, but the team keeps waiting for the PM to assign tasks and approve each one, and progress has slowed. What should the project manager do?",
+      vi: "Một project manager dẫn dắt dự án hệ thống điều hành sản xuất (MES) theo cách hybrid. Trong pha thiết kế, PM chỉ đạo công việc và duyệt từng sản phẩm bàn giao. Dự án nay bước vào các sprint xây dựng, nhưng nhóm cứ chờ PM giao việc và duyệt từng việc, nên tiến độ chậm lại. Project manager nên làm gì?"
+    },
+    opts: [
+      { en: "Continue to direct the work closely, because the stage-gate plan makes the project manager personally accountable for every single deliverable.", vi: "Tiếp tục chỉ đạo sát sao công việc, vì kế hoạch stage-gate khiến project manager chịu trách nhiệm cá nhân cho từng sản phẩm bàn giao." },
+      { en: "Shift to servant leadership: set sprint goals and constraints with the team, let it decide how to do the work, and remove impediments.", vi: "Chuyển sang lãnh đạo phục vụ: cùng nhóm đặt mục tiêu sprint và ràng buộc, để nhóm tự quyết định cách làm, và gỡ bỏ trở ngại." },
+      { en: "Appoint one senior developer to give the team its daily instructions so that the project manager can focus on the gate documents and reports.", vi: "Chỉ định một developer cấp cao đưa chỉ dẫn hằng ngày cho nhóm để project manager tập trung vào tài liệu cổng và báo cáo." },
+      { en: "Ask the team to continue as before until the next gate review, and then discuss the new way of working with the whole steering committee.", vi: "Yêu cầu nhóm tiếp tục như cũ đến buổi rà soát cổng tiếp theo, rồi mới thảo luận cách làm mới với toàn bộ ban chỉ đạo." }
+    ],
+    a: 1,
+    exp: "Phong cách lãnh đạo cần thích ứng với bối cảnh: khi bước vào các sprint, nhóm cần được trao quyền quyết định cách làm, còn PM đặt mục tiêu, ràng buộc và gỡ trở ngại, đồng thời vẫn giữ trách nhiệm ở mức cổng (B đúng). A áp dụng máy móc kiểu chỉ huy vào giai đoạn lặp, làm chậm nhóm. C chỉ đổi người chỉ huy chứ không trao quyền. D để vấn đề kéo dài thêm nhiều sprint mà không có lý do."
+  },
+  {
+    id: "N270", domain: "people", area: "resource", topic: "Tiếng nói của nhóm bị lọc qua quản lý chức năng",
+    q: {
+      en: "In a hybrid ministry portal project, developers' concerns about unrealistic gate dates reach the project manager only after their functional manager has filtered and softened them. The team feels unheard, and the PM notices that the gate dates keep slipping without warning. What should the project manager do?",
+      vi: "Trong một dự án cổng thông tin của bộ theo cách hybrid, các lo ngại của developer về ngày cổng không thực tế chỉ đến tay project manager sau khi quản lý chức năng đã lọc và làm nhẹ đi. Nhóm cảm thấy không được lắng nghe, và PM thấy ngày cổng liên tục trượt mà không có cảnh báo. Project manager nên làm gì?"
+    },
+    opts: [
+      { en: "Tell the developers to raise concerns only through their functional manager, because the formal reporting line must always be respected by all.", vi: "Bảo các developer chỉ nêu lo ngại qua quản lý chức năng của họ, vì đường báo cáo chính thức luôn phải được mọi người tôn trọng." },
+      { en: "Agree with the functional manager on a direct channel for team input, such as retrospective outcomes and a team representative in gate preparation.", vi: "Thống nhất với quản lý chức năng một kênh trực tiếp cho ý kiến của nhóm, như kết quả retrospective và một đại diện nhóm tham gia chuẩn bị cổng." },
+      { en: "Ask the sponsor to instruct all functional managers to forward concerns unchanged and in writing to the project manager immediately.", vi: "Đề nghị nhà tài trợ chỉ đạo mọi quản lý chức năng chuyển nguyên văn các lo ngại bằng văn bản cho project manager ngay lập tức." },
+      { en: "Replace the functional manager's input with anonymous surveys sent to the whole team each week, and set aside any other feedback.", vi: "Thay ý kiến của quản lý chức năng bằng khảo sát ẩn danh gửi cả nhóm mỗi tuần, và gạt mọi phản hồi khác sang một bên." }
+    ],
+    a: 1,
+    exp: "Lắng nghe tiếng nói của nhóm là trách nhiệm của người lãnh đạo, nhưng cần làm việc cùng quản lý chức năng thay vì vượt mặt họ. Một kênh trực tiếp thống nhất với quản lý chức năng, như đầu ra retrospective và đại diện nhóm trong chuẩn bị cổng, vừa giữ quan hệ vừa cho thông tin thật đến PM (B đúng). A giữ nguyên vấn đề lọc thông tin. C leo thang lên nhà tài trợ khi chưa thử hợp tác trực tiếp. D phớt lờ quản lý chức năng và biến nhóm thành đối tượng khảo sát."
+  },
+  {
+    id: "N271", domain: "people", area: "resource", topic: "Scrum Master giao việc cho từng thành viên",
+    q: {
+      en: "A newly assigned Scrum Master at a Malaysian retailer's e-commerce team assigns each sprint backlog item to a named developer during sprint planning and checks progress individually every day. Velocity has dropped and developers say they feel like order-takers. What should the project manager, who coaches the Scrum Master, advise?",
+      vi: "Một Scrum Master mới được phân công cho nhóm thương mại điện tử của một nhà bán lẻ ở Malaysia giao từng sprint backlog item cho một developer cụ thể trong sprint planning và kiểm tra tiến độ từng người mỗi ngày. Velocity giảm và các developer nói họ cảm thấy như người nhận lệnh. Project manager, người kèm cặp Scrum Master, nên khuyên gì?"
+    },
+    opts: [
+      { en: "Continue the assignments, but add a daily progress report from each developer so that individual workloads can be balanced fairly across the sprint.", vi: "Tiếp tục giao việc nhưng thêm báo cáo tiến độ hằng ngày của từng developer để cân đối công bằng khối lượng từng người trong suốt sprint." },
+      { en: "Return the task assignment to the Product Owner, who knows the business priorities best and can decide who builds each item.", vi: "Giao việc phân công lại cho Product Owner, người hiểu rõ nhất ưu tiên kinh doanh và có thể quyết định ai làm từng item." },
+      { en: "Let senior developers assign work to others, so that the Scrum Master keeps only the facilitation duties during sprint planning.", vi: "Để các developer cấp cao giao việc cho người khác, để Scrum Master chỉ giữ nhiệm vụ điều phối trong sprint planning." },
+      { en: "Coach the Scrum Master to facilitate planning so that developers pull work and self-organize, while the SM focuses on removing impediments.", vi: "Kèm cặp Scrum Master điều phối planning để developer tự chọn việc và tự tổ chức, còn SM tập trung gỡ bỏ trở ngại." }
+    ],
+    a: 3,
+    exp: "Trong Scrum, Developers là nhóm tự quản và tự quyết định cách thực hiện công việc, còn Scrum Master là lãnh đạo phục vụ giúp gỡ trở ngại. Kèm cặp để developer tự chọn việc phục hồi quyền tự chủ và động lực (D đúng). A giữ mô hình chỉ huy và còn thêm áp lực báo cáo. B chuyển việc giao việc sang Product Owner, vai trò này quyết định giá trị chứ không phân công người. C chỉ chuyển quyền chỉ huy sang người khác trong nhóm."
+  },
+  {
+    id: "N272", domain: "people", area: "resource", topic: "Đề xuất thử mob programming",
+    q: {
+      en: "A team of eight developers at an Australian insurance company asks to try mob programming for the next two sprints on a complex claims module. The Product Owner worries about velocity, and a manager says that pairing is already enough. What should the project manager do?",
+      vi: "Một nhóm tám developer tại một công ty bảo hiểm ở Úc xin thử mob programming trong hai sprint tới cho một module bồi thường phức tạp. Product Owner lo cho velocity, còn một quản lý nói pairing là đủ rồi. Project manager nên làm gì?"
+    },
+    opts: [
+      { en: "Support the team's time-boxed experiment, agree how to evaluate it (quality, flow), and inspect the results in the retrospective.", vi: "Ủng hộ thử nghiệm có khung thời gian của nhóm, thống nhất cách đánh giá (chất lượng, dòng chảy công việc), và xem xét kết quả ở retrospective." },
+      { en: "Allow the experiment only after the team provides a detailed business case proving that velocity will increase in both sprints.", vi: "Chỉ cho phép thử nghiệm sau khi nhóm đưa ra một business case chi tiết chứng minh velocity sẽ tăng trong cả hai sprint." },
+      { en: "Decline the request because the team already uses pairing, and changing practices in the middle of the release would put the scope at risk.", vi: "Từ chối đề nghị vì nhóm đã dùng pairing, và đổi thực hành giữa chừng của đợt phát hành sẽ đặt phạm vi vào rủi ro." },
+      { en: "Let the manager decide, as he has the best view of costs across the whole department, and inform the team of his decision.", vi: "Để quản lý quyết định, vì ông có cái nhìn tốt nhất về chi phí toàn phòng, rồi thông báo quyết định cho nhóm." }
+    ],
+    a: 0,
+    exp: "Trao quyền cho nhóm tự cải tiến cách làm là một nguyên tắc của lãnh đạo agile. Một thử nghiệm có khung thời gian, tiêu chí đánh giá rõ và kiểm tra ở retrospective giúp học hỏi với rủi ro thấp (A đúng). B đòi chứng minh trước điều mà thử nghiệm sinh ra để kiểm chứng. C bác bỏ cải tiến do nhóm đề xuất. D trao quyền quyết định cách làm cho người ngoài nhóm."
+  },
+  {
+    id: "N273", domain: "people", area: "resource", topic: "Nhóm chờ chỉ thị sau khi trưởng nhóm nghỉ việc",
+    q: {
+      en: "The tech lead of a Scrum team at a Vietnamese bank has resigned. In the first sprint without him, the team waits for someone to decide on design questions and escalates even small matters to the project manager. What should the project manager do?",
+      vi: "Trưởng nhóm kỹ thuật của một nhóm Scrum tại một ngân hàng Việt Nam đã nghỉ việc. Trong sprint đầu tiên không có anh, nhóm chờ người khác quyết định các câu hỏi thiết kế và leo thang cả những việc nhỏ lên project manager. Project manager nên làm gì?"
+    },
+    opts: [
+      { en: "Appoint a new tech lead immediately from outside the team, so that decisions are taken quickly and the team feels secure again.", vi: "Bổ nhiệm ngay một trưởng nhóm kỹ thuật mới từ bên ngoài nhóm để quyết định được đưa ra nhanh và nhóm cảm thấy yên tâm trở lại." },
+      { en: "Make the design decisions personally until the team has stabilized, then hand authority back gradually over the following sprints.", vi: "Tự mình đưa ra các quyết định thiết kế cho đến khi nhóm ổn định, rồi trao lại quyền dần dần qua các sprint tiếp theo." },
+      { en: "Act as a servant leader: clarify which decisions the team owns, coach it on making them together, and record the approach in the working agreement.", vi: "Hành động như một lãnh đạo phục vụ: làm rõ những quyết định nào thuộc về nhóm, kèm cặp nhóm cùng ra quyết định, và ghi cách làm vào working agreement." },
+      { en: "Ask the Product Owner to take over technical decisions, since he sees the whole backlog and has the most business context.", vi: "Đề nghị Product Owner đảm nhận các quyết định kỹ thuật, vì anh thấy toàn bộ backlog và có nhiều bối cảnh kinh doanh nhất." }
+    ],
+    a: 2,
+    exp: "Một nhóm tự quản cần biết quyền quyết định của mình và được hỗ trợ để thực hành. Lãnh đạo phục vụ làm rõ ranh giới quyết định, kèm cặp và ghi vào working agreement để nhóm không phụ thuộc vào một cá nhân (C đúng). A áp đặt người lãnh đạo từ ngoài và tái tạo sự phụ thuộc. B tự quyết khiến nhóm phụ thuộc vào PM. D chuyển trách nhiệm kỹ thuật sang Product Owner, người không có vai trò đó."
+  },
+  {
+    id: "N274", domain: "people", area: "resource", topic: "Giờ daily stand-up lệch ca làm việc",
+    q: {
+      en: "A Scrum team in Vietnam works two shifts to support a telecom billing product. The daily stand-up at 9:00 does not suit the evening-shift members, who attend only half of the time. The project manager is asked to fix the attendance. What is the BEST approach?",
+      vi: "Một nhóm Scrum ở Việt Nam làm việc hai ca để hỗ trợ sản phẩm tính cước viễn thông. Daily stand-up lúc 9:00 không phù hợp với các thành viên ca chiều, họ chỉ dự được một nửa số buổi. Project manager được yêu cầu khắc phục việc tham dự. Cách tiếp cận TỐT NHẤT là gì?"
+    },
+    opts: [
+      { en: "Make attendance mandatory at 9:00 for everyone and record every absence in the performance reviews of members who do not come to the stand-up.", vi: "Bắt buộc mọi người tham dự lúc 9:00 và ghi mọi lần vắng mặt vào đánh giá hiệu suất của các thành viên không đến stand-up." },
+      { en: "Replace the daily stand-up with a written status report that each member sends to the project manager before 9:00 every morning.", vi: "Thay daily stand-up bằng báo cáo trạng thái viết mà mỗi thành viên gửi cho project manager trước 9:00 mỗi sáng." },
+      { en: "Set the time that suits the majority of the team and let the evening shift read the stand-up notes later without attending.", vi: "Chọn giờ phù hợp với đa số nhóm và để ca chiều đọc ghi chú stand-up sau đó mà không cần tham dự." },
+      { en: "Let the team choose a time, or short handovers between shifts, record it in the working agreement, and review it in the retrospective.", vi: "Để nhóm tự chọn giờ, hoặc các buổi bàn giao ngắn giữa hai ca, ghi vào working agreement và xem xét lại ở retrospective." }
+    ],
+    a: 3,
+    exp: "Daily stand-up là sự kiện của Developers để tự đồng bộ, nên nhóm là bên quyết định thời điểm và hình thức phù hợp, ghi vào working agreement và điều chỉnh qua retrospective (D đúng). A dùng cưỡng chế và hình phạt, làm hỏng động lực. B biến stand-up thành báo cáo gửi người quản lý. C loại một phần nhóm khỏi việc đồng bộ."
+  },
+  {
+    id: "N275", domain: "people", area: "resource", topic: "Đồng nghiệp cũ trở thành Scrum Master",
+    q: {
+      en: "A senior developer was promoted to Scrum Master of the team in which he worked as a peer for three years. Some members now ignore his facilitation, while others expect him to assign their work as a manager would. Which TWO actions should the project manager recommend? (Choose TWO.)",
+      vi: "Một developer cấp cao được thăng làm Scrum Master của chính nhóm mà anh làm đồng nghiệp suốt ba năm. Một số thành viên nay phớt lờ việc điều phối của anh, trong khi số khác kỳ vọng anh giao việc như một quản lý. Project manager nên khuyến nghị HAI hành động nào? (Chọn HAI.)"
+    },
+    opts: [
+      { en: "Clarify with the team and the new Scrum Master that the role is to coach and facilitate, not to manage the team's work.", vi: "Làm rõ với nhóm và Scrum Master mới rằng vai trò này là kèm cặp và điều phối, không phải quản lý công việc của nhóm." },
+      { en: "Give the Scrum Master the authority to approve leave and evaluate performance so that members take his role seriously.", vi: "Trao cho Scrum Master quyền duyệt nghỉ phép và đánh giá hiệu suất để các thành viên coi trọng vai trò của anh." },
+      { en: "Ask the Scrum Master to stay in the team as a full-time developer as well and to facilitate only when time allows.", vi: "Yêu cầu Scrum Master vẫn là developer toàn thời gian trong nhóm và chỉ điều phối khi có thời gian." },
+      { en: "Move the former peers to other teams so that the new Scrum Master can start without any history with the members.", vi: "Chuyển các đồng nghiệp cũ sang nhóm khác để Scrum Master mới bắt đầu mà không vướng quá khứ với các thành viên." },
+      { en: "Support the Scrum Master with coaching and mentoring from an experienced agile coach during the first sprints.", vi: "Hỗ trợ Scrum Master bằng việc kèm cặp và cố vấn từ một agile coach có kinh nghiệm trong các sprint đầu." }
+    ],
+    a: [0, 4],
+    exp: "Câu hỏi yêu cầu chọn đủ HAI đáp án đúng. Làm rõ rằng Scrum Master là người kèm cặp và điều phối (A đúng) cùng hỗ trợ bằng coaching trong giai đoạn đầu (E đúng) giúp vai trò được chấp nhận mà không đi ngược nguyên tắc lãnh đạo phục vụ. B biến Scrum Master thành quản lý có quyền hạn truyền thống. C làm vai trò bị coi nhẹ vì không đủ thời gian. D giải quyết vấn đề bằng cách tháo gỡ nhóm, gây gián đoạn và không giải quyết gốc rễ."
+  },
+  {
+    id: "N276", domain: "people", area: "resource", topic: "Nhóm đề xuất bỏ ước tính story point",
+    q: {
+      en: "A mature Scrum team at an Australian utility company proposes to stop estimating in story points and to forecast by counting finished items instead. A sponsor who reads velocity charts every month is unsure. What should the project manager do?",
+      vi: "Một nhóm Scrum trưởng thành tại một công ty tiện ích ở Úc đề xuất ngừng ước tính bằng story point và dự báo bằng cách đếm số hạng mục hoàn thành. Một nhà tài trợ vốn đọc biểu đồ velocity mỗi tháng còn băn khoăn. Project manager nên làm gì?"
+    },
+    opts: [
+      { en: "Reject the proposal, because story points and velocity are required by Scrum and every team must use them in the same way.", vi: "Bác đề xuất, vì story point và velocity là bắt buộc trong Scrum và mọi nhóm phải dùng giống nhau." },
+      { en: "Accept the proposal immediately and stop reporting any forecast, since the sponsor will see the working increment in each review.", vi: "Chấp nhận ngay đề xuất và ngừng báo cáo mọi dự báo, vì nhà tài trợ sẽ thấy increment chạy được ở mỗi review." },
+      { en: "Explore the team's reasons, agree on an experiment, and show the sponsor how throughput can support forecasting of the release.", vi: "Tìm hiểu lý do của nhóm, thống nhất một thử nghiệm, và cho nhà tài trợ thấy throughput có thể hỗ trợ dự báo phát hành như thế nào." },
+      { en: "Ask the sponsor to decide, since the sponsor consumes the forecasts and the team should follow the reporting format required.", vi: "Đề nghị nhà tài trợ quyết định, vì họ là người dùng dự báo và nhóm nên theo định dạng báo cáo được yêu cầu." }
+    ],
+    a: 2,
+    exp: "Scrum Guide không bắt buộc story point; điều quan trọng là có dự báo minh bạch và dựa trên dữ liệu. Tìm hiểu lý do, thử nghiệm và giúp nhà tài trợ thấy cách dự báo bằng throughput vừa tôn trọng quyền tự quản của nhóm vừa đáp ứng nhu cầu thông tin của bên liên quan (C đúng). A áp dụng cứng nhắc một kỹ thuật như thể là luật. B bỏ mất nhu cầu dự báo hợp lý của nhà tài trợ. D chuyển quyền chọn cách làm sang người ngoài nhóm."
+  },
+  {
+    id: "N277", domain: "people", area: "resource", topic: "Kế toán dự án đòi chấm công theo WBS",
+    q: {
+      en: "In a hybrid ERP program in Vietnam, the finance controller requires timesheets by WBS work package for the cost reports at each gate. The Scrum teams work by epics and stories and say that the extra timesheet effort wastes sprint capacity. The two sides blame each other. What should the project manager do?",
+      vi: "Trong một chương trình ERP hybrid tại Việt Nam, kế toán trưởng yêu cầu chấm công theo gói công việc WBS cho các báo cáo chi phí tại mỗi cổng. Các nhóm Scrum làm việc theo epic và story và nói rằng công sức chấm công thêm làm lãng phí năng lực sprint. Hai bên đổ lỗi cho nhau. Project manager nên làm gì?"
+    },
+    opts: [
+      { en: "Insist that all teams follow the finance timesheet format, because the cost reports required at every gate are mandatory for the program.", vi: "Khăng khăng yêu cầu mọi nhóm theo định dạng chấm công của tài chính, vì báo cáo chi phí tại mỗi cổng là bắt buộc của chương trình." },
+      { en: "Bring both sides together to solve it jointly, for example by mapping epics to WBS packages so that one light entry satisfies both needs.", vi: "Đưa hai bên lại cùng giải quyết, chẳng hạn ánh xạ epic với gói WBS để một lần ghi nhẹ nhàng đáp ứng cả hai nhu cầu." },
+      { en: "Excuse the Scrum teams from timesheets and let the finance controller estimate the costs from the velocity that each team reports.", vi: "Miễn cho các nhóm Scrum khỏi chấm công và để kế toán ước tính chi phí từ velocity mà mỗi nhóm báo cáo." },
+      { en: "Escalate to the sponsor to decide which tracking method is used, so that the project manager stays neutral in the dispute between the two sides.", vi: "Leo thang lên nhà tài trợ quyết định phương pháp theo dõi nào được dùng, để project manager đứng trung lập trong tranh chấp giữa hai bên." }
+    ],
+    a: 1,
+    exp: "Giải quyết xung đột tốt nhất là hợp tác giải quyết vấn đề (collaborate): đưa hai bên lại, tìm giải pháp thỏa mãn nhu cầu thực của cả hai, ở đây là ánh xạ epic sang gói WBS (B đúng). A ép buộc một bên chịu thiệt. C bỏ qua nhu cầu số liệu thực của tài chính và dùng velocity sai mục đích. D leo thang quá sớm khi chưa thử giải quyết trực tiếp."
+  },
+  {
+    id: "N278", domain: "people", area: "resource", topic: "Bất đồng về quy ước mã nguồn",
+    q: {
+      en: "Two senior developers in a Scrum team at a Malaysian e-commerce company argue in every code review about naming and formatting rules. Review comments are slow, other members stay silent, and stories wait in the Review column. What should the project manager do?",
+      vi: "Hai developer cấp cao trong một nhóm Scrum tại một công ty thương mại điện tử ở Malaysia tranh cãi ở mọi buổi code review về quy tắc đặt tên và định dạng. Các nhận xét review chậm, các thành viên khác im lặng và các story nằm chờ ở cột Review. Project manager nên làm gì?"
+    },
+    opts: [
+      { en: "Facilitate a session where the team agrees on a coding standard, automates the checks, and records it in the working agreement.", vi: "Điều phối một buổi để nhóm thống nhất chuẩn mã hóa, tự động hóa việc kiểm tra, và ghi vào working agreement." },
+      { en: "Choose the rules personally from industry guidelines and require both developers to follow them without any further debate.", vi: "Tự chọn quy tắc từ các hướng dẫn trong ngành và yêu cầu cả hai developer tuân theo mà không tranh luận thêm." },
+      { en: "Separate the two developers into different teams so that the conflict no longer affects the stories waiting in the review column.", vi: "Tách hai developer sang các nhóm khác nhau để xung đột không còn ảnh hưởng đến các story đang chờ ở cột review." },
+      { en: "Ask the tech lead to approve all pull requests alone for a while so that the arguments in the reviews stop immediately.", vi: "Yêu cầu trưởng nhóm kỹ thuật tự duyệt mọi pull request trong một thời gian để những tranh cãi trong review dừng ngay." }
+    ],
+    a: 0,
+    exp: "Nguồn xung đột là chưa có quy ước chung. Cùng nhau thống nhất một chuẩn, tự động hóa kiểm tra và ghi vào working agreement biến tranh luận cá nhân thành thỏa thuận của nhóm (A đúng). B áp đặt, làm hai người mất cam kết. C né tránh bằng cách tách người, xung đột sẽ tái diễn ở nơi khác. D tạo nút cổ chai và không giải quyết gốc rễ."
+  },
+  {
+    id: "N279", domain: "people", area: "resource", topic: "Hai nhóm Scrum tranh môi trường staging dùng chung",
+    q: {
+      en: "Two Scrum teams at a Singapore bank share one staging environment. Each claims priority before its sprint review, deployments overwrite each other's work, and the two Scrum Masters have stopped talking to each other. What should the project manager do?",
+      vi: "Hai nhóm Scrum tại một ngân hàng Singapore dùng chung một môi trường staging. Mỗi nhóm đòi ưu tiên trước sprint review của mình, các lần triển khai ghi đè công việc của nhau và hai Scrum Master đã ngừng nói chuyện với nhau. Project manager nên làm gì?"
+    },
+    opts: [
+      { en: "Allocate the environment to the team with the earlier sprint review date and ask the other team to wait until the following sprint.", vi: "Phân môi trường cho nhóm có ngày sprint review sớm hơn và yêu cầu nhóm kia chờ đến sprint sau." },
+      { en: "Bring both Scrum Masters and teams together to agree on a booking rule that is visible on a shared board, and escalate only if they cannot agree.", vi: "Đưa hai Scrum Master và hai nhóm lại để thống nhất quy tắc đặt lịch hiển thị trên một bảng chung, và chỉ leo thang nếu họ không thể thống nhất." },
+      { en: "Ask the infrastructure department to decide who gets access on each day and tell both teams to accept that schedule without debate.", vi: "Yêu cầu phòng hạ tầng quyết định ai được truy cập vào mỗi ngày và bảo cả hai nhóm chấp nhận lịch đó mà không tranh luận." },
+      { en: "Request a second staging environment from the sponsor immediately, since the shared environment is the root cause of the problem.", vi: "Xin nhà tài trợ cấp ngay môi trường staging thứ hai, vì môi trường dùng chung là nguyên nhân gốc của vấn đề." }
+    ],
+    a: 1,
+    exp: "Xung đột về nguồn lực dùng chung nên được giải quyết bằng hợp tác trực tiếp giữa các bên, tạo thỏa thuận minh bạch (bảng đặt lịch) và chỉ leo thang khi cần (B đúng). A chọn thắng thua dựa trên một tiêu chí tùy tiện. C để bên thứ ba áp đặt lịch, không xây dựng cam kết của các nhóm. D đề xuất giải pháp tốn kém khi chưa thử thỏa thuận đơn giản, và không sửa quan hệ giữa hai nhóm."
+  },
+  {
+    id: "N280", domain: "people", area: "resource", topic: "Nhận công trong sprint review",
+    q: {
+      en: "In a sprint review attended by executives at a Vietnamese insurance company, a developer presents the new quoting feature as his own work, although two colleagues built most of it. The colleagues are upset and one tells the Scrum Master that he will stop sharing ideas. What should the Scrum Master do?",
+      vi: "Trong một sprint review có lãnh đạo cấp cao tham dự tại một công ty bảo hiểm Việt Nam, một developer trình bày tính năng báo giá mới như công của riêng mình, dù hai đồng nghiệp đã làm phần lớn. Hai đồng nghiệp bực bội và một người nói với Scrum Master rằng anh sẽ thôi chia sẻ ý tưởng. Scrum Master nên làm gì?"
+    },
+    opts: [
+      { en: "Speak privately with those involved, then propose a team norm in the working agreement about crediting the whole team.", vi: "Trao đổi riêng với những người liên quan, rồi đề xuất một chuẩn mực nhóm trong working agreement về việc ghi nhận công của cả nhóm." },
+      { en: "Correct the developer in front of the executives right away during the review, so that credit goes to the right people at once.", vi: "Sửa lại ngay trước mặt lãnh đạo trong buổi review, để công được ghi cho đúng người ngay lập tức." },
+      { en: "Ignore the incident, because Scrum treats the team as collectively accountable and individual credit does not really matter.", vi: "Bỏ qua sự việc, vì Scrum coi cả nhóm cùng chịu trách nhiệm nên công của từng cá nhân không thực sự quan trọng." },
+      { en: "Ask the two colleagues to present all future features themselves and exclude the developer from reviews with executives.", vi: "Yêu cầu hai đồng nghiệp tự trình bày mọi tính năng sau này và loại developer ra khỏi các buổi review với lãnh đạo." }
+    ],
+    a: 0,
+    exp: "Giải quyết xung đột nên bắt đầu bằng trao đổi riêng, tôn trọng các bên rồi đưa vào chuẩn mực chung của nhóm để tránh lặp lại (A đúng). B làm bẽ mặt một thành viên trước lãnh đạo và gây xung đột công khai. C bỏ qua vấn đề, trong khi niềm tin của nhóm đang bị tổn hại. D trừng phạt và chia rẽ nhóm thay vì xây dựng quy tắc chung."
+  },
+  {
+    id: "N281", domain: "people", area: "stakeholder", topic: "Làm mới sổ đăng ký bên liên quan tại mỗi cổng",
+    q: {
+      en: "A bank runs a hybrid program to replace its card management system: three stage gates, with feature teams delivering in sprints between the gates. The stakeholder register was created at initiation and has not changed for eight months, though new teams and regulator units have become involved. What should the project manager do?",
+      vi: "Một ngân hàng chạy chương trình hybrid để thay hệ thống quản lý thẻ: ba cổng stage-gate, với các nhóm tính năng giao theo sprint giữa các cổng. Sổ đăng ký bên liên quan được lập từ khởi động và đã tám tháng không thay đổi, dù đã có thêm các nhóm mới và đơn vị của cơ quan quản lý tham gia. Project manager nên làm gì?"
+    },
+    opts: [
+      { en: "Keep the register unchanged, as the project charter approved at the first gate defines who the stakeholders of the program are.", vi: "Giữ nguyên sổ đăng ký, vì điều lệ dự án được duyệt ở cổng đầu đã xác định ai là bên liên quan của chương trình." },
+      { en: "Ask the sponsor to approve any new stakeholder in writing before the team is allowed to communicate with that stakeholder.", vi: "Yêu cầu nhà tài trợ phê duyệt bằng văn bản mọi bên liên quan mới trước khi nhóm được phép giao tiếp với họ." },
+      { en: "Update the register only at the final gate, when all stakeholders affected by the card system are known with certainty.", vi: "Chỉ cập nhật sổ đăng ký ở cổng cuối, khi mọi bên liên quan chịu ảnh hưởng của hệ thống thẻ đã được biết chắc chắn." },
+      { en: "Refresh the register at each gate and whenever a sprint review shows a new group, and adjust engagement plans accordingly.", vi: "Làm mới sổ đăng ký tại mỗi cổng và bất cứ khi nào sprint review cho thấy một nhóm mới, rồi điều chỉnh kế hoạch gắn kết tương ứng." }
+    ],
+    a: 3,
+    exp: "Nhận diện và phân tích bên liên quan là việc lặp lại suốt dự án. Trong hybrid, cổng và sprint review đều là thời điểm tự nhiên để rà soát lại sổ đăng ký và kế hoạch gắn kết (D đúng). A coi sổ đăng ký là tĩnh. B tạo thủ tục cản trở giao tiếp. C cập nhật quá muộn, rủi ro bỏ sót bên liên quan quan trọng."
+  },
+  {
+    id: "N282", domain: "people", area: "stakeholder", topic: "Đối tác tích hợp chưa được mời vào lập kế hoạch release",
+    q: {
+      en: "A retail chain's hybrid program has a fixed gate for payment certification with an external payment partner, while the app team delivers in sprints. The partner's integration engineers have never been invited to release planning, and the team learns about the partner's testing slots only by email, which has already caused rework. What should the project manager do?",
+      vi: "Chương trình hybrid của một chuỗi bán lẻ có một cổng cố định cho chứng nhận thanh toán với một đối tác thanh toán bên ngoài, trong khi nhóm ứng dụng giao theo sprint. Các kỹ sư tích hợp của đối tác chưa từng được mời vào release planning, và nhóm chỉ biết lịch kiểm thử của đối tác qua email, điều đã gây làm lại. Project manager nên làm gì?"
+    },
+    opts: [
+      { en: "Send the partner the full list of sprint dates and ask it to adjust its testing slots to match the team's calendar.", vi: "Gửi cho đối tác danh sách đầy đủ ngày của các sprint và yêu cầu họ điều chỉnh lịch kiểm thử cho khớp với lịch của nhóm." },
+      { en: "Hold a single kickoff workshop with the partner at the start of the project and rely on the contract for later changes.", vi: "Tổ chức một workshop khởi động duy nhất với đối tác lúc bắt đầu dự án và dựa vào hợp đồng cho các thay đổi về sau." },
+      { en: "Invite the partner to release planning and integration refinement, and share a joint calendar showing both teams' dates.", vi: "Mời đối tác vào release planning và refinement tích hợp, và chia sẻ một lịch chung hiển thị ngày của cả hai bên." },
+      { en: "Assign a business analyst to relay messages between the partner and the team so that engineers need not communicate directly with each other.", vi: "Giao một business analyst chuyển tiếp thông điệp giữa đối tác và nhóm để các kỹ sư không cần giao tiếp trực tiếp với nhau." }
+    ],
+    a: 2,
+    exp: "Bên liên quan bên ngoài có mốc phụ thuộc cần được gắn kết sớm và liên tục. Mời họ vào release planning, refinement các hạng mục tích hợp và có lịch chung giúp phối hợp mốc cổng cố định với nhịp sprint (C đúng). A đẩy việc điều chỉnh sang đối tác mà không hợp tác. B gắn kết một lần rồi bỏ mặc. D thêm một lớp trung gian làm chậm và dễ sai lệch thông tin."
+  },
+  {
+    id: "N283", domain: "people", area: "stakeholder", topic: "Người dùng cuối bị xếp vào nhóm theo dõi tối thiểu",
+    q: {
+      en: "While planning an MVP for a hospital scheduling app in Australia, the team places the nurses who will use it in the 'monitor' quadrant of a power-interest grid because they have little formal power. The Product Owner now sees few nurses in sprint reviews, and early feedback suggests that the workflow does not suit the wards. What should the project manager do?",
+      vi: "Khi lập kế hoạch MVP cho ứng dụng xếp lịch bệnh viện tại Úc, nhóm xếp các điều dưỡng sẽ dùng nó vào ô “theo dõi” của lưới quyền lực - quan tâm vì họ ít có quyền chính thức. Product Owner nay thấy rất ít điều dưỡng trong sprint review, và phản hồi ban đầu cho thấy quy trình không phù hợp với các khoa. Project manager nên làm gì?"
+    },
+    opts: [
+      { en: "Keep the nurses in the monitor quadrant and collect their opinions through the ward managers, who hold the formal authority.", vi: "Giữ các điều dưỡng ở ô theo dõi và thu thập ý kiến của họ qua các trưởng khoa, những người nắm quyền chính thức." },
+      { en: "Move the nurses to the manage-closely quadrant and invite them all to every planning meeting, regardless of their available time.", vi: "Chuyển các điều dưỡng sang ô quản lý chặt và mời tất cả họ dự mọi cuộc họp planning, bất kể họ có thời gian hay không." },
+      { en: "Wait until the MVP is released and measure the complaints, because direct nurse involvement would slow down the sprints.", vi: "Chờ đến khi MVP phát hành và đo các phàn nàn, vì sự tham gia trực tiếp của điều dưỡng sẽ làm chậm các sprint." },
+      { en: "Reassess the nurses by their impact on adoption and involve a few representatives in refinement and reviews, scheduled around their shifts.", vi: "Đánh giá lại các điều dưỡng theo tác động của họ đến mức chấp nhận sử dụng và mời vài đại diện vào refinement và review, xếp lịch quanh ca trực của họ." }
+    ],
+    a: 3,
+    exp: "Lưới quyền lực - quan tâm chỉ là công cụ, không nên bỏ qua người dùng thực sự quyết định thành công của MVP. Đánh giá lại theo tác động đến việc chấp nhận, mời đại diện tham gia refinement và review với lịch phù hợp ca trực giúp có phản hồi sớm mà không quá tải (D đúng). A thu thập ý kiến gián tiếp qua người không dùng hệ thống. B quá tải và không thực tế với lịch ca trực. C chờ đến khi phát hành mới nhận phản hồi, trái với nguyên tắc phản hồi sớm của agile."
+  },
+  {
+    id: "N284", domain: "people", area: "stakeholder", topic: "Khách hàng chiến lược đòi tính năng riêng",
+    q: {
+      en: "A strategic customer of a B2B logistics platform in Singapore, who represents 30% of revenue, demands that a custom feature be placed at the top of the product backlog. Other customers and the sales team are watching. The Product Owner is under pressure. What should the project manager advise?",
+      vi: "Một khách hàng chiến lược của nền tảng logistics B2B tại Singapore, chiếm 30% doanh thu, đòi đặt một tính năng riêng lên đầu product backlog. Các khách hàng khác và đội bán hàng đang theo dõi. Product Owner chịu áp lực. Project manager nên khuyên gì?"
+    },
+    opts: [
+      { en: "Move the feature to the top of the backlog now, because the customer's revenue gives it the highest business value for the product.", vi: "Chuyển ngay tính năng lên đầu backlog, vì doanh thu của khách hàng cho nó giá trị kinh doanh cao nhất đối với sản phẩm." },
+      { en: "Show the customer the prioritization criteria, assess the feature against the product goal, and agree on a transparent way to decide.", vi: "Cho khách hàng thấy các tiêu chí ưu tiên, đánh giá tính năng theo mục tiêu sản phẩm, và thống nhất một cách quyết định minh bạch." },
+      { en: "Refuse any customer-specific work to protect the product vision, and ask sales to explain the policy to the customer.", vi: "Từ chối mọi công việc riêng cho khách hàng để bảo vệ tầm nhìn sản phẩm, và nhờ đội bán hàng giải thích chính sách với khách." },
+      { en: "Ask the team to build the feature in parallel without changing the sprint goal, using extra hours outside the team's normal sprint capacity.", vi: "Yêu cầu nhóm làm tính năng song song mà không đổi sprint goal, dùng thêm giờ ngoài năng lực sprint thông thường của nhóm." }
+    ],
+    a: 1,
+    exp: "Product Owner chịu trách nhiệm về thứ tự backlog; quyết định dựa trên giá trị và mục tiêu sản phẩm, với tiêu chí minh bạch để các bên hiểu lý do. Chia sẻ tiêu chí và cùng thống nhất cách quyết định giữ được niềm tin của khách chiến lược và các bên khác (B đúng). A để áp lực doanh thu quyết định mà không phân tích giá trị. C từ chối cứng nhắc, làm tổn hại quan hệ. D làm quá tải nhóm và phá vỡ nhịp độ bền vững."
+  },
+  {
+    id: "N285", domain: "people", area: "stakeholder", topic: "Nhận diện bên liên quan bị bỏ sót khi chuẩn bị MVP",
+    q: {
+      en: "A project team in Malaysia is preparing the MVP of a food-delivery platform. The sponsor gave a short list of stakeholders, but the project manager fears that some groups with influence on adoption have been missed. Which THREE actions should the project manager take to identify them? (Choose THREE.)",
+      vi: "Một nhóm dự án ở Malaysia đang chuẩn bị MVP của nền tảng giao đồ ăn. Nhà tài trợ đưa một danh sách ngắn các bên liên quan, nhưng project manager lo rằng một số nhóm có ảnh hưởng đến mức chấp nhận sử dụng đã bị bỏ sót. Project manager nên thực hiện BA hành động nào để nhận diện họ? (Chọn BA.)"
+    },
+    opts: [
+      { en: "Run a story-mapping workshop and ask what each user and supporting group needs from every step of the journey.", vi: "Tổ chức một workshop story mapping và hỏi mỗi nhóm người dùng và nhóm hỗ trợ cần gì ở từng bước của hành trình." },
+      { en: "Ask known stakeholders who else will be affected by or can influence the product, and follow up with those people.", vi: "Hỏi các bên liên quan đã biết xem ai khác sẽ bị ảnh hưởng hoặc có thể tác động đến sản phẩm, và làm việc tiếp với những người đó." },
+      { en: "Review the organization chart and existing processes, such as customer support and legal, to see who touches the product.", vi: "Xem sơ đồ tổ chức và các quy trình hiện có, như hỗ trợ khách hàng và pháp lý, để biết ai liên quan đến sản phẩm." },
+      { en: "Limit the stakeholder list to the sponsor's names until the first sprint review shows whether other people are interested.", vi: "Giới hạn danh sách bên liên quan ở những người sponsor nêu cho đến khi sprint review đầu tiên cho thấy có ai khác quan tâm hay không." },
+      { en: "Rely on the previous project's stakeholder register without changes, because the platform's users are probably the same.", vi: "Dựa vào sổ đăng ký bên liên quan của dự án trước mà không sửa, vì người dùng của nền tảng có lẽ giống nhau." },
+      { en: "Wait for unhappy groups to raise objections during backlog refinement and add only those who complain loudly.", vi: "Chờ các nhóm không hài lòng phản đối trong backlog refinement và chỉ thêm những người phàn nàn to tiếng." }
+    ],
+    a: [0, 1, 2],
+    exp: "Câu hỏi yêu cầu chọn đủ BA đáp án đúng. Story mapping (A), hỏi các bên liên quan đã biết ai khác bị ảnh hưởng (B) và rà soát sơ đồ tổ chức, quy trình (C) đều là cách chủ động, đa góc nhìn để nhận diện bên liên quan sớm. D chờ quá muộn và phụ thuộc hoàn toàn vào danh sách của nhà tài trợ. E dùng lại sổ cũ mà không kiểm chứng. F chỉ thêm khi đã có phản đối, trái với việc nhận diện chủ động."
+  },
+  {
+    id: "N286", domain: "people", area: "stakeholder", topic: "Kỳ vọng bảng điều khiển thời gian thực so với kết quả giảm trễ xuất viện",
+    q: {
+      en: "A hospital group in Brisbane is building a bedside-tablet solution under a hybrid approach. The tablets are bought under a fixed-price predictive contract, while the nursing app is built in two-week sprints. At a steering meeting the clinical director says she expects a live bed-availability dashboard on every ward the day the tablets are installed, although the agreed outcome is a 15% reduction in discharge delays. The product backlog places the dashboard in the third release. What should the project manager do FIRST?",
+      vi: "Một tập đoàn bệnh viện ở Brisbane xây dựng giải pháp máy tính bảng đầu giường theo cách tiếp cận hybrid. Máy tính bảng được mua theo hợp đồng predictive giá cố định, còn ứng dụng điều dưỡng được làm theo sprint hai tuần. Tại cuộc họp ban chỉ đạo, giám đốc lâm sàng nói bà kỳ vọng có bảng điều khiển giường trống theo thời gian thực ở mọi khoa ngay ngày lắp máy tính bảng, dù kết quả đã thống nhất là giảm 15% số ca trễ xuất viện. Product backlog xếp bảng điều khiển ở bản phát hành thứ ba. Project manager nên làm gì ĐẦU TIÊN?"
+    },
+    opts: [
+      { en: "Move the dashboard into the first sprint so that it is ready on the day the tablets are installed on every ward, whatever else slips", vi: "Chuyển bảng điều khiển vào sprint đầu tiên để sẵn sàng đúng ngày lắp máy tính bảng ở mọi khoa, bất kể việc khác có trễ hay không" },
+      { en: "Remind her that the contract covers only the tablet hardware and that the timing of the dashboard is a matter for the Product Owner", vi: "Nhắc bà rằng hợp đồng chỉ bao gồm phần cứng máy tính bảng và thời điểm có bảng điều khiển là việc của Product Owner" },
+      { en: "Meet the director to tie her expectation to the agreed discharge outcome and show which increments deliver the dashboard and when", vi: "Gặp giám đốc để gắn kỳ vọng của bà với kết quả xuất viện đã thống nhất và cho thấy increment nào sẽ đưa bảng điều khiển vào và khi nào" },
+      { en: "Circulate the approved release plan in writing and ask the steering committee to confirm that the schedule will stay unchanged", vi: "Gửi kế hoạch phát hành đã duyệt bằng văn bản và đề nghị ban chỉ đạo xác nhận lịch sẽ giữ nguyên" }
+    ],
+    a: 2,
+    exp: "Khi kỳ vọng của khách hàng lệch với outcome đã cam kết, bước đầu tiên là trao đổi trực tiếp, nối kỳ vọng với kết quả kinh doanh đã thống nhất và minh bạch lộ trình increment để bà thấy khi nào giá trị tới. Đáp án 0 nhét việc vào sprint đầu mà không đánh đổi, làm hỏng kế hoạch hoặc chất lượng. Đáp án 1 đẩy vấn đề cho người khác và né cuộc trò chuyện với khách. Đáp án 3 chỉ nhắc lại kế hoạch bằng văn bản, không xử lý hiểu nhầm gốc nên kỳ vọng vẫn lệch."
+  },
+  {
+    id: "N287", domain: "people", area: "stakeholder", topic: "Chuyên gia nghiệp vụ của khách chưa dành đủ thời gian như cam kết",
+    q: {
+      en: "A logistics company in Hai Phong is rolling out a warehouse system under a hybrid plan: rollout waves follow a fixed milestone schedule, while configuration is built in sprints. The customer promised two business experts at 50% to backlog refinement and sprint reviews, but they have been available about 10% of the time, and stories now wait days for answers. The customer's director still expects every milestone date to hold. What should the project manager do FIRST?",
+      vi: "Một công ty logistics ở Hải Phòng triển khai hệ thống kho theo kế hoạch hybrid: các đợt triển khai theo mốc cố định, còn phần cấu hình được làm theo sprint. Khách hàng cam kết hai chuyên gia nghiệp vụ dành 50% thời gian cho backlog refinement và sprint review, nhưng thực tế họ chỉ có khoảng 10%, và các story giờ phải chờ nhiều ngày mới có câu trả lời. Giám đốc của khách vẫn kỳ vọng mọi mốc đều giữ nguyên. Project manager nên làm gì ĐẦU TIÊN?"
+    },
+    opts: [
+      { en: "Show the director data on blocked stories and waiting time, explain the milestone impact, and agree a realistic time commitment", vi: "Cho giám đốc xem số liệu về story bị chặn và thời gian chờ, giải thích tác động đến mốc và thống nhất mức dành thời gian thực tế" },
+      { en: "Let the developers make reasonable assumptions about the business rules and ask the experts to confirm them at the end of each sprint", vi: "Để developer tự đưa ra giả định hợp lý về quy tắc nghiệp vụ và nhờ chuyên gia xác nhận vào cuối mỗi sprint" },
+      { en: "Issue a formal notice that the customer is in breach of its commitments and reserve the right to move the milestone dates", vi: "Gửi thông báo chính thức rằng khách hàng vi phạm cam kết và bảo lưu quyền dời các mốc" },
+      { en: "Ask members of the project management office to act as business proxies so that the sprints keep going without waiting for the customer", vi: "Nhờ các thành viên PMO đóng vai đại diện nghiệp vụ để sprint tiếp tục chạy mà không phải chờ khách hàng" }
+    ],
+    a: 0,
+    exp: "Cách làm đúng theo tinh thần hợp tác với bên liên quan là đưa dữ liệu minh bạch (story bị chặn, thời gian chờ), chỉ ra tác động đến mốc và cùng khách thống nhất cam kết thực tế hoặc điều chỉnh mốc. Đáp án 1 để developer đoán quy tắc nghiệp vụ, làm tăng làm lại và rủi ro sai. Đáp án 2 leo thang pháp lý quá sớm, phá quan hệ khi chưa trao đổi. Đáp án 3 thay thế người dùng thật bằng người đại diện không nắm nghiệp vụ nên không giải quyết nguyên nhân."
+  },
+  {
+    id: "N288", domain: "people", area: "stakeholder", topic: "Khách muốn dùng velocity làm chỉ tiêu phạt hợp đồng",
+    q: {
+      en: "A Vietnamese e-commerce company has signed a time-and-materials agile contract with a vendor. The customer's procurement lead proposes adding a clause that charges a penalty whenever the team's velocity falls below 40 story points in a sprint. The Scrum team says velocity varies with holidays, team changes and the mix of stories. As the project manager at the vendor, what should you do?",
+      vi: "Một công ty thương mại điện tử Việt Nam ký hợp đồng agile theo time-and-materials với nhà cung cấp. Trưởng bộ phận mua sắm của khách đề xuất thêm điều khoản phạt khi velocity của nhóm thấp hơn 40 story point trong một sprint. Scrum team cho biết velocity thay đổi theo kỳ nghỉ, biến động nhân sự và loại story. Là project manager của nhà cung cấp, bạn nên làm gì?"
+    },
+    opts: [
+      { en: "Explain that velocity is a planning aid, not a performance measure, and propose outcome indicators such as cycle time and customer feedback", vi: "Giải thích velocity là công cụ lập kế hoạch, không phải thước đo hiệu suất, và đề xuất chỉ số theo kết quả như cycle time và phản hồi khách hàng" },
+      { en: "Accept the clause but ask for a threshold low enough that the team can always meet it comfortably in every sprint, whatever the workload that sprint", vi: "Chấp nhận điều khoản nhưng xin ngưỡng đủ thấp để nhóm luôn đạt được dễ dàng ở mọi sprint, bất kể khối lượng việc trong sprint đó" },
+      { en: "Reject any measurable target in the contract because agile teams cannot be held accountable for delivery commitments made to a customer", vi: "Bác mọi mục tiêu đo lường được trong hợp đồng vì nhóm agile không thể chịu trách nhiệm về cam kết bàn giao với khách hàng" },
+      { en: "Agree to the clause and ask the team to raise its estimates a little so that the velocity figure looks stable and safe in every report", vi: "Đồng ý điều khoản và yêu cầu nhóm nâng nhẹ ước tính để con số velocity trông ổn định và an toàn trong mọi báo cáo" }
+    ],
+    a: 0,
+    exp: "Velocity chỉ có ý nghĩa nội bộ để dự báo và lập kế hoạch; dùng nó làm chỉ tiêu phạt sẽ khuyến khích thổi phồng ước tính (Goodhart). PM nên làm việc cùng khách để chọn chỉ số theo giá trị và kết quả, vẫn giữ trách nhiệm giải trình. Đáp án 1 và 3 là cách đối phó, làm sai lệch dữ liệu. Đáp án 2 phủ nhận mọi cam kết đo lường, không hợp tác và làm mất niềm tin của khách."
+  },
+  {
+    id: "N289", domain: "people", area: "stakeholder", topic: "Khách hàng nói giảm nói tránh ở sprint review",
+    q: {
+      en: "A Singapore agency is building a loyalty app for a Malaysian retailer. At each sprint review the retailer's head of marketing, who acts as Product Owner, smiles and says 'we will consider it' about features but rarely asks for changes. Meanwhile her staff quietly build spreadsheet workarounds for functions the app already provides. What should the project manager do?",
+      vi: "Một agency ở Singapore xây dựng ứng dụng loyalty cho một nhà bán lẻ Malaysia. Ở mỗi sprint review, trưởng phòng marketing của nhà bán lẻ, người đóng vai Product Owner, mỉm cười và nói «chúng tôi sẽ cân nhắc» về các tính năng nhưng hiếm khi đề nghị thay đổi. Trong khi đó nhân viên của bà lặng lẽ dựng các bảng tính làm tạm cho những chức năng mà ứng dụng đã có. Project manager nên làm gì?"
+    },
+    opts: [
+      { en: "Treat the polite responses as approval and keep the current backlog order until she raises a concern about a feature formally", vi: "Coi những phản hồi lịch sự là sự chấp thuận và giữ nguyên thứ tự backlog cho đến khi bà chính thức nêu lo ngại về một tính năng" },
+      { en: "Ask the sponsor to require written sign-off on each feature so that any disagreement is documented in advance", vi: "Đề nghị nhà tài trợ yêu cầu ký duyệt bằng văn bản cho từng tính năng để mọi bất đồng đều được ghi lại từ trước" },
+      { en: "Hold informal one-to-one conversations with concrete prompts and watch how her staff use the features, to learn what works", vi: "Trò chuyện riêng thân mật với những câu hỏi cụ thể và quan sát nhân viên của bà dùng tính năng ra sao để biết điều gì hiệu quả" },
+      { en: "Replace the sprint reviews with a monthly written report so that she is never put on the spot in front of her team", vi: "Thay các sprint review bằng báo cáo viết hằng tháng để bà không bao giờ bị đặt vào thế khó trước nhóm của mình" }
+    ],
+    a: 2,
+    exp: "Với khách hàng văn hóa ngữ cảnh cao, sự im lặng hoặc lời nói lịch sự không đồng nghĩa với đồng ý. PM cần tạo kênh phản hồi an toàn (trao đổi riêng, câu hỏi cụ thể) và quan sát hành vi sử dụng thực tế để kiểm chứng. Đáp án 0 coi im lặng là chấp thuận nên rủi ro không ai dùng sản phẩm. Đáp án 1 tăng áp lực và tạo đối đầu, càng khiến bà né tránh. Đáp án 3 cắt giảm chính vòng phản hồi mà agile cần, nên mất thêm thông tin."
+  },
+  {
+    id: "N290", domain: "people", area: "integration", topic: "Tài liệu sống để chuyển giao cho nhóm bảo trì trong dự án lai",
+    q: {
+      en: "A Malaysian manufacturer is upgrading its production-scheduling system under a hybrid approach: plant integration follows stage gates, while the scheduling features are built in sprints. The gate checklist asks for a large specification at the end of the build stage, but the team keeps its knowledge in backlog items, a wiki and demo recordings. The plant's maintenance team, who will support the system, say they cannot use any of it. What should the project manager do?",
+      vi: "Một nhà sản xuất ở Malaysia nâng cấp hệ thống lập lịch sản xuất theo cách tiếp cận hybrid: phần tích hợp nhà máy theo các cổng giai đoạn, còn tính năng lập lịch được làm theo sprint. Danh sách kiểm tra của cổng yêu cầu một bản đặc tả lớn vào cuối giai đoạn xây dựng, nhưng nhóm lưu tri thức trong backlog item, wiki và video demo. Nhóm bảo trì của nhà máy, những người sẽ hỗ trợ hệ thống, nói họ không dùng được gì trong đó. Project manager nên làm gì?"
+    },
+    opts: [
+      { en: "Have the team write the full specification after the final sprint so that it matches the gate checklist exactly, as the sponsor expects", vi: "Yêu cầu nhóm viết đặc tả đầy đủ sau sprint cuối để khớp hoàn toàn với danh sách kiểm tra của cổng, đúng như nhà tài trợ kỳ vọng" },
+      { en: "Agree with the maintenance team what knowledge they need, then build it into sprints as living documentation, demos and shadowing", vi: "Thống nhất với nhóm bảo trì họ cần tri thức nào, rồi đưa vào sprint dưới dạng tài liệu sống, demo và kèm cặp trực tiếp" },
+      { en: "Invite the maintenance team to attend sprint reviews as observers and to take their own notes for later reference", vi: "Mời nhóm bảo trì dự sprint review với tư cách quan sát viên và tự ghi chú để tham khảo sau này" },
+      { en: "Ask the Product Owner to approve the existing wiki and send the maintenance team a link before the gate review", vi: "Nhờ Product Owner duyệt wiki hiện có và gửi đường dẫn cho nhóm bảo trì trước buổi rà soát cổng" }
+    ],
+    a: 1,
+    exp: "Chuyển giao tri thức hiệu quả bắt đầu từ nhu cầu của người nhận. Trong dự án hybrid, nên xác định cùng nhóm bảo trì họ cần gì rồi tạo tài liệu sống, demo, kèm cặp ngay trong sprint thay vì dồn hết cuối giai đoạn; khi đó cũng đủ bằng chứng cho cổng. Đáp án 0 dồn việc về cuối và tạo tài liệu muộn, dễ lỗi thời. Đáp án 2 chỉ là quan sát thụ động, không đảm bảo nhóm bảo trì có thứ cần dùng. Đáp án 3 chỉ gửi đường dẫn mà không giải quyết lý do họ không dùng được."
+  },
+  {
+    id: "N291", domain: "people", area: "integration", topic: "Nhóm Scrum tiếp nhận thiết kế từ nhà tư vấn sau giai đoạn thiết kế",
+    q: {
+      en: "A Thai insurer has paid a consultancy to complete a predictive design stage for a claims platform. Three internal Scrum teams will now build it under a hybrid plan. The consultancy hands over a 200-page design pack and moves to another client. In the first sprint planning, the Developers say the pack does not explain why key decisions were made and the stories drawn from it keep being misread. What should the project manager do?",
+      vi: "Một công ty bảo hiểm ở Thái Lan thuê đơn vị tư vấn hoàn thành giai đoạn thiết kế predictive cho nền tảng xử lý bồi thường. Ba Scrum team nội bộ giờ sẽ xây dựng theo kế hoạch hybrid. Đơn vị tư vấn bàn giao bộ thiết kế 200 trang rồi chuyển sang khách khác. Ở buổi sprint planning đầu tiên, Developers nói bộ tài liệu không giải thích lý do của các quyết định then chốt và các story rút ra từ đó liên tục bị hiểu sai. Project manager nên làm gì?"
+    },
+    opts: [
+      { en: "Ask each Scrum team to rewrite the design pack in its own words and store the result in the backlog tool for future reference", vi: "Yêu cầu từng Scrum team viết lại bộ thiết kế bằng lời của mình và lưu kết quả trong công cụ backlog để tham khảo" },
+      { en: "Escalate to the sponsor and ask for the consultancy's contract to be extended until the first release has been delivered", vi: "Báo lên nhà tài trợ và đề nghị gia hạn hợp đồng của đơn vị tư vấn đến khi bản phát hành đầu tiên được giao" },
+      { en: "Let the teams proceed with their own interpretation and correct any misunderstandings during the later sprint reviews", vi: "Để các nhóm tiếp tục theo cách hiểu riêng và sửa các hiểu sai ở các sprint review sau" },
+      { en: "Arrange joint walkthroughs where the consultancy's architect and the Developers refine the first stories together and record the reasoning", vi: "Tổ chức các buổi walkthrough chung để kiến trúc sư của đơn vị tư vấn cùng Developers tinh chỉnh các story đầu tiên và ghi lại lý do quyết định" }
+    ],
+    a: 3,
+    exp: "Tri thức ngầm (lý do đằng sau quyết định) không truyền qua tài liệu tĩnh; cách tốt nhất là cho người tạo ra thiết kế làm việc trực tiếp với người xây dựng và cùng tinh chỉnh story, đồng thời ghi lại lý do. Đáp án 0 dựa vào cách hiểu lại của chính những người đang hiểu sai. Đáp án 1 kéo dài chi phí và phụ thuộc mà không chuyển giao thật sự. Đáp án 2 chấp nhận làm sai rồi sửa muộn ở sprint review, tốn kém hơn nhiều."
+  },
+  {
+    id: "N292", domain: "people", area: "integration", topic: "Kết quả nghiên cứu người dùng không đến được Developers",
+    q: {
+      en: "A Scrum team in a Melbourne fintech works with a UX researcher who interviews customers every sprint and publishes a report. The Developers admit they rarely read the reports, and several stories shipped in recent sprints ignored findings that the researcher considers important. The Product Owner says the reports are long. As servant leader of the team, what should the Scrum Master do to improve shared understanding of the users?",
+      vi: "Một Scrum team ở công ty fintech tại Melbourne làm việc với một nhà nghiên cứu UX, người phỏng vấn khách hàng mỗi sprint và công bố báo cáo. Developers thừa nhận hiếm khi đọc báo cáo, và nhiều story đã phát hành ở các sprint gần đây bỏ qua những phát hiện mà nhà nghiên cứu cho là quan trọng. Product Owner nói các báo cáo quá dài. Là servant leader của nhóm, Scrum Master nên làm gì để cải thiện hiểu biết chung về người dùng?"
+    },
+    opts: [
+      { en: "Ask the researcher to cut each report to one page and email it to the team on the first day of every sprint", vi: "Đề nghị nhà nghiên cứu rút mỗi báo cáo còn một trang và gửi email cho nhóm vào ngày đầu mỗi sprint" },
+      { en: "Request that the Product Owner summarize the findings at sprint planning and treat that summary as the only user input", vi: "Yêu cầu Product Owner tóm tắt phát hiện ở sprint planning và coi bản tóm tắt đó là nguồn thông tin người dùng duy nhất" },
+      { en: "Invite the Developers to observe research sessions and review findings with the researcher during backlog refinement", vi: "Mời Developers quan sát các buổi nghiên cứu và cùng nhà nghiên cứu xem lại phát hiện trong backlog refinement" },
+      { en: "Add a rule to the Definition of Done that every story must cite a numbered section of the latest research report", vi: "Thêm quy tắc vào Definition of Done rằng mọi story phải trích dẫn một mục có đánh số của báo cáo nghiên cứu mới nhất" }
+    ],
+    a: 2,
+    exp: "Hiểu biết chung được xây qua trải nghiệm trực tiếp và đối thoại, không phải qua tài liệu. Cho Developers quan sát người dùng và trao đổi với nhà nghiên cứu trong refinement giúp họ thấm nhuần nhu cầu thật. Đáp án 0 vẫn là truyền một chiều bằng văn bản. Đáp án 1 biến PO thành nút thắt thông tin và làm mất chi tiết. Đáp án 3 tạo thủ tục trích dẫn hình thức, không bảo đảm hiểu thật."
+  },
+  {
+    id: "N293", domain: "people", area: "integration", topic: "Thuật ngữ nghiệp vụ bị hiểu khác nhau giữa các phòng ban",
+    q: {
+      en: "A Scrum team is building a billing platform for a Vietnamese telecom operator. Sales, finance and customer care each use the term 'active customer' differently, and three recent user stories were built on different meanings, so defects appeared at the sprint review. What should the project manager do to create a shared understanding?",
+      vi: "Một Scrum team đang xây nền tảng tính cước cho một nhà mạng Việt Nam. Bộ phận kinh doanh, tài chính và chăm sóc khách hàng mỗi nơi hiểu thuật ngữ «khách hàng hoạt động» một kiểu, và ba user story gần đây được xây theo các nghĩa khác nhau nên lỗi xuất hiện ở sprint review. Project manager nên làm gì để tạo hiểu biết chung?"
+    },
+    opts: [
+      { en: "Ask the Product Owner to decide the meaning alone and publish it in a memo to all departments for compliance", vi: "Yêu cầu Product Owner tự quyết định nghĩa và công bố bằng một bản ghi nhớ gửi các phòng ban để tuân thủ" },
+      { en: "Add a defect-prevention checklist to the Definition of Done and let testers challenge each term before every single release", vi: "Thêm một danh sách kiểm tra phòng ngừa lỗi vào Definition of Done và để tester chất vấn từng thuật ngữ trước từng lần phát hành một" },
+      { en: "Have the business analyst rewrite all stories with detailed definitions before the next sprint is allowed to begin", vi: "Để business analyst viết lại mọi story kèm định nghĩa chi tiết trước khi cho phép sprint tiếp theo bắt đầu" },
+      { en: "Facilitate a session with each department to agree a glossary with concrete examples, kept visible beside the backlog", vi: "Điều phối buổi làm việc với từng phòng ban để thống nhất bảng thuật ngữ kèm ví dụ cụ thể, để hiển thị bên cạnh backlog" }
+    ],
+    a: 3,
+    exp: "Hiểu biết chung đạt được khi các bên cùng thống nhất ngôn ngữ, kèm ví dụ cụ thể, và duy trì nó ở nơi mọi người nhìn thấy. Đáp án 0 áp đặt từ một phía nên các phòng ban khác không cam kết. Đáp án 1 chỉ phát hiện sai sau khi đã xây, không xử lý nguyên nhân. Đáp án 2 dừng sprint và giao toàn bộ việc cho một người, mất tính hợp tác và chậm tiến độ."
+  },
+  {
+    id: "N294", domain: "process", area: "integration", topic: "Chọn cách tiếp cận theo từng hợp phần dựa trên độ biến động yêu cầu",
+    q: {
+      en: "A tourism operator in Queensland will deliver a new booking platform with three components: a customer-facing booking site whose requirements change monthly, a payment-gateway connection built to the bank's fixed specification, and a one-off migration of ten years of customer data. The sponsor says, 'Just pick one method for everything.' What should the project manager do?",
+      vi: "Một công ty du lịch ở Queensland sẽ triển khai nền tảng đặt chỗ mới gồm ba hợp phần: trang đặt chỗ hướng tới khách có yêu cầu đổi hằng tháng, kết nối cổng thanh toán theo đặc tả cố định của ngân hàng, và việc di chuyển một lần mười năm dữ liệu khách hàng. Nhà tài trợ nói: «Cứ chọn một phương pháp cho tất cả.» Project manager nên làm gì?"
+    },
+    opts: [
+      { en: "Assess each component's volatility and dependencies, then tailor a hybrid: sprints for the site, predictive planning for gateway and data migration", vi: "Đánh giá độ biến động và phụ thuộc của từng hợp phần, rồi điều chỉnh theo hybrid: sprint cho trang đặt chỗ, lập kế hoạch predictive cho cổng thanh toán và di chuyển dữ liệu" },
+      { en: "Select Scrum for the whole project because the booking site is the most visible part, and treat the gateway and the migration as backlog items for later", vi: "Chọn Scrum cho toàn dự án vì trang đặt chỗ là phần dễ thấy nhất, và coi cổng thanh toán cùng di chuyển dữ liệu là các backlog item để làm sau" },
+      { en: "Select a predictive approach for the whole project so that one baseline, one report and one governance route apply to everything", vi: "Chọn cách tiếp cận predictive cho toàn dự án để chỉ có một baseline, một báo cáo và một đường quản trị áp dụng cho tất cả" },
+      { en: "Run the three components as independent projects under different managers and bring the results together only at project closure", vi: "Chạy ba hợp phần như ba dự án độc lập dưới các quản lý khác nhau và chỉ gộp kết quả lại khi đóng dự án" }
+    ],
+    a: 0,
+    exp: "Tailoring đúng nghĩa là chọn cách làm theo đặc điểm của từng hợp phần: hợp phần biến động cao hợp với sprint, hợp phần có đặc tả cố định và di chuyển một lần hợp với lập kế hoạch predictive; sau đó tích hợp ở cấp dự án. Đáp án 1 áp Scrum máy móc cho cổng thanh toán có đặc tả cố định. Đáp án 2 áp predictive cho trang có yêu cầu đổi liên tục nên làm lại nhiều. Đáp án 3 tách rời nên bỏ qua phụ thuộc và rủi ro tích hợp."
+  },
+  {
+    id: "N295", domain: "process", area: "integration", topic: "Kế hoạch tích hợp và ước tính công sức cho ERP lai",
+    q: {
+      en: "A Malaysian manufacturer is implementing an ERP under a hybrid approach: hardware and network installation follow a predictive plan, while the finance and inventory modules are built in sprints by two Scrum teams. The CFO wants one integrated plan and a credible effort estimate for the board. Which TWO actions should the project manager take? (Choose TWO.)",
+      vi: "Một nhà sản xuất ở Malaysia triển khai ERP theo cách tiếp cận hybrid: lắp đặt phần cứng và mạng theo kế hoạch predictive, còn các module tài chính và tồn kho được hai Scrum team xây theo sprint. Giám đốc tài chính muốn một kế hoạch tích hợp và một ước tính công sức đáng tin cậy cho hội đồng. Project manager nên thực hiện HAI hành động nào? (Chọn HAI.)"
+    },
+    opts: [
+      { en: "Break every backlog item into hour-level tasks for the whole project and load them into the master schedule before work starts", vi: "Chia mọi backlog item thành các task theo giờ cho toàn dự án và đưa vào tiến độ tổng thể trước khi bắt đầu làm" },
+      { en: "Keep one integrated roadmap at milestone and release level, with the teams' release plans feeding the dates the predictive work depends on", vi: "Duy trì một lộ trình tích hợp ở cấp mốc và phát hành, trong đó kế hoạch phát hành của các nhóm cung cấp các ngày mà phần predictive phụ thuộc" },
+      { en: "Ask the Scrum teams to keep their own separate plans and share them with the program only when a stage gate is reached", vi: "Yêu cầu các Scrum team giữ kế hoạch riêng và chỉ chia sẻ với chương trình khi đến một cổng giai đoạn" },
+      { en: "Fix the effort estimate now from the vendor's quoted hours and treat the backlog as a list of optional extras for later", vi: "Chốt ước tính công sức ngay từ số giờ nhà cung cấp báo và coi backlog là danh sách các phần bổ sung tùy chọn cho sau này" },
+      { en: "Estimate the sprint-built modules with relative sizing and a range based on velocity, then refine the forecast after each sprint", vi: "Ước tính các module xây theo sprint bằng sizing tương đối và một khoảng dựa trên velocity, rồi tinh chỉnh dự báo sau mỗi sprint" }
+    ],
+    a: [1, 4],
+    exp: "Câu hỏi yêu cầu chọn đủ HAI đáp án đúng. Đáp án 1 đúng: một lộ trình tích hợp ở mức mốc/phát hành nối hai nhịp làm việc mà không ép sprint vào Gantt chi tiết. Đáp án 4 đúng: ước tính tương đối thành một khoảng, dựa trên velocity và cập nhật sau mỗi sprint, là cách đáng tin cậy cho phần agile. Đáp án 0 buộc ước tính theo giờ cho toàn bộ backlog từ đầu, tốn công và nhanh lỗi thời. Đáp án 2 làm mất tích hợp và phát hiện phụ thuộc quá muộn. Đáp án 3 chốt số cứng dựa trên báo giá và coi nhẹ phạm vi, không thể hiện ước tính có cơ sở."
+  },
+  {
+    id: "N296", domain: "process", area: "integration", topic: "Đệm thời gian cấp chương trình thay cho đệm ngầm trong từng sprint",
+    q: {
+      en: "A Vietnamese retail bank is delivering a mobile app in sprints and a branch-hardware rollout under a predictive plan. Each Scrum team has quietly padded its estimates 'just in case', and the rollout manager has added extra days to every task. The integrated schedule looks safe, but the sponsor suspects it is bloated, and the launch date is firm. What should the project manager do?",
+      vi: "Một ngân hàng bán lẻ Việt Nam đang giao ứng dụng di động theo sprint và triển khai phần cứng chi nhánh theo kế hoạch predictive. Mỗi Scrum team lặng lẽ cộng thêm đệm vào ước tính «phòng hờ», và quản lý triển khai thêm ngày vào mọi task. Tiến độ tích hợp trông an toàn nhưng nhà tài trợ nghi ngờ nó bị phình, trong khi ngày ra mắt là cố định. Project manager nên làm gì?"
+    },
+    opts: [
+      { en: "Cut all padding evenly by a fixed percentage so that the integrated plan shows an earlier finish date for the sponsor", vi: "Cắt đều mọi phần đệm theo một tỷ lệ cố định để kế hoạch tích hợp cho thấy ngày hoàn thành sớm hơn với nhà tài trợ" },
+      { en: "Ask for honest estimates, then hold a visible schedule buffer at program level for the launch, managed and reported openly", vi: "Yêu cầu ước tính trung thực, rồi giữ một đệm tiến độ hiển thị ở cấp chương trình cho ngày ra mắt, được quản lý và báo cáo công khai" },
+      { en: "Tell the Scrum teams to stop estimating and commit only to sprint goals, leaving the rollout manager alone to protect the launch date", vi: "Bảo các Scrum team ngừng ước tính và chỉ cam kết mục tiêu sprint, để quản lý triển khai một mình lo bảo vệ ngày ra mắt" },
+      { en: "Keep the hidden padding because it protects the teams, and discuss it only if the schedule begins to slip later", vi: "Giữ phần đệm ẩn vì nó bảo vệ các nhóm, và chỉ bàn đến khi tiến độ bắt đầu trượt về sau" }
+    ],
+    a: 1,
+    exp: "Đệm ẩn ở từng đầu việc thường bị tiêu hết và làm mờ rủi ro thật. Thực hành tốt là ước tính trung thực và đặt đệm có chủ đích ở cấp chương trình hoặc ngày ra mắt, quản lý và báo cáo minh bạch. Đáp án 0 cắt máy móc nên có thể thiếu đệm đúng chỗ. Đáp án 2 bỏ ước tính nên không dự báo được và không phối hợp được với phần predictive. Đáp án 3 duy trì sự thiếu minh bạch mà nhà tài trợ đã nghi ngờ."
+  },
+  {
+    id: "N297", domain: "process", area: "integration", topic: "Chiến dịch ra mắt: hợp đồng mua phương tiện cố định và nội dung theo Kanban",
+    q: {
+      en: "A tourism board in Singapore is preparing a national campaign. Media space is booked under fixed contracts with firm dates, while the creative content is produced by an in-house team using a Kanban board and is revised with audience feedback. The campaign manager notices that the media schedule assumes content will be ready on dates nobody has agreed with the content team. What should the project manager do FIRST?",
+      vi: "Một cơ quan du lịch ở Singapore đang chuẩn bị chiến dịch quốc gia. Không gian truyền thông được đặt theo các hợp đồng cố định với ngày chắc chắn, còn nội dung sáng tạo do nhóm nội bộ làm bằng bảng Kanban và được chỉnh theo phản hồi khán giả. Quản lý chiến dịch nhận thấy lịch truyền thông giả định nội dung sẽ sẵn sàng vào những ngày mà không ai đã thống nhất với nhóm nội dung. Project manager nên làm gì ĐẦU TIÊN?"
+    },
+    opts: [
+      { en: "Identify the content-to-media handoff points, then agree readiness dates and a sync cadence in one integrated plan", vi: "Xác định các điểm bàn giao từ nội dung sang truyền thông, rồi thống nhất ngày sẵn sàng và nhịp đồng bộ trong một kế hoạch tích hợp" },
+      { en: "Ask the content team to finish all material before the media bookings begin so that nothing can ever be late", vi: "Yêu cầu nhóm nội dung hoàn tất toàn bộ tài liệu trước khi các đợt đặt truyền thông bắt đầu để không bao giờ có gì trễ" },
+      { en: "Move the content team onto the media contract's reporting format and weekly task list so that both follow one method", vi: "Chuyển nhóm nội dung sang định dạng báo cáo và danh sách task hằng tuần của hợp đồng truyền thông để cả hai theo một phương pháp" },
+      { en: "Ask the media agency to renegotiate every booking date so that the dates follow the flow of the Kanban board", vi: "Yêu cầu agency truyền thông thương lượng lại mọi ngày đặt để các ngày đó theo dòng chảy của bảng Kanban" }
+    ],
+    a: 0,
+    exp: "Điểm gãy trong dự án lai nằm ở giao diện giữa hai cách làm. PM nên xác định điểm bàn giao, thống nhất ngày sẵn sàng và nhịp đồng bộ trong một kế hoạch tích hợp, vẫn để nhóm nội dung làm theo Kanban. Đáp án 1 triệt tiêu phản hồi khán giả và kéo dài đường găng. Đáp án 2 ép nhóm Kanban theo phương pháp khác chỉ để thống nhất hình thức. Đáp án 3 đặt hợp đồng cố định phải theo dòng chảy linh hoạt, vừa tốn kém vừa không khả thi."
+  },
+  {
+    id: "N298", domain: "process", area: "integration", topic: "Bộ lọc mức phù hợp agile cho dự án mới",
+    q: {
+      en: "The CIO of an Australian city council tells the project manager to 'go agile' on a new building-permit system. Council staff have never worked in short iterations, the legislation behind permits is stable, the customer service team can join reviews only occasionally, and a failure would affect public-safety approvals. Before choosing an approach, what should the project manager do?",
+      vi: "Giám đốc CNTT của một hội đồng thành phố ở Úc yêu cầu project manager «làm agile» cho hệ thống cấp phép xây dựng mới. Nhân viên chưa từng làm việc theo iteration ngắn, luật nền của việc cấp phép ổn định, bộ phận dịch vụ khách hàng chỉ tham gia review thỉnh thoảng, và sai sót sẽ ảnh hưởng đến việc phê duyệt liên quan an toàn công cộng. Trước khi chọn cách tiếp cận, project manager nên làm gì?"
+    },
+    opts: [
+      { en: "Start with Scrum because the CIO has asked for it, then adjust the approach if serious problems appear during the first sprints", vi: "Bắt đầu bằng Scrum vì giám đốc CNTT yêu cầu, rồi điều chỉnh cách tiếp cận nếu có vấn đề nghiêm trọng ở các sprint đầu" },
+      { en: "Assess culture, team and project characteristics against agile suitability criteria, then tailor the approach, perhaps a hybrid", vi: "Đánh giá văn hóa, nhóm và đặc điểm dự án theo tiêu chí phù hợp agile, rồi điều chỉnh cách tiếp cận, có thể là hybrid" },
+      { en: "Choose a predictive approach because the legislation is stable and safety matters, and simply inform the CIO of the decision afterwards", vi: "Chọn cách tiếp cận predictive vì luật ổn định và an toàn là quan trọng, rồi chỉ thông báo quyết định cho giám đốc CNTT sau đó" },
+      { en: "Hire an agile coach and postpone the decision on the approach until the coach completes a full three-month organizational assessment", vi: "Thuê một agile coach và hoãn quyết định về cách tiếp cận cho đến khi coach hoàn thành đánh giá tổ chức đầy đủ trong ba tháng" }
+    ],
+    a: 1,
+    exp: "Chọn cách tiếp cận phải dựa trên đánh giá thực tế về văn hóa, đặc điểm nhóm và dự án (độ ổn định yêu cầu, mức quan trọng, khả năng tiếp cận khách hàng), rồi tailoring; kết quả có thể là hybrid. Đáp án 0 chọn theo mong muốn của sếp rồi mới kiểm tra, rủi ro cao. Đáp án 2 cũng quyết định một chiều không bàn với bên liên quan. Đáp án 3 trì hoãn lâu và giao quyết định cho người ngoài thay vì đánh giá gọn ngay."
+  },
+  {
+    id: "N299", domain: "process", area: "integration", topic: "Họp lập kế hoạch chung nhiều nhóm để lộ phụ thuộc",
+    q: {
+      en: "Five Scrum teams in a Philippine telecom company build parts of one billing system. In nearly every sprint a team discovers late that it needs work from another team, and two sprint goals were missed because of waiting. The Scrum of Scrums meeting currently only reports status. What should the project manager do?",
+      vi: "Năm Scrum team ở một công ty viễn thông Philippines xây các phần của một hệ thống tính cước. Gần như sprint nào cũng có nhóm phát hiện muộn rằng cần việc từ nhóm khác, và hai sprint goal bị trượt vì chờ đợi. Cuộc họp Scrum of Scrums hiện chỉ báo cáo trạng thái. Project manager nên làm gì?"
+    },
+    opts: [
+      { en: "Replace the Scrum of Scrums with a weekly written status report from each team's Scrum Master to the program office", vi: "Thay Scrum of Scrums bằng báo cáo trạng thái bằng văn bản hằng tuần của Scrum Master mỗi nhóm gửi cho văn phòng chương trình" },
+      { en: "Assign a dependency manager who must approve every cross-team request before it can enter any team's sprint backlog", vi: "Chỉ định một người quản lý phụ thuộc phải duyệt mọi yêu cầu giữa các nhóm trước khi nó vào sprint backlog của bất kỳ nhóm nào" },
+      { en: "Bring all teams together for a joint planning event to map dependencies, align on objectives and agree who delivers what and when", vi: "Đưa tất cả các nhóm lại với nhau trong một sự kiện lập kế hoạch chung để lập bản đồ phụ thuộc, thống nhất mục tiêu và cam kết ai giao gì và khi nào" },
+      { en: "Ask each team to add a buffer of extra story points to its sprint plan to cover the time spent waiting for others", vi: "Yêu cầu mỗi nhóm cộng thêm đệm story point vào kế hoạch sprint để bù thời gian chờ các nhóm khác" }
+    ],
+    a: 2,
+    exp: "Phụ thuộc giữa nhiều nhóm nên được lộ sớm và thương lượng trực tiếp trong một sự kiện lập kế hoạch chung (kiểu big-room planning) để các nhóm thống nhất mục tiêu và cam kết với nhau. Đáp án 0 chỉ chuyển báo cáo, không giải quyết gốc. Đáp án 1 tạo điểm nghẽn kiểm soát và làm mất tự quản của nhóm. Đáp án 3 che giấu vấn đề bằng đệm, không giảm chờ đợi."
+  },
+  {
+    id: "N300", domain: "process", area: "scope", topic: "Giảm phạm vi theo quyết định của khách hàng trong dự án lai",
+    q: {
+      en: "On a hybrid hospital-records project in Vietnam, the customer decides to drop two planned modules because a national system will provide them. The modules are about 20% of the contracted scope and are still in the backlog, and the stage plan, cost baseline and acceptance criteria still include them. What should the project manager do?",
+      vi: "Trong một dự án hồ sơ bệnh án hybrid ở Việt Nam, khách hàng quyết định bỏ hai module đã lên kế hoạch vì hệ thống quốc gia sẽ cung cấp chúng. Các module này chiếm khoảng 20% phạm vi hợp đồng và vẫn nằm trong backlog, còn kế hoạch giai đoạn, cost baseline và tiêu chí nghiệm thu vẫn bao gồm chúng. Project manager nên làm gì?"
+    },
+    opts: [
+      { en: "Quietly remove the items from the backlog and let the team use the freed capacity for other useful features it prefers", vi: "Lặng lẽ xóa các mục khỏi backlog và để nhóm dùng năng lực dư cho các tính năng hữu ích khác mà nhóm thích" },
+      { en: "Keep the modules in every baseline and mark them as deferred so that no formal change to the contract is needed at all", vi: "Giữ các module trong mọi baseline và đánh dấu hoãn để không cần thay đổi chính thức nào đối với hợp đồng cả" },
+      { en: "Tell the team to continue the modules at low priority in case the national system turns out to be delayed beyond the planned date", vi: "Bảo nhóm tiếp tục các module với độ ưu tiên thấp phòng khi hệ thống quốc gia bị chậm quá ngày dự kiến" },
+      { en: "Process the reduction through change control and update scope, backlog, cost, schedule and acceptance criteria, then tell all stakeholders", vi: "Xử lý việc giảm phạm vi qua kiểm soát thay đổi và cập nhật phạm vi, backlog, chi phí, tiến độ và tiêu chí nghiệm thu, rồi thông báo cho mọi bên liên quan" }
+    ],
+    a: 3,
+    exp: "Giảm phạm vi cũng là thay đổi và phải đi qua kiểm soát thay đổi để các baseline, backlog, chi phí, tiến độ và tiêu chí nghiệm thu phản ánh thực tế, rồi truyền thông cho các bên. Đáp án 0 lặng lẽ đổi phạm vi, thiếu minh bạch và thiếu chấp thuận. Đáp án 1 để baseline sai lệch với thực tế và gây tranh chấp nghiệm thu. Đáp án 2 tiêu tốn nguồn lực cho phần khách đã quyết định bỏ."
+  },
+  {
+    id: "N301", domain: "process", area: "scope", topic: "Truy vết story về các hạng mục hợp đồng trong dự án lai",
+    q: {
+      en: "A Singapore government agency pays a vendor under a hybrid contract that lists 120 numbered requirements. The vendor builds them in sprints as user stories. At the gate review the agency asks which requirements are complete, and the vendor cannot answer without spending days comparing stories with the contract. What should the project manager do?",
+      vi: "Một cơ quan chính phủ Singapore trả tiền cho nhà cung cấp theo hợp đồng hybrid liệt kê 120 yêu cầu có đánh số. Nhà cung cấp xây chúng theo sprint dưới dạng user story. Ở buổi rà soát cổng, cơ quan hỏi yêu cầu nào đã hoàn thành, và nhà cung cấp không trả lời được nếu không mất nhiều ngày đối chiếu story với hợp đồng. Project manager nên làm gì?"
+    },
+    opts: [
+      { en: "Maintain a separate spreadsheet of all 120 requirements and update it by hand after every sprint review meeting", vi: "Duy trì một bảng tính riêng gồm cả 120 yêu cầu và cập nhật thủ công sau mỗi buổi sprint review" },
+      { en: "Tell the agency that the Done stories prove delivery and ask the agency to accept the sprint demos as sufficient evidence", vi: "Nói với cơ quan rằng các story đã Done chứng minh việc giao hàng và đề nghị chấp nhận các buổi demo sprint là bằng chứng đủ" },
+      { en: "Tag every epic and story with its requirement numbers in the backlog tool so progress can be reported at each gate", vi: "Gắn thẻ mọi epic và story với số yêu cầu của nó trong công cụ backlog để báo cáo tiến độ ở mỗi cổng" },
+      { en: "Rewrite the contract requirements as new user stories and drop the numbering that the agency has been using so far", vi: "Viết lại các yêu cầu hợp đồng thành user story mới và bỏ cách đánh số mà cơ quan đã dùng từ trước đến nay" }
+    ],
+    a: 2,
+    exp: "Truy vết nhẹ ngay trong công cụ backlog (gắn mã yêu cầu cho epic/story) vừa giữ nhịp agile vừa cho phép báo cáo theo hạng mục hợp đồng ở mỗi cổng. Đáp án 0 tạo một bảng tính thủ công song song, dễ lệch và tốn công. Đáp án 1 không trả lời được câu hỏi của cơ quan về từng yêu cầu. Đáp án 3 làm mất liên kết với hợp đồng mà nghiệm thu dựa vào."
+  },
+  {
+    id: "N302", domain: "process", area: "scope", topic: "Definition of Ready thành rào cản cứng",
+    q: {
+      en: "A Scrum team at a Kuala Lumpur bank uses a strict Definition of Ready with twelve mandatory fields. During sprint planning the Developers refuse any story with a blank field, even when the story is small and well understood. The Product Owner complains that sprints start with too few items and says the team is hiding behind rules. What should the Scrum Master do?",
+      vi: "Một Scrum team tại ngân hàng ở Kuala Lumpur dùng Definition of Ready nghiêm ngặt với mười hai trường bắt buộc. Trong sprint planning, Developers từ chối mọi story có trường bỏ trống, kể cả khi story nhỏ và đã được hiểu rõ. Product Owner phàn nàn sprint bắt đầu với quá ít hạng mục và nói nhóm đang trốn sau quy tắc. Scrum Master nên làm gì?"
+    },
+    opts: [
+      { en: "Help the team and Product Owner treat the Definition of Ready as a flexible guideline and agree the minimum information needed to start", vi: "Giúp nhóm và Product Owner coi Definition of Ready là hướng dẫn linh hoạt và thống nhất thông tin tối thiểu cần có để bắt đầu" },
+      { en: "Remove the Definition of Ready altogether so that the Product Owner can add any story to a sprint without conditions", vi: "Bỏ hẳn Definition of Ready để Product Owner có thể thêm mọi story vào sprint mà không điều kiện" },
+      { en: "Ask the Product Owner to complete all twelve fields for every story before it is ever shown to the Developers at planning", vi: "Yêu cầu Product Owner điền đủ mười hai trường cho mọi story trước khi cho Developers xem ở buổi planning" },
+      { en: "Let the Product Owner overrule the Developers whenever a field is missing, since ordering the backlog is the Product Owner's call", vi: "Để Product Owner quyết thay Developers mỗi khi thiếu một trường, vì việc sắp xếp backlog là quyết định của Product Owner" }
+    ],
+    a: 0,
+    exp: "Definition of Ready chỉ là hướng dẫn giúp nhóm, không phải cổng cứng. Scrum Master nên điều phối để PO và Developers cùng thống nhất lượng thông tin tối thiểu cần để bắt đầu, nhờ đó giữ chất lượng mà không làm tắc dòng việc. Đáp án 1 bỏ hẳn nên mất sự rõ ràng đầu vào. Đáp án 2 đẩy gánh nặng về PO và tạo thủ tục nặng. Đáp án 3 cho PO áp quyền lên Developers, trái với tự quản của nhóm cho việc họ cam kết."
+  },
+  {
+    id: "N303", domain: "process", area: "scope", topic: "Story chuyển tiếp sang sprint sau nhiều lần liên tiếp",
+    q: {
+      en: "A Scrum team at a Vietnamese logistics software company has carried the same three stories over for three consecutive sprints. Each time the team reports them as '80% done', so the burndown chart looks healthy until the final days. Sprint goals are being missed. What should the Scrum Master do?",
+      vi: "Một Scrum team tại công ty phần mềm logistics Việt Nam đã chuyển cùng ba story sang sprint sau trong ba sprint liên tiếp. Mỗi lần nhóm báo chúng «xong 80%» nên biểu đồ burndown trông ổn cho đến những ngày cuối. Các sprint goal đang bị trượt. Scrum Master nên làm gì?"
+    },
+    opts: [
+      { en: "Extend the sprint length to four weeks so that large stories can be finished comfortably within a single sprint", vi: "Kéo dài sprint lên bốn tuần để các story lớn có thể hoàn tất thoải mái trong một sprint" },
+      { en: "Count the percentage already completed toward velocity so that the team's partial progress is made visible each sprint", vi: "Tính phần trăm đã hoàn thành vào velocity để tiến độ một phần của nhóm được thể hiện rõ mỗi sprint" },
+      { en: "Assign extra developers to the three stories until they finish, then return them to their original teams afterwards", vi: "Điều thêm developer vào ba story đến khi xong, rồi trả họ về các nhóm ban đầu sau đó" },
+      { en: "Use the retrospective to find why the stories stall, slice them smaller, and count only completed work in velocity", vi: "Dùng retrospective để tìm lý do story bị kẹt, chia nhỏ chúng và chỉ tính việc đã hoàn thành vào velocity" }
+    ],
+    a: 3,
+    exp: "Story lặp lại chuyển tiếp là dấu hiệu story quá lớn hoặc công việc không được hoàn tất tới Definition of Done. Retrospective là nơi tìm nguyên nhân; chia nhỏ story theo lát cắt dọc và chỉ tính công việc đã Done vào velocity giữ dữ liệu trung thực. Đáp án 0 che đậy vấn đề bằng cách kéo dài time-box. Đáp án 1 tính điểm cho việc chưa xong, làm velocity sai. Đáp án 2 thêm người vào một cách tạm thời nên không xử lý nguyên nhân và có thể làm hỏng nhịp của các nhóm khác."
+  },
+  {
+    id: "N304", domain: "process", area: "scope", topic: "Impact mapping để cắt danh sách tính năng dài",
+    q: {
+      en: "The sponsor of a German logistics start-up hands the Product Owner a list of 60 'must-have' features for a new fleet app, together with the goal of cutting fuel costs by 10%. The backlog is overflowing and no one can explain how many of the features support the goal. What should the Product Owner do?",
+      vi: "Nhà tài trợ của một start-up logistics ở Đức đưa cho Product Owner danh sách 60 tính năng «bắt buộc» cho ứng dụng quản lý đội xe mới, cùng mục tiêu giảm 10% chi phí nhiên liệu. Backlog đang tràn và không ai giải thích được bao nhiêu tính năng hỗ trợ mục tiêu. Product Owner nên làm gì?"
+    },
+    opts: [
+      { en: "Rank the features by how quickly the team estimates it can build them and start with the easiest ones first to show quick progress", vi: "Xếp hạng các tính năng theo mức nhóm ước tính làm được nhanh thế nào và bắt đầu từ những cái dễ nhất để cho thấy tiến độ nhanh" },
+      { en: "Run an impact-mapping session linking the fuel goal to actors, behaviors and features, and defer items that do not contribute", vi: "Tổ chức buổi impact mapping nối mục tiêu nhiên liệu với các tác nhân, hành vi và tính năng, và hoãn các mục không đóng góp" },
+      { en: "Accept all 60 features into the backlog and let the Developers pull whichever items they prefer in each sprint", vi: "Nhận cả 60 tính năng vào backlog và để Developers kéo hạng mục nào họ thích trong mỗi sprint" },
+      { en: "Ask the sponsor to cut the list to the ten features he likes best and discard everything else without discussion", vi: "Đề nghị nhà tài trợ cắt danh sách còn mười tính năng ông thích nhất và loại bỏ phần còn lại mà không thảo luận" }
+    ],
+    a: 1,
+    exp: "Impact mapping nối mục tiêu kinh doanh với tác nhân, hành vi cần thay đổi và tính năng, giúp cắt bỏ các mục không đóng góp; đây là cách có cơ sở để định phạm vi theo giá trị. Đáp án 0 xếp theo độ dễ làm chứ không theo giá trị. Đáp án 2 từ bỏ trách nhiệm sắp xếp thứ tự của PO. Đáp án 3 dựa trên sở thích cá nhân và không có bằng chứng liên hệ với mục tiêu."
+  },
+  {
+    id: "N305", domain: "process", area: "integration", topic: "Lát cắt mỏng đầu-cuối trên hạ tầng còn xây dở",
+    q: {
+      en: "A Malaysian telecom is building a new regional data centre under a predictive plan while a software team builds a self-service customer portal in sprints under a hybrid program. Full infrastructure completion is 14 months away, but the sponsor wants early business value. Which TWO actions best support value-based delivery? (Choose TWO.)",
+      vi: "Một nhà mạng Malaysia đang xây trung tâm dữ liệu khu vực mới theo kế hoạch predictive, trong khi nhóm phần mềm xây cổng tự phục vụ khách hàng theo sprint trong một chương trình hybrid. Hạ tầng hoàn tất đầy đủ còn 14 tháng nữa, nhưng nhà tài trợ muốn có giá trị kinh doanh sớm. HAI hành động nào hỗ trợ tốt nhất cho giao hàng theo giá trị? (Chọn HAI.)"
+    },
+    opts: [
+      { en: "Build the portal layer by layer, finishing the interface for all services before connecting any single service to a back end", vi: "Xây cổng theo từng tầng, hoàn thiện giao diện cho mọi dịch vụ trước khi kết nối bất kỳ dịch vụ nào với hệ thống nền" },
+      { en: "Hold all software releases until the data centre has been accepted so that everything goes live together on one date", vi: "Giữ mọi bản phát hành phần mềm cho đến khi trung tâm dữ liệu được nghiệm thu để mọi thứ cùng chạy thật vào một ngày" },
+      { en: "Report progress to the sponsor mainly as the percentage complete of the infrastructure work packages, updated every month", vi: "Báo cáo tiến độ cho nhà tài trợ chủ yếu bằng phần trăm hoàn thành của các gói công việc hạ tầng, cập nhật hằng tháng" },
+      { en: "Identify a thin end-to-end slice of the highest-value services that can run on partial infrastructure and release it as an early increment", vi: "Xác định một lát cắt mỏng đầu-cuối của các dịch vụ giá trị cao nhất có thể chạy trên hạ tầng một phần và phát hành nó như một increment sớm" },
+      { en: "Agree benefit measures for each increment with the sponsor and review them after every release to adjust the priorities", vi: "Thống nhất thước đo lợi ích cho từng increment với nhà tài trợ và xem lại sau mỗi lần phát hành để điều chỉnh ưu tiên" }
+    ],
+    a: [3, 4],
+    exp: "Câu hỏi yêu cầu chọn đủ HAI đáp án đúng. Đáp án 3 đúng: lát cắt mỏng đầu-cuối có giá trị cao cho phép giao increment sớm trên hạ tầng một phần. Đáp án 4 đúng: gắn thước đo lợi ích với từng increment và rà soát sau mỗi lần phát hành giúp điều chỉnh thứ tự ưu tiên theo giá trị. Đáp án 0 xây theo tầng nên không có gì dùng được cho đến cuối. Đáp án 1 dồn toàn bộ giá trị về cuối và tăng rủi ro. Đáp án 2 đo bằng phần trăm công việc chứ không phải giá trị đem lại."
+  },
+  {
+    id: "N306", domain: "process", area: "integration", topic: "Lợi ích phụ thuộc thay đổi vận hành ngoài phạm vi phần mềm",
+    q: {
+      en: "A Vietnamese retail chain is launching a self-checkout app built in sprints, while store layouts are renovated under a predictive plan. The expected benefit is a 30% cut in queue time, but the benefit depends on redeploying staff from tills and coaching customers. The hybrid project plan has no tasks for either, and the app is on schedule. What should the project manager do?",
+      vi: "Một chuỗi bán lẻ Việt Nam ra mắt ứng dụng tự thanh toán xây theo sprint, trong khi bố trí cửa hàng được cải tạo theo kế hoạch predictive. Lợi ích kỳ vọng là giảm 30% thời gian xếp hàng, nhưng lợi ích phụ thuộc vào việc điều chuyển nhân viên khỏi quầy thu ngân và hướng dẫn khách hàng. Kế hoạch dự án hybrid không có task nào cho cả hai, và ứng dụng đang đúng tiến độ. Project manager nên làm gì?"
+    },
+    opts: [
+      { en: "Report the benefit as achieved once the app is released, since the team has delivered the agreed scope on time", vi: "Báo cáo lợi ích đã đạt khi ứng dụng được phát hành, vì nhóm đã giao đúng phạm vi đã thống nhất và đúng hạn" },
+      { en: "Work with the business owner to add redeployment and customer coaching to the integrated plan, with named owners and measures", vi: "Làm việc với chủ sở hữu nghiệp vụ để thêm việc điều chuyển nhân viên và hướng dẫn khách vào kế hoạch tích hợp, với người phụ trách và thước đo cụ thể" },
+      { en: "Ask the Scrum team to add training features to the app so that the stores need not change how their staff are deployed", vi: "Yêu cầu Scrum team thêm tính năng hướng dẫn vào ứng dụng để cửa hàng không cần thay đổi cách bố trí nhân viên" },
+      { en: "Leave the staffing questions to individual store managers and start tracking queue time only after the whole project is closed", vi: "Để các câu hỏi về nhân sự cho từng quản lý cửa hàng và chỉ bắt đầu theo dõi thời gian xếp hàng sau khi toàn bộ dự án đóng" }
+    ],
+    a: 1,
+    exp: "Lợi ích chỉ hiện thực khi cả phần phần mềm lẫn thay đổi vận hành của doanh nghiệp được lập kế hoạch cùng nhau. PM nên làm việc với chủ sở hữu nghiệp vụ để đưa các việc này vào kế hoạch tích hợp, có người phụ trách và thước đo. Đáp án 0 coi bàn giao sản phẩm là đạt lợi ích. Đáp án 2 cố bù bằng phần mềm cho một thay đổi tổ chức, không thực tế. Đáp án 3 bỏ mặc việc then chốt và theo dõi quá muộn."
+  },
+  {
+    id: "N307", domain: "process", area: "integration", topic: "Thử nghiệm A/B trước khi đầu tư nhiều sprint vào một giả thuyết",
+    q: {
+      en: "The Product Owner of an online grocery in Singapore believes a subscription-box feature will lift revenue, but the supporting data is thin and building it would take four sprints. A sponsor wants it committed to the roadmap immediately. What should the project manager recommend?",
+      vi: "Product Owner của một cửa hàng tạp hóa trực tuyến ở Singapore tin rằng tính năng hộp đăng ký sẽ tăng doanh thu, nhưng dữ liệu hỗ trợ còn mỏng và việc xây mất bốn sprint. Một nhà tài trợ muốn đưa ngay vào lộ trình. Project manager nên khuyến nghị điều gì?"
+    },
+    opts: [
+      { en: "Commit it to the roadmap now because the Product Owner is accountable for value and has already judged it worthwhile", vi: "Cam kết vào lộ trình ngay vì Product Owner chịu trách nhiệm về giá trị và đã đánh giá nó đáng làm" },
+      { en: "Delay any decision until an external agency has completed a full market study covering all customer segments in the region", vi: "Hoãn mọi quyết định cho đến khi một agency bên ngoài hoàn tất nghiên cứu thị trường đầy đủ bao phủ mọi phân khúc khách hàng trong khu vực" },
+      { en: "Build the whole feature across the next four sprints and measure the revenue effect only after it has been released", vi: "Xây toàn bộ tính năng trong bốn sprint tới và chỉ đo tác động doanh thu sau khi đã phát hành" },
+      { en: "Run a small experiment such as a landing page or limited A/B test to check the hypothesis, then decide using the results", vi: "Chạy một thử nghiệm nhỏ như trang đích hoặc A/B test giới hạn để kiểm tra giả thuyết, rồi quyết định dựa trên kết quả" }
+    ],
+    a: 3,
+    exp: "Khi giá trị còn là giả thuyết, cách tốt nhất là thử nghiệm nhỏ, rẻ và nhanh để có bằng chứng trước khi đầu tư nhiều sprint; đây là tinh thần giao hàng theo giá trị và học hỏi liên tục. Đáp án 0 cam kết theo niềm tin, không có bằng chứng. Đáp án 1 chờ một nghiên cứu lớn, chậm và tốn kém so với một thử nghiệm nhỏ. Đáp án 2 xây hết rồi mới đo nên rủi ro lãng phí lớn nhất."
+  },
+  {
+    id: "N308", domain: "process", area: "integration", topic: "Lỗi gây rời bỏ khách so với tính năng mới trong thứ tự backlog",
+    q: {
+      en: "A SaaS payroll product serves small businesses in Malaysia. The backlog holds a long-requested reporting feature and a set of known calculation defects. Customer success reports that several accounts are threatening to leave because of the defects, while sales wants the reporting feature to win new deals. The Product Owner must order the next sprints. What should the project manager encourage the Product Owner to do?",
+      vi: "Một sản phẩm SaaS tính lương phục vụ các doanh nghiệp nhỏ ở Malaysia. Backlog có một tính năng báo cáo được yêu cầu từ lâu và một nhóm lỗi tính toán đã biết. Bộ phận customer success báo một số tài khoản dọa rời đi vì các lỗi, trong khi bộ phận kinh doanh muốn tính năng báo cáo để thắng thêm hợp đồng. Product Owner phải sắp xếp các sprint tới. Project manager nên khuyến khích Product Owner làm gì?"
+    },
+    opts: [
+      { en: "Compare the revenue at risk from churn with the expected revenue from new deals, order the items on that evidence and explain why", vi: "So sánh doanh thu có nguy cơ mất vì rời bỏ với doanh thu kỳ vọng từ hợp đồng mới, xếp thứ tự các mục dựa trên bằng chứng đó và giải thích lý do" },
+      { en: "Always schedule defects ahead of any new feature because quality problems outweigh the value of new capabilities in every single case", vi: "Luôn xếp lỗi trước mọi tính năng mới vì vấn đề chất lượng luôn nặng hơn giá trị của khả năng mới trong từng trường hợp một" },
+      { en: "Always schedule the reporting feature first because new deals bring growth and existing customers can be won back later", vi: "Luôn xếp tính năng báo cáo trước vì hợp đồng mới đem lại tăng trưởng và khách hiện tại có thể giành lại sau" },
+      { en: "Split every sprint equally between defects and the feature so that both groups feel that their needs are being heard", vi: "Chia đều mỗi sprint giữa lỗi và tính năng để cả hai nhóm cảm thấy nhu cầu của mình được lắng nghe" }
+    ],
+    a: 0,
+    exp: "Product Owner chịu trách nhiệm tối đa hóa giá trị và nên sắp xếp dựa trên bằng chứng định lượng (doanh thu có nguy cơ mất so với doanh thu mới), đồng thời minh bạch lý do với các bên. Đáp án 1 và 2 là quy tắc tuyệt đối, bỏ qua dữ liệu cụ thể. Đáp án 3 chia đều theo cảm tính chứ không theo giá trị nên có thể làm cả hai việc đều chậm."
+  },
+  {
+    id: "N309", domain: "process", area: "integration", topic: "Lộ trình theo kết quả Now–Next–Later thay cho lộ trình tính năng có ngày",
+    q: {
+      en: "A travel-booking start-up in Hanoi publishes a feature roadmap with fixed quarterly dates. Because discoveries change priorities nearly every sprint, the Product Owner keeps missing dates and investors are losing confidence. The team wants more flexibility, while investors want to understand where the product is heading. What should the project manager suggest?",
+      vi: "Một start-up đặt vé du lịch ở Hà Nội công bố lộ trình tính năng với ngày cố định theo quý. Vì các phát hiện làm đổi ưu tiên gần như mỗi sprint, Product Owner liên tục trễ ngày và nhà đầu tư mất dần niềm tin. Nhóm muốn linh hoạt hơn, trong khi nhà đầu tư muốn hiểu sản phẩm đi về đâu. Project manager nên đề xuất gì?"
+    },
+    opts: [
+      { en: "Stop publishing any roadmap and tell investors that priorities are decided sprint by sprint as the team learns what works", vi: "Ngừng công bố mọi lộ trình và nói với nhà đầu tư rằng ưu tiên được quyết định từng sprint khi nhóm học được điều gì hiệu quả" },
+      { en: "Add a three-month buffer to every date so that the Product Owner can no longer miss any published commitment to investors", vi: "Cộng thêm đệm ba tháng vào mọi ngày để Product Owner không còn trễ cam kết nào đã công bố với nhà đầu tư" },
+      { en: "Replace the dated roadmap with an outcome-based Now-Next-Later roadmap that states goals and learning, reviewed with investors quarterly", vi: "Thay lộ trình có ngày bằng lộ trình Now-Next-Later theo kết quả, nêu mục tiêu và điều cần học, rà soát với nhà đầu tư mỗi quý" },
+      { en: "Lock the roadmap for the whole year and reject any change request that would alter a feature already promised to investors", vi: "Khóa lộ trình cả năm và bác mọi yêu cầu thay đổi làm thay đổi một tính năng đã hứa với nhà đầu tư" }
+    ],
+    a: 2,
+    exp: "Lộ trình theo kết quả Now–Next–Later truyền đạt hướng đi và mục tiêu mà không cam kết ngày cho từng tính năng, vừa giữ linh hoạt vừa giúp nhà đầu tư tin tưởng nhờ rà soát đều đặn. Đáp án 0 bỏ truyền thông nên mất minh bạch. Đáp án 1 chỉ che vấn đề bằng đệm lớn. Đáp án 3 đóng băng lộ trình, trái với tinh thần thích nghi và làm giảm giá trị cho khách hàng."
+  },
+  {
+    id: "N310", domain: "process", area: "procurement", topic: "Điều khoản thoát theo ranh giới sprint trong hợp đồng phần mềm",
+    q: {
+      en: "A Malaysian government agency is procuring a new permit system under a hybrid approach. Hardware is bought at a fixed price, while the software is to be built in sprints by a vendor. Legal counsel wants an open-ended time-and-materials arrangement for the software, but the agency's finance office fears paying for work after the value has already been achieved. How should the project manager advise structuring the software contract?",
+      vi: "Một cơ quan chính phủ Malaysia mua sắm hệ thống cấp phép mới theo cách tiếp cận hybrid. Phần cứng được mua theo giá cố định, còn phần mềm do một nhà cung cấp xây theo sprint. Cố vấn pháp lý muốn một thỏa thuận time-and-materials không giới hạn cho phần mềm, nhưng phòng tài chính của cơ quan lo phải trả tiền cho việc làm sau khi giá trị đã đạt được. Project manager nên tư vấn cấu trúc hợp đồng phần mềm thế nào?"
+    },
+    opts: [
+      { en: "Use a single fixed price for the full software scope and refuse any change after the contract has been signed by both sides", vi: "Dùng một giá cố định duy nhất cho toàn bộ phạm vi phần mềm và từ chối mọi thay đổi sau khi hợp đồng được hai bên ký" },
+      { en: "Sign an open-ended time-and-materials contract with no limits and rely on monthly reviews to keep spending under control", vi: "Ký hợp đồng time-and-materials không giới hạn và dựa vào các buổi rà soát hằng tháng để kiểm soát chi tiêu" },
+      { en: "Pay the vendor a retainer for a standing team and let the vendor decide the order in which the work is done", vi: "Trả nhà cung cấp một khoản duy trì cho đội thường trực và để nhà cung cấp tự quyết thứ tự làm việc" },
+      { en: "Add sprint-boundary options to continue, re-scope or stop, with payment for accepted increments and a fixed price for hardware", vi: "Thêm quyền chọn ở ranh giới sprint để tiếp tục, điều chỉnh phạm vi hoặc dừng, kèm thanh toán cho increment đã nghiệm thu và giá cố định cho phần cứng" }
+    ],
+    a: 3,
+    exp: "Hợp đồng lai nên phù hợp với từng phần: phần cứng giá cố định, phần mềm có quyền chọn tiếp tục, điều chỉnh phạm vi hoặc dừng ở ranh giới sprint, thanh toán theo increment đã nghiệm thu, nhờ đó vừa linh hoạt vừa kiểm soát chi phí. Đáp án 0 giá cố định cho phạm vi chưa rõ làm mất khả năng thích nghi. Đáp án 1 không giới hạn nên đúng nỗi lo của phòng tài chính. Đáp án 2 mất quyền kiểm soát thứ tự giá trị và chi phí."
+  },
+  {
+    id: "N311", domain: "process", area: "procurement", topic: "Khung hợp đồng lai với điểm rà soát để dừng hoặc điều chỉnh",
+    q: {
+      en: "A regional telecom operator in Malaysia runs a hybrid program: a fixed-scope network hardware rollout managed predictively, plus a customer portal built in sprints by an external vendor. Legal proposes one fixed-price contract for the entire portal scope as defined today. The product owner expects the backlog to evolve, and the sponsor wants the option to stop funding if early increments show weak value. What should the project manager recommend?",
+      vi: "Một nhà mạng khu vực tại Malaysia chạy chương trình hybrid: phần triển khai phần cứng mạng có phạm vi cố định, quản lý theo cách predictive, cùng một cổng thông tin khách hàng do nhà cung cấp bên ngoài xây theo sprint. Bộ phận pháp lý đề xuất một hợp đồng giá cố định cho toàn bộ phạm vi cổng thông tin như xác định hôm nay. Product Owner dự kiến backlog sẽ thay đổi, còn nhà tài trợ muốn có quyền dừng cấp vốn nếu các increment đầu cho thấy giá trị thấp. Người quản lý dự án nên đề xuất điều gì?"
+    },
+    opts: [
+      { en: "Accept the single fixed-price contract and route every later backlog change through a formal change request with a price adjustment", vi: "Chấp nhận hợp đồng giá cố định duy nhất và đưa mọi thay đổi backlog về sau qua yêu cầu thay đổi chính thức kèm điều chỉnh giá" },
+      { en: "Sign an open-ended time-and-materials contract with no cap so the vendor can adapt freely to every change in the backlog", vi: "Ký hợp đồng time-and-materials không giới hạn để nhà cung cấp tự do thích ứng với mọi thay đổi của backlog" },
+      { en: "Use a framework agreement with fixed-price, time-boxed increments and defined review points where the operator may reprioritize or stop", vi: "Dùng hợp đồng khung với các increment giá cố định, có khung thời gian, và các điểm rà soát đã định để nhà mạng được ưu tiên lại hoặc dừng" },
+      { en: "Keep the portal outside any contract until the hardware rollout finishes so the predictive procurement process is not disturbed", vi: "Chưa ký hợp đồng cho cổng thông tin cho đến khi triển khai phần cứng xong để quy trình mua sắm predictive không bị xáo trộn" }
+    ],
+    a: 2,
+    exp: "Hợp đồng khung với các increment giá cố định theo khung thời gian và điểm rà soát vừa cho bộ phận pháp lý sự chắc chắn về giá từng đợt, vừa giữ khả năng điều chỉnh backlog theo giá trị và cho nhà tài trợ quyền dừng sớm, đúng tinh thần hợp đồng lai. Đáp án A ép mọi thay đổi vào quy trình change request nặng nề, triệt tiêu tính thích ứng của agile. Đáp án B không có trần nên rủi ro chi phí dồn hết cho tổ chức và thiếu kiểm soát. Đáp án D để phần phần mềm không có khung quản trị và làm chậm việc tạo giá trị."
+  },
+  {
+    id: "N312", domain: "process", area: "procurement", topic: "Định nghĩa hoàn thành đưa vào phụ lục hợp đồng với nhà thầu",
+    q: {
+      en: "A Singapore insurer outsources a claims mobile module to a vendor whose Scrum team delivers an increment every two weeks. Increments repeatedly arrive with failing regression tests, and the vendor notes that the work order only says to deliver a working increment each sprint, with no further criteria. What should the project manager do?",
+      vi: "Một công ty bảo hiểm tại Singapore thuê ngoài module bồi thường trên di động cho một nhà cung cấp có nhóm Scrum giao một increment mỗi hai tuần. Các increment liên tục đến với bài kiểm thử hồi quy bị lỗi, và nhà cung cấp chỉ ra rằng đơn đặt hàng chỉ ghi giao increment chạy được mỗi sprint, không có tiêu chí nào khác. Người quản lý dự án nên làm gì?"
+    },
+    opts: [
+      { en: "Withhold every payment until the vendor reworks all earlier increments at its own cost, then renegotiate the sprint cadence", vi: "Giữ lại mọi khoản thanh toán cho đến khi nhà cung cấp tự chịu phí làm lại toàn bộ increment trước đó, rồi đàm phán lại nhịp sprint" },
+      { en: "Agree a shared Definition of Done with the vendor, add it to the work order, and verify each increment against it at sprint review", vi: "Thống nhất Definition of Done chung với nhà cung cấp, bổ sung vào đơn đặt hàng và kiểm tra từng increment theo đó ở sprint review" },
+      { en: "Ask the vendor to add a testing phase after the final sprint so regression defects can be fixed in one batch before final acceptance", vi: "Yêu cầu nhà cung cấp thêm một giai đoạn kiểm thử sau sprint cuối để sửa lỗi hồi quy một lượt trước khi nghiệm thu cuối cùng" },
+      { en: "Have the insurer's own testers inspect each increment after the sprint and send the defects to the vendor's account manager", vi: "Để tester của công ty bảo hiểm kiểm tra từng increment sau sprint rồi gửi lỗi cho quản lý tài khoản của nhà cung cấp" }
+    ],
+    a: 1,
+    exp: "Khoảng trống nằm ở hợp đồng: không có tiêu chí hoàn thành chung nên mỗi bên hiểu một kiểu. Thống nhất Definition of Done, đưa vào văn bản hợp đồng và kiểm tra tại sprint review giúp chất lượng được xây vào từng increment và minh bạch cho cả hai bên. Đáp án A trừng phạt và đổ lỗi trong khi hợp đồng chưa nêu tiêu chí, làm hỏng quan hệ. Đáp án C dồn kiểm thử về cuối, kiểu predictive, nên lỗi phát hiện muộn và tốn kém. Đáp án D kiểm tra sau sprint và đi qua kênh thương mại, vòng phản hồi chậm và không giải quyết gốc rễ."
+  },
+  {
+    id: "N313", domain: "process", area: "procurement", topic: "Dùng thử có điều kiện trước khi ký giấy phép dài hạn",
+    q: {
+      en: "A product owner at a Vietnamese retail company wants to sign a three-year licence for a customer-analytics platform because the vendor offers a large discount for a long commitment. The Scrum team has not yet validated that the platform's data model fits the next two epics in the backlog. What should the project manager suggest?",
+      vi: "Product Owner của một công ty bán lẻ tại Việt Nam muốn ký giấy phép ba năm cho một nền tảng phân tích khách hàng vì nhà cung cấp giảm giá mạnh cho cam kết dài hạn. Nhóm Scrum chưa kiểm chứng được mô hình dữ liệu của nền tảng có phù hợp với hai epic kế tiếp trong backlog hay không. Người quản lý dự án nên gợi ý điều gì?"
+    },
+    opts: [
+      { en: "Negotiate a short paid pilot with fixed acceptance criteria and an option to extend at the quoted discount if it succeeds", vi: "Đàm phán một đợt dùng thử trả phí ngắn với tiêu chí nghiệm thu cố định và quyền gia hạn theo mức giảm đã báo nếu thử nghiệm thành công" },
+      { en: "Sign the three-year licence now to lock in the discount and let the team adapt its backlog to the platform later", vi: "Ký ngay giấy phép ba năm để chốt mức giảm và để nhóm điều chỉnh backlog cho phù hợp với nền tảng sau đó" },
+      { en: "Postpone any decision until every epic is fully specified so the licence is chosen against a complete, approved requirements baseline", vi: "Hoãn mọi quyết định cho đến khi mọi epic được đặc tả đầy đủ để chọn giấy phép dựa trên baseline yêu cầu hoàn chỉnh và đã được duyệt" },
+      { en: "Buy a one-year licence for every possible alternative so the team can compare them during the coming sprints this quarter", vi: "Mua giấy phép một năm cho mọi giải pháp thay thế có thể để nhóm so sánh chúng trong các sprint sắp tới của quý này" }
+    ],
+    a: 0,
+    exp: "Cách làm phù hợp với agile là kiểm chứng giả định bằng bước nhỏ, giảm cam kết ban đầu: đợt dùng thử ngắn có tiêu chí nghiệm thu rõ và quyền gia hạn giữ được cả ưu đãi lẫn sự linh hoạt. Đáp án B khóa chi phí lớn trước khi biết sự phù hợp và bắt backlog chạy theo công cụ. Đáp án C áp cách tiếp cận đặc tả đầy đủ từ đầu của predictive, trái với việc backlog tiến hóa. Đáp án D lãng phí ngân sách vì mua quá nhiều trong khi chỉ cần thử một hai ứng viên phù hợp nhất."
+  },
+  {
+    id: "N314", domain: "process", area: "procurement", topic: "Bàn giao mã nguồn từng sprint vào kho của khách hàng",
+    q: {
+      en: "A Vietnamese retailer's vendor builds an e-commerce app in two-week sprints. The contract says source code and documentation will be handed over only at project end. Three months in, the retailer's IT director realizes that she could not run, review or maintain the code if the relationship ended, and asks the project manager to fix this exposure. What should the project manager do?",
+      vi: "Nhà cung cấp của một nhà bán lẻ tại Việt Nam xây ứng dụng thương mại điện tử theo sprint hai tuần. Hợp đồng ghi mã nguồn và tài liệu chỉ được bàn giao khi kết thúc dự án. Sau ba tháng, giám đốc CNTT của nhà bán lẻ nhận ra nếu quan hệ chấm dứt thì chị không thể vận hành, rà soát hay bảo trì mã, và nhờ người quản lý dự án xử lý rủi ro này. Người quản lý dự án nên làm gì?"
+    },
+    opts: [
+      { en: "Wait until the final sprint and enforce the end-of-project handover clause, since that is what both parties agreed", vi: "Chờ đến sprint cuối rồi áp dụng điều khoản bàn giao khi kết thúc dự án vì đó là điều hai bên đã thỏa thuận" },
+      { en: "Amend the agreement so code, tests and documentation reach the retailer's repository each sprint, with ownership of increments stated", vi: "Sửa đổi thỏa thuận để mã, kiểm thử và tài liệu được đưa vào kho của nhà bán lẻ mỗi sprint, nêu rõ quyền sở hữu increment" },
+      { en: "Hire a second vendor to rewrite the application in parallel as insurance against the first vendor leaving the project", vi: "Thuê nhà cung cấp thứ hai viết lại ứng dụng song song để phòng trường hợp nhà cung cấp đầu rời dự án" },
+      { en: "Ask the vendor to send a weekly progress report describing the code instead of handing over the code itself to the retailer", vi: "Yêu cầu nhà cung cấp gửi báo cáo tiến độ hằng tuần mô tả mã thay vì bàn giao chính mã nguồn cho nhà bán lẻ" }
+    ],
+    a: 1,
+    exp: "Rủi ro là phụ thuộc nhà cung cấp và thiếu khả năng kiểm soát. Bàn giao liên tục mã, kiểm thử, tài liệu vào kho của khách hàng mỗi sprint, kèm quyền sở hữu rõ ràng, xử lý gốc rễ và phù hợp với việc tạo increment liên tục. Đáp án A chờ đến cuối thì phơi bày rủi ro suốt dự án. Đáp án C tốn kém gấp đôi và là phản ứng thái quá. Đáp án D chỉ cung cấp thông tin về mã chứ không cho khách hàng quyền truy cập thực sự."
+  },
+  {
+    id: "N315", domain: "process", area: "cost", topic: "Dự phòng cho phần agile dựa trên khoảng velocity",
+    q: {
+      en: "A logistics group in Australia runs a hybrid program: a fixed-price warehouse automation build under a stage-gate budget, and a tracking app delivered in sprints. The sponsor asks for a reserve for the app that reflects the team's uncertain velocity without hiding padding. Which THREE actions should the project manager take? (Choose THREE.)",
+      vi: "Một tập đoàn logistics tại Úc chạy chương trình hybrid: phần xây dựng kho tự động hóa giá cố định theo ngân sách stage-gate, và một ứng dụng theo dõi giao theo sprint. Nhà tài trợ yêu cầu dự phòng cho ứng dụng phản ánh velocity chưa chắc chắn của nhóm mà không giấu đệm. Người quản lý dự án nên làm BA việc nào? (Chọn BA.)"
+    },
+    opts: [
+      { en: "Use the velocity range to forecast best-case and worst-case sprint counts for the remaining backlog, and size the reserve on the gap", vi: "Dùng khoảng velocity để dự báo số sprint tốt nhất và xấu nhất cho phần backlog còn lại, rồi xác định dự phòng theo chênh lệch" },
+      { en: "Add a flat percentage to every story estimate inside the backlog so the buffer stays invisible and cannot be questioned by the sponsor", vi: "Cộng một tỷ lệ cố định vào mọi ước tính story trong backlog để phần đệm vô hình và nhà tài trợ không thể chất vấn" },
+      { en: "Place the reserve inside each team's sprint capacity so developers can spend it on extra features whenever they finish early", vi: "Đặt dự phòng vào năng lực sprint của từng nhóm để lập trình viên dùng cho tính năng thêm mỗi khi xong sớm" },
+      { en: "Record the reserve in the cost baseline with agreed release rules, so any draw-down goes through the governance forum", vi: "Ghi dự phòng vào đường cơ sở chi phí kèm quy tắc giải ngân thống nhất, để mọi lần rút đều qua diễn đàn quản trị" },
+      { en: "Refresh the forecast and reserve balance after every sprint review using the burnup chart and the remaining backlog", vi: "Cập nhật dự báo và số dư dự phòng sau mỗi sprint review bằng biểu đồ burnup và backlog còn lại" },
+      { en: "Let the product owner release the reserve at their own discretion whenever the team is blocked, reporting it at project close", vi: "Để Product Owner tự quyết giải ngân dự phòng mỗi khi nhóm bị vướng, và báo cáo khi đóng dự án" }
+    ],
+    a: [0, 3, 4],
+    exp: "Câu hỏi yêu cầu chọn đủ BA đáp án đúng. Dự phòng minh bạch cần: dựa trên dữ liệu (khoảng velocity cho số sprint tốt và xấu nhất), nằm trong baseline với quy tắc giải ngân rõ và đi qua quản trị, và được cập nhật sau mỗi sprint review từ burnup. Đáp án B là đệm ngầm, thiếu minh bạch. Đáp án C biến dự phòng thành nguồn làm thêm tính năng, gây gold plating. Đáp án F cho một người tự quyết mà không qua quản trị và chỉ báo cáo sau cùng, làm mất kiểm soát."
+  },
+  {
+    id: "N316", domain: "process", area: "cost", topic: "Giấy phép công cụ tính theo người dùng làm lệch dự báo",
+    q: {
+      en: "In a hybrid program for a Singapore bank, the infrastructure workstream is on its predictive budget, but the agile workstream's forecast is 9% over. The cause is that the team grew from eight to fourteen people and the collaboration and testing tools are licensed per user, which the original budget did not include. What should the project manager do NEXT?",
+      vi: "Trong chương trình hybrid của một ngân hàng tại Singapore, luồng hạ tầng đang đúng ngân sách predictive, nhưng dự báo của luồng agile vượt 9%. Nguyên nhân là nhóm tăng từ tám lên mười bốn người còn công cụ cộng tác và kiểm thử tính phí theo người dùng, khoản mà ngân sách ban đầu không có. Người quản lý dự án nên làm gì TIẾP THEO?"
+    },
+    opts: [
+      { en: "Quantify the licence effect in the forecast and bring options, such as trade-offs or a funding request, to the governance forum", vi: "Định lượng tác động của phí giấy phép lên dự báo và đưa các phương án, như đánh đổi hay đề nghị bổ sung vốn, lên diễn đàn quản trị" },
+      { en: "Absorb the overrun quietly by cutting testing effort in upcoming sprints until the figures match the baseline again", vi: "Âm thầm hấp thụ khoản vượt bằng cách cắt công sức kiểm thử ở các sprint tới cho đến khi số liệu khớp lại baseline" },
+      { en: "Draw on the infrastructure workstream's contingency without telling anyone, because both workstreams belong to one program", vi: "Rút dự phòng của luồng hạ tầng mà không báo ai, vì hai luồng cùng thuộc một chương trình" },
+      { en: "Instruct the team to stop using the licensed tools and shrink back to eight people immediately to restore the original budget baseline", vi: "Yêu cầu nhóm ngừng dùng công cụ có phí và thu về tám người ngay lập tức để khôi phục đường cơ sở ngân sách ban đầu" }
+    ],
+    a: 0,
+    exp: "Bước tiếp theo là minh bạch hóa chênh lệch: xác định nguyên nhân gốc (quy mô nhóm tăng và phí theo người dùng), định lượng tác động lên dự báo, rồi đưa phương án đến cơ quan có thẩm quyền quyết định. Đáp án B hy sinh chất lượng để che số liệu và giấu vấn đề. Đáp án C dùng dự phòng của hạng mục khác mà không qua phê duyệt, vi phạm quản trị. Đáp án D là phản ứng cực đoan, phá năng lực và tiến độ của nhóm mà chưa cân nhắc phương án."
+  },
+  {
+    id: "N317", domain: "process", area: "cost", topic: "Theo dõi chi phí theo từng bản phát hành cho bộ phận tài chính",
+    q: {
+      en: "A Malaysian manufacturing group runs a hybrid program: a predictive plant-systems retrofit and a dashboard product built in sprints. Some dashboard increments go into production use after each release, months before the program ends. Finance asks the project manager to report spend in a way that lets it decide how to account for completed increments as they enter use. What should the project manager do?",
+      vi: "Một tập đoàn sản xuất tại Malaysia chạy chương trình hybrid: dự án cải tạo hệ thống nhà máy theo predictive và một sản phẩm dashboard xây theo sprint. Một số increment của dashboard được đưa vào sử dụng thật sau mỗi lần phát hành, nhiều tháng trước khi chương trình kết thúc. Bộ phận tài chính đề nghị báo cáo chi tiêu sao cho họ quyết định được cách hạch toán các increment hoàn thành khi chúng đi vào sử dụng. Người quản lý dự án nên làm gì?"
+    },
+    opts: [
+      { en: "Report all spending as a single program total until closure, because the increments are not yet final deliverables", vi: "Báo cáo toàn bộ chi tiêu thành một tổng chương trình cho đến khi đóng, vì increment chưa phải sản phẩm bàn giao cuối cùng" },
+      { en: "Tell finance that agile spending cannot be linked to deliverables because the teams do not track their hours", vi: "Nói với tài chính rằng chi tiêu agile không thể gắn với sản phẩm bàn giao vì các nhóm không theo dõi giờ công" },
+      { en: "Ask each developer to estimate after the fact how much of the year was spent on each increment they built", vi: "Yêu cầu từng lập trình viên ước đoán sau này xem cả năm đã tiêu bao nhiêu cho mỗi increment mà họ xây" },
+      { en: "Set up cost tracking by release with finance, so spend can be tied to each increment from its first day in use", vi: "Cùng tài chính thiết lập theo dõi chi phí theo từng bản phát hành, để chi tiêu gắn được với từng increment kể từ ngày nó đi vào sử dụng" }
+    ],
+    a: 3,
+    exp: "Điều tài chính cần là chi phí gắn với từng increment và thời điểm bắt đầu sử dụng. Thiết lập cách theo dõi theo bản phát hành cùng bộ phận tài chính đáp ứng đúng nhu cầu mà vẫn giữ nhịp giao tăng dần của agile; cách hạch toán cụ thể do tài chính quyết theo chính sách của tổ chức. Đáp án A bỏ qua nhu cầu hợp lệ của tài chính. Đáp án B nêu một kết luận sai vì chi phí nhóm vẫn gắn được theo sprint hoặc release. Đáp án C là ước đoán chủ quan, thiếu độ tin cậy."
+  },
+  {
+    id: "N318", domain: "process", area: "cost", topic: "Phí vận hành tăng theo lượng dùng của tính năng thành công",
+    q: {
+      en: "A Vietnamese e-wallet company's Scrum team released a one-time-password login feature. Adoption is far above forecast, and SMS gateway fees, charged per message, are now consuming the product's operating budget, although the development budget is on track. As the project manager, what should you do?",
+      vi: "Nhóm Scrum của một công ty ví điện tử tại Việt Nam vừa phát hành tính năng đăng nhập bằng mật khẩu dùng một lần. Lượng người dùng cao hơn nhiều so với dự báo, và phí cổng SMS tính theo từng tin nhắn đang ngốn ngân sách vận hành của sản phẩm, dù ngân sách phát triển vẫn đúng kế hoạch. Với vai trò người quản lý dự án, bạn nên làm gì?"
+    },
+    opts: [
+      { en: "Report the development budget as on track and treat the gateway fees as an operations matter outside the project", vi: "Báo cáo ngân sách phát triển đúng kế hoạch và coi phí cổng SMS là việc của vận hành, nằm ngoài dự án" },
+      { en: "Pull the feature from the product immediately because its running cost has now exceeded the original forecast", vi: "Gỡ ngay tính năng khỏi sản phẩm vì chi phí chạy đã vượt dự báo ban đầu" },
+      { en: "Show the usage-driven run cost to the product owner and sponsor, and add cost-reducing backlog options ranked by value", vi: "Cho Product Owner và nhà tài trợ thấy chi phí chạy theo lượng dùng, và đưa các phương án giảm chi phí vào backlog theo thứ tự giá trị" },
+      { en: "Cap the number of messages per user starting this sprint without consulting the product owner, simply to protect the budget", vi: "Giới hạn số tin nhắn mỗi người dùng từ sprint này mà không hỏi Product Owner, để bảo vệ ngân sách" }
+    ],
+    a: 2,
+    exp: "Chi phí vòng đời và chi phí vận hành thuộc về giá trị sản phẩm. Người quản lý dự án nên minh bạch chi phí theo lượng dùng với Product Owner và nhà tài trợ, rồi đưa các phương án giảm chi phí vào backlog để xếp ưu tiên theo giá trị. Đáp án A bỏ qua chi phí vòng đời, che khuất vấn đề. Đáp án B phản ứng thái quá, bỏ một tính năng đang tạo giá trị. Đáp án D tự ý thay đổi sản phẩm mà không qua Product Owner, người quyết định thứ tự và nội dung backlog."
+  },
+  {
+    id: "N319", domain: "process", area: "cost", topic: "Hủy sprint giữa chừng và chi phí đã chi",
+    q: {
+      en: "In the middle of a sprint, the executive team of a Thai retailer announces a strategic pivot, and the sprint goal for a loyalty-card redesign becomes obsolete. The finance partner asks the project manager how the sprint and its spend should be handled, noting that about half of the sprint's budget has already been used. What is the BEST response?",
+      vi: "Giữa một sprint, ban điều hành của một nhà bán lẻ tại Thái Lan công bố xoay chiến lược, và mục tiêu sprint cho việc thiết kế lại thẻ khách hàng thân thiết trở nên lỗi thời. Đối tác tài chính hỏi người quản lý dự án nên xử lý sprint và khoản đã chi thế nào, lưu ý khoảng một nửa ngân sách sprint đã dùng. Phản hồi tốt nhất là gì?"
+    },
+    opts: [
+      { en: "Complete the sprint anyway so the spend is not wasted, and begin planning for the pivot only after the sprint ends", vi: "Vẫn hoàn thành sprint để khoản đã chi không bị lãng phí, rồi mới bắt đầu lập kế hoạch cho hướng đi mới" },
+      { en: "Have the Scrum Master cancel the sprint on their own authority and write off all of the work immediately", vi: "Để Scrum Master tự quyết hủy sprint và xóa sổ toàn bộ công việc ngay lập tức" },
+      { en: "Ask finance to hold the spend in a suspense account until the sponsor formally decides whether the pivot is approved or rejected", vi: "Đề nghị tài chính treo khoản đã chi vào tài khoản tạm cho đến khi nhà tài trợ quyết định có phê duyệt hướng đi mới hay không" },
+      { en: "Let the product owner decide on cancelling, review the usable work, return open items to the backlog, and treat spend as sunk", vi: "Để Product Owner quyết định hủy, rà soát phần việc còn dùng được, trả các mục dở dang về backlog và coi khoản đã chi là chi phí chìm" }
+    ],
+    a: 3,
+    exp: "Theo Scrum, chỉ Product Owner có thẩm quyền hủy sprint khi Sprint Goal không còn giá trị. Sau khi hủy, đội rà soát phần việc dùng được, đưa các mục chưa xong về Product Backlog, và quyết định tiếp theo dựa trên giá trị tương lai chứ không dựa trên khoản đã chi (chi phí chìm). Đáp án A chạy tiếp một mục tiêu đã vô nghĩa, chính là lãng phí thêm. Đáp án B sai vai trò: Scrum Master không có quyền hủy. Đáp án C kéo dài sự mơ hồ, trì hoãn quyết định cần có ngay."
+  },
+  {
+    id: "N320", domain: "process", area: "cost", topic: "Dự báo chi phí cho nhóm Kanban từ throughput",
+    q: {
+      en: "A Kanban maintenance team at a Malaysian utility costs a fixed amount each month. The finance manager asks for a forecast of next year's budget for tickets, but work arrives unpredictably and the team does not estimate in story points. What is the BEST approach?",
+      vi: "Một nhóm bảo trì dùng Kanban của công ty điện lực tại Malaysia có chi phí cố định mỗi tháng. Quản lý tài chính đề nghị dự báo ngân sách năm sau cho các ticket, nhưng công việc đến khó đoán và nhóm không ước tính bằng story point. Cách tiếp cận tốt nhất là gì?"
+    },
+    opts: [
+      { en: "Require the team to estimate every incoming ticket in hours so a bottom-up forecast can be produced for the year", vi: "Yêu cầu nhóm ước tính từng ticket đến bằng giờ công để có dự báo từ dưới lên cho cả năm" },
+      { en: "Use historical throughput and monthly team cost to derive an average cost per item, and forecast a range from the trend", vi: "Dùng throughput lịch sử và chi phí nhóm hằng tháng để tính chi phí trung bình mỗi hạng mục, rồi dự báo một khoảng theo xu hướng throughput" },
+      { en: "Tell finance that Kanban work cannot be forecast and set the budget equal to last year's actual spend, whatever the volume", vi: "Nói với tài chính rằng công việc Kanban không thể dự báo và đặt ngân sách bằng chi thực tế năm trước, dù khối lượng thế nào" },
+      { en: "Switch the team to Scrum with fixed sprint goals and a fixed backlog so the budget can be fixed in advance", vi: "Chuyển nhóm sang Scrum với mục tiêu sprint và backlog cố định để ngân sách có thể chốt trước" }
+    ],
+    a: 1,
+    exp: "Kanban dự báo bằng dữ liệu luồng: throughput lịch sử cùng chi phí nhóm cho ra chi phí trung bình mỗi hạng mục và một khoảng dự báo theo xu hướng, không cần ước tính từng ticket. Đáp án A thêm gánh nặng ước tính mà dữ liệu thực đã trả lời tốt hơn. Đáp án C nói dự báo là không thể trong khi dữ liệu có sẵn. Đáp án D đổi cả phương pháp làm việc chỉ để phục vụ báo cáo, không phù hợp với công việc bảo trì đến liên tục."
+  },
+  {
+    id: "N321", domain: "process", area: "quality", topic: "Đơn vị thẩm định độc lập tham gia từ sprint review",
+    q: {
+      en: "A government agency in the EU runs a hybrid program: a vendor builds a permit system in sprints, but the contract requires an independent assessor to approve quality evidence at each stage gate. At the last gate the assessor rejected the evidence and found many defects the Scrum team had not known about, because the assessor reviewed only final documents. What should the project manager do to avoid a repeat?",
+      vi: "Một cơ quan chính phủ tại EU chạy chương trình hybrid: nhà cung cấp xây hệ thống cấp phép theo sprint, nhưng hợp đồng yêu cầu một đơn vị thẩm định độc lập phê duyệt bằng chứng chất lượng ở mỗi cổng giai đoạn. Ở cổng vừa rồi, đơn vị này bác bằng chứng và phát hiện nhiều lỗi mà nhóm Scrum không biết, vì họ chỉ xem tài liệu cuối cùng. Người quản lý dự án nên làm gì để không lặp lại?"
+    },
+    opts: [
+      { en: "Add a two-month testing phase before every gate so the assessor can inspect the system once the sprints have ended", vi: "Thêm giai đoạn kiểm thử hai tháng trước mỗi cổng để đơn vị thẩm định kiểm tra hệ thống sau khi các sprint kết thúc" },
+      { en: "Ask the assessor to approve the Definition of Done at the start, after which no further review is needed at the gates", vi: "Đề nghị đơn vị thẩm định duyệt Definition of Done ngay từ đầu, sau đó không cần rà soát thêm ở các cổng" },
+      { en: "Invite the assessor to sprint reviews and share test automation results throughout, keeping the gate for formal approval of the evidence", vi: "Mời đơn vị thẩm định dự sprint review và chia sẻ kết quả kiểm thử tự động xuyên suốt, giữ cổng cho việc phê duyệt chính thức bằng chứng" },
+      { en: "Replace the assessor's checklist with the team's internal metrics and report only to the steering committee each month", vi: "Thay danh mục kiểm tra của đơn vị thẩm định bằng chỉ số nội bộ của nhóm và chỉ báo cáo cho ban chỉ đạo hằng tháng" }
+    ],
+    a: 2,
+    exp: "Trong mô hình lai, cổng giai đoạn vẫn giữ vai trò phê duyệt chính thức, nhưng bằng chứng chất lượng nên được tạo ra và chia sẻ liên tục. Mời người thẩm định vào sprint review và cho họ xem kết quả kiểm thử tự động giúp phát hiện sớm lệch kỳ vọng mà vẫn giữ cổng. Đáp án A dồn chất lượng về cuối, tốn thời gian và không giúp phát hiện sớm. Đáp án B không thực tế vì Definition of Done không thay được việc xem bằng chứng thực. Đáp án D bỏ qua yêu cầu hợp đồng và vai trò độc lập của thẩm định."
+  },
+  {
+    id: "N322", domain: "process", area: "quality", topic: "Thang mức độ nghiêm trọng của lỗi khác nhau giữa hai nhóm",
+    q: {
+      en: "A consumer-electronics manufacturer in Vietnam runs a hybrid project: hardware engineers work in stage-gated phases while the companion-app team works in sprints. During integration testing, the hardware team labels many defects minor that the app team treats as critical, so issues bounce between backlogs and the defect triage meeting becomes heated. What should the project manager do?",
+      vi: "Một nhà sản xuất đồ điện tử tiêu dùng tại Việt Nam chạy dự án hybrid: kỹ sư phần cứng làm theo giai đoạn có cổng, còn nhóm ứng dụng đi kèm làm theo sprint. Trong kiểm thử tích hợp, nhóm phần cứng gắn nhãn nhẹ cho nhiều lỗi mà nhóm ứng dụng coi là nghiêm trọng, nên các vấn đề bị chuyền qua lại giữa các backlog và buổi phân loại lỗi trở nên căng thẳng. Người quản lý dự án nên làm gì?"
+    },
+    opts: [
+      { en: "Facilitate agreement on shared severity definitions and a single triage forum for hardware defects and the app backlog", vi: "Điều phối để hai nhóm thống nhất định nghĩa mức độ nghiêm trọng chung và một diễn đàn phân loại chung cho lỗi phần cứng và backlog ứng dụng" },
+      { en: "Let each team keep its own scale and convert the ratings by hand in the weekly status report to the sponsor", vi: "Để mỗi nhóm giữ thang riêng và quy đổi các mức bằng tay trong báo cáo trạng thái hằng tuần gửi nhà tài trợ" },
+      { en: "Ask the app team to accept the hardware team's scale because stage gates take precedence over sprints in this joint program", vi: "Yêu cầu nhóm ứng dụng chấp nhận thang của nhóm phần cứng vì cổng giai đoạn được ưu tiên hơn sprint trong chương trình chung này" },
+      { en: "Escalate to the sponsor so that the sponsor personally decides the severity of every disputed defect in the program", vi: "Leo thang lên nhà tài trợ để nhà tài trợ đích thân quyết định mức độ nghiêm trọng của từng lỗi tranh chấp trong chương trình" }
+    ],
+    a: 0,
+    exp: "Gốc rễ là thiếu ngôn ngữ chung về chất lượng giữa hai cách làm việc. Thống nhất định nghĩa mức độ nghiêm trọng và một diễn đàn phân loại chung loại bỏ việc chuyền lỗi và giảm xung đột; đây là việc người quản lý dự án lai nên điều phối. Đáp án B giữ nguyên nguyên nhân gây nhầm lẫn và thêm việc thủ công. Đáp án C áp quyền thế của một phương pháp lên phương pháp kia, không dựa trên tác động lên người dùng. Đáp án D leo thang không cần thiết và biến nhà tài trợ thành người phân loại lỗi."
+  },
+  {
+    id: "N323", domain: "process", area: "quality", topic: "Kiểm thử tự động chập chờn làm mất niềm tin vào CI",
+    q: {
+      en: "A Scrum team at an Australian bank has a continuous integration pipeline in which about 15% of automated tests fail randomly and pass on rerun. Developers have begun ignoring red builds and merging anyway, and two defects reached the staging environment last sprint. The Scrum Master raises the issue with the project manager. What is the BEST response?",
+      vi: "Một nhóm Scrum tại ngân hàng ở Úc có pipeline tích hợp liên tục, trong đó khoảng 15% bài kiểm thử tự động thất bại ngẫu nhiên rồi lại đạt khi chạy lại. Lập trình viên bắt đầu bỏ qua bản build đỏ và vẫn merge, và hai lỗi đã lọt vào môi trường staging ở sprint trước. Scrum Master nêu vấn đề với người quản lý dự án. Phản hồi tốt nhất là gì?"
+    },
+    opts: [
+      { en: "Help the team quarantine the flaky tests, fix them on the sprint backlog, and agree that a red build blocks merging", vi: "Giúp nhóm cách ly các bài test chập chờn, đưa việc sửa chúng vào sprint backlog và thống nhất rằng build đỏ thì không được merge" },
+      { en: "Have the team lower the pipeline's pass threshold to 85% so that builds stop failing and merging resumes", vi: "Để nhóm hạ ngưỡng đạt của pipeline xuống 85% để các bản build ngừng thất bại và việc merge tiếp tục" },
+      { en: "Ask the testers to verify every build manually before merging and drop the automated suite altogether from the pipeline", vi: "Yêu cầu tester kiểm tra thủ công mọi bản build trước khi merge và bỏ hẳn bộ kiểm thử tự động khỏi pipeline" },
+      { en: "Wait until the next release hardening period to decide what should be done about the unreliable automated tests", vi: "Chờ đến giai đoạn ổn định hóa của lần phát hành sau rồi mới quyết định xử lý các bài kiểm thử tự động không ổn định" }
+    ],
+    a: 0,
+    exp: "Test chập chờn làm mất giá trị của tín hiệu CI và là một dạng nợ kỹ thuật. Cách hay nhất là cách ly để không chặn luồng, đưa việc sửa vào backlog để có người chịu trách nhiệm và hiển thị, và khôi phục quy tắc build đỏ thì dừng merge. Đáp án B hạ chuẩn chất lượng để số liệu đẹp. Đáp án C vứt bỏ tự động hóa, đi ngược nguyên tắc xây dựng chất lượng ngay trong sprint. Đáp án D trì hoãn trong khi lỗi đang lọt ra mỗi sprint."
+  },
+  {
+    id: "N324", domain: "process", area: "quality", topic: "Đối chiếu dữ liệu chuyển đổi nằm trong Definition of Done",
+    q: {
+      en: "A Vietnamese bank is migrating customer records to a new core system in a Scrum project. The team demonstrates migrated data every sprint, but reconciliation by the business data owner happens only before go-live, and the first dry run showed 4% of records mismatched. What should the project manager do?",
+      vi: "Một ngân hàng tại Việt Nam đang chuyển dữ liệu khách hàng sang hệ thống lõi mới trong một dự án Scrum. Nhóm demo dữ liệu đã chuyển mỗi sprint, nhưng việc đối chiếu của chủ sở hữu dữ liệu nghiệp vụ chỉ diễn ra trước go-live, và lần chạy thử đầu tiên cho thấy 4% bản ghi không khớp. Người quản lý dự án nên làm gì?"
+    },
+    opts: [
+      { en: "Add a separate data-quality phase after the last sprint so the business data owner can reconcile everything once", vi: "Thêm một giai đoạn chất lượng dữ liệu riêng sau sprint cuối để chủ sở hữu dữ liệu nghiệp vụ đối chiếu tất cả một lần" },
+      { en: "Ask the developers to double the number of sample records they check by eye in each sprint demo and record the findings", vi: "Yêu cầu lập trình viên tăng gấp đôi số bản ghi mẫu họ kiểm tra bằng mắt trong mỗi buổi demo sprint và ghi lại kết quả" },
+      { en: "Put automated reconciliation and data-owner sign-off into the Definition of Done for each migration story, run on every increment", vi: "Đưa kiểm tra đối chiếu tự động và xác nhận của chủ sở hữu dữ liệu vào Definition of Done cho từng story chuyển đổi, và chạy trên mọi increment" },
+      { en: "Accept a mismatch of around 4% as normal for migrations and plan to fix records after go-live through support", vi: "Chấp nhận mức lệch khoảng 4% là bình thường khi chuyển đổi và lên kế hoạch sửa bản ghi sau go-live qua bộ phận hỗ trợ" }
+    ],
+    a: 2,
+    exp: "Chất lượng dữ liệu cần được xây vào từng increment, không kiểm tra một lần ở cuối. Đưa đối chiếu tự động và xác nhận của chủ sở hữu dữ liệu vào Definition of Done giúp lỗi lộ ra sớm, rẻ hơn để sửa và tạo bằng chứng liên tục cho go-live. Đáp án A dồn rủi ro về cuối, kiểu predictive. Đáp án B vẫn dựa vào kiểm tra thủ công mẫu nhỏ, thiếu độ tin cậy. Đáp án D chấp nhận lỗi dữ liệu tài chính khách hàng, bỏ qua trách nhiệm về chất lượng."
+  },
+  {
+    id: "N325", domain: "process", area: "quality", topic: "Chất lượng ứng dụng trên nhiều dòng thiết bị",
+    q: {
+      en: "A Scrum team in Singapore builds a food-delivery app used on hundreds of Android and iOS device and OS combinations. Crash reports are rising after each release, yet the team cannot test every combination within a two-week sprint. Which TWO actions should the project manager encourage? (Choose TWO.)",
+      vi: "Một nhóm Scrum tại Singapore xây ứng dụng giao đồ ăn chạy trên hàng trăm tổ hợp thiết bị và hệ điều hành Android, iOS. Báo cáo sự cố tăng sau mỗi lần phát hành, nhưng nhóm không thể kiểm thử mọi tổ hợp trong một sprint hai tuần. Người quản lý dự án nên khuyến khích HAI hành động nào? (Chọn HAI.)"
+    },
+    opts: [
+      { en: "Prioritize a device and OS test matrix from usage analytics and run it automatically in the continuous integration pipeline", vi: "Ưu tiên ma trận kiểm thử thiết bị và hệ điều hành dựa trên số liệu sử dụng và chạy tự động trong pipeline tích hợp liên tục" },
+      { en: "Hire a separate QA group to test every combination manually during a stabilization period after the last sprint", vi: "Thuê một nhóm QA riêng kiểm thử thủ công mọi tổ hợp trong giai đoạn ổn định sau sprint cuối" },
+      { en: "Ask the product owner to restrict the app to the two newest devices without checking the user base and crash data first", vi: "Yêu cầu Product Owner giới hạn ứng dụng chỉ chạy trên hai thiết bị mới nhất mà không xem cơ cấu người dùng và dữ liệu sự cố trước" },
+      { en: "Release increments in stages to a small share of users and monitor crash data so findings flow back into the backlog", vi: "Phát hành increment theo từng đợt cho một phần nhỏ người dùng và theo dõi dữ liệu sự cố để phát hiện quay lại backlog" },
+      { en: "Move all testing to the end of the release so the complete app can be tested in one pass by a dedicated QA group", vi: "Dồn mọi kiểm thử về cuối bản phát hành để toàn bộ ứng dụng được kiểm thử trong một lượt bởi nhóm QA riêng" }
+    ],
+    a: [0, 3],
+    exp: "Câu hỏi yêu cầu chọn đủ HAI đáp án đúng. Khi không thể kiểm thử hết, hãy kiểm thử theo rủi ro: ma trận ưu tiên theo dữ liệu sử dụng chạy tự động trong CI, kết hợp phát hành theo đợt cho nhóm nhỏ và dùng dữ liệu sự cố làm phản hồi vào backlog. Đáp án B dựa vào kiểm thử thủ công thủ công ở cuối, tốn kém và chậm phản hồi. Đáp án C cắt giảm người dùng mà không có dữ liệu. Đáp án E dồn kiểm thử về cuối, đi ngược nguyên tắc xây dựng chất lượng sớm trong agile."
+  },
+  {
+    id: "N326", domain: "process", area: "schedule", topic: "Đặt thiết bị thời gian giao dài khi thiết kế còn tiến hóa",
+    q: {
+      en: "A hospital in Malaysia runs a hybrid project: medical-imaging gateway hardware has a 16-week lead time and must be ordered by a fixed date, while the software around it is being designed in sprints and its architecture is still evolving. The procurement manager asks the project manager to confirm the final hardware specification now. What is the BEST approach?",
+      vi: "Một bệnh viện tại Malaysia chạy dự án hybrid: thiết bị gateway chẩn đoán hình ảnh có thời gian giao 16 tuần và phải đặt hàng trước một ngày cố định, trong khi phần mềm xung quanh đang được thiết kế theo sprint và kiến trúc còn tiến hóa. Trưởng mua sắm yêu cầu người quản lý dự án xác nhận ngay đặc tả phần cứng cuối cùng. Cách tiếp cận tốt nhất là gì?"
+    },
+    opts: [
+      { en: "Delay the order until the software architecture is finished, then accept the longer delivery date and a later go-live date", vi: "Trì hoãn đơn hàng cho đến khi kiến trúc phần mềm hoàn tất rồi chấp nhận ngày giao và ngày go-live trễ hơn" },
+      { en: "Identify the few design decisions the order depends on, settle them early through a spike, and order with room to adjust", vi: "Xác định vài quyết định thiết kế mà đơn hàng phụ thuộc, chốt sớm bằng một spike, và đặt hàng với khoảng điều chỉnh được" },
+      { en: "Confirm a specification based on the first draft of the backlog and order the maximum capacity to be safe", vi: "Xác nhận đặc tả dựa trên bản nháp đầu của backlog và đặt dung lượng tối đa cho an toàn" },
+      { en: "Ask the software team to freeze every design decision for the entire project until the hardware arrives on site", vi: "Yêu cầu nhóm phần mềm đóng băng mọi quyết định thiết kế của toàn dự án cho đến khi phần cứng về đến nơi" }
+    ],
+    a: 1,
+    exp: "Hạng mục có lead time dài là ràng buộc cứng của phần predictive; phần agile cần cung cấp đúng lượng thông tin tối thiểu đủ để đặt hàng. Xác định các quyết định then chốt, chốt sớm bằng spike và để dư địa điều chỉnh vừa bảo vệ tiến độ vừa giữ tính linh hoạt. Đáp án A kéo dài tiến độ không cần thiết. Đáp án C đặt hàng dựa trên bản nháp và mua thừa, lãng phí ngân sách. Đáp án D bóp nghẹt agile trên toàn dự án trong khi chỉ cần chốt một vài quyết định."
+  },
+  {
+    id: "N327", domain: "process", area: "schedule", topic: "Sprint ổn định hóa trước đêm chuyển đổi hệ thống",
+    q: {
+      en: "A bank's core-upgrade program is hybrid: the cutover weekend is fixed in the master plan, and the software teams deliver in sprints. Six weeks before cutover, the product owner wants to keep adding new features until the last sprint, while dress rehearsals keep exposing defects. What should the project manager do?",
+      vi: "Chương trình nâng cấp hệ thống lõi của một ngân hàng theo mô hình hybrid: cuối tuần chuyển đổi được cố định trong kế hoạch tổng thể, còn các nhóm phần mềm giao theo sprint. Sáu tuần trước ngày chuyển đổi, Product Owner muốn tiếp tục thêm tính năng mới đến tận sprint cuối, trong khi các buổi diễn tập liên tục phát hiện lỗi. Người quản lý dự án nên làm gì?"
+    },
+    opts: [
+      { en: "Let the teams add features until the last sprint and fix any rehearsal defects during the cutover weekend itself", vi: "Để các nhóm thêm tính năng đến sprint cuối và sửa mọi lỗi diễn tập ngay trong cuối tuần chuyển đổi" },
+      { en: "Move the cutover date later to give the teams extra sprints for both new features and rehearsals, then re-plan the gate reviews", vi: "Dời ngày chuyển đổi muộn hơn để các nhóm có thêm sprint cho cả tính năng mới lẫn diễn tập, rồi lập lại kế hoạch các buổi rà soát cổng" },
+      { en: "Stop all sprints now and hand the code to a separate cutover team without any further changes to the scope", vi: "Dừng mọi sprint ngay bây giờ và giao mã cho một nhóm chuyển đổi riêng mà không thay đổi thêm phạm vi" },
+      { en: "Agree with the product owner and sponsor on a feature freeze, and plan the final sprints for hardening and cutover readiness", vi: "Thống nhất với Product Owner và nhà tài trợ về mốc đóng băng tính năng, và lên kế hoạch các sprint cuối để ổn định hóa, sửa lỗi diễn tập và sẵn sàng chuyển đổi" }
+    ],
+    a: 3,
+    exp: "Khi ngày chuyển đổi là ràng buộc cố định, cách làm đúng là chốt phạm vi sớm và dùng các sprint cuối cho ổn định hóa và sẵn sàng vận hành, thống nhất rõ với Product Owner và nhà tài trợ. Đáp án A dồn rủi ro vào đúng đêm chuyển đổi. Đáp án B dời ngày mà chưa thử cách giữ ngày bằng quản lý phạm vi, và vẫn không kiểm soát được việc thêm tính năng. Đáp án C dừng đột ngột và chuyển giao mã chưa ổn định cho nhóm khác làm mất tri thức."
+  },
+  {
+    id: "N328", domain: "process", area: "schedule", topic: "Sprint trùng kỳ nghỉ lễ dài",
+    q: {
+      en: "The next two-week sprint of a Malaysian e-commerce Scrum team overlaps a long public holiday, so about 40% of the team will be on leave. The product owner says the sprint must still deliver as many story points as the previous one because of a campaign date. What should the project manager recommend?",
+      vi: "Sprint hai tuần tới của một nhóm Scrum thương mại điện tử tại Malaysia trùng một kỳ nghỉ lễ dài, nên khoảng 40% thành viên sẽ nghỉ. Product Owner nói sprint vẫn phải giao số story point như sprint trước vì ngày chiến dịch. Người quản lý dự án nên khuyến nghị điều gì?"
+    },
+    opts: [
+      { en: "Extend the sprint by a week so the team can deliver the usual amount of work despite the leave and the campaign date", vi: "Kéo dài sprint thêm một tuần để nhóm giao được khối lượng thông thường dù có nghỉ lễ và ngày chiến dịch" },
+      { en: "Ask the team members who are on leave to stay on call so the normal velocity can be maintained", vi: "Yêu cầu các thành viên đang nghỉ luôn sẵn sàng để duy trì velocity bình thường" },
+      { en: "Plan the sprint on the available capacity and agree with the product owner which campaign items rank first", vi: "Lập kế hoạch sprint theo năng lực thực có và thống nhất với Product Owner những hạng mục chiến dịch nào xếp đầu" },
+      { en: "Cancel the sprint and restart planning after the holiday, when the whole team is back to full strength", vi: "Hủy sprint và lập kế hoạch lại sau kỳ nghỉ khi cả nhóm đã trở lại đầy đủ" }
+    ],
+    a: 2,
+    exp: "Velocity chỉ có ý nghĩa khi gắn với năng lực thực của sprint. Lập kế hoạch theo năng lực có sẵn, dự báo ít việc hơn và cùng Product Owner ưu tiên các hạng mục quan trọng cho chiến dịch cho phép giữ nhịp mà vẫn trung thực. Đáp án A phá nhịp timebox và dồn áp lực lên nhóm. Đáp án B xâm phạm thời gian nghỉ, không bền vững. Đáp án D hủy sprint không có lý do chính đáng, vì Sprint Goal vẫn còn giá trị và việc có thể tiến hành với năng lực giảm."
+  },
+  {
+    id: "N329", domain: "process", area: "schedule", topic: "Feature toggle tách ngày phát hành khỏi tính năng chưa xong",
+    q: {
+      en: "A Scrum team supporting a Vietnamese travel app has a marketing launch date fixed for the end of the month. Two large features may not be finished in time, and the team fears that holding the release for them will also hold back work that is already complete. What should the project manager encourage?",
+      vi: "Một nhóm Scrum phụ trách ứng dụng du lịch tại Việt Nam có ngày ra mắt marketing cố định vào cuối tháng. Hai tính năng lớn có thể không xong kịp, và nhóm lo việc giữ bản phát hành chờ chúng sẽ kéo theo cả phần việc đã hoàn thành. Người quản lý dự án nên khuyến khích điều gì?"
+    },
+    opts: [
+      { en: "Move the launch date to match the slowest feature so the release is complete and consistent for marketing", vi: "Dời ngày ra mắt cho khớp với tính năng chậm nhất để bản phát hành đầy đủ và nhất quán cho marketing" },
+      { en: "Ask developers to merge the unfinished features in a rush and fix any issues after the launch through patches", vi: "Yêu cầu lập trình viên merge vội các tính năng chưa xong và sửa sự cố sau khi ra mắt bằng các bản vá" },
+      { en: "Keep a separate branch for each large feature and hold the launch until every branch has been merged", vi: "Giữ nhánh riêng cho từng tính năng lớn và chờ mọi nhánh được merge mới ra mắt" },
+      { en: "Use feature toggles so finished work ships on the launch date while unfinished features stay hidden until they are done", vi: "Dùng feature toggle để phần việc đã xong ra mắt đúng ngày, còn các tính năng chưa xong được ẩn cho đến khi xong" }
+    ],
+    a: 3,
+    exp: "Feature toggle tách việc triển khai mã khỏi việc phơi bày tính năng, nên giữ được ngày ra mắt cố định mà vẫn phát hành các increment đã hoàn thành và chỉ bật tính năng khi đạt Definition of Done. Đáp án A hy sinh ngày cam kết và giá trị đã xong. Đáp án B phát hành chất lượng chưa đạt chuẩn, trái nguyên tắc Definition of Done. Đáp án C tạo nợ tích hợp và rủi ro merge muộn, đồng thời vẫn giữ phần đã xong ở lại phía sau."
+  },
+  {
+    id: "N330", domain: "process", area: "schedule", topic: "Kéo dài sprint vài ngày để làm xong việc",
+    q: {
+      en: "A Scrum team at a Singapore logistics firm will not finish all forecasted items by the end of the sprint on Friday. One developer proposes extending the sprint by three days so that nothing is left unfinished, and the product owner agrees. What should the project manager advise?",
+      vi: "Một nhóm Scrum tại công ty logistics ở Singapore sẽ không xong hết các hạng mục đã dự báo vào cuối sprint thứ Sáu. Một lập trình viên đề xuất kéo dài sprint thêm ba ngày để không còn việc dở dang, và Product Owner đồng ý. Người quản lý dự án nên khuyên gì?"
+    },
+    opts: [
+      { en: "Keep the timebox, return unfinished items to the backlog, and explore in the retrospective why the forecast was missed", vi: "Giữ nguyên timebox, trả các hạng mục chưa xong về product backlog để sắp xếp lại, và tìm hiểu ở retrospective vì sao dự báo bị hụt" },
+      { en: "Extend the sprint, because delivering every forecasted item matters more to the sponsor than keeping the timebox", vi: "Kéo dài sprint, vì giao đủ mọi hạng mục dự báo quan trọng với nhà tài trợ hơn giữ timebox" },
+      { en: "Mark the unfinished items as Done for the sprint review and log the remaining work later as bugs in the next sprint backlog", vi: "Đánh dấu các hạng mục chưa xong là Done cho sprint review và ghi phần còn lại sau đó thành lỗi trong backlog của sprint sau" },
+      { en: "Shorten the next sprint by three days to even out the calendar and keep the velocity figures looking unchanged", vi: "Rút ngắn sprint sau ba ngày để cân lại lịch và để số liệu velocity trông như không đổi" }
+    ],
+    a: 0,
+    exp: "Sprint là timebox cố định, không kéo dài để làm xong việc. Hạng mục chưa đạt Definition of Done không được tính là xong; chúng quay lại backlog để Product Owner sắp xếp lại, và retrospective tìm nguyên nhân hụt dự báo để cải tiến. Đáp án B phá nhịp và che giấu vấn đề lập kế hoạch. Đáp án C làm sai lệch minh bạch bằng cách tính việc chưa xong là Done. Đáp án D xử lý lịch bằng thủ thuật số liệu, không giải quyết nguyên nhân."
+  },
+  {
+    id: "N331", domain: "process", area: "schedule", topic: "Hàng đợi story chưa sẵn sàng khi lập kế hoạch sprint",
+    q: {
+      en: "At the start of sprint planning, an Australian insurer's Scrum team finds that only three user stories are ready and many have unclear acceptance criteria. Planning takes four hours, half of it spent on clarification, and the team has missed its forecast in three consecutive sprints. What should the project manager do?",
+      vi: "Khi bắt đầu lập kế hoạch sprint, nhóm Scrum của một công ty bảo hiểm tại Úc thấy chỉ có ba user story đã sẵn sàng và nhiều story có tiêu chí chấp nhận chưa rõ. Buổi lập kế hoạch kéo dài bốn giờ, một nửa dành để làm rõ, và nhóm đã hụt dự báo ba sprint liên tiếp. Người quản lý dự án nên làm gì?"
+    },
+    opts: [
+      { en: "Ask the product owner to write every story in full detail for the next six months so that none remain unclear", vi: "Yêu cầu Product Owner viết chi tiết mọi story cho sáu tháng tới để không còn story nào mơ hồ" },
+      { en: "Set up ongoing backlog refinement with the product owner, using readiness criteria and a one-to-two-sprint look-ahead", vi: "Thiết lập việc tinh chỉnh backlog liên tục cùng Product Owner và nhóm, với tiêu chí sẵn sàng thống nhất và tầm nhìn trước một hai sprint" },
+      { en: "Extend sprint planning to a full day so there is enough time to clarify every story together before committing", vi: "Kéo dài buổi lập kế hoạch sprint thành cả ngày để có đủ thời gian cùng làm rõ mọi story trước khi cam kết" },
+      { en: "Remove the stories without acceptance criteria and let the testers write them during the sprint as the work proceeds each day", vi: "Loại các story không có tiêu chí chấp nhận và để tester viết chúng trong lúc sprint chạy theo từng ngày" }
+    ],
+    a: 1,
+    exp: "Vấn đề nằm ở dòng chảy công việc vào sprint: thiếu tinh chỉnh backlog liên tục. Việc tinh chỉnh đều đặn với tiêu chí sẵn sàng và tầm nhìn trước một hai sprint giúp buổi lập kế hoạch tập trung vào cam kết. Đáp án A quay lại đặc tả chi tiết từ đầu, trái tinh thần agile và dễ lỗi thời. Đáp án C kéo dài cuộc họp mà không giải quyết gốc rễ. Đáp án D chuyển việc làm rõ yêu cầu sang tester giữa sprint, làm tăng rủi ro hiểu sai."
+  },
+  {
+    id: "N332", domain: "process", area: "integration", topic: "Đánh giá thực trạng chương trình lai cho nhà tài trợ mới",
+    q: {
+      en: "A new sponsor takes over a hybrid program at a Singapore telecom: network rollout milestones are tracked in a Gantt chart, while three Scrum teams show velocity and burnup charts. Every report is green, but the sponsor senses that something is off and asks for an honest picture of the program's status within a week. What should the project manager do?",
+      vi: "Một nhà tài trợ mới tiếp quản chương trình hybrid tại một công ty viễn thông ở Singapore: các cột mốc triển khai mạng được theo dõi bằng Gantt, còn ba nhóm Scrum trình bày biểu đồ velocity và burnup. Mọi báo cáo đều xanh, nhưng nhà tài trợ cảm thấy có điều bất ổn và yêu cầu bức tranh trung thực về tình trạng chương trình trong một tuần. Người quản lý dự án nên làm gì?"
+    },
+    opts: [
+      { en: "Combine milestone, earned-value, burnup and defect-trend data with team feedback into one view of confidence in the next milestones", vi: "Kết hợp dữ liệu cột mốc, giá trị thu được, burnup và xu hướng lỗi với phản hồi của nhóm thành một góc nhìn về mức tự tin đạt các cột mốc kế tiếp" },
+      { en: "Convert all velocity figures into percent complete and add them to the Gantt chart so the sponsor sees a single overall number each week", vi: "Quy đổi mọi số velocity thành phần trăm hoàn thành rồi thêm vào Gantt để nhà tài trợ thấy một con số tổng duy nhất mỗi tuần" },
+      { en: "Reissue the existing green reports with a cover note saying that each team follows its own agreed process and cadence", vi: "Gửi lại các báo cáo xanh hiện có kèm ghi chú rằng mỗi nhóm theo quy trình và nhịp làm việc riêng đã thống nhất" },
+      { en: "Commission an external audit of every team and workstream before presenting any status to the new sponsor next month", vi: "Thuê kiểm toán bên ngoài cho từng nhóm và luồng việc trước khi trình bày bất kỳ trạng thái nào cho nhà tài trợ mới vào tháng sau" }
+    ],
+    a: 0,
+    exp: "Chương trình hybrid cần một góc nhìn hợp nhất nhưng trung thực, kết hợp số liệu định lượng của cả hai cách làm (cột mốc, giá trị thu được, burnup, xu hướng lỗi, luồng công việc) với yếu tố định tính (phản hồi nhóm, bên liên quan) để đánh giá mức tự tin vào các cột mốc. Đáp án B quy đổi velocity thành phần trăm là sai bản chất và gây hiểu lầm. Đáp án C né tránh yêu cầu của nhà tài trợ. Đáp án D quá nặng nề và chậm so với yêu cầu một tuần, có thể làm hỏng sự tin cậy của nhóm."
+  },
+  {
+    id: "N333", domain: "process", area: "integration", topic: "Tuổi của công việc đang làm trên bảng Kanban",
+    q: {
+      en: "A Kanban support team at a Vietnamese telecom reports that average cycle time is stable at five days, yet customers complain that some tickets take weeks. The project manager studies the board and sees several items sitting in progress far longer than usual. Which approach BEST uses the team's data to evaluate status?",
+      vi: "Một nhóm hỗ trợ dùng Kanban của công ty viễn thông tại Việt Nam báo cycle time trung bình ổn định ở năm ngày, nhưng khách hàng phàn nàn một số ticket mất nhiều tuần. Người quản lý dự án xem bảng và thấy nhiều mục nằm ở cột đang làm lâu hơn bình thường rất nhiều. Cách nào sử dụng dữ liệu của nhóm tốt nhất để đánh giá tình trạng?"
+    },
+    opts: [
+      { en: "Rely on the stable average cycle time and explain the complaints as isolated exceptions that need no action", vi: "Dựa vào cycle time trung bình ổn định và giải thích các phàn nàn là ngoại lệ đơn lẻ không cần hành động" },
+      { en: "Review the age of in-progress items against the service level expectation, and swarm on items beyond it to expose blockers", vi: "Rà soát tuổi của các mục đang làm so với mức dịch vụ kỳ vọng, và cùng xử lý các mục vượt ngưỡng để làm lộ điều đang cản trở" },
+      { en: "Raise the WIP limit so the stalled items can be worked in parallel with new tickets coming in each day", vi: "Tăng giới hạn WIP để các mục bị kẹt được xử lý song song với ticket mới đến mỗi ngày" },
+      { en: "Ask the team to log a daily status for each ticket in a separate spreadsheet for the sponsor to review weekly", vi: "Yêu cầu nhóm ghi trạng thái hằng ngày của từng ticket vào một bảng tính riêng cho nhà tài trợ xem hằng tuần" }
+    ],
+    a: 1,
+    exp: "Trung bình che mất các mục kẹt. Theo dõi tuổi của công việc đang làm so với mức dịch vụ kỳ vọng cho thấy rủi ro sớm hơn cycle time đã hoàn thành, và việc cùng xử lý các mục quá ngưỡng, làm lộ điều đang cản trở, giúp giảm lead time thực. Đáp án A bỏ qua tín hiệu từ khách hàng. Đáp án C tăng WIP làm dòng chảy chậm thêm. Đáp án D thêm báo cáo thủ công mà không cải thiện luồng công việc."
+  },
+  {
+    id: "N334", domain: "process", area: "integration", topic: "Phần trăm hoàn thành cho PMO từ burnup",
+    q: {
+      en: "A government PMO in Australia requires every project to report a weekly percent-complete figure. A Scrum team building a citizen portal has no detailed Gantt plan, and one team member suggests reporting the share of the project calendar that has elapsed. What is the BEST way to meet the PMO's requirement?",
+      vi: "Một PMO chính phủ tại Úc yêu cầu mọi dự án báo cáo con số phần trăm hoàn thành hằng tuần. Một nhóm Scrum xây cổng thông tin công dân không có kế hoạch Gantt chi tiết, và một thành viên đề nghị báo cáo tỷ lệ thời gian dự án đã trôi qua. Cách tốt nhất để đáp ứng yêu cầu của PMO là gì?"
+    },
+    opts: [
+      { en: "Report elapsed time as percent complete, since it is simple and consistent with other projects in the portfolio", vi: "Báo cáo thời gian đã trôi qua làm phần trăm hoàn thành vì đơn giản và nhất quán với các dự án khác trong danh mục" },
+      { en: "Ask the team to prepare a detailed task plan with hours so it can be compared with the Gantt format used by the other projects", vi: "Yêu cầu nhóm lập kế hoạch công việc chi tiết bằng giờ công để so sánh với định dạng Gantt của các dự án khác" },
+      { en: "Derive progress from the burnup chart as completed backlog scope over total forecast scope, noting that scope may change", vi: "Suy ra tiến độ từ biểu đồ burnup bằng phạm vi backlog đã hoàn thành so với tổng phạm vi dự báo, và nêu rõ phạm vi dự kiến sẽ thay đổi" },
+      { en: "Decline to report, explaining that agile projects cannot show measurable progress in a weekly format at all", vi: "Từ chối báo cáo, giải thích rằng dự án agile không thể cho thấy tiến độ đo được theo định dạng hằng tuần" }
+    ],
+    a: 2,
+    exp: "Burnup cho phép tính tỷ lệ phạm vi đã hoàn thành trên tổng phạm vi dự báo, tức một số liệu dựa trên sản phẩm chạy được, đồng thời giải thích phạm vi có thể thay đổi nên mẫu số cũng thay đổi. Đáp án A chỉ đo thời gian, không đo giá trị đã giao. Đáp án B áp kế hoạch chi tiết kiểu predictive lên nhóm agile, tốn công mà không chính xác. Đáp án D bỏ qua nhu cầu hợp lệ của PMO."
+  },
+  {
+    id: "N335", domain: "business", area: "integration", topic: "Tái sử dụng mã thuộc khách hàng cũ",
+    q: {
+      en: "In a hybrid program for a Malaysian government agency, a contractor developer suggests reusing a payment module built for a previous client, saying it will save two sprints in the backlog. The module's ownership and confidentiality terms are unclear. Which TWO actions should the project manager take? (Choose TWO.)",
+      vi: "Trong chương trình hybrid của một cơ quan chính phủ tại Malaysia, một lập trình viên thuê ngoài đề xuất tái sử dụng module thanh toán đã xây cho khách hàng trước, nói rằng sẽ tiết kiệm hai sprint trong backlog. Điều khoản sở hữu và bảo mật của module chưa rõ. Người quản lý dự án nên làm HAI việc nào? (Chọn HAI.)"
+    },
+    opts: [
+      { en: "Accept the module because the developer personally wrote it earlier and therefore owns the rights to it", vi: "Chấp nhận module vì lập trình viên đã tự viết từ trước nên có quyền sở hữu nó" },
+      { en: "Verify ownership, licensing and confidentiality obligations with legal and the contract before any use", vi: "Kiểm tra nghĩa vụ về quyền sở hữu, giấy phép và bảo mật cùng bộ phận pháp lý và hợp đồng trước khi dùng" },
+      { en: "Use the module but rename its files and functions so its origin is not obvious to the client or the auditors", vi: "Dùng module nhưng đổi tên tệp và hàm để khách hàng và kiểm toán viên không nhận ra nguồn gốc" },
+      { en: "If reuse is not allowed, tell the product owner and sponsor the schedule impact and plan the work in the backlog", vi: "Nếu không được phép tái sử dụng, báo cho Product Owner và nhà tài trợ về tác động tiến độ và lập kế hoạch việc đó trong backlog" },
+      { en: "Leave the matter to the contractor, since compliance is the contractor's own responsibility under the signed contract", vi: "Để mặc nhà thầu xử lý, vì tuân thủ là trách nhiệm riêng của nhà thầu theo hợp đồng đã ký" }
+    ],
+    a: [1, 3],
+    exp: "Câu hỏi yêu cầu chọn đủ HAI đáp án đúng. Người quản lý dự án có trách nhiệm đạo đức và pháp lý: xác minh quyền sở hữu, giấy phép, bảo mật trước khi dùng, và nếu không được phép thì minh bạch về tác động tiến độ và lập kế hoạch lại trong backlog thay vì đi đường tắt. Đáp án A giả định quyền sở hữu mà không kiểm chứng. Đáp án C che giấu nguồn gốc, là hành vi thiếu trung thực và có thể vi phạm hợp đồng. Đáp án E thoái thác trách nhiệm quản trị của chính mình."
+  },
+  {
+    id: "N336", domain: "business", area: "integration", topic: "Tính năng sinh trắc học ngoài điều lệ trong chương trình lai",
+    q: {
+      en: "A hybrid programme at a Malaysian school-management company runs a stage-gated platform build, with Scrum teams delivering every sprint. In sprint 6, the Product Owner asks the team to add a student attendance feature that stores facial images, which is not in the approved charter or the privacy assessment. What should the project manager do FIRST?",
+      vi: "Một chương trình hybrid tại công ty phần mềm quản lý trường học ở Malaysia xây nền tảng theo các cổng giai đoạn, còn các nhóm Scrum giao hàng mỗi sprint. Ở sprint 6, Product Owner yêu cầu thêm tính năng điểm danh học sinh có lưu ảnh khuôn mặt, mà tính năng này không có trong điều lệ đã duyệt và đánh giá quyền riêng tư. Trước hết, quản lý dự án nên làm gì?"
+    },
+    opts: [
+      { en: "Let the team build it as a time-boxed spike so that no formal approval is needed, and assess the privacy impact after the sprint review.", vi: "Cho nhóm làm như một spike có giới hạn thời gian để không cần phê duyệt chính thức, rồi đánh giá tác động quyền riêng tư sau sprint review." },
+      { en: "Ask the Product Owner to approve the feature on their own, because decisions about backlog content belong to the Product Owner under Scrum.", vi: "Đề nghị Product Owner tự mình phê duyệt tính năng, vì quyết định về nội dung backlog thuộc về Product Owner theo Scrum." },
+      { en: "Decline the request outright and delete it from the backlog, explaining to the team that biometric data is never allowed on any project at all.", vi: "Từ chối thẳng yêu cầu và xóa khỏi backlog, giải thích với nhóm rằng dữ liệu sinh trắc học không bao giờ được dùng trong bất kỳ dự án nào cả." },
+      { en: "Keep the item out of the sprint and escalate it to the governance body and the data-protection owner for an ethics and compliance decision.", vi: "Giữ hạng mục ngoài sprint và leo thang lên cơ quan quản trị cùng người phụ trách bảo vệ dữ liệu để quyết định về đạo đức và tuân thủ." }
+    ],
+    a: 3,
+    exp: "Quản trị của chương trình lai gồm cả cấu trúc leo thang và các cân nhắc đạo đức: một tính năng thu thập dữ liệu sinh trắc học nằm ngoài điều lệ và đánh giá quyền riêng tư phải được cơ quan quản trị và người phụ trách bảo vệ dữ liệu xem xét trước khi vào sprint. Phương án A lách phê duyệt bằng nhãn spike, còn rủi ro pháp lý và đạo đức vẫn nguyên. Phương án B sai vì Product Owner quyết định thứ tự backlog chứ không có thẩm quyền thay đổi phạm vi đã được cổng duyệt và các ràng buộc tuân thủ. Phương án C quá cứng nhắc và tự quyết thay cho cơ quan quản trị, vì có thể có cơ sở pháp lý và biện pháp bảo vệ hợp lệ."
+  },
+  {
+    id: "N337", domain: "business", area: "integration", topic: "Quyền hủy sprint khi chiến lược thay đổi",
+    q: {
+      en: "Midway through a two-week sprint at a Singapore insurer, the executive sponsor announces a merger-driven strategy change that makes the current Sprint Goal obsolete. The sponsor tells the project manager to stop the sprint immediately and reassign the team. What should the project manager do?",
+      vi: "Giữa một sprint hai tuần tại một công ty bảo hiểm ở Singapore, nhà tài trợ điều hành thông báo thay đổi chiến lược do sáp nhập khiến Sprint Goal hiện tại không còn phù hợp. Nhà tài trợ yêu cầu quản lý dự án dừng sprint ngay và điều chuyển nhóm. Quản lý dự án nên làm gì?"
+    },
+    opts: [
+      { en: "Tell the Scrum Master to cancel the sprint now, because the sponsor funds the work and has final authority over all team assignments.", vi: "Yêu cầu Scrum Master hủy sprint ngay, vì nhà tài trợ cấp vốn cho công việc và có quyền cuối cùng về mọi việc phân công nhóm." },
+      { en: "Ask the team to finish the sprint anyway and keep the strategy change from them until the sprint review, to avoid any distraction.", vi: "Yêu cầu nhóm cứ hoàn tất sprint và giữ kín thay đổi chiến lược cho đến sprint review để tránh mất tập trung." },
+      { en: "Help the sponsor discuss the change with the Product Owner, who alone can cancel a sprint, and then support a retrospective and replanning if it is cancelled.", vi: "Giúp nhà tài trợ trao đổi thay đổi với Product Owner, người duy nhất có quyền hủy sprint, rồi hỗ trợ retrospective và lập kế hoạch lại nếu sprint bị hủy." },
+      { en: "Convene the change control board to approve the cancellation formally, since only a documented change request can end a time-boxed sprint.", vi: "Triệu tập hội đồng kiểm soát thay đổi để phê duyệt chính thức việc hủy, vì chỉ có yêu cầu thay đổi bằng văn bản mới chấm dứt được sprint có khung thời gian." }
+    ],
+    a: 2,
+    exp: "Theo Scrum Guide 2020, chỉ Product Owner có quyền hủy sprint (khi Sprint Goal không còn giá trị). Quản lý dự án đóng vai lãnh đạo phục vụ: kết nối nhà tài trợ với Product Owner để quyết định minh bạch, sau đó hỗ trợ nhóm làm retrospective và lập kế hoạch lại. Phương án A sai vì nhà tài trợ hay Scrum Master không có thẩm quyền hủy sprint. Phương án B giấu thông tin, đi ngược minh bạch và lãng phí công sức. Phương án D áp quy trình predictive máy móc vào một quyết định mà Scrum đã giao rõ cho Product Owner."
+  },
+  {
+    id: "N338", domain: "business", area: "quality", topic: "Tiêu chí tiết kiệm pin cho ứng dụng giao vận",
+    q: {
+      en: "A Vietnamese logistics company is building a driver app in two-week sprints. The sustainability office requires that background location tracking must not shorten phone battery life beyond an agreed limit, to reduce device replacements. Developers say nobody raised this during refinement. How should the project manager help the team address the requirement?",
+      vi: "Một công ty logistics ở Việt Nam xây ứng dụng cho tài xế theo các sprint hai tuần. Bộ phận phát triển bền vững yêu cầu việc theo dõi vị trí chạy nền không được làm giảm tuổi thọ pin quá một mức đã thống nhất, để giảm việc thay thiết bị. Developers nói không ai nêu việc này trong buổi refinement. Quản lý dự án nên giúp nhóm xử lý yêu cầu này thế nào?"
+    },
+    opts: [
+      { en: "Turn the requirement into measurable acceptance criteria and a Definition of Done item, and let the Product Owner order it in the backlog.", vi: "Chuyển yêu cầu thành tiêu chí chấp nhận đo được và một mục trong Definition of Done, để Product Owner sắp xếp nó trong backlog." },
+      { en: "Run the battery tests only in the final release sprint, so that development velocity is not slowed by non-functional checks during delivery.", vi: "Chỉ chạy kiểm thử pin ở sprint phát hành cuối, để velocity phát triển không bị chậm bởi các kiểm tra phi chức năng trong lúc giao hàng." },
+      { en: "Record the requirement in the project charter and ask the sustainability office to verify the battery result after the app goes live.", vi: "Ghi yêu cầu vào điều lệ dự án và nhờ bộ phận phát triển bền vững kiểm tra kết quả pin sau khi ứng dụng đã chạy thực tế." },
+      { en: "Assign one developer to own battery optimisation so that the rest of the team can keep delivering new user stories without interruption.", vi: "Giao một developer phụ trách tối ưu pin để những người còn lại tiếp tục giao các user story mới mà không bị gián đoạn." }
+    ],
+    a: 0,
+    exp: "Yêu cầu phi chức năng, trong đó có tiêu chí bền vững, cần được làm rõ thành tiêu chí chấp nhận đo được và đưa vào Definition of Done để chất lượng được xây từ trong từng increment, còn Product Owner sắp xếp công việc trong backlog. Phương án B dồn kiểm thử về cuối nên phát hiện muộn và tốn kém. Phương án C chỉ ghi nhận mà không đo trong lúc làm, kiểm tra sau go-live thì quá muộn. Phương án D biến chất lượng thành việc của một người, trái với tinh thần chất lượng là trách nhiệm chung của nhóm."
+  },
+  {
+    id: "N339", domain: "business", area: "quality", topic: "Lỗ hổng bảo mật nghiêm trọng sát ngày phát hành",
+    q: {
+      en: "Two days before the planned release of a mobile banking increment in Malaysia, an automated scan finds a high-severity vulnerability in the login flow. The Definition of Done requires no open high-severity findings. The Product Owner asks to release on schedule and fix it next sprint, because a marketing event is already booked. What should the project manager do?",
+      vi: "Hai ngày trước ngày phát hành increment ứng dụng ngân hàng di động ở Malaysia, công cụ quét tự động phát hiện một lỗ hổng mức nghiêm trọng cao trong luồng đăng nhập. Definition of Done yêu cầu không còn phát hiện nghiêm trọng cao nào mở. Product Owner đề nghị phát hành đúng hạn rồi sửa ở sprint sau vì sự kiện marketing đã đặt lịch. Quản lý dự án nên làm gì?"
+    },
+    opts: [
+      { en: "Release as planned, mention the issue in the release notes, and schedule the fix at the top of the next sprint backlog for the team.", vi: "Phát hành đúng kế hoạch, nêu vấn đề trong ghi chú phát hành và xếp việc sửa lên đầu backlog của sprint sau cho nhóm." },
+      { en: "Ask the security team to lower the severity rating so that the increment meets the Definition of Done and the planned release date.", vi: "Đề nghị nhóm bảo mật hạ mức nghiêm trọng để increment đạt Definition of Done và kịp ngày phát hành dự kiến." },
+      { en: "Release only to a small group of staff and keep the finding confidential until the team has spare capacity in a later sprint.", vi: "Chỉ phát hành cho một nhóm nhỏ nhân viên và giữ kín phát hiện cho đến khi nhóm có thêm năng lực ở một sprint sau." },
+      { en: "Hold the release because the increment misses the Definition of Done, and work with the Product Owner on a fix or a new event date.", vi: "Giữ lại bản phát hành vì increment chưa đạt Definition of Done, cùng Product Owner tìm cách sửa lỗi hoặc dời ngày sự kiện." }
+    ],
+    a: 3,
+    exp: "Definition of Done là cam kết chất lượng chung: increment không đạt DoD thì chưa được coi là hoàn thành và không nên phát hành. Quản lý dự án phối hợp với Product Owner để cân nhắc đánh đổi, ví dụ ưu tiên sửa lỗi hay dời sự kiện marketing. Phương án A phát hành một increment chưa đạt DoD. Phương án B là thao túng đánh giá để vượt tiêu chí, vi phạm đạo đức nghề nghiệp. Phương án C vẫn đưa lỗ hổng ra môi trường thật và che giấu thông tin, trái nguyên tắc minh bạch."
+  },
+  {
+    id: "N340", domain: "business", area: "procurement", topic: "Chuyên gia ngoài dự sprint review khi chưa ký NDA",
+    q: {
+      en: "An Australian retail client's Product Owner invites an external UX freelancer, engaged by another vendor, to the sprint review to give feedback. The demo will show unreleased pricing logic and samples of customer data. No non-disclosure agreement covers the freelancer. What should the project manager do FIRST?",
+      vi: "Product Owner của một khách hàng bán lẻ ở Úc mời một freelancer UX bên ngoài, do nhà cung cấp khác thuê, dự sprint review để góp ý. Buổi demo sẽ cho xem logic giá chưa công bố và mẫu dữ liệu khách hàng. Không có thỏa thuận bảo mật nào áp dụng cho freelancer này. Trước hết, quản lý dự án nên làm gì?"
+    },
+    opts: [
+      { en: "Let the freelancer attend but ask the team to mask the customer data, and rely on professional ethics to protect the pricing logic in the demo.", vi: "Cho freelancer tham dự nhưng yêu cầu nhóm che dữ liệu khách hàng, và tin vào đạo đức nghề nghiệp để bảo vệ logic giá trong buổi demo." },
+      { en: "Hold the invitation and ask procurement or legal to put a confidentiality agreement in place before the freelancer sees anything at all.", vi: "Tạm giữ lời mời và nhờ bộ phận mua sắm hoặc pháp chế lập thỏa thuận bảo mật trước khi freelancer được xem bất kỳ nội dung nào cả." },
+      { en: "Cancel the sprint review and hold a private demo for the Product Owner only, so that no outsider can access the increment at all.", vi: "Hủy sprint review và chỉ demo riêng cho Product Owner, để không người ngoài nào tiếp cận được increment." },
+      { en: "Let the freelancer join as a silent observer and ask for a verbal promise of confidentiality, which is quicker than doing the paperwork.", vi: "Cho freelancer tham dự với tư cách quan sát viên im lặng và xin lời hứa bảo mật bằng miệng, nhanh hơn làm giấy tờ." }
+    ],
+    a: 1,
+    exp: "Tuân thủ pháp lý và hợp đồng: người ngoài tiếp cận thông tin mật phải có ràng buộc bảo mật phù hợp trước khi xem. Quản lý dự án nên tạm dừng lời mời và phối hợp với mua sắm/pháp chế để có NDA, vẫn giữ được giá trị của phản hồi từ chuyên gia. Phương án A và D dựa vào lòng tin hoặc lời hứa miệng, không có giá trị ràng buộc. Phương án C phản ứng thái quá, làm mất tính minh bạch và cơ hội phản hồi của sprint review với các bên liên quan hợp lệ."
+  },
+  {
+    id: "N341", domain: "business", area: "procurement", topic: "Thời điểm chuyển quyền sở hữu trí tuệ theo sprint",
+    q: {
+      en: "A Vietnamese bank hires a vendor to build a loyalty platform under an agile contract that pays per sprint. Midway through, the bank's lawyer notices that the contract does not say when intellectual property in each sprint increment passes to the bank. The vendor keeps delivering every two weeks. What should the project manager do?",
+      vi: "Một ngân hàng ở Việt Nam thuê nhà cung cấp xây nền tảng khách hàng thân thiết theo hợp đồng agile thanh toán theo sprint. Giữa chừng, luật sư của ngân hàng phát hiện hợp đồng không nói rõ khi nào quyền sở hữu trí tuệ của từng increment chuyển sang ngân hàng. Nhà cung cấp vẫn giao hàng mỗi hai tuần. Quản lý dự án nên làm gì?"
+    },
+    opts: [
+      { en: "Continue the sprints and settle the question at project close, since ownership of the code is normally resolved during contract closure.", vi: "Tiếp tục các sprint và giải quyết vấn đề khi đóng dự án, vì quyền sở hữu mã nguồn thường được xử lý lúc đóng hợp đồng." },
+      { en: "Raise the gap with the bank's legal and procurement staff and the vendor, so that a contract amendment on IP transfer is agreed while sprints continue.", vi: "Nêu khoảng trống này với pháp chế và mua sắm của ngân hàng cùng nhà cung cấp, để thống nhất phụ lục hợp đồng về chuyển giao IP trong lúc các sprint vẫn tiếp tục." },
+      { en: "Ask the vendor to stop delivering until a brand-new contract is signed, since the existing agreement is no longer valid for the work.", vi: "Yêu cầu nhà cung cấp dừng giao hàng cho đến khi ký hợp đồng mới, vì thỏa thuận hiện tại không còn hiệu lực cho công việc này." },
+      { en: "Have the Product Owner accept each increment in writing at sprint reviews, which will be enough to show that the bank owns the code.", vi: "Để Product Owner chấp nhận bằng văn bản từng increment tại sprint review, như vậy đủ để chứng minh ngân hàng sở hữu mã nguồn." }
+    ],
+    a: 1,
+    exp: "Khoảng trống trong hợp đồng cần được xử lý chủ động và hợp tác: đưa sự việc lên pháp chế, mua sắm và nhà cung cấp để ký phụ lục, mà công việc theo sprint không bị gián đoạn. Phương án A để rủi ro tranh chấp tích lũy đến lúc đóng, khi vị thế thương lượng yếu nhất. Phương án C quá mức, thỏa thuận vẫn còn hiệu lực và dừng giao hàng gây thiệt hại không cần thiết. Phương án D nhầm giữa chấp nhận increment (về chất lượng) và chuyển quyền sở hữu trí tuệ (về pháp lý)."
+  },
+  {
+    id: "N342", domain: "business", area: "scope", topic: "Thay đổi nhỏ cộng dồn vượt dung sai trong dự án lai",
+    q: {
+      en: "In a hybrid programme to modernise a hospital's patient portal in Australia, the Product Owner approves small backlog changes each sprint, each within the delegated tolerance. After eight sprints, the project manager notices that together they have added about 12 percent to the scope of the fixed-date release baselined by the steering committee. What should the project manager do?",
+      vi: "Trong một chương trình hybrid hiện đại hóa cổng bệnh nhân của một bệnh viện ở Úc, Product Owner duyệt các thay đổi backlog nhỏ mỗi sprint, mỗi thay đổi đều nằm trong dung sai được ủy quyền. Sau tám sprint, quản lý dự án nhận thấy gộp lại chúng đã làm phạm vi của bản phát hành có ngày cố định, đã được ban chỉ đạo lập baseline, tăng khoảng 12 phần trăm. Quản lý dự án nên làm gì?"
+    },
+    opts: [
+      { en: "Take no action, since every change was approved by the person authorised to order the backlog and each one stayed within the agreed tolerance.", vi: "Không làm gì, vì mọi thay đổi đều do người có thẩm quyền sắp xếp backlog duyệt và mỗi thay đổi đều nằm trong dung sai đã thống nhất." },
+      { en: "Freeze the backlog until the release and reject every further change from the Product Owner to protect the baseline, whatever its value.", vi: "Đóng băng backlog đến khi phát hành và từ chối mọi thay đổi tiếp theo của Product Owner để bảo vệ baseline, bất kể giá trị." },
+      { en: "Quietly add the extra scope to the baseline and ask the team to raise its velocity so that the fixed release date can still be met on time.", vi: "Lặng lẽ thêm phạm vi dư vào baseline và yêu cầu nhóm tăng velocity để vẫn kịp ngày phát hành cố định." },
+      { en: "Show the cumulative effect on scope, schedule and cost to the steering committee and agree together whether to rebaseline or trade items out.", vi: "Trình bày tác động cộng dồn lên phạm vi, tiến độ và chi phí cho ban chỉ đạo, rồi cùng thống nhất tái lập baseline hay đổi bớt hạng mục." }
+    ],
+    a: 3,
+    exp: "Trong chương trình lai, từng thay đổi nhỏ có thể hợp lệ nhưng tác động cộng dồn vẫn phải được theo dõi so với baseline và đưa lên cơ quan có thẩm quyền khi vượt ngưỡng chấp nhận. Giải pháp là minh bạch số liệu và để ban chỉ đạo chọn phương án. Phương án A bỏ qua tác động tổng thể. Phương án B cứng nhắc, làm mất giá trị của backlog linh hoạt. Phương án C che giấu và dồn áp lực lên velocity, không bền vững."
+  },
+  {
+    id: "N343", domain: "business", area: "scope", topic: "Mọi mục backlog đều bị gắn nhãn khẩn",
+    q: {
+      en: "A Product Owner at a Malaysian telecom provider receives requests from five department heads, and each labels its backlog items as urgent. Sprint planning keeps stalling, and developers say they cannot tell what matters most. What should the project manager do?",
+      vi: "Product Owner tại một nhà mạng ở Malaysia nhận yêu cầu từ năm trưởng phòng, và ai cũng gắn nhãn khẩn cho các mục backlog của mình. Buổi sprint planning liên tục bế tắc, developers nói không phân biệt được việc nào quan trọng nhất. Quản lý dự án nên làm gì?"
+    },
+    opts: [
+      { en: "Help the Product Owner make the ordering transparent with agreed value criteria such as cost of delay, and explain it to the department heads.", vi: "Giúp Product Owner minh bạch hóa thứ tự bằng tiêu chí giá trị đã thống nhất như cost of delay, và giải thích cho các trưởng phòng." },
+      { en: "Ask the team to simply pull items strictly in the order they were received, so that no department head can claim favouritism over any other one.", vi: "Yêu cầu nhóm cứ lấy việc đúng theo thứ tự tiếp nhận, để không trưởng phòng nào có thể cho rằng phòng khác được ưu ái hơn." },
+      { en: "Let the five department heads agree the order among themselves in a meeting and hand the team the result as a fixed, final list.", vi: "Để năm trưởng phòng tự thống nhất thứ tự trong một cuộc họp và đưa kết quả cho nhóm như một danh sách cố định, chốt." },
+      { en: "Split the team into five small groups, one for each department, and let each group work on its own department's urgent items first.", vi: "Chia nhóm thành năm nhóm nhỏ, mỗi nhóm một phòng, và để mỗi nhóm làm trước các mục khẩn của phòng mình." }
+    ],
+    a: 0,
+    exp: "Product Owner chịu trách nhiệm sắp xếp thứ tự backlog để tối đa hóa giá trị. Khi mọi thứ đều khẩn thì nhãn khẩn mất ý nghĩa, nên cần tiêu chí thống nhất (giá trị, cost of delay, rủi ro) và minh bạch lý do với các bên liên quan. Phương án B thứ tự theo thời gian đến, không phản ánh giá trị. Phương án C chuyển quyền sắp xếp khỏi Product Owner cho một cuộc thương lượng chính trị. Phương án D phá vỡ nhóm đa chức năng ổn định và tạo thêm các điểm tối ưu cục bộ."
+  },
+  {
+    id: "N344", domain: "business", area: "scope", topic: "Loại bỏ tính năng đã hứa khỏi backlog",
+    q: {
+      en: "After two release cycles, the Product Owner of a university student portal in Singapore decides to drop a long-requested timetable-sharing feature from the backlog, because usage data shows very few students would use it. Faculty representatives were told it would be delivered and are likely to be upset. What should the project manager recommend?",
+      vi: "Sau hai chu kỳ phát hành, Product Owner của cổng sinh viên một trường đại học ở Singapore quyết định bỏ tính năng chia sẻ thời khóa biểu được yêu cầu từ lâu khỏi backlog, vì dữ liệu sử dụng cho thấy rất ít sinh viên cần. Đại diện các khoa đã được báo là tính năng sẽ được giao nên nhiều khả năng sẽ không hài lòng. Quản lý dự án nên khuyến nghị điều gì?"
+    },
+    opts: [
+      { en: "Keep the feature at the bottom of the backlog without telling anyone, so that nobody is upset and the Product Owner stays flexible later.", vi: "Giữ tính năng ở cuối backlog mà không báo ai, để không ai khó chịu và Product Owner vẫn linh hoạt về sau." },
+      { en: "Ask the faculty representatives to vote on the feature and follow their vote, since they were the ones who made the original request.", vi: "Nhờ đại diện các khoa bỏ phiếu về tính năng và theo kết quả, vì họ là bên đã đưa ra yêu cầu ban đầu." },
+      { en: "Have the Product Owner explain the decision openly with the usage data, hear the concerns, and record it in the backlog and release plan.", vi: "Để Product Owner giải thích quyết định công khai cùng dữ liệu sử dụng, lắng nghe quan ngại và ghi lại trong backlog và kế hoạch phát hành." },
+      { en: "Move the feature into the next sprint to honour the earlier commitment, and drop other planned items to make room for it this time around.", vi: "Đưa tính năng vào sprint tiếp theo để giữ cam kết trước đó, và bỏ các mục khác đã dự kiến để lấy chỗ lần này." }
+    ],
+    a: 2,
+    exp: "Quản lý thay đổi trong agile dựa trên minh bạch và dữ liệu: Product Owner có quyền quyết định giá trị, nhưng cần giải thích công khai, lắng nghe và ghi nhận quyết định để duy trì niềm tin của bên liên quan. Phương án A giấu thông tin và sẽ gây bất ngờ về sau. Phương án B chuyển quyền quyết định giá trị cho một nhóm bên liên quan, bỏ qua dữ liệu. Phương án D hy sinh các mục có giá trị cao hơn chỉ để giữ lời hứa cũ."
+  },
+  {
+    id: "N345", domain: "business", area: "integration", topic: "Trở ngại thiếu dữ liệu kiểm thử ẩn danh",
+    q: {
+      en: "The developers of an agile team building a clinic-booking app in Vietnam cannot test with realistic data, because the data-protection officer has not allowed production patient data in test environments. The team has lost three days of testing in the sprint. Which THREE actions should the project manager take to help remove this impediment? (Choose THREE.)",
+      vi: "Các developers của một nhóm agile xây ứng dụng đặt lịch phòng khám ở Việt Nam không thể kiểm thử với dữ liệu thực tế, vì người phụ trách bảo vệ dữ liệu không cho dùng dữ liệu bệnh nhân thật trong môi trường kiểm thử. Nhóm đã mất ba ngày kiểm thử trong sprint. Quản lý dự án nên thực hiện BA hành động nào để giúp gỡ trở ngại này? (Chọn BA.)"
+    },
+    opts: [
+      { en: "Copy a small slice of production patient data into the test environment and promise to delete it after the sprint.", vi: "Sao chép một phần nhỏ dữ liệu bệnh nhân thật vào môi trường kiểm thử và hứa sẽ xóa sau sprint." },
+      { en: "Make the impediment visible on the team's board, with a named owner and a target date for resolution.", vi: "Làm cho trở ngại hiển thị trên bảng của nhóm, có người phụ trách cụ thể và ngày dự kiến giải quyết." },
+      { en: "Tell the team to move all testing to the end of the project, when the real production environment becomes available.", vi: "Bảo nhóm dời toàn bộ kiểm thử về cuối dự án, khi môi trường production thật đã sẵn sàng." },
+      { en: "Work with the data-protection officer and the database owner to define an approved masked or synthetic test data set.", vi: "Làm việc với người phụ trách bảo vệ dữ liệu và chủ sở hữu cơ sở dữ liệu để xác định một bộ dữ liệu kiểm thử đã che hoặc tổng hợp được phê duyệt." },
+      { en: "Ask the Product Owner to remove every story that needs patient-like data from the product backlog permanently.", vi: "Đề nghị Product Owner loại vĩnh viễn mọi user story cần dữ liệu giống bệnh nhân khỏi product backlog." },
+      { en: "Agree an interim approach with the team, such as testing with synthetic data, and track the remaining risk until the approved data set is ready.", vi: "Thống nhất với nhóm phương án tạm thời, như kiểm thử bằng dữ liệu tổng hợp, và theo dõi rủi ro còn lại cho đến khi bộ dữ liệu được duyệt sẵn sàng." }
+    ],
+    a: [1, 3, 5],
+    exp: "Câu hỏi yêu cầu chọn đủ BA đáp án đúng. Gỡ impediment gồm làm cho nó hiển thị với người phụ trách và thời hạn (B), giải quyết gốc rễ cùng người có thẩm quyền về dữ liệu (D) và có phương án tạm thời trong lúc chờ, kèm theo dõi rủi ro (F). Đáp án A vi phạm chính sách bảo vệ dữ liệu và luật hiện hành, lời hứa xóa sau không làm nó hợp lệ. Đáp án C đẩy kiểm thử về cuối nên phát hiện lỗi muộn. Đáp án E bỏ yêu cầu có giá trị chỉ vì khó kiểm thử, không phải cách gỡ trở ngại."
+  },
+  {
+    id: "N346", domain: "business", area: "integration", topic: "Pipeline CI hỏng nhiều ngày chặn nhóm",
+    q: {
+      en: "For the third day, the continuous integration pipeline of a European e-commerce team fails intermittently, so developers wait hours to merge code. The infrastructure group that owns the pipeline calls it low priority. Sprint velocity is dropping, and the Scrum Master has already raised the issue at the daily stand-up. What should the project manager do NEXT?",
+      vi: "Đã ngày thứ ba, pipeline tích hợp liên tục của một nhóm thương mại điện tử ở châu Âu hỏng chập chờn, developers phải chờ hàng giờ mới merge được mã. Nhóm hạ tầng sở hữu pipeline cho rằng việc này có độ ưu tiên thấp. Velocity của sprint đang giảm, và Scrum Master đã nêu vấn đề tại daily stand-up. Tiếp theo, quản lý dự án nên làm gì?"
+    },
+    opts: [
+      { en: "Tell the developers to merge straight into the main branch without pipeline checks until the infrastructure group is available.", vi: "Bảo developers merge thẳng vào nhánh chính mà không qua kiểm tra pipeline cho đến khi nhóm hạ tầng rảnh." },
+      { en: "Reduce the sprint scope by the lost time and let the infrastructure group fix the pipeline according to its own normal schedule for such work.", vi: "Giảm phạm vi sprint tương ứng thời gian đã mất và để nhóm hạ tầng sửa pipeline theo lịch thông thường của họ cho loại việc này." },
+      { en: "Wait for the retrospective at the end of the sprint, since impediments are meant to be discussed formally in that event.", vi: "Chờ đến retrospective cuối sprint, vì các impediment được cho là sẽ thảo luận chính thức trong sự kiện đó." },
+      { en: "Quantify the impact on delivery, escalate to the infrastructure manager to prioritise the fix, and keep the team informed of progress.", vi: "Định lượng tác động lên việc giao hàng, leo thang lên quản lý hạ tầng để ưu tiên việc sửa, và cập nhật tiến độ cho nhóm." }
+    ],
+    a: 3,
+    exp: "Gỡ impediment là trách nhiệm chủ động của người phục vụ nhóm: Scrum Master đã nêu vấn đề, quản lý dự án bổ sung bằng chứng định lượng (thời gian chờ, velocity) và leo thang đến người có quyền ưu tiên nguồn lực hạ tầng, rồi thông tin lại cho nhóm. Phương án A bỏ qua kiểm tra chất lượng, tạo rủi ro lớn hơn. Phương án B chấp nhận trở ngại như điều không đổi. Phương án C chờ retrospective là quá muộn, impediment cần được xử lý ngay khi gây thiệt hại."
+  },
+  {
+    id: "N347", domain: "business", area: "risk", topic: "Kiosk nhập khẩu giao trễ trong chương trình lai",
+    q: {
+      en: "A Singapore retailer's hybrid programme combines a predictive procurement plan for 400 self-service kiosks, imported with a 14-week lead time, and Scrum teams building the kiosk software. The supplier warns the first batch may arrive four weeks late. The software must be tested on real devices before the launch date. What is the BEST way to respond to this risk?",
+      vi: "Chương trình hybrid của một nhà bán lẻ ở Singapore kết hợp kế hoạch mua sắm predictive cho 400 kiosk tự phục vụ nhập khẩu với lead time 14 tuần và các nhóm Scrum xây phần mềm cho kiosk. Nhà cung cấp cảnh báo lô đầu có thể đến trễ bốn tuần. Phần mềm phải được thử trên thiết bị thật trước ngày ra mắt. Cách ứng phó rủi ro này tốt nhất là gì?"
+    },
+    opts: [
+      { en: "Record the risk and wait to see whether the supplier delivers late, because the risk event has not occurred yet and may not.", vi: "Ghi nhận rủi ro và chờ xem nhà cung cấp có giao trễ không, vì sự kiện rủi ro chưa xảy ra và có thể không xảy ra." },
+      { en: "Ask the Scrum teams to compress the sprints and cut testing so that the software is ready before the devices ever arrive.", vi: "Yêu cầu các nhóm Scrum nén sprint và cắt kiểm thử để phần mềm sẵn sàng trước khi thiết bị đến." },
+      { en: "Test on simulators in early sprints, plan a device-integration sprint around the delivery date, and monitor the supplier as a trigger.", vi: "Kiểm thử trên bộ mô phỏng ở các sprint đầu, lập một sprint tích hợp thiết bị quanh ngày giao hàng, và theo dõi nhà cung cấp như một dấu hiệu kích hoạt." },
+      { en: "Move the launch date by four weeks immediately and tell stakeholders to accept the new date as a change to the baseline.", vi: "Dời ngay ngày ra mắt bốn tuần và yêu cầu các bên liên quan chấp nhận ngày mới như một thay đổi của baseline." }
+    ],
+    a: 2,
+    exp: "Rủi ro đã được nhận diện thì cần chủ động ứng phó: dùng bộ mô phỏng để các sprint không bị chặn, dành sprint tích hợp quanh ngày giao hàng thực tế, đồng thời đặt dấu hiệu kích hoạt (trigger) để theo dõi nhà cung cấp. Phương án A bị động, chỉ phản ứng sau khi rủi ro xảy ra. Phương án B hy sinh chất lượng, làm tăng rủi ro khác. Phương án D phản ứng quá sớm, tự động dời baseline khi chưa thử các biện pháp giảm thiểu."
+  },
+  {
+    id: "N348", domain: "business", area: "risk", topic: "Rà soát rủi ro hằng tháng chậm hơn nhịp sprint",
+    q: {
+      en: "A hybrid programme at a Malaysian utility company reviews risks at a monthly governance board, while its Scrum teams work in one-week sprints. A team found a new integration risk on day two of a sprint but was told to wait for the next board meeting, three weeks away. What should the project manager do to improve risk management in the programme?",
+      vi: "Một chương trình hybrid tại công ty điện lực ở Malaysia rà soát rủi ro tại hội đồng quản trị hằng tháng, trong khi các nhóm Scrum làm việc theo sprint một tuần. Một nhóm phát hiện rủi ro tích hợp mới vào ngày thứ hai của sprint nhưng được bảo chờ cuộc họp hội đồng kế tiếp, còn ba tuần nữa. Quản lý dự án nên làm gì để cải thiện quản lý rủi ro của chương trình?"
+    },
+    opts: [
+      { en: "Ask the teams to stop logging risks and leave all risk identification to the monthly board, to keep one consistent, controlled process.", vi: "Yêu cầu các nhóm ngừng ghi nhận rủi ro và để hội đồng hằng tháng lo việc nhận diện rủi ro, nhằm giữ một quy trình thống nhất, có kiểm soát." },
+      { en: "Add short risk checks to the sprint events and agree thresholds that let teams escalate urgent risks to the board between meetings.", vi: "Thêm bước kiểm tra rủi ro ngắn vào các sự kiện sprint và thống nhất ngưỡng cho phép các nhóm leo thang rủi ro khẩn lên hội đồng giữa các kỳ họp." },
+      { en: "Move the governance board to a weekly meeting with every Scrum team member present, so that all risks are reviewed together.", vi: "Chuyển hội đồng quản trị sang họp hằng tuần với mọi thành viên các nhóm Scrum tham dự, để mọi rủi ro được rà soát cùng nhau." },
+      { en: "Let the Scrum teams manage all risks on their own and report to the board only the ones that have already become issues.", vi: "Để các nhóm Scrum tự quản lý mọi rủi ro và chỉ báo cáo lên hội đồng những rủi ro đã trở thành vấn đề." }
+    ],
+    a: 1,
+    exp: "Trong chương trình lai, nhịp quản trị cần khớp với nhịp phát hiện rủi ro của sprint: tích hợp kiểm tra rủi ro vào sự kiện sprint và đặt ngưỡng leo thang giữa kỳ họp, vừa nhanh vừa giữ sự thống nhất với quản trị. Phương án A ngăn rủi ro nổi lên từ nhóm gần công việc nhất. Phương án C tốn thời gian và phá nhịp tự quản của nhóm. Phương án D cắt đứt tầm nhìn của cấp chương trình đối với các rủi ro quan trọng."
+  },
+  {
+    id: "N349", domain: "business", area: "risk", topic: "Rủi ro tồn dư sau khi giảm thiểu",
+    q: {
+      en: "In a Scrum project to launch a payment feature for a Thai travel agency, the team added backlog items that reduce the risk of double charges. The risk is now rated medium instead of high, and the Product Owner wants to stop discussing it. How should the project manager handle the remaining exposure?",
+      vi: "Trong một dự án Scrum ra mắt tính năng thanh toán cho một công ty du lịch ở Thái Lan, nhóm đã thêm các mục backlog để giảm rủi ro tính tiền hai lần. Rủi ro nay được đánh giá mức trung bình thay vì cao, và Product Owner muốn ngừng bàn về nó. Quản lý dự án nên xử lý phần rủi ro còn lại thế nào?"
+    },
+    opts: [
+      { en: "Keep the residual risk on the register with an owner, get the sponsor's informed acceptance, and set a trigger to monitor it each sprint.", vi: "Giữ rủi ro tồn dư trong sổ đăng ký với người phụ trách, có sự chấp nhận có hiểu biết của nhà tài trợ, và đặt dấu hiệu kích hoạt để theo dõi mỗi sprint." },
+      { en: "Close the risk because the mitigation items are now in the backlog and its rating is no longer high, so the team can focus on delivery work.", vi: "Đóng rủi ro vì các mục giảm thiểu đã nằm trong backlog và mức đánh giá không còn cao, để nhóm tập trung vào công việc giao hàng." },
+      { en: "Transfer the risk to the payment provider by sending a letter that says it is now responsible for all double charges from now on.", vi: "Chuyển rủi ro sang nhà cung cấp thanh toán bằng một thư nói rằng từ nay họ chịu trách nhiệm cho mọi khoản tính tiền hai lần." },
+      { en: "Keep working on the mitigation with the team until the risk is eliminated completely, before any release is made to real customers.", vi: "Tiếp tục làm việc giảm thiểu với nhóm cho đến khi rủi ro được loại bỏ hoàn toàn, trước khi phát hành cho khách hàng thật." }
+    ],
+    a: 0,
+    exp: "Sau khi ứng phó, rủi ro tồn dư vẫn phải được ghi nhận, có chủ sở hữu và được người có thẩm quyền chấp nhận một cách có ý thức, đồng thời theo dõi để biết khi nào cần hành động tiếp. Phương án B đóng rủi ro khi tác động vẫn còn. Phương án C chuyển giao rủi ro cần hợp đồng và thỏa thuận thật, một lá thư đơn phương không có giá trị. Phương án D đòi loại bỏ hoàn toàn, thường không khả thi và làm chậm giá trị mà không cần thiết."
+  },
+  {
+    id: "N350", domain: "business", area: "risk", topic: "Pre-mortem trước sprint đầu tiên",
+    q: {
+      en: "A new Scrum team at an Australian government agency is about to start the first sprint for a citizen-services portal. The members feel confident, and no risks have been raised. The project manager wants to uncover threats early without making the team defensive. What should the project manager do?",
+      vi: "Một nhóm Scrum mới tại cơ quan chính phủ ở Úc sắp bắt đầu sprint đầu tiên cho cổng dịch vụ công dân. Các thành viên tự tin và chưa ai nêu rủi ro nào. Quản lý dự án muốn phát hiện sớm các mối đe dọa mà không khiến nhóm phòng thủ. Quản lý dự án nên làm gì?"
+    },
+    opts: [
+      { en: "Ask each member to email a private risk list and compile all the lists into one register before the first sprint starts.", vi: "Yêu cầu mỗi thành viên gửi email danh sách rủi ro riêng và tổng hợp mọi danh sách thành một sổ đăng ký trước khi sprint đầu tiên bắt đầu." },
+      { en: "Facilitate a pre-mortem where the team imagines failure, lists reasons, ranks them, and adds actions for top risks to the backlog.", vi: "Điều phối một buổi pre-mortem, trong đó nhóm hình dung thất bại, liệt kê lý do, xếp hạng, và đưa hành động cho các rủi ro hàng đầu vào backlog." },
+      { en: "Wait until the first sprint review to see which risks appear, since agile teams learn about risks through empirical feedback.", vi: "Chờ đến sprint review đầu tiên để xem rủi ro nào xuất hiện, vì nhóm agile học về rủi ro qua phản hồi thực nghiệm." },
+      { en: "Use the risk list from the agency's last waterfall project as the register and ask the team to approve it before sprint one.", vi: "Dùng danh sách rủi ro của dự án waterfall gần nhất của cơ quan làm sổ đăng ký và nhờ nhóm phê duyệt trước sprint một." }
+    ],
+    a: 1,
+    exp: "Pre-mortem là kỹ thuật làm nhóm tự tin nói ra điều có thể sai: tưởng tượng thất bại đã xảy ra rồi truy ngược nguyên nhân, sau đó xếp hạng và đưa việc giảm thiểu vào backlog để thực hiện trong sprint. Phương án A thu thập riêng lẻ, mất đối thoại và bối cảnh chung. Phương án C chờ rủi ro lộ ra khi đã có thiệt hại. Phương án D sao chép danh sách từ một bối cảnh khác và nhóm chỉ gật đầu, không sở hữu rủi ro."
+  },
+  {
+    id: "N351", domain: "business", area: "risk", topic: "Mùa bão làm gián đoạn nhóm phân tán",
+    q: {
+      en: "A Scrum team of eight, split between Manila and Ho Chi Minh City, is building a hotel booking platform. A typhoon-season forecast warns that Manila may suffer repeated power and internet outages for two weeks around the planned release. Nothing has happened yet. What should the project manager do?",
+      vi: "Một nhóm Scrum tám người, chia giữa Manila và TP. Hồ Chí Minh, đang xây nền tảng đặt phòng khách sạn. Dự báo mùa bão cảnh báo Manila có thể bị mất điện và mất internet nhiều lần trong hai tuần quanh ngày phát hành dự kiến. Chưa có gì xảy ra. Quản lý dự án nên làm gì?"
+    },
+    opts: [
+      { en: "Treat it as a risk: set a trigger, cross-train backups at the other site, agree remote contingencies, and reflect them in sprint planning.", vi: "Xử lý như một rủi ro: đặt dấu hiệu kích hoạt, đào tạo chéo người dự phòng ở địa điểm còn lại, thống nhất phương án làm việc từ xa và phản ánh vào sprint planning." },
+      { en: "Wait for the outages to happen, then handle them as impediments with the Scrum Master at the daily stand-up and only then adjust the sprint plan.", vi: "Chờ sự cố xảy ra rồi xử lý như các impediment cùng Scrum Master tại daily stand-up và khi đó mới điều chỉnh kế hoạch sprint." },
+      { en: "Ask the Manila members to relocate to the office for the full two weeks, whatever their personal safety situation or family needs.", vi: "Yêu cầu các thành viên ở Manila chuyển hẳn đến văn phòng làm việc trong cả hai tuần, bất kể tình hình an toàn cá nhân hay nhu cầu gia đình." },
+      { en: "Move the release one month later now, as the safest way to avoid any possible disruption to the schedule and to the team.", vi: "Dời ngay ngày phát hành một tháng, vì đó là cách an toàn nhất để tránh mọi gián đoạn có thể xảy ra với tiến độ và nhóm." }
+    ],
+    a: 0,
+    exp: "Một sự kiện chưa xảy ra nhưng có khả năng gây ảnh hưởng là rủi ro, cần được nhận diện, có người phụ trách, dấu hiệu kích hoạt và kế hoạch dự phòng, đồng thời đưa vào kế hoạch sprint. Phương án B chờ xảy ra rồi mới phản ứng, bỏ lỡ cơ hội chuẩn bị. Phương án C đặt an toàn của thành viên sau tiến độ, trái trách nhiệm chăm sóc con người của người lãnh đạo. Phương án D phản ứng quá mức, mất cả giá trị và niềm tin khi chưa thử biện pháp nhẹ hơn."
+  },
+  {
+    id: "N352", domain: "business", area: "integration", topic: "Chứng minh cải tiến cổng duyệt bằng lead time",
+    q: {
+      en: "A hybrid programme in a Vietnamese manufacturer's IT department replaced thick gate documents with a short demo-based review of the working increment for one release. The PMO doubts that this reduced approval time. The project manager wants to share the practice as an organizational process asset. What should the project manager do?",
+      vi: "Một chương trình hybrid tại phòng CNTT của một nhà máy ở Việt Nam đã thay các hồ sơ cổng dày bằng một buổi rà soát ngắn dựa trên demo increment chạy được cho một bản phát hành. PMO nghi ngờ việc này có rút ngắn thời gian phê duyệt. Quản lý dự án muốn chia sẻ thực hành này như một tài sản quy trình của tổ chức. Quản lý dự án nên làm gì?"
+    },
+    opts: [
+      { en: "Describe the practice in the lessons learned register, based on the team's impression that approvals felt a lot faster than before.", vi: "Mô tả thực hành trong sổ bài học kinh nghiệm, dựa trên cảm nhận của nhóm rằng việc phê duyệt có vẻ nhanh hơn trước rất nhiều." },
+      { en: "Ask the PMO to adopt the new gate format for all programmes at once, since the release was delivered successfully and on time.", vi: "Đề nghị PMO áp dụng định dạng cổng mới cho mọi chương trình ngay lập tức, vì bản phát hành đã giao thành công và đúng hạn." },
+      { en: "Keep the practice inside the team and avoid sharing it, since other programmes have different contexts, risks and governance needs.", vi: "Giữ thực hành trong nhóm và tránh chia sẻ, vì các chương trình khác có bối cảnh, rủi ro và nhu cầu quản trị khác." },
+      { en: "Compare approval lead time before and after, note the context, and add the evidence-backed practice to the PMO's process assets.", vi: "So sánh lead time phê duyệt trước và sau, ghi chú bối cảnh, và đưa thực hành có bằng chứng vào tài sản quy trình của PMO." }
+    ],
+    a: 3,
+    exp: "Cải tiến liên tục cần bằng chứng: đo lead time phê duyệt trước và sau, ghi rõ bối cảnh để người khác biết khi nào áp dụng, rồi đưa vào tài sản quy trình tổ chức (OPA) để các dự án tùy chỉnh phù hợp. Phương án A dựa vào cảm nhận chủ quan. Phương án B áp dụng đồng loạt khi chưa có bằng chứng và bỏ qua tùy chỉnh theo bối cảnh. Phương án C bỏ phí bài học, trái mục đích của quản lý tri thức trong tổ chức."
+  },
+  {
+    id: "N353", domain: "business", area: "integration", topic: "Retro dựa trên biểu đồ cycle time",
+    q: {
+      en: "A Scrum team at an Indonesian fintech has used the same retrospective format for months and the discussions have become repetitive. Story cycle time is now unpredictable, with several stories taking three times longer than the rest, but the team has never examined why. What should the project manager encourage the Scrum Master to do?",
+      vi: "Một nhóm Scrum tại công ty fintech ở Indonesia dùng cùng một định dạng retrospective suốt nhiều tháng và các cuộc thảo luận đã lặp đi lặp lại. Cycle time của các story nay khó đoán, nhiều story mất gấp ba lần số còn lại, nhưng nhóm chưa từng xem xét nguyên nhân. Quản lý dự án nên khuyến khích Scrum Master làm gì?"
+    },
+    opts: [
+      { en: "Cancel the retrospectives for a while and replace them with a monthly cycle time report that is sent to senior management.", vi: "Hủy retrospective một thời gian và thay bằng báo cáo cycle time hằng tháng được gửi cho quản lý cấp cao." },
+      { en: "Ask the team to give larger story point values, so that the long stories no longer look like outliers on the chart.", vi: "Yêu cầu nhóm ước tính story point lớn hơn, để các story dài không còn trông như điểm ngoại lai trên biểu đồ." },
+      { en: "Bring a cycle time scatterplot to the retrospective, let the team study the outliers, and pick an experiment to try.", vi: "Mang biểu đồ phân tán cycle time đến retrospective, để nhóm xem các điểm ngoại lai và chọn một thử nghiệm để thực hiện." },
+      { en: "Analyse the outliers alone and issue a corrective action plan for the team to follow from the next sprint onward.", vi: "Tự phân tích các điểm ngoại lai và ban hành kế hoạch hành động khắc phục để nhóm làm theo từ sprint kế tiếp trở đi." }
+    ],
+    a: 2,
+    exp: "Retrospective hiệu quả khi nhóm dùng dữ liệu của chính mình (như cycle time) để tự phát hiện vấn đề và chọn thử nghiệm cải tiến nhỏ, có thể kiểm chứng. Phương án A bỏ mất vòng cải tiến của chính nhóm. Phương án B chỉnh số đo để che vấn đề thay vì tìm nguyên nhân. Phương án D áp đặt giải pháp từ bên ngoài, trái với tính tự quản của nhóm và dễ bị kháng cự."
+  },
+  {
+    id: "N354", domain: "business", area: "integration", topic: "Retro chỉ toàn than phiền ngoài tầm kiểm soát",
+    q: {
+      en: "The retrospectives of an agile team at a Singapore telecom keep turning into complaints about slow approvals by the security department, the office air conditioning and top management's strategy. The team leaves each retrospective frustrated and with no actions. What should the project manager do?",
+      vi: "Các buổi retrospective của một nhóm agile tại một công ty viễn thông ở Singapore cứ biến thành những lời than phiền về việc bộ phận bảo mật phê duyệt chậm, máy lạnh văn phòng và chiến lược của lãnh đạo cấp cao. Mỗi lần nhóm đều ra về bực bội và không có hành động nào. Quản lý dự án nên làm gì?"
+    },
+    opts: [
+      { en: "Tell the team to stop raising topics that it cannot change and to keep the retrospectives for technical items only from now on.", vi: "Bảo nhóm đừng nêu các chủ đề nhóm không thay đổi được và từ nay chỉ dùng retrospective cho các vấn đề kỹ thuật." },
+      { en: "Present all the complaints to top management in one report, and wait for a response before holding the next retrospective.", vi: "Trình bày mọi lời than phiền cho lãnh đạo cấp cao trong một báo cáo và chờ phản hồi trước khi tổ chức retrospective kế tiếp." },
+      { en: "Skip the next retrospective so that the team has more time to deliver backlog items and stops wasting effort on complaints.", vi: "Bỏ retrospective kế tiếp để nhóm có thêm thời gian giao các mục backlog và đỡ lãng phí công sức vào than phiền." },
+      { en: "Help the team separate what it can influence from what it cannot, run improvement experiments on the first group, and escalate the second as impediments.", vi: "Giúp nhóm tách điều có thể tác động với điều không thể, chạy thử nghiệm cải tiến cho nhóm đầu, và leo thang nhóm sau như các impediment." }
+    ],
+    a: 3,
+    exp: "Người lãnh đạo phục vụ giúp nhóm tập trung vào vòng ảnh hưởng của mình: việc nhóm kiểm soát được thì thành thử nghiệm cải tiến cụ thể, việc ngoài tầm với thì ghi vào danh sách impediment và leo thang cho người có thẩm quyền. Phương án A cấm nhóm nói, làm mất an toàn tâm lý và bỏ sót vấn đề thật. Phương án B gom than phiền gửi lên mà không chọn lọc, nhóm không có hành động. Phương án C bỏ qua retrospective, mất cơ hội cải tiến."
+  },
+  {
+    id: "N355", domain: "business", area: "stakeholder", topic: "Lãnh đạo cấp cao vắng mặt khi chuyển đổi agile",
+    q: {
+      en: "A Malaysian bank is moving its digital division to agile. Teams run sprints well, but senior executives still ask for monthly status decks and rarely attend sprint reviews, so decisions on blocked items take weeks. Which TWO actions would BEST support this organizational change? (Choose TWO.)",
+      vi: "Một ngân hàng ở Malaysia đang chuyển khối số sang agile. Các nhóm chạy sprint tốt, nhưng lãnh đạo cấp cao vẫn đòi báo cáo trạng thái hằng tháng và hiếm khi dự sprint review, nên các quyết định về hạng mục bị chặn mất nhiều tuần. Hai hành động nào hỗ trợ tốt nhất cho thay đổi tổ chức này? (Chọn HAI.)"
+    },
+    opts: [
+      { en: "Ask the teams to produce more detailed monthly decks, so that executives get answers in the form they prefer.", vi: "Yêu cầu các nhóm làm báo cáo hằng tháng chi tiết hơn, để lãnh đạo nhận câu trả lời theo dạng họ ưa thích." },
+      { en: "Require executives to attend every daily stand-up and give instructions to developers on task assignments.", vi: "Yêu cầu lãnh đạo dự mọi daily stand-up và chỉ đạo developers về việc phân công công việc." },
+      { en: "Invite executives to sprint reviews to see working increments, and agree a fast route for them to decide on escalated impediments.", vi: "Mời lãnh đạo dự sprint review để xem các increment chạy được, và thống nhất đường đi nhanh để họ quyết định các impediment được leo thang." },
+      { en: "Delay further rollout until all executives have completed a formal certification course and passed the final examination.", vi: "Hoãn việc triển khai tiếp cho đến khi mọi lãnh đạo hoàn thành khóa chứng chỉ chính thức và vượt qua bài thi cuối." },
+      { en: "Offer executives short coaching on servant leadership and empirical control, using the teams' own burnup and cycle time data.", vi: "Cung cấp cho lãnh đạo buổi coaching ngắn về lãnh đạo phục vụ và kiểm soát thực nghiệm, dùng chính dữ liệu burnup và cycle time của các nhóm." }
+    ],
+    a: [2, 4],
+    exp: "Câu hỏi yêu cầu chọn đủ HAI đáp án đúng. Chuyển đổi agile cần lãnh đạo tham gia theo cách phù hợp: xem sản phẩm chạy được tại sprint review, có đường quyết định nhanh cho impediment (C), và được huấn luyện về lãnh đạo phục vụ, kiểm soát thực nghiệm bằng dữ liệu thật của nhóm (E). Đáp án A củng cố cách làm cũ, tốn công mà không đổi hành vi. Đáp án B biến daily stand-up thành họp chỉ đạo, làm mất tính tự quản của nhóm. Đáp án D trì hoãn không cần thiết, chứng chỉ không bảo đảm đổi hành vi."
+  },
+  {
+    id: "N356", domain: "business", area: "stakeholder", topic: "Một huấn luyện viên agile cho mười hai nhóm",
+    q: {
+      en: "An insurer in Singapore has twelve new Scrum teams but only one agile coach, and the teams are growing frustrated waiting for help. The sponsor asks the project manager how to continue the transformation without hiring many more coaches. What should the project manager recommend?",
+      vi: "Một công ty bảo hiểm ở Singapore có mười hai nhóm Scrum mới nhưng chỉ một huấn luyện viên agile, và các nhóm ngày càng bực vì phải chờ hỗ trợ. Nhà tài trợ hỏi quản lý dự án cách tiếp tục chuyển đổi mà không phải thuê thêm nhiều coach. Quản lý dự án nên khuyến nghị gì?"
+    },
+    opts: [
+      { en: "Have the coach write a detailed rulebook so that all twelve teams follow the same practices without needing any coaching.", vi: "Để coach viết một cuốn quy tắc chi tiết để cả mười hai nhóm theo cùng thực hành mà không cần huấn luyện." },
+      { en: "Build internal capacity through Scrum Masters and communities of practice, and focus the coach where support is needed most.", vi: "Xây năng lực nội bộ qua các Scrum Master và cộng đồng thực hành, và tập trung coach vào nơi cần hỗ trợ nhiều nhất." },
+      { en: "Pause eleven teams and let the coach work with one team at a time until it is mature, then move on to the next team.", vi: "Tạm dừng mười một nhóm và để coach làm việc với từng nhóm một cho đến khi nhóm đó trưởng thành, rồi sang nhóm kế." },
+      { en: "Hire an outsourced vendor to run all ceremonies for the teams, so that Scrum Masters can focus on development work instead of coaching.", vi: "Thuê nhà cung cấp bên ngoài điều hành toàn bộ các sự kiện của các nhóm, để Scrum Master tập trung vào công việc phát triển thay vì huấn luyện." }
+    ],
+    a: 1,
+    exp: "Mở rộng chuyển đổi agile bền vững bằng cách xây năng lực nội bộ: Scrum Master đóng vai coach tại nhóm, cộng đồng thực hành chia sẻ kinh nghiệm, còn coach chuyên trách tập trung vào nơi cần nhất. Phương án A coi agile là bộ quy tắc cứng, trái nguyên tắc thích nghi. Phương án C làm chậm cả tổ chức và mất giá trị. Phương án D thuê ngoài việc vận hành sự kiện, nhóm không học và không tự quản được."
+  },
+  {
+    id: "N357", domain: "business", area: "resource", topic: "Chính sách quay lại văn phòng giữa release",
+    q: {
+      en: "Halfway through a release, a Vietnamese software company announces that all staff must work in the office five days a week, ending a remote arrangement that the Scrum team's working agreement relied on. Two developers say they may resign, and the team's velocity is already slipping. What should the project manager do FIRST?",
+      vi: "Giữa một đợt release, một công ty phần mềm ở Việt Nam thông báo mọi nhân viên phải làm tại văn phòng năm ngày mỗi tuần, chấm dứt thỏa thuận làm việc từ xa mà working agreement của nhóm Scrum dựa vào. Hai developer nói có thể nghỉ việc, và velocity của nhóm đã bắt đầu giảm. Trước hết, quản lý dự án nên làm gì?"
+    },
+    opts: [
+      { en: "Remind the team that the company policy is binding and ask them to adjust their working agreement without any further discussion.", vi: "Nhắc nhóm rằng chính sách công ty là bắt buộc và yêu cầu họ điều chỉnh working agreement mà không bàn thêm gì nữa." },
+      { en: "Offer the two developers an exemption privately and keep it confidential, so that other team members do not ask for the same.", vi: "Đề nghị riêng hai developer được miễn và giữ kín, để các thành viên khác trong nhóm không đòi tương tự." },
+      { en: "Listen to the team's concerns, review the impact on capacity and the working agreement together, and escalate real constraints.", vi: "Lắng nghe quan ngại của nhóm, cùng rà soát tác động lên năng lực và working agreement, và leo thang các ràng buộc thực tế." },
+      { en: "Add temporary headcount from another team immediately, so that the release date stays safe whether or not developers leave.", vi: "Bổ sung ngay nhân sự tạm thời từ nhóm khác, để ngày phát hành vẫn an toàn dù developers có nghỉ hay không." }
+    ],
+    a: 2,
+    exp: "Thay đổi từ tổ chức tác động trực tiếp đến nhóm: người lãnh đạo phục vụ lắng nghe, cùng nhóm đánh giá tác động lên năng lực và cập nhật working agreement, đồng thời đưa các ràng buộc có thật lên cấp quản lý thay vì chỉ truyền đạt một chiều. Phương án A bỏ qua con người và làm giảm niềm tin. Phương án B tạo bất công và thiếu minh bạch. Phương án D thêm người vội vàng, vừa tốn kém vừa làm nhiễu nhóm đang ổn định mà không giải quyết gốc rễ."
+  },
+  {
+    id: "N358", domain: "business", area: "scope", topic: "Lũ lụt làm thay đổi nhu cầu giao hàng",
+    q: {
+      en: "A Vietnamese last-mile delivery company develops its customer app in Scrum. After severe flooding in several provinces, order volumes in affected areas surge and customers complain about opaque delivery delays. The Product Owner wants a delay-notification feature that is currently low in the backlog. What should the project manager recommend?",
+      vi: "Một công ty giao hàng chặng cuối ở Việt Nam phát triển ứng dụng khách hàng bằng Scrum. Sau trận lũ lớn ở nhiều tỉnh, lượng đơn tại các vùng bị ảnh hưởng tăng vọt và khách phàn nàn về việc giao trễ không rõ ràng. Product Owner muốn có tính năng thông báo trễ hiện đang ở thứ hạng thấp trong backlog. Quản lý dự án nên khuyến nghị gì?"
+    },
+    opts: [
+      { en: "Help the Product Owner reorder the backlog with the new data, refine the feature, and pull it in at the next sprint planning session.", vi: "Giúp Product Owner sắp xếp lại backlog theo dữ liệu mới, tinh chỉnh tính năng, và đưa vào ở buổi sprint planning kế tiếp." },
+      { en: "Add the feature to the current sprint immediately on top of the existing work, because the situation is urgent for customers.", vi: "Thêm ngay tính năng vào sprint hiện tại chồng lên công việc đang có, vì tình hình khẩn cấp với khách hàng." },
+      { en: "Open a formal change request and let a change board decide before the team is allowed to discuss it in refinement.", vi: "Mở yêu cầu thay đổi chính thức và để hội đồng thay đổi quyết định trước khi nhóm được phép bàn trong refinement." },
+      { en: "Keep the backlog unchanged, as the flooding is only temporary and the roadmap was agreed with stakeholders for the year.", vi: "Giữ nguyên backlog, vì lũ lụt chỉ tạm thời và lộ trình đã được thống nhất với các bên liên quan cho cả năm." }
+    ],
+    a: 0,
+    exp: "Backlog là tài liệu sống: khi môi trường bên ngoài đổi, Product Owner sắp xếp lại dựa trên dữ liệu, nhóm tinh chỉnh và đưa vào ở ranh giới sprint kế tiếp, bảo vệ Sprint Goal đang chạy. Phương án B nhồi thêm vào sprint đang chạy, làm quá tải và mất cam kết. Phương án C áp quy trình thay đổi predictive, làm chậm phản ứng. Phương án D bám lộ trình cũ, bỏ lỡ giá trị khách hàng đang cần ngay."
+  },
+  {
+    id: "N359", domain: "business", area: "scope", topic: "Nhà mạng tắt sóng 3G và người dùng thiết bị cũ",
+    q: {
+      en: "A Malaysian agritech start-up is building a crop-monitoring app through Scrum. A mobile operator announces it will switch off its 3G network in six months, and market research shows about a third of the target farmers use older phones that rely on it. The backlog assumes all users have 4G. What should the project manager do?",
+      vi: "Một start-up công nghệ nông nghiệp ở Malaysia đang xây ứng dụng theo dõi cây trồng bằng Scrum. Một nhà mạng thông báo sẽ tắt mạng 3G sau sáu tháng, và nghiên cứu thị trường cho thấy khoảng một phần ba nông dân mục tiêu dùng điện thoại cũ phụ thuộc vào mạng này. Backlog đang giả định mọi người dùng đều có 4G. Quản lý dự án nên làm gì?"
+    },
+    opts: [
+      { en: "Ask the Product Owner to run a spike on low-bandwidth use, then adjust the backlog and release plan from the findings.", vi: "Đề nghị Product Owner chạy một spike về việc dùng băng thông thấp, rồi điều chỉnh backlog và kế hoạch phát hành theo kết quả." },
+      { en: "Ignore the announcement, since the farmers are expected to upgrade their phones before the network is switched off in six months.", vi: "Bỏ qua thông báo, vì nông dân được cho là sẽ nâng cấp điện thoại trước khi mạng bị tắt sau sáu tháng." },
+      { en: "Ask the sponsor to extend the project by six months so that the team can redo all designs for the older phones.", vi: "Đề nghị nhà tài trợ gia hạn dự án sáu tháng để nhóm làm lại toàn bộ thiết kế cho các điện thoại cũ." },
+      { en: "Drop the farmers with older phones from the target market so that the original scope and release plan stay unchanged for now.", vi: "Loại nông dân dùng điện thoại cũ khỏi thị trường mục tiêu để phạm vi và kế hoạch phát hành ban đầu không đổi." }
+    ],
+    a: 0,
+    exp: "Thay đổi bên ngoài ảnh hưởng đến giả định của backlog cần được kiểm chứng bằng dữ liệu: spike hoặc thử nghiệm với người dùng giúp Product Owner hiểu nhu cầu thật, rồi điều chỉnh thứ tự backlog và kế hoạch phát hành theo từng sprint. Phương án B dựa vào giả định không có bằng chứng. Phương án C phản ứng quá mức, làm lại toàn bộ khi chưa biết nhu cầu. Phương án D tự thu hẹp thị trường chỉ để giữ kế hoạch, bỏ qua giá trị cho một phần ba người dùng."
+  },
+  {
+    id: "N360", domain: "business", area: "cost", topic: "Thị trường nhân sự nóng làm vượt ngân sách",
+    q: {
+      en: "A Scrum team at a Singapore fintech is funded for 18 sprints with a fixed budget. A hot labour market lets recruiters poach developers: two have left, and replacements cost 30 percent more in salary and ramp-up. The burnup now shows the planned scope will not be completed within the budget. What should the project manager do?",
+      vi: "Một nhóm Scrum tại công ty fintech ở Singapore được cấp ngân sách cố định cho 18 sprint. Thị trường nhân sự nóng khiến các nhà tuyển dụng săn developers: hai người đã nghỉ, và người thay thế tốn thêm 30 phần trăm về lương và thời gian làm quen. Biểu đồ burnup nay cho thấy phạm vi dự kiến sẽ không hoàn thành trong ngân sách. Quản lý dự án nên làm gì?"
+    },
+    opts: [
+      { en: "Ask the remaining developers to work overtime each sprint to keep the burnup on track without needing any extra budget at all.", vi: "Yêu cầu các developers còn lại làm thêm giờ mỗi sprint để burnup đi đúng hướng mà không cần thêm bất kỳ ngân sách nào." },
+      { en: "Cut testing and refinement time in each sprint so that the cost per story falls and the original budget holds on paper.", vi: "Cắt thời gian kiểm thử và refinement trong mỗi sprint để chi phí trên mỗi story giảm và ngân sách ban đầu được giữ trên giấy." },
+      { en: "Update the cost forecast with the new run rate, set out options on retention, scope or funding, and let the sponsor and Product Owner decide.", vi: "Cập nhật dự báo chi phí theo mức chi mới, nêu các phương án về giữ chân nhân sự, phạm vi hoặc vốn, và để nhà tài trợ cùng Product Owner quyết định." },
+      { en: "Hire three juniors at the lower pay scale immediately to restore velocity, and absorb the extra cost in the project contingency reserve for now.", vi: "Thuê ngay ba nhân sự junior ở thang lương thấp để khôi phục velocity, và hấp thụ chi phí phát sinh vào dự phòng của dự án trước mắt." }
+    ],
+    a: 2,
+    exp: "Biến động thị trường bên ngoài tác động đến chi phí: quản lý dự án cập nhật dự báo theo run rate mới, minh bạch các lựa chọn (giữ chân, đánh đổi phạm vi, thêm vốn) để nhà tài trợ và Product Owner quyết định. Phương án A làm thêm giờ kéo dài, không bền vững. Phương án B hy sinh chất lượng và refinement, tạo nợ kỹ thuật. Phương án D tự quyết dùng dự phòng và giả định junior khôi phục velocity ngay, không có cơ sở."
+  },
 ];

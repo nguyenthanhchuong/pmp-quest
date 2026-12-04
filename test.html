@@ -53,11 +53,11 @@
   test("Ngân hàng có đủ cả 3 domain", () => {
     Logic.DOMAINS.forEach(d => yes(QUESTIONS.some(q => q.domain === d), "thiếu domain " + d));
   });
-  // Đề cương 2026: khoảng 60% câu là agile hoặc hybrid. Đo theo từ khóa nên chỉ là ước lượng, ngưỡng sàn đặt 50%.
+  // Đề cương 2026: khoảng 60% câu là agile hoặc hybrid. Đo theo từ khóa nên chỉ là ước lượng, ngưỡng sàn đặt 58%.
   const AGILE_WORDS = /\b(sprint|scrum|backlog|agile|kanban|user stor|velocity|product owner|retrospective|iteration|stand-up|standup|story point|burndown|burnup|definition of done|self-organi|increment|MVP|epic|spike|planning poker|WIP|cycle time|lead time|information radiator|servant|hybrid)/i;
-  test("Ngân hàng: ít nhất 50% câu nói về agile hoặc hybrid (đề cương 2026: khoảng 60%)", () => {
+  test("Ngân hàng: ít nhất 58% câu nói về agile hoặc hybrid (đề cương 2026: khoảng 60%)", () => {
     const n = QUESTIONS.filter(q => AGILE_WORDS.test(q.q.en + " " + q.opts.map(o => o.en).join(" "))).length;
-    yes(n / QUESTIONS.length >= 0.5, "agile/hybrid chỉ " + Math.round(n / QUESTIONS.length * 100) + "%");
+    yes(n / QUESTIONS.length >= 0.58, "agile/hybrid chỉ " + Math.round(n / QUESTIONS.length * 100) + "%");
   });
   test("Ngân hàng: tỷ lệ domain gần 33/41/26 (chênh không quá 3 điểm)", () => {
     Logic.DOMAINS.forEach(d => {

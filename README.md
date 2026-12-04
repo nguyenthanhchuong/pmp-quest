@@ -49,7 +49,8 @@ PMI hay các khoá luyện thi, và chưa được PMI kiểm duyệt. Câu nghi
   id không còn mã hoá domain. Phần phân loại do người viết app tự xét từng câu, không phải PMI phân loại.
 - **Đã thêm 260 câu agile / hybrid / AI (05/12/2026, mã N001-N260):** ngân hàng 696 câu, đúng tỷ lệ 33/41/26. Tỷ lệ câu agile hoặc
   hybrid (đo theo từ khóa, chỉ là ước lượng) tăng từ 33% lên khoảng 57%; có 45 câu về AI trong quản lý dự án.
-- **Còn lệch so với đề cương** (chưa sửa): (1) chưa đạt đủ 60% agile/hybrid và chưa phân loại từng câu theo predictive/agile/hybrid
+- **Đã thêm 100 câu agile/hybrid nữa (05/12/2026, N261-N360):** ngân hàng 796 câu = 263 People / 326 Process / 207 Business (33/41/26), agile/hybrid theo từ khóa 60,2%.
+- **Còn lệch so với đề cương** (chưa sửa): (1) chưa phân loại từng câu theo predictive/agile/hybrid
   bằng nhãn riêng. (2) Chưa có case study, kéo thả, ghép cặp, bấm vào hình, nên nghỉ lần đầu không nằm sau phần case study như đề thật.
 - Mốc 70% trong kết quả thi thử là mốc tự đặt để theo dõi, không phải điểm chuẩn của PMI.
 
