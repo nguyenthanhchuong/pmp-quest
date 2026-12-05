@@ -790,7 +790,7 @@ function renderQuestion() {
       <div class="quiz-foot">
         ${s.mode === "mock" ? `<button type="button" class="btn ghost" data-q="prev" ${s.idx === sec.lo ? "disabled" : ""}>◀ Trước</button>
         <button type="button" class="btn ghost${s.flags[s.idx] ? " on" : ""}" id="q-mark" data-q="mark" aria-pressed="${s.flags[s.idx]}" title="Đánh dấu xem lại (M)">${s.flags[s.idx] ? "🔖 Bỏ dấu" : "🔖 Đánh dấu"}</button>` : ""}
-        <button type="button" class="btn primary" id="q-next" data-q="next" ${s.mode === "mock" ? "" : "disabled"}>${s.mode === "mock" ? (last ? (sec.final ? "Xem & nộp bài" : "Xem & kết thúc phần") : "Tiếp ▶") : assign || pull || hot ? "Xác nhận (" + nPlaced + "/" + (pull ? q.blanks.length : hot ? q.a.length : q.items.length) + ")" : multi ? "Xác nhận (0/" + need + ")" : "Tiếp tục"}</button>
+        <button type="button" class="btn primary" id="q-next" data-q="next" ${s.mode === "mock" ? "" : "disabled"}>${s.mode === "mock" ? (last ? (sec.final ? "Xem & nộp bài" : "Xem & kết thúc phần") : "Tiếp ▶") : assign || pull || hot ? "Xác nhận (" + nPlaced + "/" + (pull ? q.blanks.length : hot ? q.a.length : q.items.length) + ")" : multi ? "Xác nhận (0/" + need + ")" : "Xác nhận"}</button>
       </div>
     </div>`;
   $("quiz").scrollTop = 0;
@@ -823,7 +823,12 @@ function pickOption(di) {
     saveMockSession();
     return;
   }
-  answerNow(q, orig);
+  // Luyện tập (Học, Ôn tập, PM Area, Case): chạm chỉ chọn, bấm Xác nhận mới chấm và hiện kết quả, đáp án, giải thích.
+  if (s.locked) return;
+  s.picked = s.picked === orig ? -1 : orig;                   // bấm lại đáp án đang chọn thì bỏ chọn
+  document.querySelectorAll("#quiz .opt").forEach((b, i) => { const on = s.order[i] === s.picked; b.classList.toggle("picked", on); b.setAttribute("aria-pressed", on ? "true" : "false"); });
+  const nb = $("q-next");
+  if (nb) { nb.disabled = s.picked < 0; nb.textContent = "Xác nhận"; }
 }
 
 // ===== Ghép cặp / phân loại kéo thả =====
@@ -1093,6 +1098,7 @@ function answerNow(q, chosen) {
   } else document.querySelectorAll("#quiz .opt").forEach((b, i) => {
     b.disabled = true;
     const isWant = want.includes(s.order[i]), isPicked = chosenArr.includes(s.order[i]);
+    b.classList.remove("picked");
     if (isWant) b.classList.add("correct");
     if (isWant && !isPicked) b.classList.add("missed");      // đáp án đúng mà bạn bỏ sót
     else if (!isWant && isPicked) b.classList.add("wrong");
@@ -1139,6 +1145,10 @@ function goNext(skipped) {
   }
   if (s.mode !== "mock" && Logic.isMulti(cur) && !s.locked) {
     if (s.picks.length === cur.a.length) answerNow(cur, s.picks.slice());   // nút Xác nhận
+    return;
+  }
+  if (s.mode !== "mock" && !s.locked) {                                      // câu một đáp án: nút Xác nhận
+    if (s.picked >= 0) answerNow(cur, s.picked);
     return;
   }
   if (s.mode === "mock") { mockGo(1); return; }

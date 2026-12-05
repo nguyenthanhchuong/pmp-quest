@@ -8,6 +8,8 @@ Mở: https://nguyenthanhchuong.github.io/pmp-quest/
 
 ## Cách chơi
 
+**Mọi dạng câu trong Học, Ôn tập, PM Area và Case đều làm theo hai bước:** chọn đáp án (câu một đáp án: chạm để chọn, chạm lại để bỏ; các dạng khác như nhiều đáp án, ghép cặp, kéo thả, pull-down, hotspot) rồi bấm **Xác nhận** để chấm và xem kết quả, đáp án đúng và giải thích. Phím: A-D chọn, Enter xác nhận rồi Enter sang câu tiếp. Thi thử vẫn không hiện đáp án giữa chừng.
+
 | Mục | Mô tả |
 |---|---|
 | **Bản đồ** | Chia theo 3 domain (People, Process, Business Environment). Mỗi màn 5 câu, không có mạng: làm hết là qua màn và mở màn kế tiếp. Sao theo số câu sai: 0 sai = 3 sao, 1 sai = 2 sao, từ 2 sai = 1 sao; chơi lại màn để lấy thêm sao |
