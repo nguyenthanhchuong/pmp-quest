@@ -58,7 +58,8 @@
   const isMultiQ = q => !q.type && Array.isArray(q.a);
   const ASSIGN = () => QUESTIONS.filter(q => q.type === "match" || q.type === "sort");
   const PULL = () => QUESTIONS.filter(q => q.type === "pull");
-  const allText = q => q.q.en + " " + (q.opts ? q.opts : q.items ? q.items.concat(q.targets) : [].concat(...q.blanks.map(b => b.opts), { en: q.text.en })).map(o => o.en).join(" ");
+  const HOT = () => QUESTIONS.filter(q => q.type === "hotspot");
+  const allText = q => q.type === "hotspot" ? q.q.en + " " + q.figure.title.en : q.q.en + " " + (q.opts ? q.opts : q.items ? q.items.concat(q.targets) : [].concat(...q.blanks.map(b => b.opts), { en: q.text.en })).map(o => o.en).join(" ");
   // Đề cương 2026: khoảng 60% câu là agile hoặc hybrid. Đo theo từ khóa nên chỉ là ước lượng, ngưỡng sàn đặt 58%.
   const AGILE_WORDS = /\b(sprint|scrum|backlog|agile|kanban|user stor|velocity|product owner|retrospective|iteration|stand-up|standup|story point|burndown|burnup|definition of done|self-organi|increment|MVP|epic|spike|planning poker|WIP|cycle time|lead time|information radiator|servant|hybrid)/i;
   test("Ngân hàng: ít nhất 58% câu nói về agile hoặc hybrid (đề cương 2026: khoảng 60%)", () => {
@@ -263,6 +264,80 @@
     yes(bad(c => { c.blanks[0].opts[0].vi = " "; }), "không bắt thiếu bản dịch");
     yes(bad(c => { c.exp = ""; }), "không bắt thiếu giải thích");
     yes(bad(c => { c.type = "dropdown"; }), "không bắt type lạ");
+  });
+  // ---------- Câu hotspot (bấm vào đúng vùng trên hình) ----------
+  test("Câu hotspot: có đủ số lượng, đủ 5 loại hình, đủ domain, có câu bấm hai vùng", () => {
+    const h = HOT();
+    yes(h.length >= 18, "ít câu hotspot: " + h.length);
+    ["chart", "grid", "network", "gantt", "flow"].forEach(k => yes(h.some(q => q.figure.kind === k), "thiếu loại hình " + k));
+    Logic.DOMAINS.forEach(d => yes(h.some(q => q.domain === d), "thiếu domain " + d));
+    yes(h.some(q => q.a.length === 2), "thiếu câu bấm hai vùng");
+  });
+  test("Câu hotspot: bấm đúng và đủ các vùng thì đúng (không phụ thuộc thứ tự); thiếu, thừa, sai, rỗng thì sai", () => {
+    HOT().forEach(q => {
+      const n = Logic.hotSpots(q), wrong = [...Array(n).keys()].find(i => !q.a.includes(i));
+      yes(Logic.isCorrect(q, q.a.slice()) && Logic.isCorrect(q, q.a.slice().reverse()), q.id + ": chọn đúng bị chấm sai");
+      yes(!Logic.isCorrect(q, q.a.concat(wrong)), q.id + ": chọn thừa vẫn đúng");
+      yes(!Logic.isCorrect(q, [wrong].concat(q.a.slice(1))), q.id + ": chọn sai một vùng vẫn đúng");
+      if (q.a.length > 1) yes(!Logic.isCorrect(q, q.a.slice(1)), q.id + ": chọn thiếu vẫn đúng");
+      yes(!Logic.isCorrect(q, []) && !Logic.isCorrect(q, -1) && !Logic.isCorrect(q, null) && !Logic.isCorrect(q, q.a.concat(q.a)), q.id + ": trả lời rỗng hoặc lặp được chấm đúng");
+      yes(Logic.isHot(q) && !Logic.isMulti(q) && !Logic.isAssign(q) && !Logic.isPull(q), q.id + ": phân loại kiểu sai");
+      eq(Logic.correctSet(q), q.a);
+    });
+  });
+  test("Câu hotspot: vị trí vùng đúng không dồn (không quá 35% câu là vùng đầu, không quá 35% là vùng cuối)", () => {
+    const h = HOT().filter(q => q.a.length === 1);
+    yes(h.filter(q => q.a[0] === 0).length / h.length <= 0.35, "vùng đúng quá hay là vùng đầu");
+    yes(h.filter(q => q.a[0] === Logic.hotSpots(q) - 1).length / h.length <= 0.35, "vùng đúng quá hay là vùng cuối");
+  });
+  test("cpm: tính đường găng và float đúng trên mạng mẫu", () => {
+    const f = { nodes: [{ id: "A", d: 2 }, { id: "B", d: 4 }, { id: "C", d: 3 }, { id: "D", d: 6 }, { id: "E", d: 5 }], edges: [["A", "B"], ["A", "C"], ["B", "D"], ["C", "D"], ["D", "E"]] };
+    const r = Logic.cpm(f), by = {}; r.forEach(x => { by[x.id] = x; });
+    eq([by.A.float, by.B.float, by.C.float, by.D.float, by.E.float], [0, 0, 1, 0, 0]);
+    eq([by.D.es, by.D.ef, by.E.ef], [6, 12, 17]);
+    eq(Logic.cpm({ nodes: f.nodes, edges: f.edges.concat([["E", "A"]]) }), null, "vòng phải trả về null");
+    eq(Logic.cpm({ nodes: f.nodes, edges: [["A", "Z"]] }), null, "tham chiếu sai phải trả về null");
+  });
+  test("Hotspot sơ đồ mạng: đáp án khớp phép tính đường găng (tính lại bằng cpm)", () => {
+    const get = id => QUESTIONS.find(q => q.id === id), name = (q, i) => q.figure.nodes[i].id;
+    const r13 = Logic.cpm(get("H013").figure), n13 = get("H013").figure.nodes;
+    const crit13 = r13.filter(x => x.float === 0), a13 = get("H013").a[0];
+    yes(r13[a13].float === 0 && n13[a13].d === Math.max(...crit13.map(x => n13.find(n => n.id === x.id).d)) && crit13.filter(x => n13.find(n => n.id === x.id).d === n13[a13].d).length === 1, "H013: " + name(get("H013"), a13) + " phải là hoạt động găng dài nhất, duy nhất");
+    const f14 = get("H014").figure, r14 = Logic.cpm(f14), a14 = get("H014").a[0];
+    const rate = n => Number((n.sub.match(/(\d+(?:\.\d+)?)/) || [])[1]);
+    const critical = f14.nodes.filter((n, i) => r14[i].float === 0), best = Math.min(...critical.map(rate));
+    yes(r14[a14].float === 0 && rate(f14.nodes[a14]) === best && critical.filter(n => rate(n) === best).length === 1, "H014: phải là hoạt động găng có chi phí nén thấp nhất, duy nhất");
+    const r15 = Logic.cpm(get("H015").figure), withFloat = r15.map((x, i) => x.float > 0 ? i : -1).filter(i => i >= 0);
+    eq(withFloat.sort(), get("H015").a.slice().sort(), "H015: đúng hai hoạt động có float");
+  });
+  test("Hotspot Gantt H016: đúng một công việc chậm tại mốc trạng thái và nó là đáp án", () => {
+    const q = QUESTIONS.find(x => x.id === "H016"), f = q.figure, at = f.marks[0].at;
+    const behind = f.tasks.map((t, i) => Math.min(1, Math.max(0, (at - t.start) / t.len)) > (t.done || 0) + 1e-9 ? i : -1).filter(i => i >= 0);
+    eq(behind, q.a, "công việc chậm");
+  });
+  test("Đối chứng: validateBank kiểm câu hotspot", () => {
+    const base = HOT().find(q => q.figure.kind === "chart"), net = HOT().find(q => q.figure.kind === "network"), grid = HOT().find(q => q.figure.kind === "grid"), gantt = HOT().find(q => q.figure.kind === "gantt");
+    const bad = (q, f) => { const c = JSON.parse(JSON.stringify(q)); f(c); return Logic.validateBank([c]).length > 0; };
+    yes(Logic.validateBank([base, net, grid, gantt]).length === 0, "câu hợp lệ bị báo lỗi: " + Logic.validateBank([base, net, grid, gantt]).join("; "));
+    yes(bad(base, c => { c.figure.kind = "pie"; }), "không bắt loại hình lạ");
+    yes(bad(base, c => { c.a = [99]; }), "không bắt vùng ngoài phạm vi");
+    yes(bad(base, c => { c.a = []; }), "không bắt thiếu vùng đúng");
+    yes(bad(base, c => { c.a = [c.a[0], c.a[0]]; }), "không bắt vùng trùng");
+    yes(bad(base, c => { c.figure.series[0].values.pop(); }), "không bắt values lệch độ dài x");
+    yes(bad(base, c => { c.figure.series = []; }), "không bắt thiếu series");
+    yes(bad(base, c => { c.q.en = c.q.en.replace(/Click/g, "Select"); }), "không bắt đề thiếu Click");
+    yes(bad(base, c => { c.q.vi = c.q.vi.replace(/Bấm/g, "Chọn"); }), "không bắt đề thiếu Bấm");
+    yes(bad(base, c => { c.figure.title.vi = ""; }), "không bắt thiếu tiêu đề vi");
+    yes(bad(base, c => { c.exp = ""; }), "không bắt thiếu giải thích");
+    yes(bad(net, c => { c.figure.edges.push(["A", "ZZ"]); }), "không bắt cạnh tới nút lạ");
+    yes(bad(net, c => { const e = c.figure.edges[0]; c.figure.edges.push([e[1], e[0]]); }), "không bắt vòng trong mạng");
+    yes(bad(net, c => { c.figure.nodes[0].d = 0; }), "không bắt thời lượng không dương");
+    yes(bad(grid, c => { c.figure.cells.pop(); }), "không bắt cells thiếu hàng");
+    yes(bad(grid, c => { c.figure.cells[0].pop(); }), "không bắt cells thiếu cột");
+    yes(bad(gantt, c => { c.figure.tasks[0].len = 99; }), "không bắt công việc vượt số tuần");
+    const two = JSON.parse(JSON.stringify(HOT().find(q => q.a.length === 2)));
+    yes(Logic.validateBank([two]).length === 0, "câu hai vùng hợp lệ bị báo lỗi");
+    yes(bad(two, c => { c.q.en = c.q.en.replace(/Click TWO/g, "Click"); }), "không bắt câu hai vùng thiếu (Click TWO.)");
   });
   test("Đối chứng: validateBank kiểm câu chọn nhiều đáp án", () => {
     const base = MULTI()[0];

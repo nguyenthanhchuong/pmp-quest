@@ -445,12 +445,19 @@ const Logic = (() => {
   // chosen[i] = chỉ số phương án đã chọn (-1 = chưa chọn). Chấm được-hoặc-mất: đúng cả các chỗ trống mới tính đúng.
   const isPull = q => q.type === "pull";
   const pullScore = (q, chosen) => Array.isArray(chosen) ? q.blanks.filter((b, i) => chosen[i] === b.a).length : 0;
-  const isMulti = q => !isAssign(q) && !isPull(q) && Array.isArray(q.a);
-  const correctSet = q => (isAssign(q) ? q.place : isPull(q) ? q.blanks.map(b => b.a) : isMulti(q) ? q.a : [q.a]).slice();
+  // Câu HOTSPOT (bấm vào hình): type "hotspot", figure là dữ liệu để app tự vẽ (kind chart | grid | network | gantt | flow), a là mảng
+  // chỉ số các vùng bấm đúng (1-3 vùng). Người học trả lời bằng mảng chỉ số vùng đã chọn. Chấm được-hoặc-mất: đúng và đủ các vùng.
+  const isHot = q => q.type === "hotspot";
+  const isMulti = q => !isAssign(q) && !isPull(q) && !isHot(q) && Array.isArray(q.a);
+  const correctSet = q => (isAssign(q) ? q.place : isPull(q) ? q.blanks.map(b => b.a) : isMulti(q) || isHot(q) ? q.a : [q.a]).slice();
   const assignScore = (q, chosen) => Array.isArray(chosen) ? q.place.filter((t, i) => chosen[i] === t).length : 0;
   function isCorrect(q, chosen) {
     if (isAssign(q)) return assignScore(q, chosen) === q.place.length;
     if (isPull(q)) return pullScore(q, chosen) === q.blanks.length;
+    if (isHot(q)) {
+      const got = Array.isArray(chosen) ? chosen.filter(i => Number.isInteger(i) && i >= 0) : [];
+      return new Set(got).size === got.length && got.length === q.a.length && q.a.every(i => got.includes(i));
+    }
     const got = (Array.isArray(chosen) ? chosen : [chosen]).filter(i => Number.isInteger(i) && i >= 0);
     const want = correctSet(q);
     return got.length === want.length && want.every(i => got.includes(i)) && new Set(got).size === got.length;
@@ -499,6 +506,86 @@ const Logic = (() => {
     return errs;
   }
 
+  // Số vùng bấm của một hình hotspot: chart = số nhãn trục x; grid = hàng x cột (đếm theo hàng); network = số nút; gantt = số công việc; flow = số bước.
+  function hotSpots(q) {
+    const f = q.figure || {};
+    const len = x => Array.isArray(x) ? x.length : 0;
+    switch (f.kind) {
+      case "chart": return len(f.x);
+      case "grid": return len(f.rows) * len(f.cols);
+      case "network": return len(f.nodes);
+      case "gantt": return len(f.tasks);
+      case "flow": return len(f.steps);
+      default: return 0;
+    }
+  }
+
+  // Tính đường găng cho hình network (forward / backward pass): trả về [{ id, es, ef, ls, lf, float }] theo thứ tự nodes,
+  // hoặc null nếu mạng có vòng hoặc tham chiếu sai. Dùng để kiểm số liệu câu hỏi và test.
+  function cpm(f) {
+    if (!f || !Array.isArray(f.nodes) || !Array.isArray(f.edges)) return null;
+    const idx = {};
+    f.nodes.forEach((n, i) => { idx[n.id] = i; });
+    const preds = f.nodes.map(() => []), succs = f.nodes.map(() => []);
+    for (const e of f.edges) {
+      if (!Array.isArray(e) || e.length !== 2 || idx[e[0]] === undefined || idx[e[1]] === undefined || e[0] === e[1]) return null;
+      preds[idx[e[1]]].push(idx[e[0]]); succs[idx[e[0]]].push(idx[e[1]]);
+    }
+    const order = [], left = preds.map(p => p.length), queue = [];
+    left.forEach((c, i) => { if (!c) queue.push(i); });
+    while (queue.length) { const i = queue.shift(); order.push(i); succs[i].forEach(j => { if (--left[j] === 0) queue.push(j); }); }
+    if (order.length !== f.nodes.length) return null;
+    const es = f.nodes.map(() => 0), ef = f.nodes.map(() => 0);
+    order.forEach(i => { es[i] = Math.max(0, ...preds[i].map(p => ef[p])); ef[i] = es[i] + f.nodes[i].d; });
+    const end = Math.max(...ef), ls = f.nodes.map(() => 0), lf = f.nodes.map(() => end);
+    order.slice().reverse().forEach(i => { lf[i] = succs[i].length ? Math.min(...succs[i].map(s => ls[s])) : end; ls[i] = lf[i] - f.nodes[i].d; });
+    return f.nodes.map((n, i) => ({ id: n.id, es: es[i], ef: ef[i], ls: ls[i], lf: lf[i], float: ls[i] - es[i] }));
+  }
+
+  // Kiểm tra cấu trúc câu hotspot: hình đủ dữ liệu theo từng loại, a là 1-3 vùng khác nhau trong phạm vi, đề có yêu cầu Click / Bấm.
+  function hotErrors(q, at, text) {
+    const errs = [], f = q.figure, num = v => typeof v === "number" && isFinite(v), int = v => Number.isInteger(v);
+    if (!f || !["chart", "grid", "network", "gantt", "flow"].includes(f.kind)) { errs.push(at + ": figure.kind phải là chart, grid, network, gantt hoặc flow"); return errs; }
+    if (!f.title || !text(f.title.en) || !text(f.title.vi)) errs.push(at + ": figure.title thiếu en hoặc vi");
+    const strs = (l, n0, n1, allowEmpty) => Array.isArray(l) && l.length >= n0 && l.length <= n1 && l.every(x => typeof x === "string" && (allowEmpty || x.trim()));
+    if (f.kind === "chart") {
+      if (!strs(f.x, 4, 14)) errs.push(at + ": chart.x phải có 4-14 nhãn");
+      else if (!Array.isArray(f.series) || f.series.length < 1 || f.series.length > 4) errs.push(at + ": chart.series phải có 1-4 chuỗi");
+      else f.series.forEach((s, i) => {
+        if (!s || !text(s.name) || !Array.isArray(s.values) || s.values.length !== f.x.length || !s.values.every(v => v === null || num(v)) || s.values.filter(num).length < 2) errs.push(at + ": chuỗi " + (i + 1) + " cần name và values dài đúng bằng x (số hoặc null, ít nhất 2 số)");
+        if (s && s.style !== undefined && !["line", "bar"].includes(s.style)) errs.push(at + ": chuỗi " + (i + 1) + ": style phải là line hoặc bar");
+      });
+      if (f.hlines !== undefined && !(Array.isArray(f.hlines) && f.hlines.every(h => h && num(h.y) && text(h.label)))) errs.push(at + ": chart.hlines sai cấu trúc");
+    } else if (f.kind === "grid") {
+      if (!strs(f.rows, 1, 5, true) || !strs(f.cols, 2, 6)) errs.push(at + ": grid cần rows (1-5) và cols (2-6) là chuỗi");
+      else {
+        const okCells = Array.isArray(f.cells) && f.cells.length === f.rows.length && f.cells.every(r => Array.isArray(r) && r.length === f.cols.length && r.every(c => Array.isArray(c) && c.every(x => typeof x === "string" && x.trim())));
+        if (!okCells) errs.push(at + ": grid.cells phải là mảng hàng x cột, mỗi ô là mảng chuỗi");
+        if (f.heat !== undefined && !(Array.isArray(f.heat) && f.heat.length === f.rows.length && f.heat.every(r => Array.isArray(r) && r.length === f.cols.length && r.every(v => [0, 1, 2, 3].includes(v))))) errs.push(at + ": grid.heat phải là hàng x cột với giá trị 0-3");
+      }
+    } else if (f.kind === "network") {
+      const ok = Array.isArray(f.nodes) && f.nodes.length >= 5 && f.nodes.length <= 9 && f.nodes.every(n => n && text(n.id) && int(n.d) && n.d > 0 && (n.sub === undefined || text(n.sub)));
+      if (!ok) errs.push(at + ": network.nodes phải có 5-9 nút, mỗi nút id và d nguyên dương");
+      else if (new Set(f.nodes.map(n => n.id)).size !== f.nodes.length) errs.push(at + ": network có id nút trùng nhau");
+      else if (!cpm(f)) errs.push(at + ": network.edges tham chiếu sai nút hoặc có vòng");
+    } else if (f.kind === "gantt") {
+      if (!int(f.weeks) || f.weeks < 4 || f.weeks > 20) errs.push(at + ": gantt.weeks phải là số nguyên 4-20");
+      else if (!Array.isArray(f.tasks) || f.tasks.length < 3 || f.tasks.length > 8 || !f.tasks.every(t => t && text(t.name) && int(t.start) && t.start >= 0 && int(t.len) && t.len >= 1 && t.start + t.len <= f.weeks && (t.done === undefined || (num(t.done) && t.done >= 0 && t.done <= 1)) && (t.who === undefined || text(t.who)))) errs.push(at + ": gantt.tasks phải có 3-8 việc, start/len nguyên nằm trong weeks, done 0-1");
+      else if (f.marks !== undefined && !(Array.isArray(f.marks) && f.marks.every(m => m && num(m.at) && m.at >= 0 && m.at <= f.weeks && text(m.label)))) errs.push(at + ": gantt.marks sai cấu trúc");
+    } else if (f.kind === "flow") {
+      if (!Array.isArray(f.steps) || f.steps.length < 4 || f.steps.length > 8 || !f.steps.every(s => s && text(s.text) && (s.sub === undefined || text(s.sub)))) errs.push(at + ": flow.steps phải có 4-8 bước, mỗi bước có text");
+    }
+    const n = hotSpots(q);
+    if (!Array.isArray(q.a) || q.a.length < 1 || q.a.length > 3 || new Set(q.a).size !== q.a.length || !q.a.every(i => int(i) && i >= 0 && i < n)) errs.push(at + ": đáp án đúng (a) phải là 1-3 vùng khác nhau trong phạm vi của hình");
+    else {
+      const en = q.q && q.q.en || "", vi = q.q && q.q.vi || "";
+      if (!/click/i.test(en) || !/bấm/i.test(vi)) errs.push(at + ": đề phải có yêu cầu Click ... (bản Việt Bấm ...)");
+      else if (q.a.length > 1 && (!new RegExp("Click " + (q.a.length === 2 ? "TWO" : "THREE"), "i").test(en) || !new RegExp("Bấm " + (q.a.length === 2 ? "HAI" : "BA"), "i").test(vi))) errs.push(at + ": đề phải ghi (Click TWO/THREE.) và (Bấm HAI/BA.) khớp số vùng");
+    }
+    if (!text(q.exp)) errs.push(at + ": thiếu giải thích");
+    return errs;
+  }
+
   // ===== Kiểm tra ngân hàng câu hỏi (chạy trong test.html) =====
   function validateBank(questions) {
     const errors = [];
@@ -516,7 +603,8 @@ const Logic = (() => {
       if (!AREAS.includes(q.area)) errors.push(at + ": area (PM Area) không hợp lệ");
       if (!text(q.topic)) errors.push(at + ": thiếu topic");
       if (!q.q || !text(q.q.en) || !text(q.q.vi)) errors.push(at + ": đề bài thiếu en hoặc vi");
-      if (q.type !== undefined && !isAssign(q) && !isPull(q)) { errors.push(at + ": type không hợp lệ (chỉ match, sort hoặc pull)"); return; }
+      if (q.type !== undefined && !isAssign(q) && !isPull(q) && !isHot(q)) { errors.push(at + ": type không hợp lệ (chỉ match, sort, pull hoặc hotspot)"); return; }
+      if (isHot(q)) { hotErrors(q, at, text).forEach(e => errors.push(e)); return; }
       if (isPull(q)) { pullErrors(q, at, text).forEach(e => errors.push(e)); return; }
       if (isAssign(q)) { assignErrors(q, at, text).forEach(e => errors.push(e)); return; }
       // Câu một đáp án: đúng 4 lựa chọn, a là số 0-3. Câu chọn nhiều đáp án: a là mảng 2-3 vị trí khác nhau,
@@ -581,6 +669,6 @@ const Logic = (() => {
     DOMAINS, DOMAIN_NAME, DOMAIN_SHORT, DOMAIN_ICON, DOMAIN_WEIGHT, AREAS, AREA_NAME, AREA_SHORT, AREA_ICON, MOCK_SETS, FULL_EXAMS, MOCK_KEEP, BREAK_SECONDS, BREAK_PAUSES_CLOCK, EXAM, NODE_SIZE, LEVEL_XP, BOX_DAYS, MASTER_BOX, BADGES,
     dateKey, parseKey, addDays, daysBetween, levelInfo, applyAnswer, dueIds, stars, nodesOf, nodeUnlocked,
     shuffle, streak, mockCounts, pickMock, mockSize, mockSeconds, mockSets, fullExams, sectionBounds, pickArea, areaStats, emptyState, normalizeState, parseImport, mergeStates, stableStringify,
-    totalAnswered, totalCorrect, domainStats, earnedBadges, validateBank, isAssign, assignScore, isPull, pullScore, isMulti, correctSet, isCorrect
+    totalAnswered, totalCorrect, domainStats, earnedBadges, validateBank, isAssign, assignScore, isPull, pullScore, isHot, hotSpots, cpm, isMulti, correctSet, isCorrect
   };
 })();

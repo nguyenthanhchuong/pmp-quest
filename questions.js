@@ -26,6 +26,16 @@
 //   text     { en, vi } đoạn văn có các dấu {1}, {2}, {3}, mỗi dấu đúng một lần ở cả en và vi
 //   blanks   mỗi chỗ trống { opts: [3-4 phương án { en, vi }], a: vị trí đúng } (không có opts và a ở cấp câu)
 //   Đề bài q là tình huống/hướng dẫn ngắn. Chấm được-hoặc-mất: phải chọn đúng cả các chỗ trống.
+// Câu HOTSPOT (bấm vào hình, mã H..): app tự vẽ hình từ dữ liệu, không dùng ảnh ngoài:
+//   type     "hotspot"
+//   figure   { kind, title {en, vi}, ... } kind là một trong:
+//            chart   (x, series [{name, values, style line|bar, dash}], hlines, yLabel, xLabel): vùng bấm = một nhãn x
+//            grid    (rowTitle, colTitle, rows, cols, cells[hàng][cột] = mảng chuỗi, heat 0-3): vùng bấm = một ô (hàng * số cột + cột)
+//            network (nodes [{id, d, sub}], edges [[từ, đến]], unit): vùng bấm = một nút
+//            gantt   (weeks, tasks [{name, start, len, done, who}], marks [{at, label}]): vùng bấm = một công việc
+//            flow    (steps [{text, sub}]): vùng bấm = một bước
+//   a        mảng 1-3 chỉ số vùng đúng; đề phải có "Click ..." (bản Việt "Bấm ..."), nếu 2-3 vùng thì ghi (Click TWO.) / (Bấm HAI.)
+//   Chấm được-hoặc-mất: phải bấm đúng và đủ các vùng.
 // Domain của từng câu theo PMP ECO 07/2026 (People 33 / Process 41 / Business Environment 26); các tiêu đề đợt bên dưới chỉ là thứ tự nhập.
 // Thêm câu mới: chép một khối bên dưới, đổi id, rồi mở test.html để kiểm tra cấu trúc.
 const QUESTIONS = [
@@ -13446,6 +13456,346 @@ const QUESTIONS = [
       { opts: [ { en: "stop monitoring because terms were agreed once", vi: "ngừng giám sát vì điều khoản đã thống nhất một lần" }, { en: "review seller performance and update the list regularly", vi: "rà soát hiệu suất nhà cung cấp và cập nhật danh sách định kỳ" }, { en: "pay all listed sellers a retainer to secure capacity", vi: "trả phí giữ chỗ cho mọi nhà cung cấp trong danh sách để bảo đảm năng lực" }, { en: "award every order to the first seller on the list", vi: "giao mọi đơn hàng cho nhà cung cấp đầu tiên trong danh sách" } ], a: 1 }
     ],
     exp: "Chỗ 1: nhu cầu lặp lại, khối lượng khó đoán nên thỏa thuận khung với các nhà cung cấp đã được sàng lọc (đặt hàng theo đơn khi cần) vừa nhanh vừa giữ điều khoản đã thống nhất. Đấu thầu từng đơn gây chậm; hợp đồng giá cố định ba năm khóa khối lượng không chắc chắn; để mỗi phòng khám tự mua bỏ kiểm soát mua sắm. Chỗ 2: lý do đúng là rút ngắn thời gian mua mà vẫn giữ điều khoản và cạnh tranh giữa các nhà cung cấp đã sàng lọc; thỏa thuận khung không đảm bảo giá thấp nhất mãi mãi, không bỏ việc đánh giá nhà cung cấp và không chuyển hết rủi ro cho họ. Chỗ 3: sau khi thiết lập, cần quản lý hợp đồng bằng cách rà soát hiệu suất và cập nhật danh sách; ngừng giám sát, trả phí giữ chỗ không cần thiết hay giao đơn cho một người đầu danh sách đều làm mất lợi ích của cạnh tranh và kiểm soát."
+  },
+  // ===================== ĐỢT NHẬP: HOTSPOT (H001-H020, bấm vào đúng vùng trên hình; hình vẽ từ dữ liệu figure) =====================
+  {
+    id: "H001", domain: "process", area: "schedule", topic: "Release burndown: lần đầu lệch quá một sprint", type: "hotspot",
+    q: {
+      en: "A retail bank in Vietnam plans a 100-point mobile-app release over ten two-week sprints. The release burndown below shows remaining work at the end of each sprint. The product owner asks the Scrum Master to find when the team first fell behind the ideal line by more than one full sprint of planned work. Click that sprint.",
+      vi: "Một ngân hàng bán lẻ tại Việt Nam lập kế hoạch bản phát hành ứng dụng di động 100 điểm trong mười sprint hai tuần. Biểu đồ release burndown bên dưới cho thấy khối lượng còn lại cuối mỗi sprint. Product Owner nhờ Scrum Master xác định thời điểm đầu tiên nhóm tụt sau đường lý tưởng quá một sprint khối lượng kế hoạch. Bấm vào sprint đó."
+    },
+    figure: { kind: "chart", title: { en: "Release burndown, mobile app release", vi: "Biểu đồ release burndown, bản phát hành ứng dụng di động" },
+      x: ["S1","S2","S3","S4","S5","S6","S7","S8","S9","S10"],
+      yLabel: "Remaining story points", xLabel: "Sprint",
+      series: [ { name: "Ideal", values: [90,80,70,60,50,40,30,20,10,0], style: "line", dash: true },
+                { name: "Actual", values: [92,83,73,71,62,52,43,33,24,14], style: "line" } ],
+      yMin: 0, yMax: 100
+    },
+    a: [3],
+    exp: "Đường lý tưởng giảm đều 10 điểm mỗi sprint, nên «lệch quá một sprint» nghĩa là khối lượng còn lại thực tế cao hơn đường lý tưởng hơn 10 điểm. Chênh lệch theo từng sprint là: S1 = 2, S2 = 3, S3 = 3, S4 = 11 (71 so với 60), S5 = 12, S6 = 12 và tăng dần sau đó. Vì vậy sprint đầu tiên vượt ngưỡng là S4: đường thực tế gần như đi ngang (73 xuống 71) trong khi kế hoạch giảm 10 điểm, một dấu hiệu của việc phạm vi tăng thêm hoặc công việc bị ước tính thiếu. S1 đến S3 chỉ là dao động bình thường (dưới một sprint), còn S5 trở đi đã vượt ngưỡng nhưng không phải lần đầu. Biểu đồ giúp nhóm minh bạch về xu hướng và dùng retrospective để tìm nguyên nhân sớm."
+  },
+  {
+    id: "H002", domain: "business", area: "scope", topic: "Hai lần thêm phạm vi: lần nào lớn hơn", type: "hotspot",
+    q: {
+      en: "A state government agency in Australia is building an online licensing portal. The release burnup below shows work completed and total scope at the end of ten sprints; the product owner added scope twice after stakeholder workshops. The sponsor asks which sprint contributed the larger of the two scope increases. Click that sprint.",
+      vi: "Một cơ quan chính quyền bang tại Úc đang xây dựng cổng cấp phép trực tuyến. Biểu đồ release burnup bên dưới cho thấy công việc đã hoàn thành và tổng phạm vi cuối mười sprint; Product Owner đã thêm phạm vi hai lần sau các workshop với bên liên quan. Nhà tài trợ hỏi sprint nào đóng góp lần tăng phạm vi lớn hơn trong hai lần. Bấm vào sprint đó."
+    },
+    figure: { kind: "chart", title: { en: "Release burnup, licensing portal", vi: "Biểu đồ release burnup, cổng cấp phép" },
+      x: ["S1","S2","S3","S4","S5","S6","S7","S8","S9","S10"],
+      yLabel: "Story points", xLabel: "Sprint",
+      series: [ { name: "Total scope", values: [100,100,100,112,112,112,140,140,140,140], style: "line", dash: true },
+                { name: "Work completed", values: [9,19,28,38,47,56,64,73,82,91], style: "line" } ],
+      yMin: 0, yMax: 160
+    },
+    a: [6],
+    exp: "Trên burnup, đường phạm vi tổng (nét đứt) tách biệt với đường công việc hoàn thành, nên mọi bước nhảy lên của nó là phạm vi được thêm vào chứ không phải do tốc độ làm việc. Có hai bước nhảy: từ 100 lên 112 ở S4 (tăng 12 điểm) và từ 112 lên 140 ở S7 (tăng 28 điểm). Lần lớn hơn là S7. S4 là lần tăng nhỏ hơn; các sprint còn lại đường phạm vi nằm ngang nên không có thay đổi. Đường hoàn thành vẫn tăng đều khoảng 9 điểm mỗi sprint, cho thấy năng suất ổn định và nguyên nhân kéo dài ngày hoàn thành là phạm vi tăng, không phải nhóm chậm lại. Đây là thông tin minh bạch để PO và nhà tài trợ cùng quyết định cắt giảm hay điều chỉnh ngày phát hành."
+  },
+  {
+    id: "H003", domain: "people", area: "resource", topic: "Velocity tụt sâu nhất sau khi mất nhân sự giữa sprint", type: "hotspot",
+    q: {
+      en: "A six-person Scrum team at a logistics company in Singapore lost two experienced developers to another program in the middle of one sprint; two newcomers joined soon after. The Scrum Master wants to show the product owner where the impact is greatest. Click the sprint whose velocity is furthest below the pre-change average shown on the chart.",
+      vi: "Một nhóm Scrum sáu người tại công ty logistics ở Singapore mất hai lập trình viên giàu kinh nghiệm sang chương trình khác vào giữa một sprint; hai thành viên mới vào ngay sau đó. Scrum Master muốn cho Product Owner thấy tác động lớn nhất nằm ở đâu. Bấm vào sprint có velocity thấp hơn nhiều nhất so với mức trung bình trước khi thay đổi được vẽ trên biểu đồ."
+    },
+    figure: { kind: "chart", title: { en: "Team velocity by sprint", vi: "Velocity của nhóm theo sprint" },
+      x: ["S1","S2","S3","S4","S5","S6","S7","S8","S9","S10"],
+      yLabel: "Velocity (points)", xLabel: "Sprint",
+      series: [ { name: "Velocity", values: [31,33,32,34,30,18,24,27,30,31], style: "bar" } ],
+      hlines: [ { y: 32, label: "Avg S1-S5" } ],
+      yMin: 0, yMax: 40
+    },
+    a: [5],
+    exp: "Mức trung bình trước thay đổi là (31 + 33 + 32 + 34 + 30) / 5 = 32 điểm. Sprint S6 chỉ đạt 18 điểm, thấp hơn trung bình 14 điểm, là độ sụt sâu nhất; đó là sprint nhóm mất hai người giữa chừng nên cam kết ban đầu bị hụt. S7 (24, thấp hơn 8 điểm) và S8 (27, thấp hơn 5 điểm) vẫn dưới trung bình nhưng đang hồi phục dần khi người mới hòa nhập; S9 và S10 gần quay lại mức cũ. S1 đến S5 dao động quanh trung bình nên không phải tác động của thay đổi nhân sự. Bài học: khi thành phần nhóm đổi, không nên dùng velocity cũ để cam kết hoặc dự báo; hãy dùng các sprint gần nhất và cho phép nhóm ổn định lại."
+  },
+  {
+    id: "H004", domain: "process", area: "schedule", topic: "Khoảng cách trên biểu đồ luồng tích lũy vượt giới hạn WIP", type: "hotspot",
+    q: {
+      en: "A telecom support team in Malaysia runs a Kanban board for service change requests with a WIP limit of 6 for items in progress. The cumulative flow diagram below shows cumulative items that arrived in the backlog, items started and items done; items in progress equal started minus done. Click the first day on which the work in progress exceeds the WIP limit.",
+      vi: "Một nhóm hỗ trợ viễn thông tại Malaysia dùng bảng Kanban cho các yêu cầu thay đổi dịch vụ với giới hạn WIP là 6 cho các việc đang thực hiện. Biểu đồ luồng tích lũy bên dưới cho thấy số việc tích lũy đã vào backlog, đã bắt đầu và đã xong; số việc đang thực hiện bằng số đã bắt đầu trừ số đã xong. Bấm vào ngày đầu tiên mà công việc đang thực hiện vượt giới hạn WIP."
+    },
+    figure: { kind: "chart", title: { en: "Cumulative flow, change requests", vi: "Biểu đồ luồng tích lũy, yêu cầu thay đổi" },
+      x: ["D1","D2","D3","D4","D5","D6","D7","D8","D9","D10"],
+      yLabel: "Cumulative items", xLabel: "Working day",
+      series: [ { name: "Arrived in backlog", values: [40,43,46,49,52,55,58,61,64,67], style: "line" },
+                { name: "Started", values: [6,10,13,17,21,24,27,30,33,36], style: "line" },
+                { name: "Done", values: [3,6,9,12,14,15,16,17,18,19], style: "line" } ],
+      yMin: 0, yMax: 70
+    },
+    a: [4],
+    exp: "Số việc đang thực hiện mỗi ngày bằng khoảng cách giữa đường Started và đường Done: D1 = 3, D2 = 4, D3 = 4, D4 = 5, D5 = 7, D6 = 9, D7 = 11, D8 = 13, D9 = 15, D10 = 17. Giới hạn WIP là 6, nên ngày đầu tiên vượt giới hạn là D5 (21 trừ 14 bằng 7). D4 có 5 việc nên vẫn nằm trong giới hạn; D6 trở đi cũng vượt nhưng không phải lần đầu. Khoảng cách giữa hai đường mở rộng là dấu hiệu nút thắt: việc được kéo vào nhanh hơn tốc độ hoàn thành, làm tăng cycle time. Nhóm nên dừng bắt đầu việc mới và cùng tập trung hoàn tất việc đang làm dở, đúng nguyên tắc Kanban «dừng bắt đầu, tập trung hoàn thành»."
+  },
+  {
+    id: "H005", domain: "process", area: "cost", topic: "S-curve: tháng đầu tiên vừa vượt chi vừa trễ tiến độ", type: "hotspot",
+    q: {
+      en: "A solar-panel installation project in Vietnam reports earned value monthly. The cumulative curves below show planned value (PV), earned value (EV) and actual cost (AC) in thousands of USD. Click the first month in which the project is both over budget (CV < 0) and behind schedule (SV < 0).",
+      vi: "Một dự án lắp đặt điện mặt trời tại Việt Nam báo cáo giá trị thu được hằng tháng. Các đường tích lũy bên dưới cho thấy giá trị kế hoạch (PV), giá trị thu được (EV) và chi phí thực tế (AC) tính bằng nghìn USD. Bấm vào tháng đầu tiên mà dự án đồng thời vượt ngân sách (CV < 0) và chậm tiến độ (SV < 0)."
+    },
+    figure: { kind: "chart", title: { en: "Cumulative PV, EV and AC", vi: "PV, EV và AC tích lũy" },
+      x: ["M1","M2","M3","M4","M5","M6","M7","M8","M9","M10"],
+      yLabel: "USD thousand (cumulative)", xLabel: "Month",
+      series: [ { name: "PV", values: [15,38,70,108,150,195,240,280,315,345], style: "line", dash: true },
+                { name: "EV", values: [20,45,82,118,128,205,215,235,262,295], style: "line" },
+                { name: "AC", values: [14,36,74,142,112,230,200,300,335,368], style: "line" } ],
+      yMin: 0, yMax: 400
+    },
+    a: [7],
+    exp: "CV = EV trừ AC và SV = EV trừ PV, nên cả hai cùng âm khi EV thấp hơn cả PV lẫn AC (EV là đường thấp nhất). Tính từng tháng: M1 (SV +5, CV +6), M2 (+7, +9), M3 (+12, +8), M4 (SV +10, CV -24: chỉ vượt chi), M5 (SV -22, CV +16: chỉ chậm), M6 (SV +10, CV -25: chỉ vượt chi), M7 (SV -25, CV +15: chỉ chậm). Đến M8: EV 235, PV 280, AC 300 nên SV = -45 và CV = -65, lần đầu cả hai cùng âm. M9 và M10 cũng cả hai âm nhưng không phải lần đầu. Các tháng M4 đến M7 là chỗ dễ nhầm vì chỉ một chỉ số xấu. Khi cả hai cùng âm, PM cần phân tích nguyên nhân gốc và lập dự báo EAC/ETC lại thay vì chỉ báo cáo tình trạng."
+  },
+  {
+    id: "H006", domain: "process", area: "quality", topic: "Mẫu rơi ngoài giới hạn kiểm soát trên dây chuyền đóng gói", type: "hotspot",
+    q: {
+      en: "A pharmaceutical packing line in Vietnam samples five boxes per hour and plots the average fill weight. The control limits were set at three standard deviations from a long, stable baseline period. Click the sample that signals the process is out of statistical control.",
+      vi: "Một dây chuyền đóng gói dược phẩm ở Việt Nam lấy mẫu năm hộp mỗi giờ và vẽ trọng lượng trung bình. Giới hạn kiểm soát được đặt ở ba độ lệch chuẩn dựa trên một giai đoạn nền dài và ổn định. Bấm vào mẫu báo hiệu quy trình đang mất kiểm soát thống kê."
+    },
+    figure: { kind: "chart", title: { en: "Average fill weight per hourly sample", vi: "Trọng lượng đóng gói trung bình theo mẫu mỗi giờ" },
+      x: ["S1","S2","S3","S4","S5","S6","S7","S8","S9","S10","S11","S12","S13"],
+      yLabel: "Weight (g)", xLabel: "Sample",
+      series: [ { name: "Average weight", values: [251,249,252,250,253,248,251,253,242,250,249,252,248], style: "line" } ],
+      hlines: [ { y: 250, label: "Mean" }, { y: 256, label: "UCL" }, { y: 244, label: "LCL" } ],
+      yMin: 238, yMax: 260
+    },
+    a: [8],
+    exp: "Vùng đúng là mẫu S9 (242 g). Đây là điểm duy nhất nằm ngoài giới hạn kiểm soát dưới (LCL = 244 g), tức là có dấu hiệu của nguyên nhân đặc biệt (special cause) cần điều tra, chẳng hạn máy định lượng bị lệch hoặc đổi lô nguyên liệu. Các mẫu còn lại, kể cả S5 và S8 (253 g) hay S6 và S13 (248 g), đều dao động quanh đường trung bình trong giới hạn, đó là biến thiên tự nhiên (common cause) nên không cần can thiệp. Chúng cũng không tạo thành chuỗi bảy điểm cùng một phía hay xu hướng tăng giảm liên tục. Điều chỉnh quy trình khi chỉ có biến thiên tự nhiên sẽ làm biến thiên tăng lên (tampering)."
+  },
+  {
+    id: "H007", domain: "people", area: "resource", topic: "Tuần phân bổ vượt năng lực nhiều nhất trong biểu đồ nguồn lực", type: "hotspot",
+    q: {
+      en: "Four engineers, each available 40 hours a week, are assigned to a hospital network-upgrade project in Singapore. The resource histogram shows the hours currently assigned in each week. The project manager must level the workload starting with the worst week. Click the week where the team is most over-allocated.",
+      vi: "Bốn kỹ sư, mỗi người làm được 40 giờ mỗi tuần, được phân vào dự án nâng cấp mạng của một bệnh viện ở Singapore. Biểu đồ nguồn lực cho thấy số giờ đang được giao mỗi tuần. Quản lý dự án phải cân bằng tải bắt đầu từ tuần xấu nhất. Bấm vào tuần mà nhóm bị phân bổ vượt năng lực nhiều nhất."
+    },
+    figure: { kind: "chart", title: { en: "Resource histogram: assigned hours per week", vi: "Biểu đồ nguồn lực: số giờ được giao mỗi tuần" },
+      x: ["W1","W2","W3","W4","W5","W6","W7","W8","W9"],
+      yLabel: "Hours", xLabel: "Week",
+      series: [ { name: "Assigned hours", values: [128,144,168,152,176,160,192,168,136], style: "bar" } ],
+      hlines: [ { y: 160, label: "Team capacity" } ],
+      yMin: 0, yMax: 220
+    },
+    a: [6],
+    exp: "Năng lực của nhóm là 4 x 40 = 160 giờ mỗi tuần. Tuần W7 có 192 giờ, vượt 32 giờ (20%), là mức vượt lớn nhất nên cần cân bằng nguồn lực (resource leveling) trước. Tuần W5 vượt 16 giờ, W3 và W8 cùng vượt 8 giờ, còn W6 đúng bằng năng lực (không vượt). Các tuần W1, W2, W4 và W9 dưới năng lực, nên có thể nhận phần việc dời từ W7 sang bằng cách dịch hoạt động không găng hoặc dùng float. Cột cao thứ hai chỉ vượt một nửa mức của W7 nên không phải ưu tiên đầu."
+  },
+  {
+    id: "H008", domain: "business", area: "risk", topic: "Đặt rủi ro thiết bị cảng vào ô theo thang định lượng", type: "hotspot",
+    q: {
+      en: "On a port-expansion project in Malaysia, the team estimates a 55% chance that the imported crane control software will fail commissioning tests, which would delay handover by four weeks. The project scales are: probability Unlikely under 10%, Possible 10-40%, Likely 40-70%, Almost certain over 70%; impact Minor under 1 week, Moderate 1-3 weeks, Major 3-6 weeks, Severe over 6 weeks of delay. Click the cell where this risk belongs.",
+      vi: "Trong dự án mở rộng cảng ở Malaysia, nhóm ước tính có 55% khả năng phần mềm điều khiển cần cẩu nhập khẩu không đạt thử nghiệm nghiệm thu, làm chậm bàn giao bốn tuần. Thang của dự án: xác suất Unlikely dưới 10%, Possible 10-40%, Likely 40-70%, Almost certain trên 70%; tác động Minor dưới 1 tuần, Moderate 1-3 tuần, Major 3-6 tuần, Severe trên 6 tuần chậm trễ. Bấm vào ô mà rủi ro này thuộc về."
+    },
+    figure: { kind: "grid", title: { en: "Probability-impact matrix with current risks", vi: "Ma trận xác suất - tác động với các rủi ro hiện có" },
+      rowTitle: "Probability", colTitle: "Impact",
+      rows: ["Almost certain","Likely","Possible","Unlikely"],
+      cols: ["Minor","Moderate","Major","Severe"],
+      cells: [ [[],["R4"],[],["R1"]],
+               [["R6"],[],[],["R2"]],
+               [[],["R5"],[],["R3"]],
+               [["R7"],[],[],[]] ],
+      heat: [ [1,2,3,3],[0,1,2,3],[0,1,1,2],[0,0,0,1] ]
+    },
+    a: [6],
+    exp: "Xác suất 55% nằm trong khoảng 40-70% nên thuộc hàng Likely. Chậm bốn tuần nằm trong khoảng 3-6 tuần nên thuộc cột Major. Vậy rủi ro thuộc ô Probability Likely / Impact Major (ô nằm ở hàng 2, cột 3, có độ đậm cao). Hàng Possible sai vì chỉ áp dụng cho 10-40%; hàng Almost certain sai vì cần trên 70%. Cột Moderate chỉ cho 1-3 tuần và cột Severe cho trên 6 tuần. Phải đối chiếu từng con số với thang đã thống nhất của dự án, không phán đoán theo cảm tính, rồi mới lập kế hoạch ứng phó theo mức điểm của ô."
+  },
+  {
+    id: "H009", domain: "people", area: "stakeholder", topic: "Nhân viên kho dùng ứng dụng hằng ngày nhưng không có quyền quyết định", type: "hotspot",
+    q: {
+      en: "A retailer in Vietnam is rolling out a new handheld picking app. The warehouse pickers will use it every shift and care a great deal about how it works, but they have no say over funding, scope or schedule. Click the quadrant of the power-interest grid where the pickers belong.",
+      vi: "Một nhà bán lẻ ở Việt Nam đang triển khai ứng dụng cầm tay mới cho việc lấy hàng. Nhân viên lấy hàng trong kho sẽ dùng nó mỗi ca và rất quan tâm đến cách nó hoạt động, nhưng họ không có tiếng nói về kinh phí, phạm vi hay tiến độ. Bấm vào góc phần tư của lưới quyền lực - quan tâm mà nhóm nhân viên lấy hàng thuộc về."
+    },
+    figure: { kind: "grid", title: { en: "Power-interest grid for the app rollout", vi: "Lưới quyền lực - quan tâm cho đợt triển khai ứng dụng" },
+      rowTitle: "Power", colTitle: "Interest",
+      rows: ["High power","Low power"],
+      cols: ["Low interest","High interest"],
+      cells: [ [["Auditor","Legal"],["Sponsor","COO"]],
+               [["Vendor admin"],[]] ]
+    },
+    a: [3],
+    exp: "Nhân viên lấy hàng có quyền lực thấp (không quyết định kinh phí, phạm vi, tiến độ) nhưng mức quan tâm cao (dùng hằng ngày), nên thuộc ô Low power / High interest, chiến lược là giữ họ được thông tin (keep informed) và lấy ý kiến để cải thiện thiết kế, huấn luyện. Ô High power / High interest là nơi cần quản lý chặt chẽ như nhà tài trợ và COO. Ô High power / Low interest dành cho bên có quyền nhưng ít quan tâm như kiểm toán, pháp chế: giữ hài lòng. Ô Low power / Low interest chỉ cần theo dõi. Đưa nhóm lấy hàng vào ô theo dõi sẽ bỏ lỡ phản hồi sử dụng thực tế và gây kháng cự khi vận hành."
+  },
+  {
+    id: "H010", domain: "process", area: "schedule", topic: "Cột Kanban của nhóm bảo hiểm vi phạm giới hạn WIP", type: "hotspot",
+    q: {
+      en: "A claims-system team at an insurance company in Australia uses a Kanban board. Each column shows its work-in-progress limit in brackets. During the daily stand-up the Scrum Master asks the team to stop starting new items and swarm on the bottleneck. Click the column that currently violates its WIP limit.",
+      vi: "Một nhóm hệ thống bồi thường của công ty bảo hiểm ở Úc dùng bảng Kanban. Mỗi cột ghi giới hạn công việc đang làm (WIP) trong ngoặc. Trong buổi họp đứng hằng ngày, Scrum Master yêu cầu nhóm ngừng bắt đầu việc mới và cùng xử lý điểm nghẽn. Bấm vào cột hiện đang vi phạm giới hạn WIP."
+    },
+    figure: { kind: "grid", title: { en: "Claims team Kanban board", vi: "Bảng Kanban của nhóm hệ thống bồi thường" },
+      rowTitle: "", colTitle: "",
+      rows: [""],
+      cols: ["Backlog","Analysis (WIP 3)","Development (WIP 4)","Test (WIP 2)","Done"],
+      cells: [ [ ["C-21","C-22","C-23","C-24","C-25"],
+                 ["C-18","C-19","C-20"],
+                 ["C-12","C-13","C-14","C-15","C-16"],
+                 ["C-10","C-11"],
+                 ["C-01","C-02","C-03","C-04","C-05","C-06","C-07","C-08","C-09"] ] ]
+    },
+    a: [2],
+    exp: "Cột Development có giới hạn WIP 4 nhưng đang chứa 5 thẻ (C-12 đến C-16), nên vi phạm giới hạn. Analysis có 3 thẻ đúng bằng giới hạn 3 và Test có 2 thẻ đúng bằng giới hạn 2, cả hai chạy đúng quy tắc (đạt giới hạn không phải vi phạm). Backlog và Done không có giới hạn WIP theo cách đọc của bảng này, vì Backlog là hàng chờ còn Done là việc đã xong. Khi vượt WIP, nhóm nên ngừng kéo việc mới vào, cùng hoàn thành thẻ đang làm và xem xét nguyên nhân tắc nghẽn để giảm lead time."
+  },
+  {
+    id: "H011", domain: "people", area: "quality", topic: "Kanban: việc dồn ở cột rà soát, cột sau bỏ trống", type: "hotspot",
+    q: {
+      en: "A Kanban team in a Vietnamese insurance company reviews its board at the daily meeting. Testers have had nothing to pick up for two days, and several developers report that their coding is finished but they are waiting. The team wants to restore flow before pulling in anything new. Click the column the team should swarm on first.",
+      vi: "Một nhóm Kanban tại công ty bảo hiểm ở Việt Nam xem lại bảng trong buổi họp hằng ngày. Các tester hai ngày nay không có việc để nhận, và nhiều developer báo rằng phần code của họ đã xong nhưng đang phải chờ. Nhóm muốn khôi phục dòng chảy trước khi kéo thêm việc mới. Bấm vào cột mà nhóm nên dồn sức xử lý trước tiên."
+    },
+    figure: { kind: "grid", title: { en: "Team board, end of day 9", vi: "Bảng công việc của nhóm, cuối ngày 9" },
+      rowTitle: "", colTitle: "",
+      rows: [""],
+      cols: ["Backlog", "Design (WIP 2)", "Build (WIP 4)", "Peer Review (WIP 3)", "UAT (WIP 2)", "Done"],
+      cells: [ [ ["S21","S22","S23","S24"], ["S17"], ["S14","S15"], ["S9","S10","S11"], [], ["S1","S2","S3"] ] ]
+    },
+    a: [3],
+    exp: "Vùng đúng là cột «Peer Review (WIP 3)». Cột này đã chạm giới hạn WIP (3/3), các thẻ S9, S10, S11 nằm chờ trong khi cột UAT ngay sau đó trống và tester rảnh: đó là nút cổ chai, vì công việc không chảy qua được và các bước sau đói việc. Theo tinh thần Kanban, nhóm nên dồn người (swarm) vào rà soát để giải phóng thẻ thay vì kéo thêm việc vào đầu bảng. Cột Backlog có nhiều thẻ nhất nhưng đó là hàng đợi chưa bắt đầu, không phải việc đang dở. Cột Build (2/4) và Design (1/2) vẫn dưới giới hạn WIP và không có thẻ nào bị kẹt phía trước. Cột UAT trống là hệ quả của nút cổ chai, không phải nguyên nhân, nên dồn sức vào đó không giúp gì."
+  },
+  {
+    id: "H012", domain: "business", area: "integration", topic: "Chọn góc phần tư giá trị và công sức để thắng nhanh", type: "hotspot",
+    q: {
+      en: "A private clinic group in Malaysia has a small budget and a funding review in six weeks. The product owner and stakeholders have placed candidate epics on a value-versus-effort grid. The sponsor wants a visible, fast win that stays inside the budget. Click the quadrant the team should start with.",
+      vi: "Một nhóm phòng khám tư tại Malaysia có ngân sách nhỏ và buổi xét duyệt tài trợ sau sáu tuần. Product owner cùng các bên liên quan đã đặt các epic ứng viên lên lưới giá trị so với công sức. Nhà tài trợ muốn một thành quả nhanh, dễ thấy và nằm trong ngân sách. Bấm vào góc phần tư mà nhóm nên bắt đầu."
+    },
+    figure: { kind: "grid", title: { en: "Candidate epics: value vs effort", vi: "Các epic ứng viên: giá trị so với công sức" },
+      rowTitle: "Business value", colTitle: "Effort",
+      rows: ["High", "Low"],
+      cols: ["High", "Low"],
+      cells: [ [ ["Patient portal rebuild", "EHR integration"], ["SMS reminders", "Online booking form"] ],
+               [ ["Kiosk redesign"], ["New app theme", "Newsletter page"] ] ]
+    },
+    a: [1],
+    exp: "Vùng đúng là ô Business value High / Effort Low (SMS reminders, Online booking form). Mục tiêu là thành quả nhanh với ngân sách hạn chế, nên cần các hạng mục giá trị cao mà ít công sức: chúng cho kết quả sớm trước kỳ xét duyệt và không làm cạn ngân sách. Ô High / High (Patient portal rebuild, EHR integration) là các khoản đầu tư lớn, nên lập kế hoạch và chia nhỏ về sau chứ không phải thắng nhanh. Ô Low / Low chỉ là việc lấp chỗ trống, giá trị thấp nên không đáng làm đầu tiên. Ô Low / High (Kiosk redesign) tốn nhiều công sức mà giá trị thấp, là ứng viên bị loại hoặc hoãn."
+  },
+  {
+    id: "H013", domain: "process", area: "schedule", topic: "Hoạt động găng có thời lượng dài nhất trong mạng", type: "hotspot",
+    q: {
+      en: "A hospital pharmacy in Brisbane is being relocated. The network diagram shows the activities with durations in days; all dependencies are finish-to-start. The sponsor asks which activity, if it slips, would delay the whole relocation because it has no float, and among such activities which one takes the longest. Click that activity.",
+      vi: "Một nhà thuốc bệnh viện ở Brisbane đang được di dời. Sơ đồ mạng cho thấy các hoạt động và thời lượng theo ngày; mọi phụ thuộc đều là kết thúc-bắt đầu. Nhà tài trợ hỏi hoạt động nào nếu trễ sẽ làm trễ toàn bộ việc di dời vì không có float, và trong số đó hoạt động nào kéo dài nhất. Bấm vào hoạt động đó."
+    },
+    figure: { kind: "network", title: { en: "Pharmacy relocation network", vi: "Sơ đồ mạng di dời nhà thuốc" }, unit: "days",
+      nodes: [ { id: "A", d: 2 }, { id: "B", d: 4 }, { id: "C", d: 3 }, { id: "D", d: 6 }, { id: "E", d: 5 }, { id: "F", d: 2 }, { id: "G", d: 4 } ],
+      edges: [ ["A","B"], ["A","C"], ["A","D"], ["B","E"], ["C","E"], ["D","F"], ["E","G"], ["F","G"] ]
+    },
+    a: [4],
+    exp: "Vùng đúng là hoạt động E. Tính xuôi: A 0-2; B 2-6; C 2-5; D 2-8; E bắt đầu ở max(6, 5) = 6 nên 6-11; F 8-10; G bắt đầu ở max(11, 10) = 11 nên 11-15. Tính ngược từ G (LF 15): E LS 6, F LS 9, B LS 2, C LS 3, D LS 3, A LS 0. Float: C = 1, D = 1, F = 1; A, B, E, G có float 0. Đường găng là A-B-E-G dài 15 ngày, các thời lượng 2, 4, 5, 4 nên E (5 ngày) là hoạt động găng dài nhất. D (6 ngày) dài nhất toàn mạng nhưng có 1 ngày float, nên trễ tối đa 1 ngày thì chưa ảnh hưởng ngày kết thúc; B và G cũng găng nhưng ngắn hơn E."
+  },
+  {
+    id: "H014", domain: "process", area: "cost", topic: "Chọn hoạt động nén đầu tiên theo chi phí mỗi ngày", type: "hotspot",
+    q: {
+      en: "A retail fit-out project in Singapore must finish one day earlier. Each activity on the diagram can be crashed by at least one day at the cost per day shown (in thousands of USD), and crashing does not change dependencies or other activities. Durations are in days. To shorten the project at the lowest extra cost, click the activity to crash first.",
+      vi: "Một dự án hoàn thiện cửa hàng bán lẻ ở Singapore phải xong sớm hơn một ngày. Mỗi hoạt động trên sơ đồ có thể được nén ít nhất một ngày với chi phí mỗi ngày như ghi (đơn vị nghìn USD), và việc nén không làm thay đổi phụ thuộc hay hoạt động khác. Thời lượng tính bằng ngày. Để rút ngắn dự án với chi phí thêm thấp nhất, bấm vào hoạt động cần nén trước."
+    },
+    figure: { kind: "network", title: { en: "Fit-out network with crash costs", vi: "Sơ đồ mạng hoàn thiện cửa hàng kèm chi phí nén" }, unit: "days",
+      nodes: [ { id: "A", d: 3, sub: "Crash: 5k/day" }, { id: "C", d: 4, sub: "Crash: 1k/day" }, { id: "D", d: 8, sub: "Crash: 2k/day" }, { id: "B", d: 6, sub: "Crash: 3k/day" }, { id: "E", d: 5, sub: "Crash: 4k/day" }, { id: "F", d: 2, sub: "Crash: 6k/day" } ],
+      edges: [ ["A","B"], ["A","C"], ["B","D"], ["C","E"], ["D","F"], ["E","F"] ]
+    },
+    a: [2],
+    exp: "Vùng đúng là hoạt động D. Hai đường: A-B-D-F = 3 + 6 + 8 + 2 = 19 ngày (găng); A-C-E-F = 3 + 4 + 5 + 2 = 14 ngày (float 5 ngày). Chỉ nén hoạt động trên đường găng mới rút ngắn dự án, nên ứng viên là A (5k/ngày), B (3k/ngày), D (2k/ngày), F (6k/ngày); rẻ nhất là D. Hoạt động C có chi phí thấp nhất toàn sơ đồ (1k/ngày) nhưng nằm trên đường không găng, nên nén C tốn tiền mà không rút ngắn được tiến độ. E (4k/ngày) cũng không găng. Sau khi nén D một ngày, đường găng còn 18 ngày, vẫn dài hơn đường kia (14 ngày) nên không phát sinh đường găng mới."
+  },
+  {
+    id: "H015", domain: "process", area: "schedule", topic: "Hai nhánh song song cùng găng, hai hoạt động có float", type: "hotspot",
+    q: {
+      en: "A pump station replacement in Da Nang is shown as a network diagram with durations in days and finish-to-start dependencies. The project manager wants to know where scheduling flexibility exists so that shared crews can be moved without affecting the finish date. Click the two activities that have total float. (Click TWO.)",
+      vi: "Việc thay thế một trạm bơm ở Đà Nẵng được thể hiện bằng sơ đồ mạng với thời lượng theo ngày và phụ thuộc kết thúc-bắt đầu. Quản lý dự án muốn biết chỗ nào có độ linh hoạt về lịch để điều chuyển các tổ dùng chung mà không ảnh hưởng ngày kết thúc. Bấm vào hai hoạt động có total float. (Bấm HAI.)"
+    },
+    figure: { kind: "network", title: { en: "Pump station replacement network", vi: "Sơ đồ mạng thay thế trạm bơm" }, unit: "days",
+      nodes: [ { id: "A", d: 2 }, { id: "D", d: 3 }, { id: "B", d: 6 }, { id: "C", d: 6 }, { id: "F", d: 2 }, { id: "E", d: 4 }, { id: "G", d: 3 }, { id: "H", d: 3 } ],
+      edges: [ ["A","B"], ["A","C"], ["A","D"], ["B","E"], ["C","E"], ["D","F"], ["E","G"], ["F","G"], ["G","H"] ]
+    },
+    a: [1, 4],
+    exp: "Câu hỏi yêu cầu bấm đúng HAI hoạt động: D và F. Tính xuôi: A 0-2; B 2-8; C 2-8; D 2-5; E bắt đầu ở 8 nên 8-12; F 5-7; G bắt đầu ở max(12, 7) = 12 nên 12-15; H 15-18. Tính ngược từ H (LF 18): G LS 12, E LS 8, F LF 12 nên LS 10, D LF 10 nên LS 7, B và C LS 2, A LS 0. Float: D = 7 - 2 = 5 ngày, F = 10 - 5 = 5 ngày; các hoạt động còn lại có float 0. B và C chạy song song nhưng cùng dài 6 ngày nên cả hai đều găng; đây là chỗ dễ nhầm khi nghĩ một trong hai là nhánh phụ. Đường găng là A-B/C-E-G-H dài 18 ngày."
+  },
+  {
+    id: "H016", domain: "business", area: "schedule", topic: "Nhận biết công việc chậm tại ngày báo cáo", type: "hotspot",
+    q: {
+      en: "An office relocation project is reviewed at the status date. Assume each task is planned to progress evenly over its duration, so the share that should be complete by the status date can be read from the chart. Click the one task that is behind schedule.",
+      vi: "Dự án chuyển văn phòng được rà soát tại ngày báo cáo. Giả định mỗi công việc được lập kế hoạch tiến triển đều trong suốt thời lượng, nên phần lẽ ra đã hoàn thành đến ngày báo cáo có thể đọc từ biểu đồ. Bấm vào công việc duy nhất đang chậm tiến độ."
+    },
+    figure: { kind: "gantt", title: { en: "Office relocation plan with progress", vi: "Kế hoạch chuyển văn phòng kèm tiến độ" }, unit: "week", weeks: 12,
+      tasks: [
+        { name: "Lease and permits", start: 0, len: 3, done: 1 },
+        { name: "Floor plan design", start: 1, len: 4, done: 1 },
+        { name: "Furniture order", start: 3, len: 5, done: 0.2 },
+        { name: "IT cabling", start: 4, len: 4, done: 0.6 },
+        { name: "Staff packing plan", start: 5, len: 4, done: 0.3 },
+        { name: "Move day", start: 9, len: 1, done: 0 }
+      ],
+      marks: [ { at: 6, label: "Status date" } ]
+    },
+    a: [2],
+    exp: "Vùng đúng là thanh 'Furniture order'. Tại mốc tuần 6, công việc này bắt đầu ở tuần 3 và dài 5 tuần nên lẽ ra đã xong (6 - 3) / 5 = 60%, nhưng thực tế mới xong khoảng 20%, tức là chậm. Các công việc còn lại không chậm: 'Lease and permits' và 'Floor plan design' lẽ ra đã xong 100% và đã xong 100%; 'IT cabling' lẽ ra 50% và đã 60% (vượt kế hoạch); 'Staff packing plan' lẽ ra 25% và đã 30%. 'Move day' có tiến độ 0% nhưng chưa đến hạn bắt đầu (kế hoạch tại mốc là 0%), nên không chậm. Cách đọc: so phần trăm hoàn thành thực tế với phần trăm kế hoạch tại ngày báo cáo, đừng chỉ nhìn thanh có tiến độ thấp nhất."
+  },
+  {
+    id: "H017", domain: "business", area: "integration", topic: "Khối công việc vi phạm phụ thuộc trong kế hoạch lai", type: "hotspot",
+    q: {
+      en: "A logistics company runs a hybrid project: predictive architecture and gated build packages, plus Scrum sprints for the customer app. Rules: sprints may start only after the architecture baseline is finished and run one after another; sprint work is not held at Gate 1, but the predictive reporting-module build may start only after Gate 1; integration testing starts only after the last sprint ends; hardware procurement has no dependencies. Click the one task that violates a rule.",
+      vi: "Một công ty logistics chạy dự án lai: kiến trúc và các gói xây dựng theo cổng kiểu predictive, cùng các sprint Scrum cho ứng dụng khách hàng. Quy tắc: sprint chỉ được bắt đầu sau khi baseline kiến trúc hoàn tất và chạy nối tiếp nhau; công việc sprint không bị chặn bởi Gate 1, nhưng phần xây dựng module báo cáo theo predictive chỉ được bắt đầu sau Gate 1; kiểm thử tích hợp chỉ bắt đầu sau khi sprint cuối kết thúc; mua phần cứng không có phụ thuộc. Bấm vào công việc duy nhất vi phạm một quy tắc."
+    },
+    figure: { kind: "gantt", title: { en: "Hybrid delivery plan, customer app", vi: "Kế hoạch triển khai lai, ứng dụng khách hàng" }, unit: "week", weeks: 12,
+      tasks: [
+        { name: "Architecture baseline", start: 0, len: 3 },
+        { name: "Hardware procurement", start: 2, len: 3 },
+        { name: "Sprint 1 (app)", start: 3, len: 2 },
+        { name: "Reporting module build", start: 4, len: 4 },
+        { name: "Sprint 2 (app)", start: 5, len: 2 },
+        { name: "Sprint 3 (app)", start: 7, len: 2 },
+        { name: "Integration testing", start: 9, len: 2 },
+        { name: "UAT and go-live", start: 11, len: 1 }
+      ],
+      marks: [ { at: 6, label: "Gate 1" } ]
+    },
+    a: [3],
+    exp: "Vùng đúng là 'Reporting module build'. Gói predictive này bắt đầu ở tuần 5 (start = 4), tức là trước Gate 1 ở cuối tuần 6, trong khi quy tắc yêu cầu chỉ được bắt đầu sau khi qua cổng. Kiểm tra các thanh khác: 'Sprint 1' bắt đầu đúng lúc baseline kiến trúc kết thúc (cuối tuần 3); Sprint 1, 2, 3 nối tiếp nhau không chồng lấn; 'Sprint 2' có đi ngang qua mốc Gate 1 nhưng đề đã nói công việc sprint không bị chặn bởi cổng nên không vi phạm; 'Integration testing' bắt đầu ngay khi Sprint 3 kết thúc (cuối tuần 9); 'Hardware procurement' chồng lên giai đoạn kiến trúc nhưng không có phụ thuộc nào nên hợp lệ. Trong dự án lai, cần đọc đúng loại phụ thuộc áp dụng cho từng phần: cổng cho phần predictive, nhịp sprint cho phần agile."
+  },
+  {
+    id: "H018", domain: "people", area: "resource", topic: "Chọn tác vụ cần san bằng khi một người bị trùng lịch", type: "hotspot",
+    q: {
+      en: "A software team lead reviews the schedule and finds that one person is assigned to two tasks at the same time. The levelling rule agreed with the team is: do not interrupt work that is already in progress; delay the later-starting of the two conflicting tasks. Click the task that should be levelled first.",
+      vi: "Trưởng nhóm phần mềm rà soát tiến độ và thấy một người bị phân công hai công việc cùng lúc. Quy tắc san bằng nguồn lực đã thống nhất với nhóm là: không làm gián đoạn công việc đang thực hiện; hoãn công việc bắt đầu muộn hơn trong hai công việc xung đột. Bấm vào công việc cần được san bằng trước."
+    },
+    figure: { kind: "gantt", title: { en: "Team schedule by assignee", vi: "Tiến độ nhóm theo người thực hiện" }, unit: "week", weeks: 12,
+      tasks: [
+        { name: "Requirements workshops", start: 0, len: 3, who: "Ana" },
+        { name: "UI mockups", start: 1, len: 4, who: "Ben" },
+        { name: "Backend services", start: 3, len: 5, who: "Chi" },
+        { name: "Test scripts", start: 4, len: 4, who: "Ana" },
+        { name: "Security review", start: 6, len: 2, who: "Ben" },
+        { name: "Regression pack", start: 6, len: 3, who: "Ana" },
+        { name: "Deployment", start: 8, len: 2, who: "Chi" }
+      ]
+    },
+    a: [5],
+    exp: "Vùng đúng là 'Regression pack'. Xét từng người: Ana làm 'Requirements workshops' (tuần 1-3), rồi 'Test scripts' (tuần 5-8) và 'Regression pack' (tuần 7-9); hai việc sau chồng nhau ở tuần 7-8 nên Ana bị quá tải. Theo quy tắc, không ngắt việc đang làm mà hoãn việc bắt đầu muộn hơn, tức 'Regression pack' (bắt đầu tuần 7, sau 'Test scripts' bắt đầu tuần 5). Ben làm 'UI mockups' (tuần 2-5) rồi 'Security review' (tuần 7-8), không chồng nhau. Chi làm 'Backend services' (tuần 4-8) rồi 'Deployment' (tuần 9-10), cũng không chồng nhau vì Deployment chỉ bắt đầu khi Backend kết thúc. Bẫy thường gặp là chọn 'Test scripts' (việc đã chạy trước) hoặc 'Security review' vì bắt đầu cùng tuần với Regression pack nhưng khác người."
+  },
+  {
+    id: "H019", domain: "business", area: "integration", topic: "Bước bị bỏ qua trước khi triển khai thay đổi", type: "hotspot",
+    q: {
+      en: "On a hospital scheduling-system project, a developer started implementing an interface change after the sponsor said 'go ahead' in a corridor chat. The request had been logged, its impact assessed and a recommendation drafted by the project manager, but the change exceeds the cost threshold that requires approval by the change control board (CCB), and the board has not met. Click the step that was skipped and should have been completed before any work began on the change.",
+      vi: "Trong dự án hệ thống đặt lịch bệnh viện, một lập trình viên bắt đầu thực hiện thay đổi giao diện sau khi nhà tài trợ nói « cứ làm đi » trong lúc trò chuyện ở hành lang. Yêu cầu đã được ghi vào sổ, đã đánh giá tác động và quản lý dự án đã soạn khuyến nghị, nhưng thay đổi vượt ngưỡng chi phí cần hội đồng kiểm soát thay đổi (CCB) phê duyệt, và hội đồng chưa họp. Bấm vào bước đã bị bỏ qua và lẽ ra phải hoàn thành trước khi bắt đầu bất kỳ công việc nào cho thay đổi này."
+    },
+    figure: { kind: "flow", title: { en: "Integrated change control process", vi: "Quy trình kiểm soát thay đổi tích hợp" },
+      steps: [
+        { text: "Submit change request", sub: "Requester" },
+        { text: "Log in change register", sub: "Project manager" },
+        { text: "Assess impact", sub: "Scope, cost, schedule" },
+        { text: "Prepare recommendation", sub: "Project manager" },
+        { text: "CCB decision", sub: "Approve, defer or reject" },
+        { text: "Implement approved change", sub: "Project team" },
+        { text: "Update baselines, inform all", sub: "Project manager" }
+      ]
+    },
+    a: [4],
+    exp: "Vùng đúng là bước 'CCB decision'. Đề cho biết các bước trước đó (nộp yêu cầu, ghi sổ, đánh giá tác động, soạn khuyến nghị) đã xong; chỉ còn thiếu quyết định chính thức của hội đồng có thẩm quyền, và chỉ khi có quyết định phê duyệt thì mới được triển khai. Lời đồng ý miệng của nhà tài trợ ngoài quy trình không thay thế quyết định của CCB khi quản trị dự án quy định thay đổi vượt ngưỡng phải qua hội đồng. Các bước 'Implement' và 'Update baselines' đến sau quyết định nên không phải bước bị bỏ qua. Quản lý dự án cần dừng công việc đã làm, đưa thay đổi ra CCB rồi mới tiếp tục."
+  },
+  {
+    id: "H020", domain: "people", area: "communications", topic: "Bước tiếp theo của Scrum Master với trở ngại mới ghi nhận", type: "hotspot",
+    q: {
+      en: "At the Daily Scrum, a Developer reports that access requests for the shared test environment take four days, delaying testing. The Scrum Master has already recorded it on the impediment board. The environment's owner works in the same department, and neither the Scrum Master nor the team has yet discussed the problem with that person. Click the step the Scrum Master should take NEXT.",
+      vi: "Tại Daily Scrum, một Developer báo rằng yêu cầu cấp quyền truy cập môi trường kiểm thử dùng chung mất bốn ngày, làm chậm việc kiểm thử. Scrum Master đã ghi trở ngại này lên bảng impediment. Chủ sở hữu môi trường làm việc cùng phòng ban, và cả Scrum Master lẫn nhóm chưa trao đổi vấn đề với người đó. Bấm vào bước mà Scrum Master nên thực hiện TIẾP THEO."
+    },
+    figure: { kind: "flow", title: { en: "Impediment handling in a Scrum team", vi: "Xử lý trở ngại trong nhóm Scrum" },
+      steps: [
+        { text: "Raise impediment", sub: "Developer, Daily Scrum" },
+        { text: "Log on impediment board", sub: "Scrum Master" },
+        { text: "Work on removing it", sub: "Scrum Master + team" },
+        { text: "Escalate to org leaders", sub: "Management level" },
+        { text: "Confirm removal", sub: "With the team" },
+        { text: "Inspect pattern in retro", sub: "Whole Scrum Team" }
+      ]
+    },
+    a: [2],
+    exp: "Vùng đúng là bước 'Work on removing it'. Bước 1 và 2 đã xong (Developer đã nêu, Scrum Master đã ghi lên bảng). Bước tiếp theo là Scrum Master cùng nhóm trực tiếp tìm cách gỡ trở ngại trong tầm ảnh hưởng của mình, ở đây là trao đổi với chủ sở hữu môi trường cùng phòng ban. Leo thang lên lãnh đạo tổ chức chỉ hợp lý khi trở ngại nằm ngoài khả năng giải quyết của nhóm hoặc các nỗ lực đã thử không có kết quả, nên làm ngay bây giờ là quá sớm. 'Confirm removal' và 'Inspect pattern in retro' chỉ diễn ra sau khi trở ngại đã được xử lý hoặc để rút kinh nghiệm lâu dài."
   },
 ];
 

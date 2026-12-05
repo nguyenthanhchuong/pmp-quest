@@ -516,3 +516,75 @@ body.noscroll .toast { top: calc(66px + env(safe-area-inset-top)); bottom: auto;
 .pull-sel:disabled { opacity: 1; color: var(--text); }
 .pull-slot { display: inline-flex; align-items: center; max-width: 100%; white-space: nowrap; }
 .pull-slot .pull-sel { min-width: 0; flex: 1 1 auto; }
+
+/* ===== Hotspot: hình vẽ từ dữ liệu (biểu đồ, lưới, sơ đồ mạng, Gantt, lưu đồ), bấm vào vùng để chọn ===== */
+.fig { margin: 14px 0 0; padding: 12px; border: 1px solid var(--line); border-radius: 12px; background: var(--card); }
+.fig figcaption { font-weight: 700; font-size: 0.92rem; margin-bottom: 8px; }
+.fig figcaption .vi { display: block; font-weight: 400; color: var(--muted); font-size: 0.82rem; }
+.fg-svg { width: 100%; height: auto; display: block; }
+.fg-t { fill: var(--text); font-size: 11px; }
+.fg-ty { text-anchor: end; fill: var(--muted); }
+.fg-tx { text-anchor: middle; } .fg-tx.small { font-size: 9px; }
+.fg-at { text-anchor: middle; fill: var(--muted); font-size: 11px; }
+.fg-hl { text-anchor: end; fill: var(--muted); font-size: 10px; }
+.fg-lg { font-size: 11px; }
+.fg-grid { stroke: var(--line); stroke-width: 1; }
+.fg-h { stroke: var(--muted); stroke-width: 1.2; stroke-dasharray: 5 3; }
+.fg-line { fill: none; stroke-width: 2.2; stroke-linejoin: round; } .fg-line.dash { stroke-dasharray: 6 4; }
+.fg-s0 { stroke: var(--c-people); fill: var(--c-people); }
+.fg-s1 { stroke: var(--accent); fill: var(--accent); }
+.fg-s2 { stroke: var(--c-process); fill: var(--c-process); }
+.fg-s3 { stroke: var(--c-business); fill: var(--c-business); }
+.fg-line.fg-s0, .fg-line.fg-s1, .fg-line.fg-s2, .fg-line.fg-s3 { fill: none; }
+.fg-bar { stroke: none; fill-opacity: 0.85; }
+.fg-dot { stroke: var(--card); stroke-width: 1; }
+.fg-node { fill: var(--accent-soft); stroke: var(--muted); stroke-width: 1.3; }
+.fg-nid { text-anchor: middle; font-size: 14px; font-weight: 800; }
+.fg-nd { text-anchor: middle; font-size: 10.5px; fill: var(--muted); }
+.fg-sub { text-anchor: middle; font-size: 9.5px; fill: var(--muted); }
+.fg-edge { fill: none; stroke: var(--muted); stroke-width: 1.4; }
+.fg-arrow { fill: var(--muted); }
+/* vùng bấm (SVG) */
+.spot { cursor: pointer; }
+svg .spot .hit { fill: var(--accent); fill-opacity: 0; stroke: none; }
+svg .spot:hover .hit, svg .spot:focus-visible .hit { fill-opacity: 0.12; outline: none; }
+svg .spot.sel .hit { fill-opacity: 0.2; stroke: var(--accent); stroke-width: 2; }
+svg .spot.correct .hit { fill: var(--ok); fill-opacity: 0.25; stroke: var(--ok); stroke-width: 2; }
+svg .spot.wrong .hit { fill: var(--bad); fill-opacity: 0.25; stroke: var(--bad); stroke-width: 2; }
+svg .spot.missed .hit { fill: var(--ok); fill-opacity: 0.12; stroke: var(--ok); stroke-width: 2; stroke-dasharray: 5 3; }
+/* vùng bấm (HTML) */
+button.spot { font: inherit; color: inherit; text-align: left; cursor: pointer; }
+button.spot:hover { border-color: var(--accent); }
+button.spot.sel { border-color: var(--accent); box-shadow: 0 0 0 2px var(--accent); background: var(--accent-soft); }
+button.spot.correct { border-color: var(--ok); box-shadow: 0 0 0 2px var(--ok); background: var(--ok-soft); }
+button.spot.wrong { border-color: var(--bad); box-shadow: 0 0 0 2px var(--bad); background: var(--bad-soft); }
+button.spot.missed { border-color: var(--ok); box-shadow: 0 0 0 2px var(--ok); border-style: dashed; }
+/* lưới */
+.fgrid { display: grid; gap: 6px; align-items: stretch; }
+.fg-colt, .fg-colh, .fg-corner, .fg-rowl { font-size: 0.8rem; font-weight: 700; color: var(--muted); display: flex; align-items: center; justify-content: center; text-align: center; }
+.fg-colh { color: var(--text); } .fg-rowl { color: var(--text); justify-content: flex-start; }
+.gcell { min-height: 64px; display: flex; flex-direction: column; gap: 4px; align-items: stretch; justify-content: flex-start; padding: 6px; border: 1px solid var(--line); border-radius: 10px; background: var(--card); }
+.gchip { display: block; font-size: 0.78rem; padding: 3px 6px; border-radius: 6px; background: var(--accent-soft); border: 1px solid var(--line); overflow-wrap: anywhere; }
+.gcell.heat-1 { background: color-mix(in srgb, var(--gold) 16%, var(--card)); }
+.gcell.heat-2 { background: color-mix(in srgb, var(--gold) 38%, var(--card)); }
+.gcell.heat-3 { background: color-mix(in srgb, var(--bad) 30%, var(--card)); }
+/* Gantt */
+.gantt { display: grid; gap: 4px; }
+.g-head, .g-row { display: grid; grid-template-columns: minmax(84px, 30%) 1fr; gap: 8px; align-items: center; }
+.g-row { padding: 5px 6px; border: 1px solid var(--line); border-radius: 10px; background: var(--card); }
+.g-name { font-size: 0.82rem; font-weight: 600; line-height: 1.2; } .g-name small { display: block; font-weight: 400; color: var(--muted); font-size: 0.72rem; }
+.g-track { position: relative; height: 22px; background: color-mix(in srgb, var(--line) 50%, transparent); border-radius: 5px; }
+.g-scale { height: 30px; background: none; } .g-scale i { position: absolute; top: 0; font-style: normal; font-size: 9px; color: var(--muted); text-align: center; border-left: 1px solid var(--line); height: 12px; }
+.g-bar { position: absolute; top: 3px; height: 16px; border-radius: 4px; background: color-mix(in srgb, var(--accent) 35%, var(--card)); border: 1px solid var(--accent); overflow: hidden; }
+.g-bar b { display: block; height: 100%; background: var(--accent); }
+.g-mark { position: absolute; top: -3px; bottom: -3px; width: 0; border-left: 2px dashed var(--bad); text-decoration: none; }
+.g-mlabel { position: absolute; top: 13px; transform: translateX(-50%); font-style: normal; font-size: 9.5px; color: var(--bad); white-space: nowrap; font-weight: 700; }
+/* lưu đồ */
+.fflow { display: flex; flex-direction: column; align-items: stretch; gap: 2px; }
+.fstep { display: flex; gap: 10px; align-items: center; padding: 9px 12px; border: 1px solid var(--line); border-radius: 10px; background: var(--card); }
+.fstep b { flex: 0 0 auto; width: 1.7em; height: 1.7em; line-height: 1.7em; text-align: center; border-radius: 999px; background: var(--accent-soft); color: var(--accent); font-size: 0.82rem; }
+.fstep span { font-size: 0.92rem; } .fstep small { display: block; color: var(--muted); font-size: 0.78rem; }
+.farrow { text-align: center; color: var(--muted); line-height: 1; font-size: 0.9rem; }
+.fg-scroll { overflow-x: auto; }
+.fg-t { font-size: 12px; } .fg-tx.small { font-size: 10px; } .fg-lg { font-size: 12px; } .fg-hl { font-size: 11px; }
+.fg-nid { font-size: 15px; } .fg-nd { font-size: 11.5px; } .fg-sub { font-size: 10.5px; }

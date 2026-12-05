@@ -723,12 +723,14 @@ function renderQuestion() {
   const s = session, q = BANK[s.qids[s.idx]];
   if (s.mode === "mock" && s.breakStart) { renderBreak(); return; }
   if (s.mode === "mock" && s.showGrid) { renderGrid(); return; }
-  const assign = Logic.isAssign(q), pull = Logic.isPull(q);
+  const assign = Logic.isAssign(q), pull = Logic.isPull(q), hot = Logic.isHot(q);
   if (pull) {
     // Pull-down: thứ tự phương án của từng chỗ trống được xáo, cố định trong cả bài thi.
     const ord = (s.mode === "mock" && s.orders[s.idx]) || q.blanks.map(b => Logic.shuffle(b.opts.map((_, i) => i)));
     if (s.mode === "mock") s.orders[s.idx] = ord;
     s.order = ord;
+  } else if (hot) {
+    s.order = [];                                   // hotspot: các vùng bấm cố định theo hình
   } else if (assign) {
     // Ghép cặp / phân loại: xáo thứ tự các mục; với ghép cặp xáo cả đích để thứ tự không lộ đáp án. Cố định trong cả bài thi.
     const ord = (s.mode === "mock" && s.orders[s.idx]) || { o: Logic.shuffle(q.items.map((_, i) => i)), t: q.type === "match" ? Logic.shuffle(q.targets.map((_, i) => i)) : q.targets.map((_, i) => i) };
@@ -741,13 +743,14 @@ function renderQuestion() {
   s.locked = false;
   const saved = s.mode === "mock" ? s.ans[s.idx] : null;     // thi thử: khôi phục lựa chọn đã có khi quay lại câu này
   s.picked = typeof saved === "number" ? saved : -1;
-  s.picks = Array.isArray(saved) && !assign && !pull ? saved.slice() : [];
+  s.picks = Array.isArray(saved) && !assign && !pull && !hot ? saved.slice() : [];
   s.place = assign ? (Array.isArray(saved) && saved.length === q.items.length ? saved.slice() : q.items.map(() => -1)) : [];
   s.pull = pull ? (Array.isArray(saved) && saved.length === q.blanks.length ? saved.slice() : q.blanks.map(() => -1)) : [];
+  s.hot = hot ? (Array.isArray(saved) ? saved.filter(i => Number.isInteger(i) && i >= 0 && i < Logic.hotSpots(q)) : []) : [];
   s.sel = -1;
   const multi = Logic.isMulti(q), need = multi ? q.a.length : 0;
-  const nPlaced = (pull ? s.pull : s.place).filter(x => x >= 0).length;
-  const optsHtml = pull ? "" : assign ? assignHtml(q) : `<div class="opts">
+  const nPlaced = (pull ? s.pull : hot ? s.hot : s.place).filter(x => x >= 0).length;
+  const optsHtml = pull || hot ? "" : assign ? assignHtml(q) : `<div class="opts">
           ${s.order.map((orig, di) => `
             <button type="button" class="opt${s.mode === "mock" && (multi ? s.picks.includes(orig) : s.picked === orig) ? " picked" : ""}" data-q="opt" data-i="${di}"${multi ? ` aria-pressed="${s.picks.includes(orig)}"` : ""}>
               <span class="opt-letter">${LETTERS[di]}</span>
@@ -775,19 +778,19 @@ function renderQuestion() {
           <span class="tag dom-${q.domain}">${Logic.DOMAIN_ICON[q.domain]} ${esc(Logic.DOMAIN_SHORT[q.domain])}</span>
           <span class="tag">${Logic.AREA_ICON[q.area]} ${esc(Logic.AREA_SHORT[q.area])}</span>
           <span class="tag">${esc(q.topic)}</span>
-          ${pull ? '<span class="tag multi">🔽 Chọn từ danh sách</span>' : assign ? '<span class="tag multi">' + (q.type === "match" ? "🧩 Ghép cặp" : "🧲 Phân loại kéo thả") + "</span>" : multi ? '<span class="tag multi">☑ Chọn ' + need + " đáp án</span>" : ""}
+          ${pull ? '<span class="tag multi">🔽 Chọn từ danh sách</span>' : hot ? '<span class="tag multi">🎯 Bấm vào hình</span>' : assign ? '<span class="tag multi">' + (q.type === "match" ? "🧩 Ghép cặp" : "🧲 Phân loại kéo thả") + "</span>" : multi ? '<span class="tag multi">☑ Chọn ' + need + " đáp án</span>" : ""}
           <span class="muted" style="font-size:0.8rem">Câu ${s.idx + 1}/${s.qids.length} · ${esc(s.title)}${sec && sec.n > 1 ? " · Phần " + (sec.k + 1) + "/" + sec.n : ""}${s.mode === "mock" && q.case ? " · Case study" : ""}</span>
         </div>
         ${q.case ? casePanelHtml(q, s.caseOpen !== false) : ""}
         <h2 class="q-en">${esc(q.q.en)}</h2>
         <p class="q-vi vi">${esc(q.q.vi)}</p>
-        ${pull ? pullHtml(q) : ""}
+        ${pull ? pullHtml(q) : hot ? figureHtml(q) : ""}
         ${optsHtml}
       </div>
       <div class="quiz-foot">
         ${s.mode === "mock" ? `<button type="button" class="btn ghost" data-q="prev" ${s.idx === sec.lo ? "disabled" : ""}>◀ Trước</button>
         <button type="button" class="btn ghost${s.flags[s.idx] ? " on" : ""}" id="q-mark" data-q="mark" aria-pressed="${s.flags[s.idx]}" title="Đánh dấu xem lại (M)">${s.flags[s.idx] ? "🔖 Bỏ dấu" : "🔖 Đánh dấu"}</button>` : ""}
-        <button type="button" class="btn primary" id="q-next" data-q="next" ${s.mode === "mock" ? "" : "disabled"}>${s.mode === "mock" ? (last ? (sec.final ? "Xem & nộp bài" : "Xem & kết thúc phần") : "Tiếp ▶") : assign || pull ? "Xác nhận (" + nPlaced + "/" + (pull ? q.blanks.length : q.items.length) + ")" : multi ? "Xác nhận (0/" + need + ")" : "Tiếp tục"}</button>
+        <button type="button" class="btn primary" id="q-next" data-q="next" ${s.mode === "mock" ? "" : "disabled"}>${s.mode === "mock" ? (last ? (sec.final ? "Xem & nộp bài" : "Xem & kết thúc phần") : "Tiếp ▶") : assign || pull || hot ? "Xác nhận (" + nPlaced + "/" + (pull ? q.blanks.length : hot ? q.a.length : q.items.length) + ")" : multi ? "Xác nhận (0/" + need + ")" : "Tiếp tục"}</button>
       </div>
     </div>`;
   $("quiz").scrollTop = 0;
@@ -797,7 +800,7 @@ function pickOption(di) {
   const s = session;
   if (!s || s.locked || s.showGrid || !$("q-next")) return;
   const q = BANK[s.qids[s.idx]];
-  if (Logic.isAssign(q) || Logic.isPull(q) || !(di >= 0 && di < q.opts.length)) return;
+  if (Logic.isAssign(q) || Logic.isPull(q) || Logic.isHot(q) || !(di >= 0 && di < q.opts.length)) return;
   const orig = s.order[di];
   if (Logic.isMulti(q)) {
     // Chọn nhiều đáp án: bấm để chọn / bỏ chọn, xác nhận khi đã chọn đủ (thi thử thì chọn tùy ý rồi sang câu tiếp).
@@ -915,6 +918,142 @@ function onPull(b, v) {
   else { const nb = $("q-next"); if (nb) { nb.disabled = n !== q.blanks.length; nb.textContent = "Xác nhận (" + n + "/" + q.blanks.length + ")"; } }
 }
 
+// ===== Hotspot (bấm vào hình) =====
+// Hình được vẽ từ dữ liệu q.figure (kind chart | grid | network | gantt | flow), không dùng ảnh ngoài. Mỗi vùng bấm có chỉ số
+// (xem Logic.hotSpots); s.hot = các vùng đang chọn; locked = mảng đã chấm: vùng đúng xanh, vùng chọn sai đỏ, vùng đúng bị sót nét đứt.
+const niceStep = r => { const p = Math.pow(10, Math.floor(Math.log10(r))), m = r / p; return (m <= 1 ? 1 : m <= 2 ? 2 : m <= 5 ? 5 : 10) * p; };
+const fmtNum = v => String(Number(v.toFixed(2)));
+const spotAttr = (i, c, label, svg, extra) => 'class="spot' + (extra ? " " + extra : "") + c + '" data-q="spot" data-i="' + i + '"' + (svg ? ' tabindex="0" role="button"' : "") + ' aria-label="' + esc(label) + '" aria-pressed="' + (/ sel| correct| wrong/.test(c) ? "true" : "false") + '"';
+
+// Tên vùng (để đọc cho người dùng và trong phần giải thích).
+function spotName(q, i) {
+  const f = q.figure;
+  if (f.kind === "chart") return f.x[i];
+  if (f.kind === "grid") { const nc = f.cols.length, r = Math.floor(i / nc), c = i % nc; return [f.rows[r] && (f.rowTitle ? f.rowTitle + " " : "") + f.rows[r], (f.colTitle ? f.colTitle + " " : "") + f.cols[c]].filter(Boolean).join(" / "); }
+  if (f.kind === "network") return "Hoạt động " + f.nodes[i].id;
+  if (f.kind === "gantt") return f.tasks[i].name;
+  return f.steps[i].text;
+}
+const hotText = (q, idxs) => idxs.length ? idxs.map(i => "<b>" + esc(spotName(q, i)) + "</b>").join("; ") : "(chưa chọn)";
+
+function chartFig(f, cls, name) {
+  const W = 420, H = 290, L = 48, R = 12, T = 46, B = f.xLabel ? 54 : 38, n = f.x.length, pw = W - L - R, ph = H - T - B, bw = pw / n;
+  const all = [].concat(...f.series.map(s => s.values.filter(v => v !== null)), (f.hlines || []).map(h => h.y));
+  let lo = f.yMin !== undefined ? f.yMin : Math.min(0, ...all), hi = f.yMax !== undefined ? f.yMax : Math.max(...all);
+  const step = niceStep((hi - lo) / 4 || 1);
+  if (f.yMin === undefined) lo = Math.floor(lo / step) * step;
+  if (f.yMax === undefined) hi = Math.ceil(hi / step) * step;
+  if (hi <= lo) hi = lo + step;
+  const y = v => T + ph - (v - lo) / (hi - lo) * ph, cx = i => L + bw * (i + 0.5);
+  let g = "";
+  for (let t = lo; t <= hi + step / 1000; t += step) g += `<line class="fg-grid" x1="${L}" x2="${W - R}" y1="${y(t).toFixed(1)}" y2="${y(t).toFixed(1)}"/><text class="fg-t fg-ty" x="${L - 6}" y="${(y(t) + 4).toFixed(1)}">${fmtNum(t)}</text>`;
+  const bars = f.series.map((s, k) => [s, k]).filter(p => p[0].style === "bar"), base = y(Math.max(lo, 0));
+  bars.forEach((p, j) => p[0].values.forEach((v, i) => {
+    if (v === null) return;
+    const w = bw * 0.7 / bars.length, x = cx(i) - bw * 0.35 + j * w;
+    g += `<rect class="fg-bar fg-s${p[1]}" x="${x.toFixed(1)}" y="${Math.min(y(v), base).toFixed(1)}" width="${(w - 1).toFixed(1)}" height="${Math.abs(y(v) - base).toFixed(1)}"/>`;
+  }));
+  f.series.forEach((s, k) => {
+    if (s.style === "bar") return;
+    let d = "", pen = false;
+    s.values.forEach((v, i) => { if (v === null) { pen = false; return; } d += (pen ? "L" : "M") + cx(i).toFixed(1) + "," + y(v).toFixed(1); pen = true; });
+    g += `<path class="fg-line fg-s${k}${s.dash ? " dash" : ""}" d="${d}"/>`;
+    s.values.forEach((v, i) => { if (v !== null) g += `<circle class="fg-dot fg-s${k}" cx="${cx(i).toFixed(1)}" cy="${y(v).toFixed(1)}" r="3"/>`; });
+  });
+  (f.hlines || []).forEach(h => { g += `<line class="fg-h" x1="${L}" x2="${W - R}" y1="${y(h.y).toFixed(1)}" y2="${y(h.y).toFixed(1)}"/><text class="fg-t fg-hl" x="${W - R - 2}" y="${(y(h.y) - 4).toFixed(1)}">${esc(h.label)}</text>`; });
+  f.x.forEach((l, i) => { g += `<text class="fg-t fg-tx${n > 10 ? " small" : ""}" x="${cx(i).toFixed(1)}" y="${T + ph + 15}">${esc(l)}</text>`; });
+  if (f.xLabel) g += `<text class="fg-t fg-at" x="${L + pw / 2}" y="${H - 8}">${esc(f.xLabel)}</text>`;
+  if (f.yLabel) g += `<text class="fg-t fg-at" transform="rotate(-90)" x="${-(T + ph / 2)}" y="12">${esc(f.yLabel)}</text>`;
+  let lx = L, ly = 12;
+  f.series.forEach((s, k) => {
+    const w = 7 * s.name.length + 30;
+    if (lx + w > W - R && lx > L) { lx = L; ly += 16; }
+    g += s.style === "bar" ? `<rect class="fg-bar fg-s${k}" x="${lx}" y="${ly - 8}" width="12" height="9"/>` : `<line class="fg-line fg-s${k}${s.dash ? " dash" : ""}" x1="${lx}" x2="${lx + 14}" y1="${ly - 4}" y2="${ly - 4}"/>`;
+    g += `<text class="fg-t fg-lg" x="${lx + 19}" y="${ly}">${esc(s.name)}</text>`;
+    lx += w;
+  });
+  f.x.forEach((l, i) => { g += `<g ${spotAttr(i, cls(i), name(i), true)}><rect class="hit" x="${(L + bw * i).toFixed(1)}" y="${T}" width="${bw.toFixed(1)}" height="${ph}"/></g>`; });
+  return `<div class="fg-scroll"><svg class="fg-svg" viewBox="0 0 ${W} ${H}" style="min-width:${Math.max(0, n * 30 + 50)}px" role="group" aria-label="${esc(f.title.en)}">${g}</svg></div>`;
+}
+
+function networkFig(f, cls, name) {
+  const idx = {}, preds = f.nodes.map(() => []);
+  f.nodes.forEach((n, i) => { idx[n.id] = i; });
+  f.edges.forEach(e => preds[idx[e[1]]].push(idx[e[0]]));
+  const lvl = f.nodes.map(() => -1);
+  const get = i => lvl[i] >= 0 ? lvl[i] : (lvl[i] = preds[i].length ? 1 + Math.max(...preds[i].map(get)) : 0);
+  f.nodes.forEach((_, i) => get(i));
+  const nl = Math.max(...lvl) + 1, byLvl = Array.from({ length: nl }, () => []);
+  f.nodes.forEach((_, i) => byLvl[lvl[i]].push(i));
+  const W = 420, nw = 62, nh = 40, rowH = 78, rows = Math.max(...byLvl.map(l => l.length)), H = rows * rowH + 16, gap = nl > 1 ? (W - 20 - nw) / (nl - 1) : 0;
+  const pos = f.nodes.map(() => null);
+  byLvl.forEach((l, k) => l.forEach((i, j) => { pos[i] = { x: 10 + k * gap, y: (H * (j + 1)) / (l.length + 1) - nh / 2 - 6 }; }));
+  let g = '<defs><marker id="fg-arr" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path class="fg-arrow" d="M0,0 L8,4 L0,8 z"/></marker></defs>';
+  f.edges.forEach(e => {
+    const a = pos[idx[e[0]]], b = pos[idx[e[1]]], x1 = a.x + nw, y1 = a.y + nh / 2, x2 = b.x, y2 = b.y + nh / 2, dx = Math.max(10, (x2 - x1) / 2);
+    g += `<path class="fg-edge" d="M${x1.toFixed(1)},${y1.toFixed(1)} C${(x1 + dx).toFixed(1)},${y1.toFixed(1)} ${(x2 - dx).toFixed(1)},${y2.toFixed(1)} ${(x2 - 2).toFixed(1)},${y2.toFixed(1)}" marker-end="url(#fg-arr)"/>`;
+  });
+  f.nodes.forEach((n, i) => {
+    const p = pos[i];
+    g += `<rect class="fg-node" x="${p.x.toFixed(1)}" y="${p.y.toFixed(1)}" width="${nw}" height="${nh}" rx="7"/><text class="fg-t fg-nid" x="${(p.x + nw / 2).toFixed(1)}" y="${(p.y + 17).toFixed(1)}">${esc(n.id)}</text><text class="fg-t fg-nd" x="${(p.x + nw / 2).toFixed(1)}" y="${(p.y + 32).toFixed(1)}">${n.d} ${esc(f.unit || "")}</text>`;
+    if (n.sub) g += `<text class="fg-t fg-sub" x="${(p.x + nw / 2).toFixed(1)}" y="${(p.y + nh + 13).toFixed(1)}">${esc(n.sub)}</text>`;
+  });
+  f.nodes.forEach((n, i) => { const p = pos[i]; g += `<g ${spotAttr(i, cls(i), name(i), true)}><rect class="hit" x="${(p.x - 4).toFixed(1)}" y="${(p.y - 4).toFixed(1)}" width="${nw + 8}" height="${nh + 8 + (n.sub ? 16 : 0)}" rx="9"/></g>`; });
+  return `<svg class="fg-svg" viewBox="0 0 ${W} ${H}" role="group" aria-label="${esc(f.title.en)}">${g}</svg>`;
+}
+
+function ganttFig(f, cls, name) {
+  const wk = f.weeks, pc = v => (100 * v / wk).toFixed(3) + "%";
+  const ticks = Array.from({ length: wk }, (_, i) => `<i style="left:${pc(i)};width:${pc(1)}">${i + 1}</i>`).join("");
+  const lines = (f.marks || []).map(m => `<u class="g-mark" style="left:${pc(m.at)}"></u>`).join("");
+  const lbls = (f.marks || []).map(m => `<em class="g-mlabel" style="left:${pc(m.at)}">${esc(m.label)}</em>`).join("");
+  const rows = f.tasks.map((t, i) => `<button type="button" ${spotAttr(i, cls(i), name(i), false, "g-row")}><span class="g-name">${esc(t.name)}${t.who ? "<small>" + esc(t.who) + "</small>" : ""}</span><span class="g-track">${lines}<i class="g-bar" style="left:${pc(t.start)};width:${pc(t.len)}">${t.done ? '<b style="width:' + (100 * t.done).toFixed(1) + '%"></b>' : ""}</i></span></button>`).join("");
+  return `<div class="gantt"><div class="g-head"><span class="g-name">${esc(f.unit === "week" ? "Week" : f.unit || "")}</span><span class="g-track g-scale">${ticks}${lbls}</span></div>${rows}</div>`;
+}
+
+function gridFig(f, cls, name) {
+  const nc = f.cols.length, hasRow = f.rows.some(r => r);
+  let out = (f.colTitle ? `<div class="fg-colt" style="grid-column:${hasRow ? 2 : 1} / -1">${esc(f.colTitle)}</div>` : "") + (hasRow ? `<div class="fg-corner">${esc(f.rowTitle || "")}</div>` : "") + f.cols.map(c => `<div class="fg-colh">${esc(c)}</div>`).join("");
+  f.rows.forEach((r, ri) => {
+    if (hasRow) out += `<div class="fg-rowl">${esc(r)}</div>`;
+    f.cols.forEach((c, ci) => {
+      const i = ri * nc + ci, h = f.heat ? f.heat[ri][ci] : 0;
+      out += `<button type="button" ${spotAttr(i, cls(i), name(i), false, "gcell heat-" + h)}>${f.cells[ri][ci].map(x => '<span class="gchip">' + esc(x) + "</span>").join("")}</button>`;
+    });
+  });
+  return `<div class="fgrid" style="grid-template-columns:${hasRow ? "minmax(56px,auto) " : ""}repeat(${nc},minmax(0,1fr))">${out}</div>`;
+}
+
+function flowFig(f, cls, name) {
+  return '<div class="fflow">' + f.steps.map((s, i) => (i ? '<span class="farrow" aria-hidden="true">↓</span>' : "") +
+    `<button type="button" ${spotAttr(i, cls(i), name(i), false, "fstep")}><b>${i + 1}</b><span>${esc(s.text)}${s.sub ? "<small>" + esc(s.sub) + "</small>" : ""}</span></button>`).join("") + "</div>";
+}
+
+function figureHtml(q, locked) {
+  const s = session, f = q.figure, done = Array.isArray(locked), sel = done ? locked : s.hot;
+  const cls = i => done ? (q.a.includes(i) ? (sel.includes(i) ? " correct" : " missed") : sel.includes(i) ? " wrong" : "") : (sel.includes(i) ? " sel" : "");
+  const draw = { chart: chartFig, grid: gridFig, network: networkFig, gantt: ganttFig, flow: flowFig }[f.kind];
+  const hint = done ? "" : '<p class="assign-hint">Bấm vào ' + (q.a.length > 1 ? q.a.length + " vùng" : "một vùng") + " trên hình để chọn; bấm lại để bỏ chọn" + (q.a.length > 1 ? ". Chọn thêm vùng mới thì vùng chọn đầu tiên bị thay." : ".") + (f.kind === "chart" && f.x.length * 30 + 50 > 330 ? " Biểu đồ rộng hơn màn hình: vuốt ngang để xem hết." : "") + "</p>";
+  return `<figure class="fig fig-${f.kind}${done ? " done" : ""}" id="fig"><figcaption>${esc(f.title.en)}<span class="vi">${esc(f.title.vi)}</span></figcaption>${draw(f, cls, i => spotName(q, i))}${hint}</figure>`;
+}
+
+// Bấm một vùng trên hình: chọn / bỏ chọn; chọn quá số vùng cần thì bỏ vùng chọn sớm nhất (một vùng thì thay luôn).
+function pickSpot(i) {
+  const s = session;
+  if (!s || s.locked || s.showGrid || !$("fig")) return;
+  const q = BANK[s.qids[s.idx]];
+  if (!Logic.isHot(q) || !(i >= 0 && i < Logic.hotSpots(q))) return;
+  const at = s.hot.indexOf(i);
+  if (at >= 0) s.hot.splice(at, 1);
+  else { s.hot.push(i); while (s.hot.length > q.a.length) s.hot.shift(); }
+  const hadFocus = document.activeElement && document.activeElement.closest && document.activeElement.closest("#fig");
+  $("fig").outerHTML = figureHtml(q);
+  if (hadFocus) { const el = document.querySelector('#fig [data-i="' + i + '"]'); if (el) el.focus({ preventScroll: true }); }
+  const n = s.hot.length;
+  if (s.mode === "mock") { s.ans[s.idx] = n ? s.hot.slice().sort((a, b) => a - b) : null; saveMockSession(); }
+  else { const nb = $("q-next"); if (nb) { nb.disabled = n !== q.a.length; nb.textContent = "Xác nhận (" + n + "/" + q.a.length + ")"; } }
+}
+
 function recordAnswer(q, correct) {
   const t = today();
   const day = state.days[t] || (state.days[t] = { answered: 0, correct: 0 });
@@ -927,7 +1066,7 @@ function recordAnswer(q, correct) {
 function answerNow(q, chosen) {
   const s = session;
   s.locked = true;
-  const assign = Logic.isAssign(q), pull = Logic.isPull(q);
+  const assign = Logic.isAssign(q), pull = Logic.isPull(q), hot = Logic.isHot(q);
   const chosenArr = Array.isArray(chosen) ? chosen : [chosen];
   const correct = Logic.isCorrect(q, chosen);
   s.answers.push({ id: q.id, chosen, correct });
@@ -944,11 +1083,13 @@ function answerNow(q, chosen) {
   renderTop();
 
   const want = Logic.correctSet(q);
-  const correctDis = assign || pull ? [] : want.map(o => s.order.indexOf(o)).sort((x, y) => x - y);
+  const correctDis = assign || pull || hot ? [] : want.map(o => s.order.indexOf(o)).sort((x, y) => x - y);
   if (assign) {
     $("assign").outerHTML = assignHtml(q, chosen);            // tô xanh / đỏ từng mục đã xếp
   } else if (pull) {
     $("pull").outerHTML = pullHtml(q, chosen);                // tô xanh / đỏ từng chỗ trống
+  } else if (hot) {
+    $("fig").outerHTML = figureHtml(q, chosen);               // tô xanh / đỏ các vùng
   } else document.querySelectorAll("#quiz .opt").forEach((b, i) => {
     b.disabled = true;
     const isWant = want.includes(s.order[i]), isPicked = chosenArr.includes(s.order[i]);
@@ -959,6 +1100,7 @@ function answerNow(q, chosen) {
   const flagged = state.flagged.includes(q.id);
   const rightN = assign ? Logic.assignScore(q, chosen) : 0;
   const title = correct ? "✅ Chính xác! +" + gained + " XP"
+    : hot ? "❌ Chưa đúng: phải bấm đúng " + (q.a.length > 1 ? "cả " + q.a.length + " vùng" : "vùng đúng")
     : pull ? "❌ Chưa đúng: đúng " + Logic.pullScore(q, chosen) + "/" + q.blanks.length + " chỗ trống (phải đúng cả " + q.blanks.length + " chỗ trống mới được tính)"
     : assign ? "❌ Chưa đúng: xếp đúng " + rightN + "/" + q.items.length + " mục (phải đúng cả " + q.items.length + " mục mới được tính)"
     : "❌ Chưa đúng. Đáp án đúng là " + correctDis.map(i => LETTERS[i]).join(", ") + (want.length > 1 ? " (phải chọn đúng và đủ " + want.length + " đáp án)" : "");
@@ -967,6 +1109,7 @@ function answerNow(q, chosen) {
       <div class="fb-title">${title}</div>
       ${assign && !correct ? '<div class="exp">Đáp án đúng:<br>' + assignText(q, q.place, true) + "</div>" : ""}
       ${pull && !correct ? '<div class="exp">Đáp án đúng:<br>' + pullText(q, Logic.correctSet(q), true) + "</div>" : ""}
+      ${hot && !correct ? '<div class="exp">Vùng đúng: ' + hotText(q, q.a) + "</div>" : ""}
       <div class="exp">${esc(q.exp)}</div>
       <div class="fb-actions"><button type="button" class="btn small" data-q="flag" data-id="${q.id}" ${flagged ? "disabled" : ""}>${flagged ? "🚩 Đã báo" : "🚩 Báo câu sai"}</button></div>
     </div>`);
@@ -984,6 +1127,10 @@ function goNext(skipped) {
   const cur = BANK[s.qids[s.idx]];
   if (s.mode !== "mock" && Logic.isAssign(cur) && !s.locked) {
     if (s.place.every(x => x >= 0)) answerNow(cur, s.place.slice());      // nút Xác nhận: phải xếp hết các mục
+    return;
+  }
+  if (s.mode !== "mock" && Logic.isHot(cur) && !s.locked) {
+    if (s.hot.length === cur.a.length) answerNow(cur, s.hot.slice().sort((a, b) => a - b));   // nút Xác nhận: phải chọn đủ số vùng
     return;
   }
   if (s.mode !== "mock" && Logic.isPull(cur) && !s.locked) {
@@ -1244,7 +1391,7 @@ function finishMock() {
   // Chấm từ các lựa chọn hiện có; câu chưa làm tính là sai.
   s.answers = s.qids.map((id, i) => {
     const q = BANK[id], c = s.ans[i];
-    const chosen = ansDone(c) ? c : Logic.isMulti(q) || Logic.isAssign(q) || Logic.isPull(q) ? [] : -1;
+    const chosen = ansDone(c) ? c : Logic.isMulti(q) || Logic.isAssign(q) || Logic.isPull(q) || Logic.isHot(q) ? [] : -1;
     return { id, chosen, correct: Logic.isCorrect(q, chosen) };
   });
 
@@ -1280,8 +1427,9 @@ function finishMock() {
       ${q.case ? casePanelHtml(q, false) : ""}
       <p class="q-en" style="font-size:0.95rem;margin-top:8px">${esc(q.q.en)}</p>
       <p class="q-vi vi">${esc(q.q.vi)}</p>
-      <p class="ans"><span class="no">Bạn chọn:</span> ${hasAnswer(a) ? (Logic.isPull(q) ? pullText(q, a.chosen, false) : Logic.isAssign(q) ? assignText(q, a.chosen, false) : [].concat(a.chosen).map(i => esc(q.opts[i].en)).join("; ")) : "(bỏ qua / chưa làm)"}</p>
-      <p class="ans"><span class="yes">Đáp án đúng:</span> ${Logic.isPull(q) ? pullText(q, Logic.correctSet(q), true) : Logic.isAssign(q) ? assignText(q, q.place, true) : Logic.correctSet(q).map(i => esc(q.opts[i].en)).join("; ")}</p>
+      ${Logic.isHot(q) ? figureHtml(q, a.chosen) : ""}
+      <p class="ans"><span class="no">Bạn chọn:</span> ${hasAnswer(a) ? (Logic.isHot(q) ? hotText(q, a.chosen) : Logic.isPull(q) ? pullText(q, a.chosen, false) : Logic.isAssign(q) ? assignText(q, a.chosen, false) : [].concat(a.chosen).map(i => esc(q.opts[i].en)).join("; ")) : "(bỏ qua / chưa làm)"}</p>
+      <p class="ans"><span class="yes">Đáp án đúng:</span> ${Logic.isHot(q) ? hotText(q, q.a) : Logic.isPull(q) ? pullText(q, Logic.correctSet(q), true) : Logic.isAssign(q) ? assignText(q, q.place, true) : Logic.correctSet(q).map(i => esc(q.opts[i].en)).join("; ")}</p>
       <p class="ans">${esc(q.exp)}</p>
       <p class="ans"><button type="button" class="btn small" data-q="flag" data-id="${q.id}" ${state.flagged.includes(q.id) ? "disabled" : ""}>🚩 Báo câu sai</button></p>
     </details>`;
@@ -1310,6 +1458,7 @@ document.addEventListener("click", e => {
   else if (act === "unplace") { if (!session.locked) { const i = Number(el.dataset.i); placeItem(i, -1); session.sel = i; refreshAssign(); } }
   else if (act === "slot") { if (session.sel >= 0) placeItem(session.sel, Number(el.dataset.t)); }
   else if (act === "pool-area") { /* bấm vào khay trống: không làm gì */ }
+  else if (act === "spot") pickSpot(Number(el.dataset.i));
   else if (act === "next") goNext(false);
   else if (act === "prev") mockGo(-1);
   else if (act === "mark") markCurrent();
@@ -1385,6 +1534,8 @@ document.addEventListener("change", e => {
 document.addEventListener("keydown", e => {
   if (!session || e.target.matches("input,textarea,select") || e.ctrlKey || e.metaKey || e.altKey) return;
   const k = e.key.toLowerCase();
+  const sp = e.target.closest && e.target.closest("[data-q=spot]");
+  if (sp && sp.tagName.toLowerCase() === "g" && (k === "enter" || k === " ")) { e.preventDefault(); pickSpot(Number(sp.dataset.i)); return; }   // vùng trên hình SVG: bàn phím
   if (session.mode === "mock") {
     if (session.breakStart) return;
     if (k === "arrowright" && !session.showGrid) { mockGo(1); return; }

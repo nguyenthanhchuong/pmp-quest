@@ -26,6 +26,8 @@ Phím tắt trên máy tính: A-F hoặc 1-6 để chọn đáp án, Enter để
 
 **Câu pull-down** (dạng Pull-down List của đề cương: đoạn văn có chỗ trống, mỗi chỗ là một danh sách thả xuống; 30 câu D001-D030): chọn phương án cho từng chỗ trống rồi bấm Xác nhận. Chấm được hoặc mất: phải đúng cả các chỗ trống; sai thì hiện đúng bao nhiêu chỗ và đáp án đúng, ô đúng tô xanh, ô sai tô đỏ. Có 2-3 chỗ trống mỗi câu, 3-4 phương án mỗi chỗ; gồm câu khái niệm, câu quyết định (hành động và lý do) và 4 câu tính toán (EVM, tiến độ, EMV, NPV). Trong thi thử, chọn dở vẫn lưu và quay lại được. Khi bật bản dịch VI, phương án trong danh sách hiện cả tiếng Việt. Dùng `type: "pull"`, `text` {en, vi} có dấu `{1}`, `{2}`, `{3}` (mỗi dấu đúng một lần ở cả en và vi), `blanks: [{ opts: [3-4 phương án], a }]`, xem mẫu ở đầu `questions.js`. Đừng đặt a/an ngay trước chỗ trống (lộ đáp án; test chặn).
 
+**Câu hotspot** (dạng Point and Click của đề cương: bấm vào đúng vùng trên hình; 20 câu H001-H020): app **tự vẽ hình từ dữ liệu**, không dùng ảnh ngoài, có 5 loại: biểu đồ (burndown, burnup, velocity, CFD, EVM, control chart, resource histogram), lưới (ma trận xác suất-tác động, power-interest, value-effort, bảng Kanban), sơ đồ mạng tiến độ, Gantt và lưu đồ quy trình. Bấm vào một vùng để chọn (bấm lại để bỏ chọn, chọn thêm quá số vùng cần thì vùng chọn đầu tiên bị thay), rồi bấm Xác nhận; chấm được hoặc mất; sai thì hiện vùng đúng, vùng đúng tô xanh, vùng chọn sai tô đỏ, vùng đúng bị sót nét đứt. Biểu đồ rộng cuộn ngang được trên điện thoại. Dùng `type: "hotspot"`, `figure` (xem mẫu ở đầu `questions.js`) và `a` (mảng chỉ số vùng đúng). Với câu sơ đồ mạng và Gantt, `test.html` tự **tính lại đường găng / float / tiến độ** để kiểm đáp án (`Logic.cpm`).
+
 ## Thêm câu hỏi
 
 Sửa `questions.js` (mẫu cấu trúc ở đầu file): mã `P` = People, `R` = Process,
@@ -48,7 +50,7 @@ PMI hay các khoá luyện thi, và chưa được PMI kiểm duyệt. Câu nghi
 - **Đã đọc đề cương chính thức** (PMP Examination Content Outline, tháng 07/2026, tải từ pmi.org ngày 04/12/2026,
   `new-pmp-examination-content-outline-2026.pdf`). Xác nhận: 180 câu (10 câu thử nghiệm không tính điểm), 240 phút, hai lần
   nghỉ 10 phút; tỷ lệ 33/41/26; khoảng 40% câu theo cách tiếp cận dự đoán (predictive), 60% còn lại là agile hoặc hybrid.
-  Dạng câu: một đáp án, nhiều đáp án, kéo thả, ghép cặp, bấm vào hình, case study, thực hành. App có một đáp án, nhiều đáp án, ghép cặp, phân loại kéo thả, pull-down và case study; chưa có bấm vào hình và thực hành.
+  Dạng câu: một đáp án, nhiều đáp án, kéo thả, ghép cặp, bấm vào hình, case study, thực hành. App có một đáp án, nhiều đáp án, ghép cặp, phân loại kéo thả, pull-down, bấm vào hình (hotspot) và case study; chưa có thực hành (practicum).
 - **Đã gắn lại domain (05/12/2026):** theo đề cương 2026, rủi ro, kiểm soát thay đổi, trở ngại/vấn đề, bài học kinh nghiệm,
   đạo đức, tuân thủ thuộc Business Environment; giá trị/lợi ích, tài chính, chất lượng, tiến độ, mua sắm, nguồn lực, phạm vi, đóng
   dự án thuộc Process; giao tiếp, bên liên quan, chuyển giao tri thức thuộc People. 109 câu cũ đổi domain (giữ nguyên id và tiến độ);
@@ -57,8 +59,9 @@ PMI hay các khoá luyện thi, và chưa được PMI kiểm duyệt. Câu nghi
   hybrid (đo theo từ khóa, chỉ là ước lượng) tăng từ 33% lên khoảng 57%; có 45 câu về AI trong quản lý dự án.
 - **Đã thêm 100 câu agile/hybrid nữa (05/12/2026, N261-N360):** ngân hàng 796 câu = 263 People / 326 Process / 207 Business (33/41/26), agile/hybrid theo từ khóa 60,2%.
 - **Còn lệch so với đề cương** (chưa sửa): (1) chưa phân loại từng câu theo predictive/agile/hybrid
-  bằng nhãn riêng. (2) Chưa có bấm vào hình (hotspot); bảng số liệu của case study là bảng chữ, chưa có biểu đồ.
+  bằng nhãn riêng. (2) Hotspot dùng hình vẽ từ dữ liệu (không có ảnh chụp hay sơ đồ phức tạp tuỳ ý); bảng số liệu của case study là bảng chữ, chưa có biểu đồ.
 - **Đã thêm case study (05/12/2026, S001-S060):** 12 case, mỗi đề 180 câu mở đầu bằng 4 case (20 câu) rồi nghỉ; tổng cả đề vẫn 59/74/47. Câu case: 20 People / 24 Process / 16 Business, đáp án đúng trải đều 12/12/12/12 và là câu dài nhất ở 31% câu single. Đã giải cả 60 câu qua giao diện thật và chấm đúng cả 60.
+- **Đã thêm hotspot (05/12/2026, H001-H020):** ngân hàng 886 câu = 292 People / 363 Process / 231 Business (33/41/26), agile/hybrid theo từ khóa 59,9%. 7 biểu đồ, 5 lưới, 3 sơ đồ mạng, 3 Gantt, 2 lưu đồ; 1 câu bấm hai vùng. Đã giải cả 20 câu qua giao diện thật và chấm đúng cả 20, đã tính lại số liệu của các câu biểu đồ / mạng / Gantt.
 - **Đã thêm pull-down (05/12/2026, D001-D030):** ngân hàng 866 câu = 286 People / 355 Process / 225 Business (33/41/26), agile/hybrid theo từ khóa 60,3%. Đáp án đúng là phương án dài nhất ở 29% chỗ trống (70 chỗ trống). Đã giải cả 30 câu qua giao diện thật và chấm đúng cả 30.
 - **Đã thêm ghép cặp và phân loại kéo thả (05/12/2026, M001-M040):** ngân hàng 836 câu = 276 People / 343 Process / 217 Business (33/41/26), agile/hybrid theo từ khóa 60,4%. Mỗi đề 180 câu có khoảng 14 câu dạng này.
 - Mốc 70% trong kết quả thi thử là mốc tự đặt để theo dõi, không phải điểm chuẩn của PMI.
