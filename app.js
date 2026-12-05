@@ -10,6 +10,15 @@ const LETTERS = ["A", "B", "C", "D", "E", "F"];
 
 const BANK = {};
 QUESTIONS.forEach(q => { BANK[q.id] = q; });
+// Câu của case study nằm riêng (CASE_QUESTIONS, mỗi câu có trường case): không lẫn vào bản đồ, ôn theo area và đề thi thử rút gọn
+// vì thiếu tình huống thì không trả lời được; chúng chỉ xuất hiện trong phần case study của đề đầy đủ, khi luyện từng case và khi ôn câu sai.
+const CASE_LIST = CASES;   // CASES và CASE_QUESTIONS khai báo trong questions.js
+const CASE_BY_ID = {};
+CASE_LIST.forEach(c => { CASE_BY_ID[c.id] = c; });
+CASE_QUESTIONS.forEach(q => { BANK[q.id] = q; });
+const ALL_IDS = QUESTIONS.concat(CASE_QUESTIONS).map(q => q.id);
+// Ranh giới các phần của đề: đề đầy đủ có khối case study ở đầu thì phần 1 là case study.
+const boundsOf = qids => Logic.sectionBounds(qids.length, qids.filter(id => BANK[id] && BANK[id].case).length);
 const NODES = Logic.nodesOf(QUESTIONS);
 const NODE_BY_ID = {};
 NODES.forEach(n => { NODE_BY_ID[n.id] = n; });
@@ -81,7 +90,7 @@ function checkBadges() {
   });
 }
 
-function dueList() { return Logic.dueIds(state.cards, today(), QUESTIONS.map(q => q.id)); }
+function dueList() { return Logic.dueIds(state.cards, today(), ALL_IDS); }
 
 function nextNode() {
   const stars = n => (state.nodes[n.id] && state.nodes[n.id].stars) || 0;
@@ -261,7 +270,7 @@ function resumeMock() {
   if (!o) { render(); return; }
   const s = { idx: o.idx, mistakes: 0, correct: 0, answers: [], locked: false, picked: -1, picks: [], xp: 0, order: [], timer: null,
     mode: "mock", title: o.title, qids: o.qids, startedAt: o.startedAt, deadline: o.deadline, limit: o.limit,
-    ans: o.ans, flags: o.flags, orders: {}, showGrid: false, breakStart: o.breakStart || 0, bounds: Logic.sectionBounds(o.qids.length) };
+    ans: o.ans, flags: o.flags, orders: {}, showGrid: false, breakStart: o.breakStart || 0, bounds: boundsOf(o.qids) };
   if (o.setNo) s.setNo = o.setNo;
   if (o.fullNo) s.fullNo = o.fullNo;
   session = s;
@@ -275,6 +284,26 @@ function resumeMock() {
   if (!s.breakStart && Date.now() >= s.deadline) { finishMock(); return; }
   s.timer = setInterval(tick, 1000);
   renderQuestion();
+}
+
+// Danh sách case study để luyện từng case (mỗi case: một tình huống và vài câu hỏi, có đáp án ngay sau mỗi câu).
+const APPROACH = { agile: "Agile", hybrid: "Hybrid", predictive: "Predictive" };
+function caseSectionHtml() {
+  if (!CASE_LIST.length) return "";
+  const rows = CASE_LIST.map(c => {
+    const qs = CASE_QUESTIONS.filter(q => q.case === c.id);
+    const seen = qs.filter(q => state.cards[q.id]).length;
+    const ok = qs.filter(q => state.cards[q.id] && state.cards[q.id].box >= 2).length;
+    return `<button type="button" class="case-row${seen === qs.length ? " done" : ""}" data-act="case" data-id="${c.id}">
+      <span class="case-no">${esc(c.id)}</span>
+      <span class="case-t"><b>${esc(c.title)}</b><span class="muted">${APPROACH[c.approach]} · ${qs.length} câu${c.exhibit ? " · có bảng số liệu" : ""}</span></span>
+      <span class="case-p">${seen ? seen + "/" + qs.length + " đã làm" + (ok ? " · " + ok + " vững" : "") : "Chưa làm"}</span></button>`;
+  }).join("");
+  return `<section class="card">
+    <h2 class="section-title">📋 Case study</h2>
+    <p>Đề cương PMP 07/2026 có dạng <b>Case or Scenario</b>: đọc một tình huống chi tiết (có thể kèm bảng số liệu) rồi trả lời một loạt câu hỏi dựa trên đó. Chọn một case để luyện: tình huống luôn nằm ngay trên câu hỏi (bấm tiêu đề để thu gọn), có đáp án và giải thích sau mỗi câu. Các case này cũng nằm ở đầu mỗi đề thi đầy đủ.</p>
+    <div class="case-list">${rows}</div>
+  </section>`;
 }
 
 function viewMock() {
@@ -310,8 +339,9 @@ function viewMock() {
         <div class="fact"><b>${fullAvail.people} · ${fullAvail.process} · ${fullAvail.business}</b><span>People · Process · Business</span></div>
       </div>
       <div class="node-grid set-grid">${fulls}</div>
-      <p class="note">${Logic.FULL_EXAMS} đề cố định, trộn từ cả ngân hàng nên mỗi câu có thể nằm ở nhiều đề. Đề chia 3 phần 60 câu. Trong mỗi phần anh quay lại câu trước, đổi đáp án, đánh dấu câu để xem lại (🔖) và mở lưới ▦ để nhảy tới câu bất kỳ. Hết phần thì bấm "Kết thúc phần" để vào giờ nghỉ tối đa 10 phút (nghỉ xong hoặc bấm "Làm tiếp ngay" là bài thi chạy tiếp); sang phần sau thì không quay lại phần trước được. Nộp bài ở phần cuối mới chấm. Đề cương PMI (07/2026): hai lần nghỉ 10 phút, 240 phút tính chung cho 180 câu; app hiểu 240 phút đã gồm cả giờ nghỉ nên đồng hồ vẫn chạy khi nghỉ. Đề thật nghỉ lần đầu sau phần case study và lần hai khoảng giữa phần còn lại; app không có case study nên chia 3 phần 60 câu.</p>
+      <p class="note">${Logic.FULL_EXAMS} đề cố định, trộn từ cả ngân hàng nên mỗi câu có thể nằm ở nhiều đề. ${CASE_QUESTIONS.length ? "Đề mở đầu bằng phần case study (" + Logic.CASES_PER_EXAM + " tình huống, mỗi tình huống nhiều câu hỏi), nghỉ, rồi các câu độc lập chia hai phần, nghỉ giữa chừng: 3 phần." : "Đề chia 3 phần 60 câu."} Trong mỗi phần anh quay lại câu trước, đổi đáp án, đánh dấu câu để xem lại (🔖) và mở lưới ▦ để nhảy tới câu bất kỳ. Hết phần thì bấm "Kết thúc phần" để vào giờ nghỉ tối đa 10 phút (nghỉ xong hoặc bấm "Làm tiếp ngay" là bài thi chạy tiếp); sang phần sau thì không quay lại phần trước được. Nộp bài ở phần cuối mới chấm. Đề cương PMI (07/2026): hai lần nghỉ 10 phút, 240 phút tính chung cho 180 câu; app hiểu 240 phút đã gồm cả giờ nghỉ nên đồng hồ vẫn chạy khi nghỉ. Đề thật nghỉ lần đầu sau phần case study và lần hai khoảng giữa phần câu độc lập; app xếp giống như vậy${CASE_QUESTIONS.length ? "" : " (hiện chưa có câu case study nên chia 3 phần 60 câu)"}.</p>
     </section>
+    ${caseSectionHtml()}
     <section class="card">
       <h2 class="section-title">📝 Thi thử rút gọn</h2>
       <p>Làm một lượt câu hỏi bấm giờ như thi thật: không có đáp án giữa chừng, nộp bài mới xem kết quả và giải thích.</p>
@@ -513,6 +543,7 @@ document.addEventListener("click", e => {
   else if (act === "review") startReview();
   else if (act === "mock" || act === "mock-start") { act === "mock" ? setView("mock") : startMock(); }
   else if (act === "mock-set") startMock(Number(el.dataset.n));
+  else if (act === "case") startCase(el.dataset.id);
   else if (act === "mock-full") {
     if (confirm("Đây là đề " + Logic.EXAM.questions + " câu, " + Logic.EXAM.minutes + " phút (4 giờ). Đồng hồ chạy ngay khi bắt đầu. Bắt đầu?")) startMock(0, Number(el.dataset.n));
   }
@@ -593,7 +624,7 @@ function startSession(opts) {
     s.flags = s.qids.map(() => false);       // đánh dấu xem lại
     s.orders = {};                           // thứ tự đáp án cố định từng câu, để quay lại vẫn thấy y như cũ
     s.showGrid = false;
-    s.bounds = Logic.sectionBounds(s.qids.length);   // [0, 60, 120, 180] cho đề đầy đủ: 3 phần, nghỉ giữa các phần
+    s.bounds = boundsOf(s.qids);   // đề đầy đủ: phần case study, nghỉ, rồi câu độc lập chia đôi, nghỉ (không có case thì 3 phần 60 câu)
     s.breakStart = 0;
     s.timer = setInterval(tick, 1000);
   }
@@ -625,7 +656,7 @@ function startReview() {
 function startMock(setNo, fullNo) {
   if (loadMockSession() && !confirm("Đang có một bài thi dở. Bắt đầu bài mới sẽ bỏ bài đó. Tiếp tục?")) return;
   if (fullNo) {
-    const ids = Logic.fullExams(QUESTIONS)[fullNo - 1];
+    const ids = Logic.fullExams(QUESTIONS, null, CASE_QUESTIONS)[fullNo - 1];
     startSession({ mode: "mock", title: "Thi thật · Đề " + fullNo, qids: ids, fullNo });
   } else if (setNo) {
     const ids = Logic.mockSets(QUESTIONS)[setNo - 1];
@@ -633,6 +664,12 @@ function startMock(setNo, fullNo) {
   } else {
     startSession({ mode: "mock", title: "Thi thử", qids: Logic.pickMock(QUESTIONS, Logic.mockSize(QUESTIONS.length)) });
   }
+}
+
+function startCase(id) {
+  const c = CASE_BY_ID[id];
+  if (!c) return;
+  startSession({ mode: "case", title: c.id + " · " + c.title, qids: CASE_QUESTIONS.filter(q => q.case === id).map(q => q.id), caseId: id });
 }
 
 function startArea(a) {
@@ -661,6 +698,26 @@ function tick() {
 
 // Màn bản đồ không có mạng: góc trên chỉ hiện số câu đúng / sai tới giờ.
 const scoreHtml = s => "✅ " + s.correct + " · ❌ " + s.mistakes;
+
+// Tình huống của một case: đoạn văn song ngữ và bảng số liệu (nếu có). Hiện trên mọi câu thuộc case.
+const cellHtml = v => typeof v === "string" ? esc(v) : esc(v.en) + '<span class="vi">' + esc(v.vi) + "</span>";
+function caseBodyHtml(c) {
+  const paras = c.en.map((p, i) => '<p class="case-en">' + esc(p) + '</p><p class="case-vi vi">' + esc(c.vi[i]) + "</p>").join("");
+  const x = c.exhibit;
+  const ex = x ? `<div class="case-ex"><div class="case-ex-title">${esc(x.title.en)}<span class="vi">${esc(x.title.vi)}</span></div>
+    <div class="case-ex-scroll"><table><thead><tr>${x.head.map(h => "<th>" + cellHtml(h) + "</th>").join("")}</tr></thead>
+    <tbody>${x.rows.map(r => "<tr>" + r.map(v => "<td>" + cellHtml(v) + "</td>").join("") + "</tr>").join("")}</tbody></table></div></div>` : "";
+  return paras + ex;
+}
+function casePanelHtml(q, open) {
+  const c = CASE_BY_ID[q.case];
+  if (!c) return "";
+  return `<details class="case"${open ? " open" : ""}><summary>📋 Tình huống ${esc(c.id)}: ${esc(c.title)}</summary><div class="case-body">${caseBodyHtml(c)}</div></details>`;
+}
+document.addEventListener("toggle", e => {
+  const d = e.target;
+  if (session && d.classList && d.classList.contains("case") && d.closest("#quiz")) session.caseOpen = d.open;
+}, true);
 
 function renderQuestion() {
   const s = session, q = BANK[s.qids[s.idx]];
@@ -713,8 +770,9 @@ function renderQuestion() {
           <span class="tag">${Logic.AREA_ICON[q.area]} ${esc(Logic.AREA_SHORT[q.area])}</span>
           <span class="tag">${esc(q.topic)}</span>
           ${assign ? '<span class="tag multi">' + (q.type === "match" ? "🧩 Ghép cặp" : "🧲 Phân loại kéo thả") + "</span>" : multi ? '<span class="tag multi">☑ Chọn ' + need + " đáp án</span>" : ""}
-          <span class="muted" style="font-size:0.8rem">Câu ${s.idx + 1}/${s.qids.length} · ${esc(s.title)}${sec && sec.n > 1 ? " · Phần " + (sec.k + 1) + "/" + sec.n : ""}</span>
+          <span class="muted" style="font-size:0.8rem">Câu ${s.idx + 1}/${s.qids.length} · ${esc(s.title)}${sec && sec.n > 1 ? " · Phần " + (sec.k + 1) + "/" + sec.n : ""}${s.mode === "mock" && q.case ? " · Case study" : ""}</span>
         </div>
+        ${q.case ? casePanelHtml(q, s.caseOpen !== false) : ""}
         <h2 class="q-en">${esc(q.q.en)}</h2>
         <p class="q-vi vi">${esc(q.q.vi)}</p>
         ${optsHtml}
@@ -884,7 +942,7 @@ function goNext(skipped) {
   }
   if (s.mode === "mock") { mockGo(1); return; }
   s.idx++;
-  if (s.idx >= s.qids.length) s.mode === "node" ? finishNode() : s.mode === "area" ? finishArea() : finishReview();
+  if (s.idx >= s.qids.length) s.mode === "node" ? finishNode() : s.mode === "area" ? finishArea() : s.mode === "case" ? finishCase() : finishReview();
   else renderQuestion();
 }
 
@@ -1102,6 +1160,24 @@ function finishArea() {
     </div>`);
 }
 
+function finishCase() {
+  const s = session;
+  checkBadges();
+  save();
+  renderTop();
+  const c = CASE_BY_ID[s.caseId], at = CASE_LIST.findIndex(x => x.id === s.caseId), next = CASE_LIST[at + 1];
+  resultShell(`
+    <div class="big">📋</div>
+    <h2>Xong case ${esc(c.id)}</h2>
+    <p class="sub">${esc(c.title)} · ${s.correct}/${s.answers.length} câu đúng · +${s.xp} XP</p>
+    <p class="sub">Câu sai đã được thêm vào mục Ôn tập (kèm tình huống).</p>
+    <div class="result-actions">
+      ${next ? '<button type="button" class="btn primary" data-q="case-next" data-id="' + next.id + '">▶ Case tiếp theo</button>' : ""}
+      <button type="button" class="btn${next ? "" : " primary"}" data-q="case-again">🔁 Làm lại case này</button>
+      <button type="button" class="btn" data-q="to-mock">📋 Về danh sách case</button>
+    </div>`);
+}
+
 // Câu đã được trả lời: một đáp án (số >= 0) hoặc chọn nhiều (mảng không rỗng).
 const hasAnswer = a => Array.isArray(a.chosen) ? a.chosen.length > 0 : a.chosen >= 0;
 
@@ -1147,6 +1223,7 @@ function finishMock() {
   const wrong = s.answers.filter(a => !a.correct).map(a => {
     const q = BANK[a.id];
     return `<details><summary>${esc(q.id)} · ${esc(q.topic)}</summary>
+      ${q.case ? casePanelHtml(q, false) : ""}
       <p class="q-en" style="font-size:0.95rem;margin-top:8px">${esc(q.q.en)}</p>
       <p class="q-vi vi">${esc(q.q.vi)}</p>
       <p class="ans"><span class="no">Bạn chọn:</span> ${hasAnswer(a) ? (Logic.isAssign(q) ? assignText(q, a.chosen, false) : [].concat(a.chosen).map(i => esc(q.opts[i].en)).join("; ")) : "(bỏ qua / chưa làm)"}</p>
@@ -1206,6 +1283,9 @@ document.addEventListener("click", e => {
   else if (act === "nextnode") { const n = NODE_BY_ID[el.dataset.id]; closeSession(); startNode(n); }
   else if (act === "review-again") { closeSession(); startReview(); }
   else if (act === "mock-again") { const sn = session.setNo, fn = session.fullNo; closeSession(); startMock(sn, fn); }
+  else if (act === "case-again") { const id = session.caseId; closeSession(); startCase(id); }
+  else if (act === "case-next") { const id = el.dataset.id; closeSession(); startCase(id); }
+  else if (act === "to-mock") { closeSession(); setView("mock"); }
   else if (act === "area-again") { const a = session.area; closeSession(); startArea(a); }
   else if (act === "to-area") { closeSession(); setView("area"); }
   else if (act === "to-map") { closeSession(); setView("map"); }
@@ -1259,7 +1339,7 @@ document.addEventListener("keydown", e => {
 });
 
 (function init() {
-  const errs = Logic.validateBank(QUESTIONS);
+  const errs = Logic.validateBank(QUESTIONS.concat(CASE_QUESTIONS)).concat(Logic.validateCases(CASES, CASE_QUESTIONS));
   if (errs.length) console.warn("Ngân hàng câu hỏi có lỗi:\n" + errs.join("\n"));
   applyVi();
   render();

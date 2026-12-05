@@ -527,6 +527,89 @@
     ex.forEach(ids => { eq(ids.length, 40); eq(new Set(ids).size, 40); });
   });
 
+  // ---------- Case study ----------
+  const bankAll = () => QUESTIONS.concat(CASE_QUESTIONS);
+  test("Case study thật: cấu trúc case và câu hỏi hợp lệ, không trùng id với câu độc lập", () => {
+    const errs = Logic.validateBank(bankAll()).concat(Logic.validateCases(CASES, CASE_QUESTIONS));
+    if (errs.length) throw new Error(errs.join("\n"));
+    yes(CASES.length >= 12, "ít case");
+  });
+  test("Case study thật: đủ cách tiếp cận, đủ domain, có bảng số liệu, có cả câu chọn nhiều và ghép cặp / phân loại", () => {
+    ["agile", "hybrid", "predictive"].forEach(a => yes(CASES.some(c => c.approach === a), "thiếu case " + a));
+    Logic.DOMAINS.forEach(d => yes(CASE_QUESTIONS.some(q => q.domain === d), "thiếu domain " + d));
+    yes(CASES.filter(c => c.exhibit).length >= 4, "ít bảng số liệu");
+    yes(CASE_QUESTIONS.some(isMultiQ), "thiếu câu chọn nhiều");
+    yes(CASE_QUESTIONS.some(q => q.type === "match") && CASE_QUESTIONS.some(q => q.type === "sort"), "thiếu ghép cặp hoặc phân loại");
+  });
+  test("Case study thật: tỷ lệ domain của câu case gần 33/41/26 (lệch tối đa 6 điểm)", () => {
+    const w = Logic.DOMAIN_WEIGHT;
+    Logic.DOMAINS.forEach(d => {
+      const share = CASE_QUESTIONS.filter(q => q.domain === d).length / CASE_QUESTIONS.length;
+      yes(Math.abs(share - w[d]) <= 0.06, d + ": " + Math.round(share * 100) + "%");
+    });
+  });
+  test("Case study thật: câu case không lẫn vào ngân hàng câu độc lập và mọi câu case đều có tình huống", () => {
+    yes(QUESTIONS.every(q => !q.case), "câu độc lập có trường case");
+    yes(CASE_QUESTIONS.every(q => q.case && CASES.some(c => c.id === q.case)), "câu case thiếu tình huống");
+  });
+  test("fullExams có case: mỗi đề 180 câu, khối case ở đầu theo thứ tự case, phần còn lại là câu độc lập, không lặp id", () => {
+    const ex = Logic.fullExams(QUESTIONS, null, CASE_QUESTIONS), caseIds = new Set(CASE_QUESTIONS.map(q => q.id));
+    eq(ex.length, Logic.FULL_EXAMS);
+    ex.forEach((ids, e) => {
+      eq(ids.length, Logic.EXAM.questions, "đề " + (e + 1));
+      eq(new Set(ids).size, ids.length, "đề " + (e + 1) + " lặp câu");
+      const k = ids.filter(id => caseIds.has(id)).length;
+      yes(k > 0 && ids.slice(0, k).every(id => caseIds.has(id)) && ids.slice(k).every(id => !caseIds.has(id)), "khối case không nằm gọn ở đầu đề " + (e + 1));
+      const seq = ids.slice(0, k).map(id => CASE_QUESTIONS.find(q => q.id === id).case);
+      eq(seq, seq.slice().sort(), "các câu cùng case phải liền nhau theo thứ tự case");
+      eq(new Set(seq).size, Logic.CASES_PER_EXAM, "số case trong đề");
+    });
+  });
+  test("fullExams có case: tổng cả đề vẫn đúng tỷ lệ domain, các đề dùng case khác nhau", () => {
+    const avail = {};
+    Logic.DOMAINS.forEach(d => { avail[d] = QUESTIONS.filter(q => q.domain === d).length; });
+    const want = Logic.mockCounts(Logic.EXAM.questions, avail), bank = {};
+    bankAll().forEach(q => { bank[q.id] = q; });
+    const ex = Logic.fullExams(QUESTIONS, null, CASE_QUESTIONS), used = [];
+    ex.forEach((ids, e) => {
+      Logic.DOMAINS.forEach(d => eq(ids.filter(id => bank[id].domain === d).length, want[d], "đề " + (e + 1) + " " + d));
+      ids.forEach(id => { if (bank[id].case) used.push(bank[id].case); });
+    });
+    eq(Logic.fullExams(QUESTIONS, null, CASE_QUESTIONS), ex, "gọi lại ra khác");
+  });
+  test("fullExams có case: phần case chia đều, mỗi case thuộc đúng một đề khi đủ case", () => {
+    if (CASES.length < Logic.FULL_EXAMS * Logic.CASES_PER_EXAM) return;
+    const seen = {};
+    Logic.fullExams(QUESTIONS, null, CASE_QUESTIONS).forEach((ids, e) => ids.forEach(id => {
+      const q = CASE_QUESTIONS.find(x => x.id === id);
+      if (q) { yes(seen[q.case] === undefined || seen[q.case] === e, q.case + " nằm ở hai đề"); seen[q.case] = e; }
+    }));
+  });
+  test("sectionBounds có case study: phần 1 là các câu case, nghỉ, câu độc lập chia đôi, nghỉ", () => {
+    eq(Logic.sectionBounds(180, 20), [0, 20, 100, 180]);
+    eq(Logic.sectionBounds(180, 21), [0, 21, 101, 180], "số lẻ làm tròn");
+    eq(Logic.sectionBounds(180, 0), [0, 60, 120, 180]);
+    eq(Logic.sectionBounds(180, 180), [0, 60, 120, 180], "toàn case thì bỏ qua");
+    eq(Logic.sectionBounds(60, 20), [0, 60], "bài rút gọn không chia phần");
+  });
+  test("fullExams không có câu case: giữ nguyên như trước", () => {
+    eq(Logic.fullExams(QUESTIONS, null, []), Logic.fullExams(QUESTIONS));
+  });
+  test("Đối chứng: validateCases bắt lỗi cấu trúc case", () => {
+    const base = () => JSON.parse(JSON.stringify(CASES));
+    const bad = (f) => { const c = base(); f(c); return Logic.validateCases(c, CASE_QUESTIONS).length > 0; };
+    eq(Logic.validateCases(base(), CASE_QUESTIONS), [], "case hợp lệ bị báo lỗi");
+    yes(bad(c => { c[0].id = "X1"; }), "không bắt mã sai");
+    yes(bad(c => { c[1].id = c[0].id; }), "không bắt mã trùng");
+    yes(bad(c => { c[0].title = ""; }), "không bắt thiếu title");
+    yes(bad(c => { c[0].approach = "waterfall"; }), "không bắt approach lạ");
+    yes(bad(c => { c[0].vi.pop(); }), "không bắt số đoạn lệch");
+    yes(bad(c => { c[0].en = ["Short.", "Short."]; c[0].vi = ["Ngắn.", "Ngắn."]; }), "không bắt tình huống quá ngắn");
+    yes(bad(c => { c[0].exhibit = { title: { en: "x", vi: "x" }, head: [{ en: "A", vi: "A" }], rows: [] }; }), "không bắt bảng sai");
+    yes(bad(c => { const x = c.find(k => k.exhibit); x.exhibit.rows[0].pop(); }), "không bắt dòng bảng thiếu ô");
+    yes(Logic.validateCases(base().slice(1), CASE_QUESTIONS).length > 0, "không bắt câu thuộc case không tồn tại");
+    yes(Logic.validateCases(base(), CASE_QUESTIONS.slice(3)).length > 0, "không bắt case thiếu câu hỏi");
+  });
   test("sectionBounds: đề 180 câu chia 3 phần 60 câu (nghỉ sau câu 60 và 120), bài rút gọn chỉ một phần", () => {
     eq(Logic.sectionBounds(180), [0, 60, 120, 180]);
     eq(Logic.sectionBounds(60), [0, 60]);

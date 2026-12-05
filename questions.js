@@ -12952,3 +12952,1224 @@ const QUESTIONS = [
     exp: "Phân tích trường lực của Lewin tách các yếu tố đẩy thay đổi tiến lên (lực thúc đẩy) khỏi các yếu tố kìm hãm (lực cản). Áp lực cạnh tranh, sự bảo trợ công khai của lãnh đạo cùng ngân sách đào tạo, và quản lý tuyến đầu tình nguyện làm người tiên phong là lực thúc đẩy. Nỗi lo mất vai trò và hệ thống thưởng theo sản lượng cá nhân là lực cản, vì cả hai khiến nhân viên né tránh hoặc phản đối thay đổi. Biết rõ cả hai nhóm giúp nhà quản lý tăng lực thúc đẩy và giảm lực cản."
   },
 ];
+
+// ===================== CASE STUDY (dạng Case or Scenario của đề cương 07/2026) =====================
+// Mỗi case: tình huống song ngữ (en, vi là mảng đoạn văn), có thể kèm bảng số liệu (exhibit), và 5 câu hỏi trong CASE_QUESTIONS
+// (trường case = mã case). Câu case không nằm trong QUESTIONS nên không lẫn vào bản đồ, ôn theo area, đề rút gọn.
+// Không tính vào tỷ lệ domain / agile của ngân hàng câu độc lập. Chúng xuất hiện ở đầu đề thi đầy đủ và trong mục Case study.
+const CASES = [
+  {
+    id: "C01", title: "Mở tài khoản di động trước hạn pháp lý", approach: "hybrid",
+    en: [
+      "A retail bank in Vietnam must launch a mobile account-opening service with biometric identity verification before a central-bank requirement takes effect on 1 July 2027. To keep offering digital account opening after that date, the bank must lodge a regulatory filing, including an independent security assessment report, at least four weeks before the effective date, so the latest filing date is 3 June 2027. The sponsor is the Chief Digital Officer, the budget is VND 48 billion, and the business case assumes 150,000 new digital accounts in the first six months.",
+      "The programme is hybrid. Three agile squads (Onboarding Journey, Identity and Security, and Back-Office Integration) work in two-week sprints, each with its own Product Owner. The compliance workstream is predictive: the Head of Compliance leads a baselined plan with gates for the independent security assessment, which tests the integrated journey as built, for the filing pack, and for the submission. An external vendor supplies the biometric verification (KYC) service under a fixed-price contract with dated deliverables; any contract change needs a formal change request approved by Procurement, and the vendor answers technical questions only by formal letter to Procurement. The project manager coordinates all four streams and reports to a steering committee that meets monthly.",
+      "On 15 February 2027 the status is shown in Exhibit 1. The vendor has announced that its sandbox API will be four weeks late. The Head of Compliance, who signs the filing pack, has attended none of the sprint reviews and fears that the squads change the identity-verification flow without regulatory review. The Onboarding Journey Product Owner wants to simplify the selfie step because user tests showed a 35% drop-off. Questions from the Identity and Security squad to the vendor currently wait about four working days for a reply."
+    ],
+    vi: [
+      "Một ngân hàng bán lẻ tại Việt Nam phải ra mắt dịch vụ mở tài khoản trên di động có xác minh danh tính sinh trắc học trước khi một yêu cầu mới của ngân hàng trung ương có hiệu lực vào ngày 01/07/2027. Để tiếp tục cung cấp dịch vụ mở tài khoản số sau ngày đó, ngân hàng phải nộp hồ sơ lên cơ quan quản lý, kèm báo cáo đánh giá bảo mật độc lập, chậm nhất bốn tuần trước ngày có hiệu lực, nên hạn nộp muộn nhất là 03/06/2027. Nhà tài trợ là Giám đốc Chuyển đổi số (CDO), ngân sách là 48 tỷ đồng, và business case giả định có 150.000 tài khoản số mới trong sáu tháng đầu.",
+      "Chương trình theo mô hình lai. Ba squad agile (Onboarding Journey, Identity and Security, và Back-Office Integration) làm việc theo sprint hai tuần, mỗi squad có Product Owner riêng. Luồng tuân thủ theo predictive: Trưởng bộ phận Tuân thủ dẫn dắt một kế hoạch đã baseline với các cổng cho đánh giá bảo mật độc lập (kiểm thử hành trình đã tích hợp đúng như được xây), cho hồ sơ nộp và cho việc nộp hồ sơ. Một nhà cung cấp bên ngoài cung cấp dịch vụ xác minh sinh trắc (KYC) theo hợp đồng giá cố định với các hạng mục giao có ngày cụ thể; mọi thay đổi hợp đồng cần một yêu cầu thay đổi chính thức do bộ phận Procurement phê duyệt, và nhà cung cấp chỉ trả lời câu hỏi kỹ thuật bằng thư chính thức gửi Procurement. Quản lý dự án điều phối cả bốn luồng và báo cáo cho ban chỉ đạo họp hằng tháng.",
+      "Ngày 15/02/2027, tình trạng được thể hiện ở Bảng 1. Nhà cung cấp thông báo API sandbox sẽ trễ bốn tuần. Trưởng bộ phận Tuân thủ, người ký hồ sơ nộp, chưa dự sprint review nào và lo rằng các squad thay đổi luồng xác minh danh tính mà không qua rà soát về quy định. Product Owner của squad Onboarding Journey muốn đơn giản hóa bước chụp selfie vì thử nghiệm người dùng cho thấy 35% người dùng bỏ ngang. Các câu hỏi của squad Identity and Security gửi nhà cung cấp hiện phải chờ khoảng bốn ngày làm việc mới có trả lời."
+    ],
+    exhibit: {
+      title: { en: "Exhibit 1: Milestone status on 15/02/2027 (dates are dd/mm, all in 2027)", vi: "Bảng 1: Tình trạng các mốc tại ngày 15/02/2027 (ngày theo dd/mm, đều trong năm 2027)" },
+      head: [
+        { en: "Milestone", vi: "Mốc" },
+        { en: "Stream", vi: "Luồng" },
+        { en: "Planned", vi: "Kế hoạch" },
+        { en: "Forecast", vi: "Dự báo" },
+        { en: "Status", vi: "Trạng thái" }
+      ],
+      rows: [
+        [ { en: "KYC vendor sandbox API available", vi: "API sandbox của nhà cung cấp KYC sẵn sàng" }, { en: "Vendor", vi: "Nhà cung cấp" }, "26/02", "26/03", { en: "Red", vi: "Đỏ" } ],
+        [ { en: "End-to-end journey integrated", vi: "Tích hợp xong hành trình đầu-cuối" }, { en: "Squads", vi: "Các squad" }, "16/04", "14/05", { en: "Red", vi: "Đỏ" } ],
+        [ { en: "Independent security assessment complete", vi: "Hoàn tất đánh giá bảo mật độc lập" }, { en: "Compliance", vi: "Tuân thủ" }, "14/05", "11/06", { en: "Amber", vi: "Vàng" } ],
+        [ { en: "Regulatory filing lodged (latest 03/06)", vi: "Nộp hồ sơ cho cơ quan quản lý (muộn nhất 03/06)" }, { en: "Compliance", vi: "Tuân thủ" }, "21/05", "18/06", { en: "Red", vi: "Đỏ" } ],
+        [ { en: "Regulation takes effect (go-live)", vi: "Quy định có hiệu lực (go-live)" }, { en: "Programme", vi: "Chương trình" }, "01/07", "01/07", { en: "Fixed", vi: "Cố định" } ]
+      ]
+    }
+  },
+  {
+    id: "C02", title: "Ứng dụng khám từ xa của mạng bệnh viện Úc", approach: "agile",
+    en: [
+      "A hospital network in Australia is building a telehealth app that lets patients book, reschedule and attend video consultations. The Director of Digital Health is the sponsor. The Product Goal is to cut missed appointments from 18% to 10% across 20 clinics, including several rural clinics with weak internet, by the end of the financial year on 30 June 2027. Funding is a fixed AUD 1.8 million state grant for the year, and the grant agreement sets outcomes, not a feature list.",
+      "The Scrum Team has seven Developers, a Scrum Master and a Product Owner, working in two-week sprints. Four Developers work in Sydney and three in Perth, which is three hours behind during daylight saving. The Product Owner is a senior nurse manager who spends most days in clinics; she can be reached by short messages during the day and for longer discussions after 5 pm Sydney time. The network's data policy keeps all patient data in Australia, and hospital IT limits the secure test environment, which holds de-identified patient records, to four concurrent connections. The Definition of Done includes accessibility checks and a review by the Clinical Safety Officer for any change to the consultation flow.",
+      "Sprint 8 has just started, and a pilot is running in three clinics. Clinic staff report that video calls drop on weak connections, while the Developers test on office fibre. Rural clinic managers, nurses, patient advocates, the funder's grants officer, the IT security lead and the Clinical Safety Officer all want a say in what is built. Several people have asked for new features, including SMS reminders, interpreter booking and a link to a pathology results portal."
+    ],
+    vi: [
+      "Một mạng lưới bệnh viện tại Úc đang xây dựng ứng dụng khám từ xa (telehealth) cho phép bệnh nhân đặt lịch, đổi lịch và khám qua video. Giám đốc Y tế số (Director of Digital Health) là nhà tài trợ. Product Goal là giảm tỷ lệ bỏ lịch hẹn từ 18% xuống 10% tại 20 phòng khám, trong đó có một số phòng khám nông thôn kết nối internet yếu, trước cuối năm tài chính ngày 30/06/2027. Kinh phí là khoản tài trợ cố định 1,8 triệu AUD của tiểu bang cho cả năm, và thỏa thuận tài trợ quy định kết quả đầu ra chứ không quy định danh sách tính năng.",
+      "Scrum Team gồm bảy Developers, một Scrum Master và một Product Owner, làm việc theo sprint hai tuần. Bốn Developers ở Sydney và ba ở Perth, nơi chậm hơn ba giờ trong mùa giờ mùa hè. Product Owner là một điều dưỡng trưởng, dành phần lớn thời gian ở phòng khám; bà có thể nhắn tin ngắn trong ngày và thảo luận lâu hơn sau 5 giờ chiều giờ Sydney. Chính sách dữ liệu của mạng lưới yêu cầu mọi dữ liệu bệnh nhân phải nằm trong nước Úc, và bộ phận IT bệnh viện giới hạn môi trường thử nghiệm bảo mật, nơi chứa hồ sơ bệnh nhân đã ẩn danh, ở bốn kết nối đồng thời. Definition of Done gồm kiểm tra khả năng tiếp cận và một lần rà soát của Clinical Safety Officer cho mọi thay đổi trong luồng khám.",
+      "Sprint 8 vừa bắt đầu và đợt thí điểm đang chạy tại ba phòng khám. Nhân viên phòng khám báo rằng cuộc gọi video bị rớt khi kết nối yếu, trong khi các Developers thử nghiệm trên mạng cáp quang văn phòng. Quản lý phòng khám nông thôn, điều dưỡng, đại diện bệnh nhân, cán bộ phụ trách tài trợ của bên cấp vốn, trưởng bảo mật IT và Clinical Safety Officer đều muốn có tiếng nói trong việc xây dựng gì. Nhiều người đã đề nghị thêm tính năng, gồm nhắc lịch qua SMS, đặt phiên dịch viên và liên kết với cổng kết quả xét nghiệm."
+    ]
+  },
+  {
+    id: "C03", title: "Triển khai thanh toán tự phục vụ cho chuỗi bán lẻ Malaysia", approach: "hybrid",
+    en: [
+      "Orion Mart is a Malaysian grocery and household-goods chain with 40 stores across Peninsular Malaysia. It is replacing its checkouts with self-checkout kiosks and a new point-of-sale (POS) application. The board approved a fixed budget of MYR 18 million, of which MYR 11 million is for store fit-out and MYR 7 million for software. All 40 stores must be live by 30 November 2027, before the year-end peak season. The project manager reports to the program sponsor, the Chief Operating Officer.",
+      "The program is run as a hybrid. Store fit-out (counter removal, electrical and network cabling, kiosk installation) is predictive: three regional contractors work under fixed-price contracts with a baseline schedule, local-authority permits, and a stage gate approved by the steering committee before each of four waves of 10 stores (go-live on 30 April, 30 June, 15 September and 15 November 2027). The POS software is agile: an in-house team of eight developers and testers, a Scrum Master and a Product Owner from Store Operations work in two-week sprints starting 4 January 2027 and release a store-ready build before each wave. The Product Owner decides backlog changes, while changes to contracts and to the fit-out baseline need a written change request approved by the steering committee.",
+      "Several tensions are emerging. The fit-out stream reports milestones while the software stream reports velocity, and the steering committee says it cannot see overall readiness. A single network engineer from the IT Infrastructure department is allocated 50% to the program and also supports the company's data-centre migration; the Head of IT Infrastructure is his functional manager. The schedule keeps a three-week buffer between the end of Wave 3 installation and the start of Wave 4 installation. A contingency reserve of MYR 1.0 million is held by the sponsor and is released only on a written request. Finance requires a monthly cost forecast that combines both streams."
+    ],
+    vi: [
+      "Orion Mart là chuỗi bán lẻ hàng tạp hóa và đồ gia dụng của Malaysia với 40 cửa hàng trên khắp bán đảo Malaysia. Chuỗi đang thay hệ thống thanh toán bằng các kiosk tự thanh toán và một ứng dụng điểm bán hàng (POS) mới. Hội đồng quản trị đã duyệt ngân sách cố định 18 triệu MYR, trong đó 11 triệu MYR cho cải tạo cửa hàng và 7 triệu MYR cho phần mềm. Cả 40 cửa hàng phải hoạt động trước ngày 30/11/2027, tức trước mùa cao điểm cuối năm. Project manager báo cáo cho nhà tài trợ chương trình là Giám đốc Vận hành (COO).",
+      "Chương trình chạy theo mô hình lai (hybrid). Phần cải tạo cửa hàng (dỡ quầy, đi cáp điện và mạng, lắp kiosk) theo predictive: ba nhà thầu khu vực làm theo hợp đồng giá cố định, có tiến độ baseline, giấy phép của chính quyền địa phương, và một cổng giai đoạn do steering committee duyệt trước mỗi đợt trong bốn đợt, mỗi đợt 10 cửa hàng (go-live ngày 30/04, 30/06, 15/09 và 15/11/2027). Phần mềm POS theo agile: một nhóm nội bộ gồm tám developer và tester, một Scrum Master và một Product Owner của bộ phận Vận hành cửa hàng làm việc theo sprint hai tuần từ ngày 04/01/2027 và phát hành một bản build sẵn sàng cho cửa hàng trước mỗi đợt. Product Owner quyết định các thay đổi trong backlog, còn thay đổi hợp đồng và baseline cải tạo cần yêu cầu thay đổi bằng văn bản được steering committee duyệt.",
+      "Một số căng thẳng đang xuất hiện. Luồng cải tạo báo cáo theo mốc còn luồng phần mềm báo cáo theo velocity, và steering committee nói không thấy được mức sẵn sàng chung. Một kỹ sư mạng của phòng Hạ tầng CNTT được phân bổ 50% cho chương trình và đồng thời hỗ trợ việc di dời trung tâm dữ liệu của công ty; Trưởng phòng Hạ tầng CNTT là quản lý chức năng của anh. Tiến độ giữ một vùng đệm ba tuần giữa lúc kết thúc lắp đặt Wave 3 và lúc bắt đầu lắp đặt Wave 4. Quỹ dự phòng 1,0 triệu MYR do nhà tài trợ nắm và chỉ được giải ngân khi có đề nghị bằng văn bản. Bộ phận Tài chính yêu cầu dự báo chi phí hằng tháng gộp cả hai luồng."
+    ]
+  },
+  {
+    id: "C04", title: "Tự động hóa dây chuyền lắp ráp tại Thái Lan", approach: "predictive",
+    en: [
+      "Siam Precision Parts, a Thai automotive component manufacturer, is automating the final assembly line at its Rayong plant. The project installs 12 robotic cells from a German equipment supplier, a conveyor system and a vision-inspection station. Start of production (SOP) is fixed for 1 September 2027 and the approved budget is USD 9.5 million. The project follows a predictive approach with five stage gates (Concept, Design, Build, Commissioning, Handover) approved by a steering committee; Gate 2 (Design) was passed in November 2026.",
+      "The plant director is the sponsor. The scope, schedule and cost baselines were approved at Gate 2, and any change to them must be submitted to a change control board (CCB) chaired by the plant director. The project manager leads a core team made up of a mechanical lead, a controls lead and two process engineers from the plant. A local integrator provides PLC programmers, and the German supplier's commissioning engineers will visit the site. Installation and commissioning run from June to August 2027, which includes the plant's three-week August shutdown.",
+      "The robot cells are bought under a fixed-price contract of USD 4.2 million. Payments are tied to acceptance milestones: 30% at design freeze, 40% at the factory acceptance test (FAT) in Germany, and 30% at the site acceptance test (SAT). The contract says that a milestone payment falls due only after the buyer signs acceptance against the agreed acceptance criteria, and that any non-conformance must be notified in writing within 10 working days of the test. The project manager is also tracking several threats, summarized in Exhibit 1, while the plant's production, maintenance and quality teams watch the project closely."
+    ],
+    vi: [
+      "Siam Precision Parts, một nhà sản xuất linh kiện ô tô của Thái Lan, đang tự động hóa dây chuyền lắp ráp cuối tại nhà máy ở Rayong. Dự án lắp 12 cell robot của một nhà cung cấp thiết bị Đức, một hệ thống băng tải và một trạm kiểm tra bằng thị giác máy. Ngày bắt đầu sản xuất (SOP) cố định là 01/09/2027 và ngân sách được duyệt là 9,5 triệu USD. Dự án theo cách tiếp cận predictive với năm cổng giai đoạn (Concept, Design, Build, Commissioning, Handover) do steering committee phê duyệt; Gate 2 (Design) đã được thông qua vào tháng 11/2026.",
+      "Giám đốc nhà máy là nhà tài trợ. Các baseline về phạm vi, tiến độ và chi phí được duyệt tại Gate 2, và mọi thay đổi đối với chúng phải được trình lên hội đồng kiểm soát thay đổi (CCB) do giám đốc nhà máy làm chủ tịch. Project manager dẫn dắt nhóm nòng cốt gồm một trưởng cơ khí, một trưởng điều khiển và hai kỹ sư quy trình của nhà máy. Một đơn vị tích hợp địa phương cung cấp lập trình viên PLC, và các kỹ sư commissioning của nhà cung cấp Đức sẽ đến công trường. Việc lắp đặt và chạy thử diễn ra từ tháng 6 đến tháng 8/2027, bao gồm đợt nghỉ bảo trì ba tuần của nhà máy trong tháng 8.",
+      "Các cell robot được mua theo hợp đồng giá cố định 4,2 triệu USD. Thanh toán gắn với các mốc nghiệm thu: 30% khi chốt thiết kế, 40% khi nghiệm thu tại nhà máy nhà cung cấp (FAT) ở Đức, và 30% khi nghiệm thu tại công trường (SAT). Hợp đồng quy định khoản thanh toán của mỗi mốc chỉ đến hạn sau khi bên mua ký chấp nhận theo các tiêu chí nghiệm thu đã thống nhất, và mọi điểm không phù hợp phải được thông báo bằng văn bản trong vòng 10 ngày làm việc kể từ buổi thử. Project manager cũng đang theo dõi một số mối đe dọa, tóm tắt ở Bảng 1, trong khi các bộ phận sản xuất, bảo trì và chất lượng của nhà máy theo dõi dự án rất sát."
+    ],
+    exhibit: {
+      title: { en: "Exhibit 1: Risk register extract at Gate 2 (November 2026)", vi: "Bảng 1: Trích sổ đăng ký rủi ro tại Gate 2 (tháng 11/2026)" },
+      head: [
+        { en: "ID", vi: "Mã" },
+        { en: "Risk event", vi: "Sự kiện rủi ro" },
+        { en: "Probability", vi: "Xác suất" },
+        { en: "Impact if it occurs (USD)", vi: "Tác động nếu xảy ra (USD)" },
+        { en: "Status", vi: "Trạng thái" }
+      ],
+      rows: [
+        ["R1", { en: "German supplier misses the FAT date", vi: "Nhà cung cấp Đức trễ ngày FAT" }, "30%", "200,000", { en: "Open", vi: "Đang mở" }],
+        ["R2", { en: "Too few safety-certified PLC programmers available locally", vi: "Thiếu lập trình viên PLC có chứng nhận an toàn tại địa phương" }, "40%", "150,000", { en: "Open", vi: "Đang mở" }],
+        ["R3", { en: "Customs clearance delays the imported conveyor modules", vi: "Thông quan chậm làm trễ các module băng tải nhập khẩu" }, "50%", "60,000", { en: "Open", vi: "Đang mở" }],
+        ["R4", { en: "Plant power-supply upgrade is completed late", vi: "Nâng cấp nguồn điện của nhà máy hoàn thành trễ" }, "20%", "500,000", { en: "Open", vi: "Đang mở" }],
+        ["R5", { en: "Import permit for the robot cells is refused", vi: "Giấy phép nhập khẩu các cell robot bị từ chối" }, "10%", "300,000", { en: "Closed: permit granted", vi: "Đã đóng: giấy phép được cấp" }]
+      ]
+    }
+  },
+  {
+    id: "C05", title: "Chuyển đổi agile ở bộ phận bồi thường bảo hiểm", approach: "agile",
+    en: [
+      "Harbour Shield Insurance, a general insurer in Singapore, is moving its 120-person claims department from a sequential, ticket-based process to Scrum. Four Scrum teams started in July 2026, each with a Product Owner, a Scrum Master and six or seven Developers drawn from claims handling, IT and fraud analytics. The project manager leads the transformation program and reports to the Chief Operating Officer (COO), who is the sponsor. The program has a fixed budget and must show results to the board in March 2027.",
+      "The COO wants the program judged by business outcomes rather than activity: shorter time to settle a claim, fewer reopened claims and higher customer satisfaction. Historical settlement data from the old ticket system is available. The teams work in two-week sprints, and the project manager collects sprint metrics from all four teams. Exhibit 1 shows the data for Team 2, which handles motor claims. The compliance department requires that every claim decision stay traceable and be approved by a licensed claims assessor, and this requirement cannot change.",
+      "Several claims managers, who used to assign work and approve every step, are skeptical. One regional manager has told his staff to keep updating the old ticket queue 'for safety' alongside the Scrum board. A senior manager says he cannot follow progress because he is not invited to team events and receives no written reports. Meanwhile, two Product Owners disagree about whether fraud-detection improvements or faster payouts should come first, and the COO has not yet said which measures the board will see."
+    ],
+    vi: [
+      "Harbour Shield Insurance, một công ty bảo hiểm phi nhân thọ tại Singapore, đang chuyển bộ phận bồi thường 120 người từ quy trình tuần tự dựa trên ticket sang Scrum. Bốn nhóm Scrum bắt đầu hoạt động từ tháng 7/2026, mỗi nhóm có một Product Owner, một Scrum Master và sáu hoặc bảy Developer lấy từ khối xử lý bồi thường, CNTT và phân tích gian lận. Quản lý dự án phụ trách chương trình chuyển đổi và báo cáo cho Giám đốc vận hành (COO), người là nhà tài trợ. Chương trình có ngân sách cố định và phải cho hội đồng quản trị thấy kết quả vào tháng 3/2027.",
+      "COO muốn chương trình được đánh giá bằng kết quả kinh doanh chứ không phải bằng hoạt động: thời gian giải quyết một hồ sơ bồi thường ngắn hơn, ít hồ sơ bị mở lại hơn và mức hài lòng của khách hàng cao hơn. Dữ liệu lịch sử về thời gian giải quyết từ hệ thống ticket cũ vẫn còn. Các nhóm làm việc theo sprint hai tuần, và quản lý dự án thu thập số liệu sprint từ cả bốn nhóm. Bảng 1 là số liệu của Nhóm 2, nhóm xử lý bồi thường xe cơ giới. Bộ phận tuân thủ yêu cầu mọi quyết định bồi thường phải truy vết được và do giám định viên bồi thường có giấy phép phê duyệt; yêu cầu này không thể thay đổi.",
+      "Một số quản lý bồi thường, trước đây vẫn phân công việc và duyệt từng bước, tỏ ra hoài nghi. Một quản lý khu vực đã bảo nhân viên tiếp tục cập nhật hàng đợi ticket cũ «cho an toàn» song song với bảng Scrum. Một quản lý cấp cao nói ông không theo dõi được tiến độ vì không được mời dự các sự kiện của nhóm và không nhận báo cáo bằng văn bản. Trong khi đó, hai Product Owner bất đồng nên ưu tiên cải tiến phát hiện gian lận hay chi trả nhanh hơn, và COO vẫn chưa nói hội đồng quản trị sẽ xem những thước đo nào."
+    ],
+    exhibit: {
+      title: { en: "Exhibit 1: Team 2 (motor claims) sprint metrics", vi: "Bảng 1: Số liệu theo sprint của Nhóm 2 (bồi thường xe cơ giới)" },
+      head: [
+        { en: "Sprint", vi: "Sprint" },
+        { en: "Velocity (story points)", vi: "Velocity (story point)" },
+        { en: "Escaped defects (found by customers)", vi: "Lỗi lọt ra ngoài (khách hàng phát hiện)" },
+        { en: "Average cycle time (days)", vi: "Cycle time trung bình (ngày)" }
+      ],
+      rows: [
+        ["Sprint 1", "30", "4", "9.0"],
+        ["Sprint 2", "34", "5", "8.5"],
+        ["Sprint 3", "39", "8", "8.0"],
+        ["Sprint 4", "44", "11", "7.5"],
+        ["Sprint 5", "48", "14", "7.0"]
+      ]
+    }
+  },
+  {
+    id: "C06", title: "Gia sư AI cho nền tảng học trực tuyến Philippines và EU", approach: "agile",
+    en: [
+      "LearnBridge, an e-learning company based in Manila, sells online courses to schools and adult learners in the Philippines and the European Union, and about 40% of its paying learners live in EU countries. It is adding an AI tutor to its mobile app that answers learner questions and suggests practice exercises, using a large language model hosted by a third-party vendor and accessed through an API. Two Scrum teams work in two-week sprints: Team A builds the tutor conversation features and Team B handles content integration and learner dashboards. The project manager coordinates both teams and the vendor, and the Product Owner is the Head of Learning Products.",
+      "The goal is a beta release for 5,000 learners on 30 June 2027. The vendor charges per token, and the budget for model usage is capped at USD 8,000 per month. Management has not yet decided whether the tutor will be kept after the beta. The data-protection officer (DPO) has ruled that personal data of EU learners must not be sent to the vendor until a data processing agreement is in place; Philippine learner data is already covered by the company's standard vendor terms. Procurement opened negotiations in April 2027, and legal expects them to take about ten weeks. The company's AI policy also requires human review of AI outputs that reach learners.",
+      "Team A began prototyping in February 2027, and its prototype calls the vendor's test API. Testers report that the tutor sometimes gives confident but wrong explanations in mathematics. Team A's Developers have little experience in prompt design and evaluation, and the only prompt-engineering specialist is shared with another program and is available two days a week. The vendor has announced that it will update its model next quarter but has not said what will change."
+    ],
+    vi: [
+      "LearnBridge, một công ty e-learning đặt tại Manila, bán khóa học trực tuyến cho trường học và người học trưởng thành ở Philippines và Liên minh châu Âu; khoảng 40% người học trả phí sống ở các nước EU. Công ty đang thêm một gia sư AI vào ứng dụng di động, có chức năng trả lời câu hỏi của người học và gợi ý bài tập thực hành, dùng một mô hình ngôn ngữ lớn do nhà cung cấp bên thứ ba lưu trữ và truy cập qua API. Hai nhóm Scrum làm việc theo sprint hai tuần: Nhóm A xây dựng các chức năng hội thoại của gia sư, Nhóm B phụ trách tích hợp nội dung và bảng điều khiển cho người học. Quản lý dự án điều phối cả hai nhóm và nhà cung cấp; Product Owner là Trưởng bộ phận sản phẩm học tập.",
+      "Mục tiêu là phát hành bản beta cho 5.000 người học vào ngày 30/6/2027. Nhà cung cấp tính phí theo token, và ngân sách sử dụng mô hình bị giới hạn ở 8.000 USD mỗi tháng. Ban lãnh đạo chưa quyết định có giữ gia sư AI sau giai đoạn beta hay không. Cán bộ bảo vệ dữ liệu (DPO) đã quy định rằng dữ liệu cá nhân của người học EU không được gửi cho nhà cung cấp cho đến khi có thỏa thuận xử lý dữ liệu; dữ liệu người học Philippines đã nằm trong điều khoản nhà cung cấp tiêu chuẩn của công ty. Bộ phận mua sắm mở đàm phán từ tháng 4/2027, và pháp chế dự kiến mất khoảng mười tuần. Chính sách AI của công ty cũng yêu cầu con người rà soát các đầu ra AI đến tay người học.",
+      "Nhóm A bắt đầu làm nguyên mẫu từ tháng 2/2027, và nguyên mẫu gọi vào API thử nghiệm của nhà cung cấp. Những người kiểm thử báo rằng gia sư đôi khi đưa ra lời giải thích tự tin nhưng sai trong môn toán. Các Developer của Nhóm A ít kinh nghiệm về thiết kế và đánh giá prompt, còn chuyên gia prompt duy nhất thì dùng chung với một chương trình khác và chỉ có mặt hai ngày mỗi tuần. Nhà cung cấp đã thông báo sẽ cập nhật mô hình vào quý sau nhưng chưa nói sẽ thay đổi những gì."
+    ]
+  },
+  {
+    id: "C07", title: "Cổng dịch vụ công của tỉnh", approach: "hybrid",
+    en: [
+      "A provincial government in Vietnam is building a citizen e-services portal for civil registration, business registration and land-record extracts. The Department of Information and Communications (DIC) owns the project. The 2027 budget is fixed at VND 18 billion, approved line by line by the Provincial People's Committee; funds not committed by 31 December 2027 return to the province, and the State Audit may inspect any payment. Reallocating money between budget lines, or changing the scope statement in the project charter, needs Steering Committee approval; the Committee meets quarterly.",
+      "The project is hybrid. The predictive parts are the budget, the public tender for the hosting vendor, and a mandatory security assessment by the provincial information-security authority before public launch. The portal itself is built by two vendor teams in different cities, under a time-and-materials contract with a ceiling, working in 3-week iterations from a Product Backlog. The Product Owner from DIC orders the backlog within the approved scope, a Scrum Master supports the teams, and the project manager coordinates everything. The charter lists integration with the police residency database as out of scope for 2027.",
+      "Iteration 1 began on 11 January 2027, and ten iterations are planned. The hosting tender was published on 1 February; the contract award is scheduled for 14 May, the last day of iteration 6. The load-testing plan assumes production-grade hosting from the start of iteration 6, on 26 April. Tender rules do not allow a shorter timetable or a direct award, and DIC's existing shared test environment may hold only synthetic data.",
+      "Stakeholders include DIC leadership, district officers who will process applications, the Department of Finance, the State Audit office, residents and local media, and a provincial association for people with disabilities that was missed in the original stakeholder analysis."
+    ],
+    vi: [
+      "Chính quyền một tỉnh ở Việt Nam đang xây dựng cổng dịch vụ công trực tuyến cho công dân, gồm đăng ký hộ tịch, đăng ký kinh doanh và trích lục hồ sơ đất đai. Sở Thông tin và Truyền thông (DIC) là chủ dự án. Ngân sách năm 2027 cố định ở mức 18 tỷ đồng, được Ủy ban nhân dân tỉnh duyệt theo từng dòng; khoản chưa cam kết đến 31/12/2027 phải nộp lại cho tỉnh, và Kiểm toán Nhà nước có thể kiểm tra bất kỳ khoản chi nào. Việc điều chuyển tiền giữa các dòng ngân sách hoặc thay đổi phát biểu phạm vi trong điều lệ dự án cần Steering Committee phê duyệt; Ủy ban này họp hằng quý.",
+      "Dự án áp dụng cách tiếp cận lai (hybrid). Các phần predictive gồm ngân sách, đấu thầu công khai chọn nhà cung cấp lưu trữ, và đợt đánh giá an ninh thông tin bắt buộc do cơ quan an toàn thông tin của tỉnh thực hiện trước khi công bố cho người dân. Bản thân cổng thông tin do hai nhóm của nhà cung cấp phần mềm ở hai thành phố khác nhau xây dựng, theo hợp đồng time-and-materials có trần, làm việc theo các iteration 3 tuần từ một Product Backlog. Product Owner của DIC sắp xếp thứ tự backlog trong phạm vi đã duyệt, một Scrum Master hỗ trợ các nhóm, còn project manager điều phối toàn bộ dự án. Điều lệ dự án ghi tích hợp với cơ sở dữ liệu cư trú của công an nằm ngoài phạm vi năm 2027.",
+      "Iteration 1 bắt đầu ngày 11/01/2027 và kế hoạch có mười iteration. Gói thầu lưu trữ được đăng ngày 01/02; kết quả trao hợp đồng dự kiến ngày 14/05, là ngày cuối của iteration 6. Kế hoạch kiểm thử tải giả định có hạ tầng lưu trữ cấp production từ đầu iteration 6, tức ngày 26/04. Quy chế đấu thầu không cho phép rút ngắn tiến độ hay chỉ định thầu, và môi trường kiểm thử dùng chung hiện có của DIC chỉ được chứa dữ liệu giả lập.",
+      "Các bên liên quan gồm lãnh đạo DIC, cán bộ cấp huyện sẽ xử lý hồ sơ, Sở Tài chính, cơ quan Kiểm toán Nhà nước, người dân và báo chí địa phương, cùng một hội người khuyết tật của tỉnh mà phần phân tích bên liên quan ban đầu đã bỏ sót."
+    ]
+  },
+  {
+    id: "C08", title: "Chuyển hệ thống tính cước viễn thông", approach: "agile",
+    en: [
+      "A Malaysian telecom operator is migrating its postpaid billing from an ageing legacy system to a new cloud platform. The Chief Commercial Officer is the sponsor. Three Scrum teams of seven people each, Rating, Invoicing and Payments, work in two-week sprints; every team has a Product Owner, and a Chief Product Owner sets cross-team priorities. Scope is a backlog of migration and feature stories sized in story points. The project manager coordinates the teams, the sponsor and the vendors. Sprint 1 started on 11 January 2027, and twelve sprints are planned.",
+      "The cutover weekend is planned for 26-27 June 2027. The legacy vendor's contract ends on 30 June 2027, and the vendor has said it will not extend it; a rollback to the legacy system is possible only while that contract is in force. The national communications regulator requires that customers keep receiving accurate bills on the normal cycle. A migration rehearsal in sprint 9 reconciled a sample of accounts and found differences in about 6% of them.",
+      "After sprint 10 the strain is visible. The Payments and Invoicing teams have worked weekends in each of the last three sprints, and the Payments Scrum Master says morale is low. The Head of Customer Care, whose call centre will answer customers' questions after the first bill run on the new platform, has rarely attended sprint reviews. Exhibit 1 shows progress and defect data for sprints 5 to 10; the plan has two sprints left, 11 and 12."
+    ],
+    vi: [
+      "Một nhà mạng viễn thông ở Malaysia đang chuyển hệ thống tính cước thuê bao trả sau từ hệ thống cũ đã lỗi thời sang một nền tảng cloud mới. Giám đốc Thương mại (Chief Commercial Officer) là nhà tài trợ. Ba nhóm Scrum, mỗi nhóm bảy người, gồm Rating, Invoicing và Payments, làm việc theo sprint hai tuần; mỗi nhóm có một Product Owner, và một Chief Product Owner đặt thứ tự ưu tiên giữa các nhóm. Phạm vi là một backlog các story chuyển đổi và tính năng, được ước tính bằng story point. Project manager điều phối các nhóm, nhà tài trợ và các nhà cung cấp. Sprint 1 bắt đầu ngày 11/01/2027 và kế hoạch có mười hai sprint.",
+      "Cuối tuần chuyển đổi (cutover) được lên kế hoạch vào ngày 26-27/06/2027. Hợp đồng của nhà cung cấp hệ thống cũ kết thúc ngày 30/06/2027 và họ đã nói sẽ không gia hạn; chỉ có thể quay lại (rollback) hệ thống cũ khi hợp đồng đó còn hiệu lực. Cơ quan quản lý truyền thông quốc gia yêu cầu khách hàng tiếp tục nhận hóa đơn chính xác theo chu kỳ bình thường. Buổi diễn tập chuyển đổi dữ liệu ở sprint 9 đã đối soát một mẫu tài khoản và phát hiện chênh lệch ở khoảng 6% số tài khoản đó.",
+      "Sau sprint 10, áp lực đã lộ rõ. Nhóm Payments và Invoicing đã làm cuối tuần trong cả ba sprint gần nhất, và Scrum Master của Payments cho biết tinh thần thấp. Trưởng bộ phận Chăm sóc khách hàng, người có tổng đài sẽ giải đáp thắc mắc của khách sau kỳ hóa đơn đầu tiên trên nền tảng mới, hiếm khi dự sprint review. Bảng 1 cho thấy số liệu tiến độ và lỗi của các sprint 5 đến 10; kế hoạch còn hai sprint là 11 và 12."
+    ],
+    exhibit: {
+      title: { en: "Exhibit 1: Progress and defects, sprints 5 to 10 (story points)", vi: "Bảng 1: Tiến độ và lỗi, sprint 5 đến 10 (story point)" },
+      head: [
+        { en: "Sprint", vi: "Sprint" },
+        { en: "Points done", vi: "Điểm hoàn thành" },
+        { en: "Cumulative done", vi: "Lũy kế hoàn thành" },
+        { en: "Total scope", vi: "Tổng phạm vi" },
+        { en: "Defects opened", vi: "Lỗi mới mở" },
+        { en: "Defects closed", vi: "Lỗi đã đóng" }
+      ],
+      rows: [
+        ["5", "60", "300", "760", "14", "12"],
+        ["6", "58", "358", "780", "19", "14"],
+        ["7", "56", "414", "790", "25", "17"],
+        ["8", "52", "466", "810", "31", "20"],
+        ["9", "48", "514", "820", "36", "22"],
+        ["10", "44", "558", "830", "41", "24"]
+      ]
+    }
+  },
+  {
+    id: "C09", title: "Nâng cấp tín hiệu đường sắt vùng", approach: "predictive",
+    en: [
+      "Nordic Valley Rail, a state-owned European railway operator, is upgrading the signalling system on a 120 km regional line. The 30-month project began in January 2026 with a budget at completion (BAC) of EUR 48 million and is managed predictively. The baseline has fixed milestones: Stage 1 (northern section) enters service on 30 September 2027, and the full line on 31 March 2028. Each stage may enter service only after the national safety authority approves the safety case, and the authority needs 12 weeks to review a complete submission.",
+      "The project manager leads a matrix team: a signalling engineering lead, a safety assurance manager, a quality manager, a contracts manager, and engineers on loan from the operator's departments, whose line managers control their assignments. Signal controllers come from a single manufacturer with a 40-week lead time, and the supply contract has not yet been signed. The project holds a EUR 2.4 million contingency reserve. The key signalling test engineer is shared with the maintenance department, and integration testing, which has just begun, depends on this engineer.",
+      "The sponsor, the Director of Infrastructure, reviews earned value reports every month. Exhibit 1 shows status at the end of month 14 (February 2027). Trackside installation, which is on the critical path, is behind schedule, partly because contaminated soil was found at two sites. The quality plan requires every cable termination to be inspected and recorded. An internal quality audit is planned for next week, and the safety authority will inspect the quality records as part of its safety case review."
+    ],
+    vi: [
+      "Nordic Valley Rail, một nhà khai thác đường sắt nhà nước ở châu Âu, đang nâng cấp hệ thống tín hiệu trên tuyến đường sắt vùng dài 120 km. Dự án kéo dài 30 tháng, bắt đầu từ tháng 1/2026, có ngân sách khi hoàn thành (BAC) 48 triệu EUR và được quản lý theo cách tiếp cận predictive. Đường cơ sở có các mốc cố định: Giai đoạn 1 (đoạn phía bắc) đưa vào khai thác ngày 30/9/2027 và toàn tuyến ngày 31/3/2028. Mỗi giai đoạn chỉ được đưa vào khai thác sau khi cơ quan an toàn quốc gia phê duyệt hồ sơ an toàn (safety case), và cơ quan này cần 12 tuần để xem xét một bộ hồ sơ đầy đủ.",
+      "Quản lý dự án điều hành một nhóm theo cấu trúc ma trận: trưởng nhóm kỹ thuật tín hiệu, giám đốc đảm bảo an toàn, giám đốc chất lượng, giám đốc hợp đồng và các kỹ sư được các phòng ban của nhà khai thác cho mượn, do trưởng phòng của họ quyết định việc phân công. Bộ điều khiển tín hiệu đến từ một nhà sản xuất duy nhất với thời gian đặt hàng 40 tuần, và hợp đồng cung cấp chưa được ký. Dự án có quỹ dự phòng rủi ro (contingency reserve) 2,4 triệu EUR. Kỹ sư kiểm thử tín hiệu then chốt được dùng chung với bộ phận bảo trì, và kiểm thử tích hợp, vừa mới bắt đầu, phụ thuộc vào kỹ sư này.",
+      "Nhà tài trợ, Giám đốc Hạ tầng, xem báo cáo giá trị thu được (EVM) mỗi tháng. Bảng 1 cho thấy tình trạng cuối tháng thứ 14 (tháng 2/2027). Hạng mục lắp đặt dọc tuyến, nằm trên đường găng, đang chậm tiến độ, một phần do phát hiện đất ô nhiễm tại hai vị trí. Kế hoạch chất lượng yêu cầu mọi đầu nối cáp phải được kiểm tra và ghi hồ sơ. Một cuộc đánh giá chất lượng nội bộ được lên lịch vào tuần sau, và cơ quan an toàn sẽ xem hồ sơ chất lượng khi thẩm định safety case."
+    ],
+    exhibit: {
+      title: { en: "Exhibit 1: Earned value status at end of month 14 (EUR thousand)", vi: "Bảng 1: Tình trạng giá trị thu được cuối tháng 14 (nghìn EUR)" },
+      head: [ { en: "Work package", vi: "Gói công việc" }, "BAC", "PV", "EV", "AC" ],
+      rows: [
+        [ { en: "Design and safety case", vi: "Thiết kế và safety case" }, "6,000", "6,000", "6,000", "7,000" ],
+        [ { en: "Trackside installation", vi: "Lắp đặt dọc tuyến" }, "14,000", "10,000", "7,000", "9,000" ],
+        [ { en: "Interlocking software", vi: "Phần mềm khóa liên động" }, "12,000", "8,000", "6,000", "7,000" ],
+        [ { en: "Integration and testing", vi: "Tích hợp và kiểm thử" }, "8,000", "1,000", "1,000", "2,000" ],
+        [ { en: "Training and handover", vi: "Đào tạo và bàn giao" }, "8,000", "0", "0", "0" ],
+        [ { en: "Total", vi: "Tổng" }, "48,000", "25,000", "20,000", "25,000" ]
+      ]
+    }
+  },
+  {
+    id: "C10", title: "Kho tự động và hệ thống quản lý kho", approach: "hybrid",
+    en: [
+      "Delta Freight, a Dutch logistics group, is building an automated distribution centre near Jakarta. The EUR 14 million programme is hybrid. A European vendor installs the robotic goods-to-person system predictively under a fixed-price contract with a baselined schedule and formal change control. Integration testing of the robots with the warehouse-management system (WMS) starts on 4 October 2027, and go-live is 1 December 2027. The WMS is built by an in-house team in Rotterdam and Jakarta using Scrum, with a release at the end of every four-week increment.",
+      "The sponsor, the Chief Operating Officer, tracks benefits. The business case assumes that robots and WMS together raise order lines picked per labour hour from 60 today to 150 six months after go-live. A WMS-only pilot, with manual picking in one zone of the existing warehouse, measures the WMS contribution after each increment (Exhibit 1). The Product Owner is a Rotterdam operations manager. About 152 story points of must-have WMS items for robot integration remain, and under the vendor contract any change to the robot cells' scope needs a change order approved by the steering committee.",
+      "Stakeholders include the steering committee, the vendor's project director, the Indonesian fire-safety authority (which must certify the building before the robots run), picking supervisors and night-shift pickers in Jakarta who will use new handheld screens, and customer-service agents in Rotterdam who will track order status. The Jakarta supervisors attend increment reviews, held in English at 09:00 Rotterdam time, but rarely comment, and several were surprised by changes to their picking screens."
+    ],
+    vi: [
+      "Delta Freight, một tập đoàn logistics của Hà Lan, đang xây dựng một trung tâm phân phối tự động gần Jakarta. Chương trình trị giá 14 triệu EUR theo mô hình hybrid. Một nhà cung cấp châu Âu lắp đặt hệ thống robot goods-to-person theo cách predictive, theo hợp đồng giá cố định, có lịch cơ sở và kiểm soát thay đổi chính thức. Kiểm thử tích hợp giữa robot và hệ thống quản lý kho (WMS) bắt đầu ngày 4/10/2027, và go-live là ngày 1/12/2027. WMS do đội nội bộ ở Rotterdam và Jakarta xây dựng bằng Scrum, với một bản phát hành ở cuối mỗi increment bốn tuần.",
+      "Nhà tài trợ, Giám đốc Vận hành (COO), theo dõi lợi ích. Business case giả định robot và WMS cùng nhau nâng số dòng đơn hàng nhặt được trên mỗi giờ công từ 60 hiện nay lên 150 sau sáu tháng kể từ go-live. Một pilot chỉ có WMS, nhặt hàng thủ công ở một khu của kho hiện hữu, đo phần đóng góp của WMS sau mỗi increment (Bảng 1). Product Owner là một quản lý vận hành ở Rotterdam. Còn khoảng 152 story point các hạng mục WMS bắt buộc cho việc tích hợp robot, và theo hợp đồng với nhà cung cấp, mọi thay đổi phạm vi các cell robot cần một lệnh thay đổi (change order) do ban chỉ đạo phê duyệt.",
+      "Các bên liên quan gồm ban chỉ đạo, giám đốc dự án của nhà cung cấp, cơ quan phòng cháy chữa cháy Indonesia (phải chứng nhận tòa nhà trước khi robot vận hành), các giám sát viên nhặt hàng và nhân viên nhặt hàng ca đêm ở Jakarta sẽ dùng màn hình cầm tay mới, và nhân viên chăm sóc khách hàng ở Rotterdam sẽ theo dõi trạng thái đơn hàng. Các giám sát viên Jakarta tham dự các buổi review increment, tổ chức bằng tiếng Anh lúc 09:00 giờ Rotterdam, nhưng hiếm khi góp ý, và vài người đã bất ngờ trước những thay đổi trên màn hình nhặt hàng của họ."
+    ],
+    exhibit: {
+      title: { en: "Exhibit 1: WMS increments and pilot throughput (baseline: 60 lines per labour hour)", vi: "Bảng 1: Các increment WMS và năng suất pilot (cơ sở: 60 dòng mỗi giờ công)" },
+      head: [ { en: "Increment", vi: "Increment" }, { en: "Released", vi: "Phát hành" }, { en: "Planned (points)", vi: "Kế hoạch (điểm)" }, { en: "Completed (points)", vi: "Hoàn thành (điểm)" }, { en: "Pilot lines per labour hour", vi: "Pilot: dòng mỗi giờ công" } ],
+      rows: [
+        [ "1", "26/02/2027", "40", "36", "64" ],
+        [ "2", "26/03/2027", "40", "38", "78" ],
+        [ "3", "23/04/2027", "45", "39", "92" ],
+        [ "4", "21/05/2027", "45", "40", "101" ],
+        [ "5", "18/06/2027", "45", "37", "105" ]
+      ]
+    }
+  },
+  {
+    id: "C11", title: "Fintech Philippines mở rộng từ một lên ba nhóm Scrum", approach: "agile",
+    en: [
+      "LumaPay, a Manila-based fintech company, runs a mobile wallet used by 1.8 million customers. Until June 2026 one Scrum team of eight people maintained it. After a funding round, the company has grown to three Scrum teams (Wallet Core, Remittance and Bill Payments) that share one Product Backlog owned by a single Product Owner, Ms. Reyes. Sprints last two weeks and are aligned across the teams; Sprint 1 started on 7 September 2026. You are the project manager and act as a servant leader alongside one Scrum Master per team.",
+      "The business case assumes that Remittance and Bill Payments will each add monthly revenue once live. The CEO has committed to one shared release on 7 December 2026, ahead of the Christmas remittance peak. LumaPay is regulated by the central bank, so any release that touches payment flows needs a compliance review of five working days, which starts only when the release candidate is frozen. Working back from 7 December, the freeze must happen on 27 November, the last day of Sprint 6. The Head of Marketing has already told the press that Remittance and Bill Payments will both be live on 7 December.",
+      "Twelve of the 20 developers joined in the last eight weeks, and the experienced developers spend much of their day answering questions. Remittance and Bill Payments both depend on a new ledger API from Wallet Core; in Sprint 3 it arrived three working days after Remittance planned to use it. The teams use separate chat channels, and a change to the API contract was noticed only after Bill Payments had coded against the old version. Sprint 4 starts on 19 October."
+    ],
+    vi: [
+      "LumaPay, một công ty fintech có trụ sở tại Manila, vận hành ví di động với 1,8 triệu khách hàng. Đến tháng 6/2026, một nhóm Scrum tám người vẫn đảm nhận sản phẩm này. Sau vòng gọi vốn, công ty đã mở rộng thành ba nhóm Scrum (Wallet Core, Remittance và Bill Payments) dùng chung một Product Backlog do một Product Owner duy nhất, bà Reyes, sở hữu. Sprint dài hai tuần và đồng bộ giữa các nhóm; Sprint 1 bắt đầu ngày 07/09/2026. Bạn là project manager và làm vai trò servant leader, cùng với mỗi nhóm có một Scrum Master.",
+      "Business case giả định Remittance và Bill Payments mỗi tính năng sẽ tạo thêm doanh thu hằng tháng khi chạy thật. CEO đã cam kết một bản phát hành chung vào ngày 07/12/2026, trước đỉnh điểm chuyển tiền dịp Giáng sinh. LumaPay chịu sự quản lý của ngân hàng trung ương nên mọi bản phát hành chạm đến luồng thanh toán đều cần rà soát tuân thủ trong năm ngày làm việc, và việc này chỉ bắt đầu khi release candidate đã được đóng băng. Tính ngược từ 07/12, việc đóng băng phải diễn ra vào 27/11, ngày cuối của Sprint 6. Trưởng bộ phận Marketing đã thông báo với báo chí rằng Remittance và Bill Payments sẽ cùng chạy thật vào ngày 07/12.",
+      "Mười hai trong số 20 developer mới vào trong tám tuần qua, và các developer giàu kinh nghiệm dành phần lớn thời gian trong ngày để trả lời câu hỏi. Remittance và Bill Payments đều phụ thuộc vào một ledger API mới của Wallet Core; ở Sprint 3, API này đến trễ ba ngày làm việc so với thời điểm Remittance dự định dùng. Các nhóm dùng các kênh chat riêng, và một thay đổi trong hợp đồng API chỉ được phát hiện sau khi Bill Payments đã lập trình theo phiên bản cũ. Sprint 4 bắt đầu ngày 19/10."
+    ]
+  },
+  {
+    id: "C12", title: "Nhà máy xử lý nước mới ở Victoria, Úc", approach: "predictive",
+    en: [
+      "Riverbend Water, a state-owned water utility in Victoria, Australia, is building a new AUD 40 million treatment plant to serve 120,000 residents. The project uses a predictive approach: scope, schedule and cost baselines were approved by the Steering Committee, which is chaired by the utility's General Manager of Assets. The plant includes IoT sensors and a SCADA system for remote monitoring. The project began in March 2026, with practical completion planned for 30 June 2027 and handover to the operations team on 31 August 2027. You are the project manager.",
+      "The environmental approval, received five weeks later than planned, carries conditions: noise limits during construction, and a requirement that work in an area stops and the authority is notified if potential cultural heritage material is found. The work is split into five packages. Civil works are under a unit-rate contract. Process equipment (imported membrane units and pumps) is under a fixed-price contract whose terms allow an extension of time only for delays caused by the utility. The IoT and SCADA package is fixed-price with milestone payments. A contingency reserve of AUD 2.4 million is controlled by the Steering Committee.",
+      "The risk register lists R-07, late delivery of the imported equipment, with a trigger: the SPI of the Process equipment package falls below 0.80 at any month-end. The quality plan allows no more than 2% of welded pipe joints to fail the hydrostatic leak test in any fortnight. Stakeholders include the state environmental regulator, a local residents' association concerned about construction noise and night-time truck movements, the Steering Committee, subcontractor crews, and the operations team who will run the plant. Exhibit 1 shows the status at 31 December 2026 (month 10)."
+    ],
+    vi: [
+      "Riverbend Water, một công ty cấp nước quốc doanh của bang Victoria, Úc, đang xây một nhà máy xử lý nước mới trị giá 40 triệu AUD để phục vụ 120.000 cư dân. Dự án theo cách tiếp cận predictive: baseline phạm vi, tiến độ và chi phí đã được Steering Committee phê duyệt; ủy ban này do Tổng giám đốc Tài sản của công ty chủ trì. Nhà máy có cảm biến IoT và hệ thống SCADA để giám sát từ xa. Dự án bắt đầu từ tháng 3/2026, dự kiến hoàn thành thi công (practical completion) ngày 30/06/2027 và bàn giao cho nhóm vận hành ngày 31/08/2027. Bạn là project manager.",
+      "Giấy phép môi trường, nhận trễ năm tuần so với kế hoạch, kèm các điều kiện: giới hạn tiếng ồn khi thi công, và yêu cầu phải dừng công việc trong một khu vực và thông báo cho cơ quan thẩm quyền nếu phát hiện vật liệu có thể là di sản văn hóa. Công việc chia thành năm gói. Xây dựng dân dụng theo hợp đồng đơn giá. Thiết bị xử lý (module màng lọc và bơm nhập khẩu) theo hợp đồng giá cố định, điều khoản chỉ cho phép gia hạn thời gian đối với chậm trễ do công ty cấp nước gây ra. Gói IoT và SCADA theo giá cố định, thanh toán theo mốc. Quỹ dự phòng 2,4 triệu AUD do Steering Committee kiểm soát.",
+      "Sổ đăng ký rủi ro có R-07, giao thiết bị nhập khẩu trễ, với ngưỡng kích hoạt: SPI của gói Process equipment xuống dưới 0,80 vào bất kỳ cuối tháng nào. Kế hoạch chất lượng cho phép tối đa 2% mối hàn ống không đạt thử rò thủy tĩnh trong mỗi hai tuần. Các bên liên quan gồm cơ quan quản lý môi trường của bang, hiệp hội cư dân địa phương lo ngại tiếng ồn thi công và xe tải chạy ban đêm, Steering Committee, các tổ thi công của nhà thầu phụ, và nhóm vận hành sẽ vận hành nhà máy. Bảng 1 cho thấy tình hình tại 31/12/2026 (tháng thứ 10)."
+    ],
+    exhibit: {
+      title: { en: "Exhibit 1: Cost and schedule status at 31 December 2026 (AUD thousand)", vi: "Bảng 1: Tình hình chi phí và tiến độ tại 31/12/2026 (nghìn AUD)" },
+      head: [ { en: "Work package", vi: "Gói công việc" }, { en: "BAC", vi: "BAC" }, { en: "PV", vi: "PV" }, { en: "EV", vi: "EV" }, { en: "AC", vi: "AC" } ],
+      rows: [
+        [ { en: "Civil works", vi: "Xây dựng dân dụng" }, "12,000", "12,000", "12,000", "12,600" ],
+        [ { en: "Intake and pipework", vi: "Cửa lấy nước và đường ống" }, "8,000", "7,000", "6,000", "6,600" ],
+        [ { en: "Process equipment", vi: "Thiết bị xử lý" }, "13,000", "8,000", "6,000", "6,800" ],
+        [ { en: "IoT and SCADA", vi: "IoT và SCADA" }, "4,000", "1,000", "500", "600" ],
+        [ { en: "Commissioning and handover", vi: "Chạy thử và bàn giao" }, "3,000", "0", "0", "0" ],
+        [ { en: "Total", vi: "Tổng" }, "40,000", "28,000", "24,500", "26,600" ]
+      ]
+    }
+  },
+];
+
+const CASE_QUESTIONS = [
+  {
+    id: "S001", case: "C01", domain: "people", area: "stakeholder", topic: "Trưởng tuân thủ lo ngại luồng định danh bị đổi không rà soát",
+    q: {
+      en: "The Head of Compliance has not attended any sprint review, and she tells the project manager that she fears the squads keep changing the identity-verification flow without regulatory review. What should the project manager do FIRST?",
+      vi: "Trưởng bộ phận Tuân thủ chưa dự sprint review nào, và bà nói với quản lý dự án rằng bà lo các squad liên tục thay đổi luồng xác minh danh tính mà không qua rà soát về quy định. Quản lý dự án nên làm gì ĐẦU TIÊN?"
+    },
+    opts: [
+      { en: "Send her a detailed weekly report of every backlog change so that she can see for herself that the squads are staying within the regulation.", vi: "Gửi cho bà báo cáo chi tiết hằng tuần về mọi thay đổi backlog để bà tự thấy các squad vẫn đang làm trong khuôn khổ quy định." },
+      { en: "Meet her to understand her specific concerns, then agree with her and the Product Owners how regulation-sensitive items get a short review before they are built.", vi: "Gặp bà để hiểu mối quan ngại cụ thể, rồi cùng bà và các Product Owner thống nhất cách các hạng mục nhạy cảm về quy định được rà soát ngắn trước khi xây dựng." },
+      { en: "Ask the Chief Digital Officer to instruct her to attend the sprint reviews so that the compliance workstream stays aligned with the squads.", vi: "Đề nghị CDO chỉ đạo bà dự các sprint review để luồng tuân thủ luôn đồng bộ với các squad." },
+      { en: "Freeze the identity-verification flow until the filing is lodged, so that nothing changes without her formal approval, including the planned simplification of the selfie step.", vi: "Đóng băng luồng xác minh danh tính cho đến khi nộp hồ sơ để không có gì thay đổi mà thiếu sự chấp thuận chính thức của bà, kể cả việc đơn giản hóa bước selfie đã dự kiến." }
+    ],
+    a: 1,
+    exp: "Trưởng bộ phận Tuân thủ là bên liên quan có quyền lực cao và là người ký hồ sơ nộp, nên bước đầu tiên là trao đổi trực tiếp để hiểu mối quan ngại thật sự trước khi chọn giải pháp. Sau đó cùng bà và các Product Owner thống nhất một cơ chế rà soát nhẹ cho các hạng mục nhạy cảm về quy định (ví dụ gắn nhãn trong backlog và xem nhanh khi refinement): vừa giữ được sự linh hoạt của phần agile, vừa bảo đảm tuân thủ. Đáp án A chỉ đẩy thông tin một chiều, không giải quyết mối lo và tạo thêm gánh nặng báo cáo. Đáp án C leo thang lên nhà tài trợ và áp đặt trước khi trao đổi, trong khi gắn kết nên dựa trên hợp tác. Đáp án D đóng băng quá mức, làm mất cơ hội xử lý tỷ lệ bỏ ngang 35% ở bước selfie và đi ngược phần agile của mô hình lai."
+  },
+  {
+    id: "S002", case: "C01", domain: "process", area: "schedule", topic: "Dự báo nộp hồ sơ trễ vì nhà cung cấp KYC chậm",
+    q: {
+      en: "According to Exhibit 1, the vendor's delay now threatens the filing deadline. What should the project manager do NEXT?",
+      vi: "Theo Bảng 1, việc nhà cung cấp trễ đang đe dọa hạn nộp hồ sơ. Quản lý dự án nên làm gì TIẾP THEO?"
+    },
+    opts: [
+      { en: "Ask the vendor to raise a formal change request moving its contract date to 26 March, so that the project baseline matches the new forecast and the status turns green again.", vi: "Yêu cầu nhà cung cấp lập yêu cầu thay đổi chính thức dời ngày trong hợp đồng sang 26/03, để baseline của dự án khớp với dự báo mới và trạng thái trở lại màu xanh." },
+      { en: "Add engineers to all three squads so that integration finishes four weeks faster than planned and the vendor's delay is absorbed without touching the compliance plan.", vi: "Thêm kỹ sư vào cả ba squad để việc tích hợp xong sớm hơn kế hoạch bốn tuần, hấp thụ độ trễ của nhà cung cấp mà không động đến kế hoạch tuân thủ." },
+      { en: "Shorten the independent security assessment from four weeks to two so that the filing can still be lodged close to the 3 June limit without changing any other part of the plan.", vi: "Rút đánh giá bảo mật độc lập từ bốn tuần xuống hai tuần để vẫn có thể nộp hồ sơ gần sát hạn 03/06 mà không phải thay đổi phần nào khác của kế hoạch." },
+      { en: "Analyse schedule compression options on the critical path, such as starting integration against a mock of the vendor's documented interface, and present them to the steering committee.", vi: "Phân tích các phương án nén tiến độ trên đường găng, chẳng hạn bắt đầu tích hợp với một bản giả lập (mock) của giao diện đã được nhà cung cấp tài liệu hóa, rồi trình các phương án cho ban chỉ đạo." }
+    ],
+    a: 3,
+    exp: "Chuỗi phụ thuộc là API của nhà cung cấp, tích hợp, đánh giá bảo mật rồi hồ sơ nộp. Khi API trễ từ 26/02 sang 26/03, dự báo nộp hồ sơ là 18/06, trễ 15 ngày so với hạn muộn nhất 03/06, nên cần phân tích nén tiến độ (fast tracking như chồng lấp tích hợp với bản mock, hoặc crashing có chọn lọc) rồi trình ban chỉ đạo quyết định. Đáp án A chỉ sửa baseline theo dự báo, che đi 15 ngày vượt hạn chứ không giải quyết nó. Đáp án B thêm người vào các squad đang chờ đầu vào từ nhà cung cấp nên không rút ngắn được đường găng, lại làm tăng chi phí và chi phí phối hợp. Đáp án C cắt chất lượng của hoạt động bắt buộc về tuân thủ, mà tính ra vẫn nộp ngày 04/06, tức vẫn quá hạn."
+  },
+  {
+    id: "S003", case: "C01", domain: "business", area: "integration", topic: "Yêu cầu bổ sung ưu đãi thẻ tín dụng sát hạn nộp hồ sơ",
+    q: {
+      en: "Two sprints later, the Head of Retail Banking asks the Onboarding Journey squad to add an instant credit-card pre-approval offer to the launch, saying it is needed to reach the 150,000-account target. What should the project manager do NEXT?",
+      vi: "Hai sprint sau, Trưởng bộ phận Ngân hàng bán lẻ đề nghị squad Onboarding Journey bổ sung ưu đãi thẻ tín dụng phê duyệt trước tức thì vào bản ra mắt, vì cho rằng cần có để đạt mục tiêu 150.000 tài khoản. Quản lý dự án nên làm gì TIẾP THEO?"
+    },
+    opts: [
+      { en: "Assess the request's effect on the 3 June filing, the vendor contract and the business case, then take the trade-off to the steering committee through change control.", vi: "Đánh giá tác động của đề nghị lên hồ sơ nộp ngày 03/06, hợp đồng nhà cung cấp và business case, rồi đưa phương án đánh đổi lên ban chỉ đạo qua kiểm soát thay đổi." },
+      { en: "Ask the Onboarding Journey Product Owner to add the item to the backlog and decide its priority, since each squad owns what it builds and the sprint cadence stays unchanged.", vi: "Đề nghị Product Owner của Onboarding Journey đưa hạng mục vào backlog và tự quyết định ưu tiên, vì mỗi squad làm chủ sản phẩm mình xây và nhịp sprint không đổi." },
+      { en: "Decline the request, because the regulatory deadline takes precedence over any other launch scope and the offer can be reconsidered after go-live if it is still wanted.", vi: "Từ chối đề nghị, vì hạn pháp lý được ưu tiên hơn mọi phạm vi khác của bản ra mắt và ưu đãi có thể được xem xét lại sau go-live nếu vẫn cần." },
+      { en: "Ask the vendor for a quote to add the pre-approval data checks to its contract, and schedule the item for the next sprint once the price has been agreed.", vi: "Xin nhà cung cấp báo giá để thêm các bước kiểm tra dữ liệu phê duyệt trước vào hợp đồng, và xếp hạng mục vào sprint kế tiếp khi đã thống nhất giá." }
+    ],
+    a: 0,
+    exp: "Đề nghị này tác động đồng thời đến nhiều luồng: đánh giá bảo mật độc lập kiểm thử hành trình đúng như được xây (nên phạm vi mới có thể kéo dài việc đánh giá), hợp đồng giá cố định của nhà cung cấp và hạn nộp 03/06, cùng với business case. Kiểm soát thay đổi tích hợp yêu cầu phân tích tác động trên toàn chương trình rồi để ban chỉ đạo, nơi có thẩm quyền, quyết định đánh đổi. Đáp án B sai vì Product Owner của một squad không thấy toàn bộ tác động và không có thẩm quyền với hợp đồng hay luồng tuân thủ. Đáp án C từ chối khi chưa phân tích, bỏ qua việc mục tiêu 150.000 tài khoản thuộc về business case. Đáp án D vội vàng báo giá và xếp sprint trước khi biết tác động chung, và thay đổi hợp đồng còn phải qua yêu cầu thay đổi chính thức do Procurement phê duyệt."
+  },
+  {
+    id: "S004", case: "C01", domain: "process", area: "risk", topic: "Rủi ro thời gian phản hồi của dịch vụ xác minh sinh trắc",
+    q: {
+      en: "A spike by the Identity and Security squad suggests that the vendor's verification service may exceed the bank's three-second response target at the expected launch peak of 5,000 applications per hour. The vendor cannot confirm this until its sandbox opens. Which TWO actions best manage this risk? (Choose TWO.)",
+      vi: "Một spike của squad Identity and Security cho thấy dịch vụ xác minh của nhà cung cấp có thể vượt mục tiêu phản hồi ba giây của ngân hàng ở mức cao điểm dự kiến khi ra mắt là 5.000 hồ sơ mỗi giờ. Nhà cung cấp chưa thể xác nhận cho đến khi sandbox mở. Hai hành động nào quản lý rủi ro này tốt nhất? (Chọn HAI.)"
+    },
+    opts: [
+      { en: "Record the risk with an owner and a trigger, and schedule a load-test story for the first sprint after the sandbox opens.", vi: "Ghi nhận rủi ro với người chịu trách nhiệm và dấu hiệu kích hoạt, và xếp một story kiểm thử tải vào sprint đầu tiên sau khi sandbox mở." },
+      { en: "Wait for the production launch to measure response times, because the vendor contract already commits it to a dated deliverable.", vi: "Chờ đến khi chạy thật mới đo thời gian phản hồi, vì hợp đồng đã ràng buộc nhà cung cấp với hạng mục giao có ngày cụ thể." },
+      { en: "Relax the three-second target in the backlog without consulting the business, so that the vendor's service is judged compliant.", vi: "Nới mục tiêu ba giây trong backlog mà không hỏi phía kinh doanh, để dịch vụ của nhà cung cấp được coi là đạt yêu cầu." },
+      { en: "Prepare a contingency in the journey design, such as queued verification with a customer notification, to use if response times exceed the target.", vi: "Chuẩn bị phương án dự phòng trong thiết kế hành trình, chẳng hạn xác minh theo hàng đợi kèm thông báo cho khách hàng, để dùng nếu thời gian phản hồi vượt mục tiêu." },
+      { en: "Ask Procurement to add a penalty clause for slow responses and then close the risk, since liability now sits with the vendor.", vi: "Đề nghị Procurement thêm điều khoản phạt khi phản hồi chậm rồi đóng rủi ro, vì trách nhiệm giờ thuộc về nhà cung cấp." }
+    ],
+    a: [0, 3],
+    exp: "Câu hỏi yêu cầu chọn đủ HAI đáp án đúng. Một rủi ro chưa xảy ra cần được ghi vào sổ đăng ký với người chịu trách nhiệm và dấu hiệu kích hoạt, đồng thời lập kế hoạch đo sớm để giảm bất định (đáp án A), và có phương án dự phòng sẵn sàng nếu rủi ro xảy ra (đáp án D). Đáp án B chờ đến khi chạy thật là chấp nhận bị động, rủi ro sẽ biến thành sự cố đúng lúc gần hạn pháp lý. Đáp án C hạ yêu cầu mà không có sự đồng ý của phía kinh doanh, che giấu vấn đề thay vì xử lý. Đáp án E chuyển giao bằng hợp đồng không loại bỏ rủi ro đối với trải nghiệm khách hàng và hạn nộp, nên không được đóng rủi ro; ngoài ra thay đổi hợp đồng cũng phải qua quy trình thay đổi chính thức."
+  },
+  {
+    id: "S005", case: "C01", domain: "people", area: "communications", topic: "Kênh kỹ thuật trực tiếp với nhà cung cấp chỉ nhận thư chính thức",
+    q: {
+      en: "Questions from the Identity and Security squad now wait about four working days for an answer, because the vendor replies only by formal letter to Procurement, and the squad needs clarifications almost daily. What should the project manager do?",
+      vi: "Các câu hỏi của squad Identity and Security hiện phải chờ khoảng bốn ngày làm việc mới có trả lời, vì nhà cung cấp chỉ trả lời bằng thư chính thức gửi Procurement, trong khi squad cần làm rõ gần như mỗi ngày. Quản lý dự án nên làm gì?"
+    },
+    opts: [
+      { en: "Ask the squad to collect its questions and send them as one weekly formal letter, so that Procurement and the vendor can answer in batches and keep a clean written record of every answer.", vi: "Yêu cầu squad gom câu hỏi và gửi thành một thư chính thức mỗi tuần, để Procurement và nhà cung cấp trả lời theo lô và lưu hồ sơ bằng văn bản gọn gàng cho mọi câu trả lời." },
+      { en: "Raise a formal change request to rewrite the contract's communication clause, and keep the squad on formal letters until the change request is approved.", vi: "Lập yêu cầu thay đổi chính thức để viết lại điều khoản giao tiếp của hợp đồng, và giữ squad dùng thư chính thức cho đến khi yêu cầu thay đổi được phê duyệt." },
+      { en: "Set up a direct technical channel and a short twice-weekly call between the squad and the vendor's engineers, keeping formal letters for scope, date or price changes.", vi: "Thiết lập kênh kỹ thuật trực tiếp và một cuộc gọi ngắn hai lần mỗi tuần giữa squad và các kỹ sư của nhà cung cấp, vẫn dùng thư chính thức cho thay đổi phạm vi, ngày hoặc giá." },
+      { en: "Have the project manager personally relay each question from the squad to the vendor and bring the answers back to the next daily scrum for discussion.", vi: "Để quản lý dự án trực tiếp chuyển từng câu hỏi của squad cho nhà cung cấp và mang câu trả lời về daily scrum kế tiếp để thảo luận." }
+    ],
+    a: 2,
+    exp: "Nhu cầu làm rõ kỹ thuật gần như hằng ngày phù hợp với giao tiếp tương tác (hai chiều, thời gian thực), trong khi văn bản chính thức vẫn cần cho những nội dung có ý nghĩa hợp đồng như phạm vi, ngày và giá. Kết hợp hai kênh giúp giảm độ trễ bốn ngày mà vẫn giữ được kiểm soát hợp đồng. Đáp án A làm việc chờ đợi dài thêm vì gom theo tuần. Đáp án B sai vì kênh kỹ thuật bổ sung không thay đổi phạm vi, ngày hay giá nên không cần sửa hợp đồng, và việc chờ phê duyệt chỉ kéo dài tắc nghẽn. Đáp án D biến quản lý dự án thành nút cổ chai, làm méo thông tin kỹ thuật và vẫn chậm."
+  },
+  {
+    id: "S006", case: "C02", domain: "people", area: "resource", topic: "Giới hạn kết nối môi trường thử nghiệm giữa Sydney và Perth",
+    q: {
+      en: "The Perth Developers report that the four test-environment connections are usually held by their Sydney colleagues until they log off at 5 pm Sydney time, which leaves Perth only about two hours a day. Velocity has fallen from 38 to 29 points over two sprints. What should the Scrum Master do?",
+      vi: "Các Developers ở Perth báo rằng bốn kết nối vào môi trường thử nghiệm thường bị đồng nghiệp ở Sydney giữ cho đến khi họ đăng xuất lúc 5 giờ chiều giờ Sydney, chỉ còn cho Perth khoảng hai giờ mỗi ngày. Velocity đã giảm từ 38 xuống 29 điểm sau hai sprint. Scrum Master nên làm gì?"
+    },
+    opts: [
+      { en: "Ask the Perth Developers to start work three hours earlier, so that they can connect to the test environment while it is still free each morning.", vi: "Đề nghị các Developers ở Perth bắt đầu làm việc sớm hơn ba giờ, để họ kết nối vào môi trường thử nghiệm khi còn trống mỗi buổi sáng." },
+      { en: "Ask the Product Owner to order the backlog so that Perth works only on stories that need no test-environment access until the limit is lifted.", vi: "Đề nghị Product Owner sắp xếp backlog sao cho Perth chỉ làm các story không cần truy cập môi trường thử nghiệm cho đến khi giới hạn được gỡ." },
+      { en: "Help the team agree how to share the connections, for example releasing idle ones and pairing across locations, and raise the limit with hospital IT as an impediment.", vi: "Giúp nhóm thống nhất cách chia sẻ kết nối, chẳng hạn nhả kết nối nhàn rỗi và làm việc theo cặp giữa hai địa điểm, và nêu giới hạn với IT bệnh viện như một impediment." },
+      { en: "Give all stories that need the test environment to the Sydney Developers and let the Perth Developers take the remaining stories to balance the load.", vi: "Giao mọi story cần môi trường thử nghiệm cho các Developers ở Sydney và để các Developers ở Perth nhận những story còn lại để cân bằng tải." }
+    ],
+    a: 2,
+    exp: "Scrum Master có trách nhiệm hỗ trợ nhóm tự quản lý và gỡ impediment. Nhóm tự thỏa thuận cách chia sẻ kết nối (nhả kết nối nhàn rỗi, làm việc theo cặp giữa hai địa điểm), đồng thời Scrum Master đưa giới hạn bốn kết nối lên IT bệnh viện cùng dữ liệu cụ thể là velocity giảm từ 38 xuống 29. Đáp án A dồn gánh nặng múi giờ lên Perth mà các kết nối vẫn bị Sydney giữ nên không giải quyết được vấn đề. Đáp án B chỉ né vấn đề và để hạn chế môi trường quyết định thứ tự backlog thay vì giá trị. Đáp án D chia việc theo địa điểm, tạo silo, phá tính đa chức năng và khả năng chia sẻ hiểu biết trong nhóm."
+  },
+  {
+    id: "S007", case: "C02", domain: "process", area: "quality", topic: "Cuộc gọi video rớt trên mạng yếu ở phòng khám nông thôn",
+    q: {
+      en: "In the pilot, clinic staff report that video calls drop on weak connections, but the Developers test only on office fibre and every story has met the Definition of Done. What should the team do?",
+      vi: "Trong đợt thí điểm, nhân viên phòng khám báo cuộc gọi video bị rớt khi kết nối yếu, nhưng các Developers chỉ thử nghiệm trên mạng cáp quang văn phòng và mọi story đều đã đạt Definition of Done. Nhóm nên làm gì?"
+    },
+    opts: [
+      { en: "Add acceptance criteria and an automated test for video quality under throttled bandwidth, and include them in the Definition of Done.", vi: "Thêm tiêu chí chấp nhận và một bài kiểm thử tự động cho chất lượng video khi băng thông bị giới hạn, và đưa chúng vào Definition of Done." },
+      { en: "Schedule a hardening sprint before 30 June in which a group of testers checks the whole app on slow connections and records every defect found.", vi: "Xếp một hardening sprint trước 30/06 để một nhóm kiểm thử viên kiểm tra toàn bộ ứng dụng trên kết nối chậm và ghi lại mọi lỗi tìm được." },
+      { en: "Ask the pilot clinics to log each dropped call as a ticket, and let the Product Owner decide in sprint planning which of them to fix.", vi: "Đề nghị các phòng khám thí điểm ghi mỗi cuộc gọi bị rớt thành một ticket, và để Product Owner quyết định trong sprint planning sẽ sửa cái nào." },
+      { en: "Hire an independent test group to run weak-connection tests after each release and report defects to the Scrum Master for later sprints.", vi: "Thuê một nhóm kiểm thử độc lập chạy kiểm thử kết nối yếu sau mỗi lần phát hành và báo lỗi cho Scrum Master để xử lý ở các sprint sau." }
+    ],
+    a: 0,
+    exp: "Chất lượng cần được xây vào quy trình: khi nhóm học được rằng điều kiện mạng yếu của phòng khám nông thôn chưa được kiểm tra, nhóm cập nhật tiêu chí chấp nhận và Definition of Done để mọi increment sau này đều được kiểm thử tự động trong điều kiện đó (inspect and adapt). Đáp án B dồn kiểm thử về cuối bằng hardening sprint, đi ngược nguyên tắc increment đạt chuẩn ngay trong mỗi sprint và phát hiện lỗi muộn. Đáp án C chỉ là phản ứng sau khi người dùng đã gặp lỗi, không ngăn lỗi tái diễn. Đáp án D giao chất lượng cho nhóm bên ngoài tách khỏi Scrum Team, vòng phản hồi chậm và nhóm không chịu trách nhiệm về chất lượng."
+  },
+  {
+    id: "S008", case: "C02", domain: "business", area: "scope", topic: "Ba yêu cầu tính năng trong khung kinh phí tài trợ cố định",
+    q: {
+      en: "The Director of Digital Health asks the team to commit to SMS reminders, interpreter booking and the pathology-portal link before 30 June, but the grant is fixed at AUD 1.8 million. What should the Product Owner do FIRST?",
+      vi: "Giám đốc Y tế số đề nghị nhóm cam kết nhắc lịch qua SMS, đặt phiên dịch viên và liên kết cổng kết quả xét nghiệm trước 30/06, nhưng khoản tài trợ cố định ở mức 1,8 triệu AUD. Product Owner nên làm gì ĐẦU TIÊN?"
+    },
+    opts: [
+      { en: "Commit to all three requests now, and ask the Director to seek extra funding later if the Developers find that the work does not fit in the year.", vi: "Cam kết cả ba yêu cầu ngay, và đề nghị Giám đốc xin thêm kinh phí sau nếu các Developers thấy khối lượng không vừa trong năm." },
+      { en: "Decline all three requests, because the grant agreement sets outcomes and the current backlog already covers everything that the pilot clinics need.", vi: "Từ chối cả ba yêu cầu, vì thỏa thuận tài trợ quy định kết quả đầu ra và backlog hiện tại đã bao phủ mọi thứ các phòng khám thí điểm cần." },
+      { en: "Place all three at the top of the Product Backlog and ask the Scrum Master to add a second Scrum team to absorb the extra work this year.", vi: "Đặt cả ba lên đầu Product Backlog và nhờ Scrum Master thêm một Scrum team thứ hai để hấp thụ khối lượng phát sinh trong năm nay." },
+      { en: "Ask the Developers for rough estimates, rank each request by its likely effect on the no-show target, and show the Director what fits in the fixed funding and date.", vi: "Nhờ các Developers ước tính thô, xếp hạng từng yêu cầu theo tác động có thể có đến mục tiêu giảm bỏ lịch hẹn, và cho Giám đốc thấy cái gì vừa trong kinh phí và thời hạn cố định." }
+    ],
+    a: 3,
+    exp: "Khi kinh phí và thời hạn cố định thì phạm vi là phần linh hoạt. Product Owner chịu trách nhiệm tối đa hóa giá trị nên cần có ước tính thô từ Developers, xếp hạng từng yêu cầu theo đóng góp cho Product Goal (giảm bỏ lịch hẹn từ 18% xuống 10%) và minh bạch với nhà tài trợ: thêm gì thì phải đổi lấy hạng mục giá trị thấp hơn. Đáp án A cam kết trước khi có ước tính, cắt ngang quyền cam kết dựa trên năng lực của Developers. Đáp án B từ chối mà chưa đánh giá giá trị, trong khi một tính năng như nhắc lịch có thể đóng góp trực tiếp vào mục tiêu. Đáp án C thêm một team thứ hai vượt kinh phí cố định, và Scrum Master không có thẩm quyền về nguồn lực này."
+  },
+  {
+    id: "S009", case: "C02", domain: "process", area: "integration", topic: "Yêu cầu đồng ý khám mới công bố giữa sprint",
+    q: {
+      en: "Midway through sprint 8, whose Sprint Goal is that patients can reschedule an appointment from the app, the state health department publishes a new consent-wording requirement that takes effect on 1 April 2027. The Developers estimate it at three days of work. What should the Product Owner do NEXT?",
+      vi: "Giữa sprint 8, có Sprint Goal là bệnh nhân có thể đổi lịch hẹn từ ứng dụng, sở y tế tiểu bang công bố một yêu cầu mới về nội dung đồng ý khám có hiệu lực từ 01/04/2027. Các Developers ước tính cần ba ngày công. Product Owner nên làm gì TIẾP THEO?"
+    },
+    opts: [
+      { en: "Cancel the sprint and plan a new one around the consent requirement, because a regulatory requirement always outranks the current Sprint Goal and the work done in it.", vi: "Hủy sprint và lập kế hoạch sprint mới xoay quanh yêu cầu đồng ý khám, vì một yêu cầu pháp lý luôn được ưu tiên hơn Sprint Goal hiện tại và công việc đã làm trong đó." },
+      { en: "Add the item to the Product Backlog, refine it with the Developers and the Clinical Safety Officer, and order it so that it is delivered before 1 April.", vi: "Đưa hạng mục vào Product Backlog, tinh chỉnh cùng các Developers và Clinical Safety Officer, và sắp thứ tự để hạng mục được giao trước 01/04." },
+      { en: "Submit a formal change request to the Director of Digital Health and wait for approval before changing anything in the backlog or the sprint.", vi: "Gửi yêu cầu thay đổi chính thức cho Giám đốc Y tế số và chờ phê duyệt trước khi thay đổi bất cứ điều gì trong backlog hay sprint." },
+      { en: "Add the work to the current sprint backlog and extend the sprint by three days so that the consent change is not delayed by even one sprint.", vi: "Thêm công việc vào sprint backlog hiện tại và kéo dài sprint ba ngày để thay đổi đồng ý khám không bị chậm dù chỉ một sprint." }
+    ],
+    a: 1,
+    exp: "Yêu cầu này có hiệu lực từ 01/04, nên không làm Sprint Goal hiện tại mất giá trị. Product Owner đưa hạng mục vào Product Backlog, cùng Developers và Clinical Safety Officer (vì Definition of Done yêu cầu rà soát an toàn lâm sàng cho thay đổi luồng khám) tinh chỉnh và ước tính, rồi sắp thứ tự để giao đúng thời hạn mà vẫn giữ Sprint Goal. Đáp án A hủy sprint khi Sprint Goal vẫn còn giá trị là phản ứng thái quá, chỉ Product Owner mới có quyền hủy sprint và chỉ khi Sprint Goal đã lỗi thời. Đáp án C áp quy trình duyệt kiểu predictive vào việc sắp xếp backlog vốn thuộc quyền Product Owner. Đáp án D kéo dài sprint làm hỏng nhịp, vì độ dài sprint cố định, và bỏ qua cơ hội đưa việc vào sprint sau."
+  },
+  {
+    id: "S010", case: "C02", domain: "people", area: "stakeholder", topic: "Phân luồng ý kiến bên liên quan vào sự kiện Scrum", type: "sort",
+    q: {
+      en: "Several stakeholders of the telehealth app want to give input. Sort each input into the Scrum event or activity where it is best handled.",
+      vi: "Nhiều bên liên quan của ứng dụng khám từ xa muốn đóng góp ý kiến. Hãy phân loại từng ý kiến vào sự kiện hoặc hoạt động Scrum phù hợp nhất để xử lý."
+    },
+    items: [
+      { en: "Clinicians want to try the video-consultation feature the team has just finished and comment on it.", vi: "Các bác sĩ muốn dùng thử tính năng khám qua video nhóm vừa hoàn thành và góp ý." },
+      { en: "A patient advocate wants to explain the need for large-text screens so the team can clarify and size it.", vi: "Một đại diện bệnh nhân muốn giải thích nhu cầu về màn hình chữ lớn để nhóm làm rõ và ước tính." },
+      { en: "A clinic manager joins to help the team decide how much it can take on for her clinics over the next two weeks.", vi: "Một quản lý phòng khám tham gia để giúp nhóm quyết định có thể nhận bao nhiêu việc cho các phòng khám của bà trong hai tuần tới." },
+      { en: "The funder's grants officer wants to see the working app and discuss whether the no-show target is on track.", vi: "Cán bộ phụ trách tài trợ của bên cấp vốn muốn xem ứng dụng đang chạy và bàn xem mục tiêu giảm bỏ lịch hẹn có đang đi đúng hướng không." },
+      { en: "Nurses report that a rural patient story is unclear and ask the team to split it into smaller, estimable pieces.", vi: "Các điều dưỡng báo rằng một story về bệnh nhân nông thôn chưa rõ và đề nghị nhóm tách thành các phần nhỏ hơn, ước tính được." }
+    ],
+    targets: [
+      { en: "Sprint Review", vi: "Sprint Review" },
+      { en: "Product Backlog refinement", vi: "Tinh chỉnh Product Backlog" },
+      { en: "Sprint Planning", vi: "Sprint Planning" }
+    ],
+    place: [0, 1, 2, 0, 1],
+    exp: "Sprint Review là nơi Scrum Team và các bên liên quan kiểm tra increment đang chạy và tiến độ hướng tới Product Goal: ý kiến của bác sĩ dùng thử tính năng vừa xong và cuộc trao đổi của cán bộ tài trợ về mục tiêu giảm bỏ lịch hẹn đều thuộc về đây. Tinh chỉnh Product Backlog là nơi làm rõ, tách nhỏ và ước tính hạng mục: nhu cầu chữ lớn của đại diện bệnh nhân và story nông thôn chưa rõ của điều dưỡng được xử lý ở đó. Sprint Planning là nơi Developers quyết định có thể hoàn thành bao nhiêu việc cho sprint tới, nên quản lý phòng khám được mời để giúp nhóm chọn việc cho phòng khám của bà thuộc về đây."
+  },
+  {
+    id: "S011", case: "C03", domain: "business", area: "procurement", topic: "Thêm đầu đọc mã vạch ngoài hợp đồng giá cố định",
+    q: {
+      en: "After the Wave 2 sprint review, the Product Owner asks that every kiosk in Wave 3 also have a second barcode scanner for the new loyalty feature. The fixed-price contract with the Wave 3 contractor does not include extra scanners, and the contractor says it can supply them for an additional fee. What should the project manager do NEXT?",
+      vi: "Sau buổi sprint review của Wave 2, Product Owner đề nghị mọi kiosk ở Wave 3 phải có thêm một đầu đọc mã vạch thứ hai cho tính năng khách hàng thân thiết mới. Hợp đồng giá cố định với nhà thầu Wave 3 không gồm các đầu đọc bổ sung, và nhà thầu nói có thể cung cấp với một khoản phí thêm. Project manager nên làm gì TIẾP THEO?"
+    },
+    opts: [
+      { en: "Tell the contractor to start installing the scanners right away to protect the Wave 3 dates, and agree the extra fee when the final invoice is submitted.", vi: "Yêu cầu nhà thầu bắt đầu lắp ngay các đầu đọc để giữ ngày của Wave 3, và thống nhất khoản phí thêm khi nộp hóa đơn cuối cùng." },
+      { en: "Assess the cost and schedule impact, then raise a written change request under the contract's change procedure before extra work begins.", vi: "Đánh giá tác động về chi phí và tiến độ, rồi lập yêu cầu thay đổi bằng văn bản theo quy trình thay đổi của hợp đồng trước khi bắt đầu việc phát sinh." },
+      { en: "Add the scanner installation to the software team's backlog so that sprint planning, rather than the contract, controls the extra work.", vi: "Đưa việc lắp đầu đọc vào backlog của nhóm phần mềm để sprint planning, chứ không phải hợp đồng, kiểm soát phần việc thêm." },
+      { en: "Ask the contractor to supply the scanners at no charge, as a goodwill gesture, to avoid reopening the fixed-price contract terms.", vi: "Đề nghị nhà thầu cung cấp đầu đọc miễn phí như một cử chỉ thiện chí, để tránh mở lại các điều khoản của hợp đồng giá cố định." }
+    ],
+    a: 1,
+    exp: "Hợp đồng giá cố định với nhà thầu thuộc phần predictive, nên mọi thay đổi phạm vi phải đi qua quy trình thay đổi của hợp đồng: đánh giá tác động, lập yêu cầu thay đổi bằng văn bản, được steering committee duyệt rồi mới thi công (đáp án 1). Cho thi công trước rồi tính tiền sau (đáp án 0) bỏ qua kiểm soát thay đổi và dễ dẫn đến tranh chấp về giá. Backlog của nhóm phần mềm (đáp án 2) chỉ chi phối công việc nội bộ của nhóm, không thể thay đổi phạm vi hay giá của hợp đồng với bên thứ ba. Xin miễn phí (đáp án 3) không có cơ sở hợp đồng, làm căng quan hệ và không tạo cam kết ràng buộc nào."
+  },
+  {
+    id: "S012", case: "C03", domain: "process", area: "cost", topic: "Dự báo ngân sách phần mềm vượt 0,5 triệu MYR",
+    q: {
+      en: "At the end of Wave 2 (30 June 2027), the software team has spent MYR 3.9 million. The Product Owner and the team estimate that the remaining backlog will cost MYR 3.6 million. The software budget is fixed, and Finance is waiting for the monthly forecast. What should the project manager do?",
+      vi: "Cuối Wave 2 (30/06/2027), nhóm phần mềm đã chi 3,9 triệu MYR. Product Owner và nhóm ước tính phần backlog còn lại sẽ tốn 3,6 triệu MYR. Ngân sách phần mềm là cố định và bộ phận Tài chính đang chờ dự báo hằng tháng. Project manager nên làm gì?"
+    },
+    opts: [
+      { en: "Draw MYR 0.5 million from the contingency reserve now and show the adjustment in the next monthly finance report, without a separate request.", vi: "Rút 0,5 triệu MYR từ quỹ dự phòng ngay và thể hiện khoản điều chỉnh trong báo cáo tài chính tháng sau, không cần đề nghị riêng." },
+      { en: "Wait two more sprints to confirm the team's burn rate before telling the sponsor anything, because agile estimates change quickly.", vi: "Chờ thêm hai sprint để xác nhận tốc độ chi tiêu của nhóm rồi mới báo cho nhà tài trợ, vì ước tính agile thay đổi nhanh." },
+      { en: "Ask Finance to move the same amount from the unspent fit-out budget, since both streams sit inside the same MYR 18 million budget.", vi: "Đề nghị Tài chính chuyển cùng số tiền từ phần ngân sách cải tạo chưa chi, vì cả hai luồng nằm trong cùng ngân sách 18 triệu MYR." },
+      { en: "Report the MYR 0.5 million forecast overrun to the sponsor now, with options such as trimming low-value backlog items or requesting contingency.", vi: "Báo ngay cho nhà tài trợ mức dự báo vượt 0,5 triệu MYR, kèm các phương án như cắt hạng mục backlog giá trị thấp hoặc đề nghị giải ngân dự phòng." }
+    ],
+    a: 3,
+    exp: "Dự báo hoàn thành (EAC) = chi thực tế + ước tính phần còn lại = 3,9 + 3,6 = 7,5 triệu MYR, vượt ngân sách phần mềm 7 triệu MYR khoảng 0,5 triệu MYR. Vì ngân sách cố định, nguyên tắc minh bạch yêu cầu báo ngay cho nhà tài trợ cùng các phương án (cắt bớt hạng mục giá trị thấp cùng Product Owner, hoặc đề nghị bằng văn bản giải ngân dự phòng) để nhà tài trợ quyết định (đáp án 3). Tự rút dự phòng (đáp án 0) trái quy định: quỹ do nhà tài trợ nắm và chỉ giải ngân khi có đề nghị bằng văn bản. Chờ thêm hai sprint (đáp án 1) trì hoãn tin xấu trong khi số liệu đã đủ để dự báo. Chuyển tiền từ ngân sách cải tạo (đáp án 2) cần được phê duyệt và có thể làm thiếu vốn cho các hợp đồng giá cố định đang chạy."
+  },
+  {
+    id: "S013", case: "C03", domain: "people", area: "resource", topic: "Kỹ sư mạng bị rút về di dời trung tâm dữ liệu",
+    q: {
+      en: "Three weeks before the Wave 3 stage gate, the Head of IT Infrastructure announces that the network engineer will work full-time on the data-centre migration for the next three weeks. The engineer is the only person who can validate the network cabling in the Wave 3 stores. What should the project manager do FIRST?",
+      vi: "Ba tuần trước cổng giai đoạn của Wave 3, Trưởng phòng Hạ tầng CNTT thông báo kỹ sư mạng sẽ làm toàn thời gian cho việc di dời trung tâm dữ liệu trong ba tuần tới. Kỹ sư này là người duy nhất có thể xác nhận hệ thống cáp mạng ở các cửa hàng Wave 3. Project manager nên làm gì TRƯỚC TIÊN?"
+    },
+    opts: [
+      { en: "Meet the Head of IT Infrastructure, show how the cabling validation affects the Wave 3 gate, and negotiate time for the critical days.", vi: "Gặp Trưởng phòng Hạ tầng CNTT, cho thấy việc xác nhận cáp ảnh hưởng thế nào đến cổng Wave 3, và thương lượng thời gian cho những ngày then chốt." },
+      { en: "Escalate to the Chief Operating Officer at once and ask for an instruction that releases the engineer to the program for the full three weeks.", vi: "Leo thang ngay lên Giám đốc Vận hành và xin một chỉ đạo điều kỹ sư về chương trình trong trọn ba tuần." },
+      { en: "Ask the fit-out contractors to validate their own cabling and accept their sign-off in place of the engineer's independent check.", vi: "Nhờ các nhà thầu cải tạo tự xác nhận hệ thống cáp của họ và chấp nhận chữ ký của họ thay cho kiểm tra độc lập của kỹ sư." },
+      { en: "Move the Wave 3 stage gate back by three weeks and inform the steering committee so the engineer can finish the migration first.", vi: "Dời cổng giai đoạn của Wave 3 lùi ba tuần và thông báo cho steering committee để kỹ sư hoàn thành việc di dời trước." }
+    ],
+    a: 0,
+    exp: "Kỹ sư mạng thuộc quyền quản lý chức năng của Trưởng phòng Hạ tầng CNTT, nên bước đầu tiên là đàm phán trực tiếp với người này, dùng dữ kiện về tác động lên cổng Wave 3 để thống nhất lịch bố trí cho các ngày xác nhận cáp then chốt (đáp án 0). Leo thang lên COO ngay (đáp án 1) bỏ qua bước thương lượng và làm tổn hại quan hệ; chỉ leo thang khi đàm phán không đạt. Nhờ nhà thầu tự xác nhận (đáp án 2) làm mất tính độc lập của kiểm tra và hạ thấp chất lượng. Dời cổng ba tuần (đáp án 3) là thay đổi tiến độ quá sớm khi chưa thử các giải pháp về nguồn lực."
+  },
+  {
+    id: "S014", case: "C03", domain: "business", area: "integration", topic: "Ba hành động tích hợp hai luồng trước cổng Wave 3",
+    q: {
+      en: "Before the Wave 3 stage gate, the steering committee says it cannot see whether the fit-out stream and the software stream are ready together. Which THREE actions would BEST integrate the two streams? (Choose THREE.)",
+      vi: "Trước cổng giai đoạn của Wave 3, steering committee nói họ không thấy được luồng cải tạo và luồng phần mềm có sẵn sàng cùng nhau hay không. Ba hành động nào tích hợp hai luồng TỐT NHẤT? (Chọn BA.)"
+    },
+    opts: [
+      { en: "Convert the whole software plan into a detailed predictive schedule for all remaining sprints and report only milestone dates.", vi: "Chuyển toàn bộ kế hoạch phần mềm thành tiến độ predictive chi tiết cho mọi sprint còn lại và chỉ báo cáo các ngày mốc." },
+      { en: "Write the gate exit criteria so that each store-ready build must meet the Definition of Done and be accepted at the sprint review.", vi: "Viết tiêu chí qua cổng sao cho mỗi bản build sẵn sàng cho cửa hàng phải đạt Definition of Done và được chấp nhận tại sprint review." },
+      { en: "Maintain one integrated roadmap that shows contractor installation windows, permit dates and the release dates of store-ready builds.", vi: "Duy trì một lộ trình tích hợp duy nhất thể hiện khung thời gian lắp đặt của nhà thầu, ngày cấp phép và ngày phát hành các bản build sẵn sàng cho cửa hàng." },
+      { en: "Create two separate steering committees, each with its own success measures, and combine their minutes after each wave.", vi: "Lập hai steering committee riêng, mỗi bên có thước đo thành công riêng, và gộp biên bản của họ sau mỗi đợt." },
+      { en: "Report one set of readiness measures to the sponsor, such as stores ready, open defects and checkout time per transaction, for both streams.", vi: "Báo cáo cho nhà tài trợ một bộ thước đo mức sẵn sàng chung cho cả hai luồng, như số cửa hàng sẵn sàng, số lỗi còn mở và thời gian thanh toán mỗi giao dịch." },
+      { en: "Freeze the product backlog from the Wave 3 gate until the final go-live so that the software stream matches the contractors' baseline.", vi: "Đóng băng product backlog từ cổng Wave 3 đến lúc go-live cuối để luồng phần mềm khớp với baseline của các nhà thầu." }
+    ],
+    a: [1, 2, 4],
+    exp: "Câu hỏi yêu cầu chọn đủ BA đáp án đúng. Tích hợp hai cách tiếp cận nghĩa là nối chúng ở các điểm giao: tiêu chí qua cổng dựa trên phần mềm chạy được và đạt Definition of Done (đáp án 1), một lộ trình tích hợp cho thấy phụ thuộc giữa lắp đặt, giấy phép và các bản build (đáp án 2), và một bộ thước đo sẵn sàng chung gửi nhà tài trợ (đáp án 4). Ép phần mềm thành tiến độ predictive chi tiết (đáp án 0) phá giá trị của cách làm lặp và không giải quyết vấn đề thiếu tầm nhìn. Hai steering committee riêng (đáp án 3) làm tách rời quản trị thay vì tích hợp. Đóng băng backlog (đáp án 5) làm mất khả năng thích ứng của luồng agile và không cải thiện mức minh bạch."
+  },
+  {
+    id: "S015", case: "C03", domain: "process", area: "schedule", topic: "Giấy phép trễ và vùng đệm lịch giữa hai đợt",
+    q: {
+      en: "Local-authority permits for 6 of the 10 Wave 3 stores are running about three weeks late. The other 4 stores have permits, and the contractor's crews are already booked. The baseline has a three-week buffer between the end of Wave 3 installation and the start of Wave 4 installation. What should the project manager do?",
+      vi: "Giấy phép của chính quyền địa phương cho 6 trong 10 cửa hàng Wave 3 đang trễ khoảng ba tuần. 4 cửa hàng còn lại đã có giấy phép và các tổ thi công của nhà thầu đã được đặt lịch. Baseline có vùng đệm ba tuần giữa lúc kết thúc lắp đặt Wave 3 và lúc bắt đầu lắp đặt Wave 4. Project manager nên làm gì?"
+    },
+    opts: [
+      { en: "Ask the contractor to add overtime and night shifts so that all 10 stores are finished on the original dates despite the late permits.", vi: "Yêu cầu nhà thầu tăng ca và làm ca đêm để cả 10 cửa hàng hoàn thành đúng ngày ban đầu dù giấy phép trễ." },
+      { en: "Raise a change request to move the Wave 3 go-live and the final deadline back by three weeks, because the baseline is now unachievable.", vi: "Lập yêu cầu thay đổi để lùi go-live Wave 3 và hạn cuối ba tuần, vì baseline nay không còn khả thi." },
+      { en: "Install the 4 permitted stores as booked, schedule the other 6 after their permits arrive using the buffer, and update the integrated schedule.", vi: "Lắp 4 cửa hàng đã có phép đúng lịch đã đặt, xếp 6 cửa hàng còn lại sau khi có phép bằng vùng đệm, và cập nhật tiến độ tích hợp." },
+      { en: "Tell the software team to hold the Wave 3 build until all permits are approved, so that both streams stay aligned to the same release date and gate.", vi: "Bảo nhóm phần mềm giữ bản build Wave 3 cho đến khi mọi giấy phép được duyệt, để hai luồng vẫn khớp cùng một ngày phát hành và cổng." }
+    ],
+    a: 2,
+    exp: "Giấy phép trễ là ràng buộc bên ngoài mà tăng ca không thể gỡ. Vì tiến độ có vùng đệm ba tuần trước Wave 4, cách tốt nhất là sắp xếp lại thứ tự công việc: lắp trước các cửa hàng đã có phép đúng lịch, lắp các cửa hàng còn lại khi phép về trong phạm vi vùng đệm, rồi cập nhật tiến độ tích hợp và thông báo cho các bên (đáp án 2). Tăng ca và ca đêm (đáp án 0) tốn chi phí mà không xử lý được nguyên nhân gốc là giấy phép. Lùi go-live và hạn cuối (đáp án 1) không cần thiết vì độ trễ nằm trong vùng đệm. Giữ bản build phần mềm (đáp án 3) không liên quan đến giấy phép và làm mất thời gian của luồng agile."
+  },
+  {
+    id: "S016", case: "C04", domain: "process", area: "scope", topic: "Hai yêu cầu đã duyệt không có gói công việc",
+    q: {
+      en: "While preparing for Gate 3 (Build), the quality lead finds that two approved requirements, an operator safety interlock and a data link to the plant's manufacturing execution system, have no matching work package in the WBS. What should the project manager do FIRST?",
+      vi: "Khi chuẩn bị cho Gate 3 (Build), trưởng chất lượng phát hiện hai yêu cầu đã được duyệt, một cơ cấu khóa liên động an toàn cho người vận hành và một liên kết dữ liệu với hệ thống điều hành sản xuất (MES) của nhà máy, không có gói công việc tương ứng trong WBS. Project manager nên làm gì TRƯỚC TIÊN?"
+    },
+    opts: [
+      { en: "Add work packages for both requirements to the WBS immediately, then report the update to the CCB at its next regularly scheduled meeting.", vi: "Thêm ngay các gói công việc cho cả hai yêu cầu vào WBS và báo cáo bản cập nhật cho CCB ở cuộc họp định kỳ kế tiếp." },
+      { en: "Ask the German supplier to include both items in the robot contract at no extra cost, since they affect the robot cells.", vi: "Đề nghị nhà cung cấp Đức đưa cả hai hạng mục vào hợp đồng robot mà không tính thêm phí, vì chúng ảnh hưởng đến các cell robot." },
+      { en: "Record the gap as a lesson learned and raise it at the Gate 3 review, because the scope baseline was already approved at Gate 2.", vi: "Ghi nhận khoảng trống như một bài học kinh nghiệm và nêu ở buổi rà soát Gate 3, vì baseline phạm vi đã được duyệt tại Gate 2." },
+      { en: "Check the traceability matrix against the scope baseline to confirm the gap, then send a change request to the CCB if work is needed.", vi: "Đối chiếu ma trận truy vết yêu cầu với baseline phạm vi để xác nhận khoảng trống, rồi gửi yêu cầu thay đổi lên CCB nếu cần thêm việc." }
+    ],
+    a: 3,
+    exp: "Cách làm đúng trước tiên là xác nhận vấn đề bằng ma trận truy vết yêu cầu: so từng yêu cầu đã duyệt với baseline phạm vi và WBS. Nếu thật sự thiếu công việc thì baseline đã duyệt chỉ được thay đổi qua yêu cầu thay đổi trình CCB (đáp án 3). Tự thêm gói công việc rồi báo sau (đáp án 0) vi phạm kiểm soát thay đổi tích hợp. Đẩy cho nhà cung cấp Đức làm miễn phí (đáp án 1) là giả định thiếu cơ sở hợp đồng và có thể gây tranh chấp. Chỉ ghi bài học và chờ Gate 3 (đáp án 2) để khoảng trống tồn tại, có nguy cơ trễ tiến độ khi SOP cố định."
+  },
+  {
+    id: "S017", case: "C04", domain: "people", area: "stakeholder", topic: "Kiểm định viên của hãng xe chưa có trong sổ đăng ký",
+    q: {
+      en: "In January 2027, the sales director mentions that the quality auditor of the automaker that buys the plant's components must approve the new line's process before the SOP on 1 September 2027. The auditor is not on the stakeholder register and has never been contacted. What should the project manager do?",
+      vi: "Tháng 01/2027, giám đốc kinh doanh nhắc rằng kiểm định viên chất lượng của hãng xe mua linh kiện của nhà máy phải phê duyệt quy trình của dây chuyền mới trước SOP ngày 01/09/2027. Kiểm định viên này chưa có trong sổ đăng ký bên liên quan và chưa từng được liên hệ. Project manager nên làm gì?"
+    },
+    opts: [
+      { en: "Wait until Gate 4 (Commissioning) and ask the plant director to invite the auditor, since Gate 2 is already behind the project.", vi: "Chờ đến Gate 4 (Commissioning) rồi nhờ giám đốc nhà máy mời kiểm định viên, vì Gate 2 đã qua." },
+      { en: "Add the auditor to the stakeholder register, analyze the approval requirements and influence, and meet the auditor to agree expectations and timing.", vi: "Đưa kiểm định viên vào sổ đăng ký bên liên quan, phân tích yêu cầu phê duyệt và mức ảnh hưởng, rồi gặp để thống nhất kỳ vọng và thời điểm." },
+      { en: "Ask the sales director to handle all contact with the auditor, because the relationship belongs to sales and the project team must stay focused on delivery.", vi: "Nhờ giám đốc kinh doanh phụ trách mọi liên hệ với kiểm định viên, vì mối quan hệ thuộc về kinh doanh và nhóm dự án phải tập trung vào việc giao hàng." },
+      { en: "Place the auditor on the monitor-only list, because the plant director is the sponsor and already holds final decision authority over the project.", vi: "Xếp kiểm định viên vào nhóm chỉ theo dõi, vì giám đốc nhà máy là nhà tài trợ và đã nắm quyền quyết định cuối cùng của dự án." }
+    ],
+    a: 1,
+    exp: "Kiểm định viên của khách hàng có quyền phê duyệt quy trình trước SOP nên có quyền lực cao và quan tâm cao: phải được nhận diện, phân tích và gắn kết sớm. Cập nhật sổ đăng ký, tìm hiểu yêu cầu và thời điểm phê duyệt, rồi gặp trực tiếp để thống nhất kỳ vọng là cách làm đúng (đáp án 1); các phát hiện có thể dẫn tới thay đổi kế hoạch qua CCB. Chờ đến Gate 4 (đáp án 0) quá muộn, mọi điều chỉnh sẽ tốn kém. Giao hết cho kinh doanh (đáp án 2) làm đội dự án mất thông tin kỹ thuật cần thiết. Chỉ theo dõi (đáp án 3) coi nhẹ một bên có quyền chặn SOP, dù giám đốc nhà máy là nhà tài trợ."
+  },
+  {
+    id: "S018", case: "C04", domain: "process", area: "risk", topic: "Dự phòng rủi ro theo EMV từ sổ đăng ký tại Gate 2",
+    q: {
+      en: "The sponsor asks for a contingency reserve for the risks that are still open, calculated with expected monetary value (EMV). Based on Exhibit 1, what reserve should the project manager propose?",
+      vi: "Nhà tài trợ yêu cầu một khoản dự phòng cho các rủi ro còn mở, tính bằng giá trị tiền tệ kỳ vọng (EMV). Dựa vào Bảng 1, project manager nên đề xuất mức dự phòng nào?"
+    },
+    opts: [
+      { en: "USD 910,000, the sum of the impacts of the four open threats.", vi: "910.000 USD, tổng tác động của bốn mối đe dọa còn mở." },
+      { en: "USD 100,000, the expected value of the single largest open threat.", vi: "100.000 USD, giá trị kỳ vọng của mối đe dọa lớn nhất còn mở." },
+      { en: "USD 250,000, the sum of probability times impact for the four open threats.", vi: "250.000 USD, tổng xác suất nhân tác động của bốn mối đe dọa còn mở." },
+      { en: "USD 280,000, the sum of probability times impact for all five risks listed, including the closed one.", vi: "280.000 USD, tổng xác suất nhân tác động của cả năm rủi ro được liệt kê, kể cả rủi ro đã đóng." }
+    ],
+    a: 2,
+    exp: "EMV mỗi rủi ro bằng xác suất nhân tác động: R1 = 0,3 × 200.000 = 60.000; R2 = 0,4 × 150.000 = 60.000; R3 = 0,5 × 60.000 = 30.000; R4 = 0,2 × 500.000 = 100.000. R5 đã đóng vì giấy phép được cấp nên không cần dự phòng. Tổng EMV của bốn mối đe dọa còn mở là 250.000 USD (đáp án 2). Đáp án 0 (910.000) cộng tác động mà không nhân xác suất; đáp án 1 (100.000) chỉ lấy rủi ro lớn nhất và bỏ ba rủi ro còn lại; đáp án 3 (280.000) tính cả R5 đã đóng, thêm 30.000 không cần thiết."
+  },
+  {
+    id: "S019", case: "C04", domain: "business", area: "procurement", topic: "FAT không đạt hai cell robot và thanh toán mốc",
+    q: {
+      en: "The factory acceptance test (FAT) is completed in Germany in March 2027. Two of the 12 robot cells fail the positioning-accuracy criterion in the contract. The supplier calls the failures minor, asks for the full FAT payment of USD 1.68 million, and promises to fix the cells on site. What should the project manager do FIRST?",
+      vi: "Buổi nghiệm thu tại nhà máy (FAT) hoàn tất ở Đức vào tháng 03/2027. Hai trong 12 cell robot không đạt tiêu chí độ chính xác định vị trong hợp đồng. Nhà cung cấp cho rằng lỗi nhỏ, đòi trả đủ khoản thanh toán FAT 1,68 triệu USD và hứa sửa cell tại công trường. Project manager nên làm gì TRƯỚC TIÊN?"
+    },
+    opts: [
+      { en: "Document the failures against the acceptance criteria, notify the supplier in writing within the contract period, and withhold the payment.", vi: "Ghi nhận các lỗi theo tiêu chí nghiệm thu, thông báo bằng văn bản cho nhà cung cấp trong thời hạn hợp đồng, và giữ lại khoản thanh toán." },
+      { en: "Release the payment, since the supplier has promised to correct the two cells during installation, and track the fix as a punch-list item on site.", vi: "Giải ngân khoản thanh toán vì nhà cung cấp đã hứa sửa hai cell khi lắp đặt, và theo dõi việc sửa như một hạng mục punch-list." },
+      { en: "Release half of the payment as a compromise and hold the other half until the two cells pass the site acceptance test.", vi: "Giải ngân một nửa khoản thanh toán như một sự thỏa hiệp và giữ nửa còn lại đến khi hai cell đạt nghiệm thu tại công trường." },
+      { en: "Agree with the supplier to convert the remaining payments to time-and-materials so the correction work can be billed as it happens.", vi: "Thỏa thuận với nhà cung cấp chuyển các khoản thanh toán còn lại sang time-and-materials để việc sửa chữa được tính phí khi phát sinh." }
+    ],
+    a: 0,
+    exp: "Hợp đồng quy định thanh toán chỉ đến hạn sau khi bên mua ký chấp nhận theo tiêu chí nghiệm thu, và điểm không phù hợp phải được thông báo bằng văn bản trong 10 ngày làm việc. Vì vậy cần ghi nhận lỗi, gửi thông báo bằng văn bản đúng hạn và giữ khoản thanh toán cho đến khi khắc phục (đáp án 0). Giải ngân dựa trên lời hứa (đáp án 1) làm mất đòn bẩy hợp đồng và rủi ro cell không đạt tại SAT. Trả một nửa (đáp án 2) không có căn cứ trong hợp đồng và có thể bị coi là chấp nhận. Chuyển sang T&M (đáp án 3) thay đổi bản chất giá cố định, đẩy rủi ro sang bên mua và cần quy trình thay đổi hợp đồng chính thức."
+  },
+  {
+    id: "S020", case: "C04", domain: "people", area: "resource", topic: "Ghép nhu cầu của dây chuyền với công cụ quản lý nguồn lực",
+    type: "match",
+    q: {
+      en: "The project manager is planning resource management for the line automation. Match each need to the BEST resource management tool.",
+      vi: "Project manager đang lập kế hoạch quản lý nguồn lực cho dự án tự động hóa dây chuyền. Ghép mỗi nhu cầu với công cụ quản lý nguồn lực PHÙ HỢP NHẤT."
+    },
+    items: [
+      { en: "Show when the German commissioning engineers are on site, plus Thai holidays and the August shutdown", vi: "Thể hiện khi nào kỹ sư commissioning người Đức có mặt, cùng ngày lễ Thái và đợt nghỉ bảo trì tháng 8" },
+      { en: "Clarify who does, who approves, who advises and who is only informed about the PLC safety code", vi: "Làm rõ ai thực hiện, ai phê duyệt, ai tư vấn và ai chỉ được thông báo về mã an toàn PLC" },
+      { en: "Show weekly robotics technician hours needed through SAT, to spot weeks above crew capacity", vi: "Thể hiện số giờ kỹ thuật viên robot cần mỗi tuần đến SAT, để thấy tuần vượt năng lực của tổ" },
+      { en: "Group the labor, equipment and material needs of the line in a hierarchy by resource type", vi: "Nhóm nhu cầu nhân công, thiết bị và vật tư của dây chuyền thành cấu trúc phân cấp theo loại nguồn lực" }
+    ],
+    targets: [
+      { en: "Responsibility assignment matrix (RACI chart)", vi: "Ma trận phân công trách nhiệm (RACI)" },
+      { en: "Resource histogram (usage over time)", vi: "Biểu đồ cột nguồn lực (mức dùng theo thời gian)" },
+      { en: "Resource breakdown structure (by category)", vi: "Cơ cấu phân chia nguồn lực (theo loại)" },
+      { en: "Resource calendar (working and available time)", vi: "Lịch nguồn lực (thời gian làm việc và sẵn có)" },
+      { en: "Team charter (values and ground rules)", vi: "Điều lệ nhóm (giá trị và quy tắc chung)" }
+    ],
+    place: [3, 0, 1, 2],
+    exp: "Lịch nguồn lực ghi thời gian làm việc và thời gian sẵn có của từng nguồn lực, kể cả ngày lễ và đợt nghỉ bảo trì, nên phù hợp với nhu cầu về lịch có mặt của kỹ sư Đức. Ma trận RACI làm rõ ai thực hiện, ai phê duyệt, ai tư vấn và ai chỉ được thông báo đối với mã an toàn PLC. Biểu đồ cột nguồn lực cho thấy nhu cầu giờ công theo từng tuần để phát hiện giai đoạn quá tải so với năng lực của tổ. Cơ cấu phân chia nguồn lực nhóm nhu cầu nhân công, thiết bị và vật tư theo loại thành cấu trúc phân cấp. Điều lệ nhóm là đích nhiễu: nó ghi giá trị và quy tắc làm việc chung chứ không phân vai hay lập lịch nguồn lực."
+  },
+  {
+    id: "S021", case: "C05", domain: "business", area: "integration", topic: "Thước đo kết quả cho chuyển đổi bộ phận bồi thường",
+    q: {
+      en: "In October 2026 the COO asks the project manager how the program will show the board, by March 2027, that the transformation is delivering business value. What should the project manager do FIRST?",
+      vi: "Vào tháng 10/2026, COO hỏi quản lý dự án làm thế nào để chương trình chứng minh với hội đồng quản trị, trước tháng 3/2027, rằng quá trình chuyển đổi đang tạo ra giá trị kinh doanh. Quản lý dự án nên làm gì ĐẦU TIÊN?"
+    },
+    opts: [
+      { en: "Agree with the COO and Product Owners on a few outcome measures, such as time to settle and reopen rate, and take baselines from the old ticket data.", vi: "Thống nhất với COO và các Product Owner một vài thước đo kết quả, như thời gian giải quyết hồ sơ và tỷ lệ mở lại, đồng thời lấy đường cơ sở từ dữ liệu ticket cũ." },
+      { en: "Combine the four teams' velocities and completed story counts into one chart, because these show how much value the teams deliver in every single sprint of the program.", vi: "Gộp velocity và số story hoàn thành của bốn nhóm vào một biểu đồ, vì các số này cho thấy ở mỗi sprint của chương trình các nhóm tạo ra bao nhiêu giá trị." },
+      { en: "Wait until the March board meeting, then compare the department's overall claims figures with last year's results to show what has changed.", vi: "Chờ đến cuộc họp hội đồng quản trị tháng 3, rồi so sánh số liệu bồi thường chung của bộ phận với kết quả năm ngoái để cho thấy điều gì đã thay đổi." },
+      { en: "Track training hours, Scrum events held and managers coached, because these show how fully the new way of working has been adopted.", vi: "Theo dõi số giờ đào tạo, số sự kiện Scrum đã tổ chức và số quản lý được huấn luyện, vì các số này cho thấy cách làm việc mới được áp dụng đến đâu." }
+    ],
+    a: 0,
+    exp: "Đáp án đúng là thống nhất với COO và các Product Owner một vài thước đo kết quả (thời gian giải quyết hồ sơ, tỷ lệ mở lại) và lấy đường cơ sở từ dữ liệu ticket cũ ngay từ bây giờ; không có đường cơ sở thì đến tháng 3 không thể chứng minh sự cải thiện, đây là nguyên tắc đo lường theo kết quả và lợi ích. Gộp velocity và số story chỉ đo sản lượng; velocity là công cụ lập kế hoạch nội bộ của từng nhóm, không cộng gộp hay so sánh được giữa các nhóm và không phản ánh giá trị cho khách hàng. Chờ đến tháng 3 mới so sánh số liệu tổng thể là quá muộn để điều chỉnh và dễ bị nhiễu bởi các yếu tố khác. Giờ đào tạo hay số sự kiện Scrum chỉ đo mức độ áp dụng, tức hoạt động chứ không phải kết quả kinh doanh mà COO yêu cầu."
+  },
+  {
+    id: "S022", case: "C05", domain: "people", area: "stakeholder", topic: "Hàng đợi ticket cũ chạy song song với bảng Scrum",
+    q: {
+      en: "The project manager learns that a regional claims manager has told his team to keep updating the old ticket queue 'for safety' alongside the Scrum board. What should the project manager do FIRST?",
+      vi: "Quản lý dự án biết rằng một quản lý bồi thường khu vực đã bảo nhóm của ông tiếp tục cập nhật hàng đợi ticket cũ «cho an toàn» song song với bảng Scrum. Quản lý dự án nên làm gì ĐẦU TIÊN?"
+    },
+    opts: [
+      { en: "Escalate to the COO and ask for an instruction to close the old ticket queue immediately, because the Scrum teams are meant to organize their own work.", vi: "Leo thang lên COO và xin chỉ đạo đóng ngay hàng đợi ticket cũ, vì các nhóm Scrum được kỳ vọng tự tổ chức công việc của mình." },
+      { en: "Let both systems run until the end of the program, because the regional manager is accountable for claims in his region and needs to feel secure.", vi: "Để cả hai hệ thống chạy đến hết chương trình, vì quản lý khu vực chịu trách nhiệm về hồ sơ trong khu vực của ông và cần cảm thấy yên tâm." },
+      { en: "Meet the manager to understand his concern, then work with compliance to show how the Scrum board's history keeps every claim decision traceable.", vi: "Gặp quản lý để hiểu mối lo của ông, rồi cùng bộ phận tuân thủ cho thấy lịch sử trên bảng Scrum giúp truy vết được mọi quyết định bồi thường." },
+      { en: "Ask the Scrum Master of that region's team to stop the double entry and report to the project manager any staff who continue to use the old queue.", vi: "Yêu cầu Scrum Master của nhóm khu vực đó chấm dứt việc nhập liệu đôi và báo cho quản lý dự án những nhân viên vẫn dùng hàng đợi cũ." }
+    ],
+    a: 2,
+    exp: "Đáp án đúng là gặp riêng quản lý để hiểu mối lo của ông (thường là sợ mất kiểm soát và sợ vi phạm yêu cầu tuân thủ), rồi cùng bộ phận tuân thủ chứng minh lịch sử trên bảng Scrum đủ để truy vết mọi quyết định; đây là gắn kết bên liên quan bằng đối thoại trước khi leo thang. Leo thang lên COO để đóng hàng đợi cũ ngay vừa quá sớm vừa bỏ qua yêu cầu truy vết không thể thay đổi. Để hai hệ thống chạy song song vô thời hạn tạo ra việc nhập liệu đôi, lãng phí và không giải quyết gốc rễ của sự thiếu tin tưởng. Scrum Master là người huấn luyện chứ không phải người thực thi hay báo cáo vi phạm, và việc ép buộc không thay đổi được quan điểm của quản lý."
+  },
+  {
+    id: "S023", case: "C05", domain: "process", area: "quality", topic: "Chu kỳ ngắn hơn che lấp lỗi tăng ở nhóm xe cơ giới",
+    q: {
+      en: "After Sprint 5, the COO congratulates Team 2 on a 60% rise in velocity and a shorter cycle time, and wants the result sent to the board as proof of success. Based on Exhibit 1, what should the project manager do NEXT?",
+      vi: "Sau Sprint 5, COO chúc mừng Nhóm 2 vì velocity tăng 60% và cycle time ngắn hơn, và muốn gửi kết quả này cho hội đồng quản trị như bằng chứng thành công. Dựa trên Bảng 1, quản lý dự án nên làm gì TIẾP THEO?"
+    },
+    opts: [
+      { en: "Send the velocity and cycle-time results to the board and ask Team 2 to hold velocity at 48 points so the improvement stays stable.", vi: "Gửi kết quả velocity và cycle time cho hội đồng quản trị và đề nghị Nhóm 2 giữ velocity ở mức 48 điểm để sự cải thiện được ổn định." },
+      { en: "Point out that escaped defects rose from 4 to 14 over the same sprints and ask Team 2 to find the cause in its retrospective, including its Definition of Done.", vi: "Chỉ ra rằng lỗi lọt ra ngoài tăng từ 4 lên 14 trong cùng các sprint và đề nghị Nhóm 2 tìm nguyên nhân ở retrospective, kể cả Definition of Done của nhóm." },
+      { en: "Compare Team 2's velocity with the other three teams and ask the team with the lowest velocity to adopt Team 2's practices so all teams improve together.", vi: "So sánh velocity của Nhóm 2 với ba nhóm còn lại và đề nghị nhóm có velocity thấp nhất áp dụng cách làm của Nhóm 2 để cả bốn nhóm cùng cải thiện." },
+      { en: "Plan a hardening sprint after Sprint 6 in which a separate testing group fixes defects, so Team 2 can keep working at its current pace.", vi: "Lập kế hoạch một sprint hardening sau Sprint 6 để một nhóm kiểm thử riêng sửa lỗi, nhờ đó Nhóm 2 có thể giữ nhịp làm việc hiện tại." }
+    ],
+    a: 1,
+    exp: "Đáp án đúng là chỉ ra lỗi lọt ra ngoài tăng từ 4 lên 14 trong khi velocity tăng 60% (từ 30 lên 48) và nhờ nhóm tìm nguyên nhân ở retrospective, kể cả Definition of Done. Cycle time ngắn hơn cho thấy công việc chảy nhanh hơn, nhưng đồng thời chất lượng giảm, dấu hiệu nhóm đang chạy nhanh bằng cách hy sinh chất lượng. Gửi hội đồng và yêu cầu giữ 48 điểm là bỏ qua xu hướng lỗi; velocity vốn là công cụ lập kế hoạch của nhóm chứ không phải mục tiêu. So sánh velocity giữa các nhóm là sai vì story point không có thang đo chung. Sprint hardening do nhóm kiểm thử riêng làm đẩy chất lượng về cuối, trái với nguyên tắc xây dựng chất lượng ngay trong từng sprint."
+  },
+  {
+    id: "S024", case: "C05", domain: "people", area: "communications", topic: "Quản lý cấp cao không được mời dự sự kiện của nhóm",
+    q: {
+      en: "A senior claims manager says he cannot follow progress because he is not invited to team events and receives no written reports. He asks for a weekly status document in the old format. What should the project manager do BEST?",
+      vi: "Một quản lý bồi thường cấp cao nói ông không theo dõi được tiến độ vì không được mời dự các sự kiện của nhóm và không nhận báo cáo bằng văn bản. Ông đề nghị một tài liệu trạng thái hằng tuần theo mẫu cũ. Quản lý dự án nên làm gì TỐT NHẤT?"
+    },
+    opts: [
+      { en: "Ask each Scrum Master to write the weekly status document in the old format for all four teams, so that every manager receives exactly the same information every week.", vi: "Yêu cầu mỗi Scrum Master viết tài liệu trạng thái hằng tuần theo mẫu cũ cho cả bốn nhóm, để mọi quản lý hằng tuần nhận được đúng cùng một thông tin." },
+      { en: "Explain that Scrum does not include status reports and suggest that he speak with the Product Owners whenever he needs an update.", vi: "Giải thích rằng Scrum không có báo cáo trạng thái và gợi ý ông hỏi trực tiếp các Product Owner mỗi khi cần cập nhật." },
+      { en: "Send him the sprint metrics for all four teams every Friday, because numbers give him an objective view without adding to team meetings.", vi: "Gửi ông số liệu sprint của cả bốn nhóm vào mỗi thứ Sáu, vì các con số cho ông cái nhìn khách quan mà không làm tăng họp của nhóm." },
+      { en: "Find out what decisions he needs information for, then invite him to the sprint reviews and give him access to the teams' task boards and charts.", vi: "Tìm hiểu ông cần thông tin để ra những quyết định nào, rồi mời ông dự sprint review và cho ông truy cập bảng công việc và biểu đồ của các nhóm." }
+    ],
+    a: 3,
+    exp: "Đáp án đúng là hỏi xem ông cần thông tin để ra quyết định gì, rồi mời ông dự sprint review và cho truy cập bảng công việc cùng các biểu đồ; cách này đáp ứng nhu cầu thông tin của bên liên quan đúng với tính minh bạch và giao tiếp kéo (pull) của agile. Bắt Scrum Master viết báo cáo theo mẫu cũ cho cả bốn nhóm tạo thêm công việc hành chính và đưa cách làm predictive vào một cách máy móc. Nói rằng Scrum không có báo cáo và đẩy ông sang Product Owner là gạt bỏ nhu cầu chính đáng của một bên liên quan quan trọng. Chỉ gửi số liệu hằng tuần là giao tiếp đẩy một chiều, thiếu bối cảnh và dễ bị hiểu sai, cũng không giải quyết việc ông không được mời dự sự kiện."
+  },
+  {
+    id: "S025", case: "C05", domain: "process", area: "schedule", topic: "Ba tầng lập kế hoạch: lộ trình, sprint, hằng ngày", type: "sort",
+    q: {
+      en: "The claims teams plan their work at several levels. Sort each planning activity into the level at which it normally takes place.",
+      vi: "Các nhóm bồi thường lập kế hoạch công việc ở nhiều tầng. Hãy xếp từng hoạt động lập kế hoạch vào tầng mà nó thường diễn ra."
+    },
+    items: [
+      { en: "Show the board the order of themes over three quarters: motor, property, then travel claims", vi: "Cho hội đồng quản trị thấy thứ tự các chủ đề trong ba quý: bồi thường xe cơ giới, tài sản, rồi du lịch" },
+      { en: "Select the stories the team will take on over the next two weeks and set one goal for them", vi: "Chọn các story nhóm sẽ thực hiện trong hai tuần tới và đặt một mục tiêu chung cho chúng" },
+      { en: "Two Developers agree to pair on a claim-triage story so that it is finished today", vi: "Hai Developer thống nhất làm việc theo cặp trên một story phân loại hồ sơ để xong trong hôm nay" },
+      { en: "Forecast from average velocity which sprint will deliver the last motor-claims feature", vi: "Dự báo từ velocity trung bình xem sprint nào sẽ giao tính năng bồi thường xe cơ giới cuối cùng" },
+      { en: "Developers re-plan the next 24 hours after a fraud-check task turns out to be blocked", vi: "Các Developer lập lại kế hoạch cho 24 giờ tới sau khi một task kiểm tra gian lận bị chặn" },
+      { en: "Break a selected claims-triage story into tasks and estimate the work", vi: "Chia một story phân loại hồ sơ đã chọn thành các task và ước tính công việc" }
+    ],
+    targets: [
+      { en: "Roadmap and release planning", vi: "Lộ trình và kế hoạch phát hành" },
+      { en: "Sprint planning", vi: "Lập kế hoạch sprint" },
+      { en: "Daily Scrum adjustment", vi: "Điều chỉnh ở Daily Scrum" }
+    ],
+    place: [0, 1, 2, 0, 2, 1],
+    exp: "Thứ tự các chủ đề trong ba quý là lộ trình sản phẩm, và dự báo sprint giao tính năng cuối từ velocity trung bình là kế hoạch phát hành, cả hai thuộc tầng lộ trình và phát hành (nhìn nhiều sprint về phía trước). Chọn các story cho hai tuần tới cùng một mục tiêu, và chia story thành task kèm ước tính, đều là việc của Sprint Planning. Hai Developer thống nhất làm cặp để xong story hôm nay, và việc lập lại kế hoạch cho 24 giờ tới khi có task bị chặn, là điều chỉnh kế hoạch ngắn hạn được thực hiện ở Daily Scrum để tiến tới Sprint Goal."
+  },
+  {
+    id: "S026", case: "C06", domain: "business", area: "risk", topic: "Ngày beta và thỏa thuận xử lý dữ liệu chưa ký",
+    q: {
+      en: "In mid-June 2027, two weeks before the planned beta date of 30 June, the vendor says the data processing agreement will not be signed until late July. The Product Owner wants to keep the date. What should the project manager recommend?",
+      vi: "Giữa tháng 6/2027, hai tuần trước ngày beta dự kiến 30/6, nhà cung cấp cho biết thỏa thuận xử lý dữ liệu sẽ không được ký trước cuối tháng 7. Product Owner muốn giữ nguyên ngày. Quản lý dự án nên đề xuất gì?"
+    },
+    opts: [
+      { en: "Keep the date for all learners, record the missing agreement as an accepted risk, and prepare to switch the tutor off for EU users if the DPO objects.", vi: "Giữ ngày cho mọi người học, ghi nhận việc chưa có thỏa thuận là rủi ro được chấp nhận, và chuẩn bị tắt gia sư cho người dùng EU nếu DPO phản đối." },
+      { en: "Ask the vendor to add a clause making it liable for any penalty from processing EU learner data before signing, then launch as planned.", vi: "Đề nghị nhà cung cấp thêm điều khoản chịu trách nhiệm về mọi khoản phạt do xử lý dữ liệu người học EU trước khi ký, rồi phát hành như kế hoạch." },
+      { en: "Launch the beta on 30 June for Philippine learners only, keep EU learners out until the agreement is signed, and add them in a later increment.", vi: "Phát hành beta ngày 30/6 chỉ cho người học Philippines, chưa đưa người học EU vào cho đến khi ký thỏa thuận, và thêm họ ở một increment sau." },
+      { en: "Ask the sponsor to override the DPO's condition for the beta period, because only a small group of EU learners would be involved.", vi: "Nhờ nhà tài trợ gạt điều kiện của DPO trong giai đoạn beta, vì chỉ có một nhóm nhỏ người học EU tham gia." }
+    ],
+    a: 2,
+    exp: "Đáp án đúng là giữ ngày beta nhưng chỉ cho người học Philippines tham gia, đưa người học EU vào ở một increment sau khi thỏa thuận được ký; đây là phản ứng tránh (avoid) rủi ro vi phạm quy định mà vẫn giữ được giá trị đã hứa. Chấp nhận rủi ro rồi chuẩn bị tắt tính năng chỉ là xử lý sau khi dữ liệu đã bị gửi đi, trái với quy định rõ ràng của DPO. Điều khoản bắt nhà cung cấp chịu phạt là chuyển giao rủi ro tài chính nhưng không loại bỏ việc vi phạm nghĩa vụ bảo vệ dữ liệu. Nhờ nhà tài trợ gạt điều kiện của DPO là làm yếu một kiểm soát tuân thủ chỉ vì nhóm tham gia nhỏ, trong khi dữ liệu cá nhân vẫn bị gửi đi."
+  },
+  {
+    id: "S027", case: "C06", domain: "process", area: "risk", topic: "AI: Câu hỏi thật của người học nằm trong nguyên mẫu",
+    q: {
+      en: "During a sprint review, a tester explains that Team A's prototype has sent prompts to the vendor's test API that included real learner questions copied from support tickets, among them questions from EU learners with names and email addresses. What should the project manager do FIRST?",
+      vi: "Trong một sprint review, một người kiểm thử cho biết nguyên mẫu của Nhóm A đã gửi đến API thử nghiệm của nhà cung cấp các prompt chứa câu hỏi thật của người học sao chép từ ticket hỗ trợ, trong đó có câu hỏi của người học EU kèm tên và email. Quản lý dự án nên làm gì ĐẦU TIÊN?"
+    },
+    opts: [
+      { en: "Stop sending real learner data to the vendor, notify the DPO at once so the incident can be assessed, and replace the test prompts with synthetic questions.", vi: "Dừng gửi dữ liệu thật của người học cho nhà cung cấp, báo ngay cho DPO để đánh giá sự cố, và thay các prompt thử nghiệm bằng câu hỏi tổng hợp." },
+      { en: "Record it as a low-probability risk in the register and monitor it, because no learner has complained and only a small amount of data was sent.", vi: "Ghi nhận đây là rủi ro xác suất thấp trong sổ đăng ký và theo dõi, vì chưa người học nào phàn nàn và lượng dữ liệu được gửi đi chỉ nhỏ." },
+      { en: "Ask the vendor to delete the prompts and, once deletion is confirmed, carry on with the sprint without raising it, to avoid delaying the beta date.", vi: "Đề nghị nhà cung cấp xóa các prompt và, khi đã xác nhận xóa, tiếp tục sprint mà không báo ai, để tránh làm chậm ngày beta." },
+      { en: "Raise it at the next sprint retrospective so Team A can discuss what happened and agree its own rules for test data in future sprints.", vi: "Nêu vấn đề ở retrospective sắp tới để Nhóm A thảo luận chuyện đã xảy ra và tự thống nhất quy tắc về dữ liệu thử nghiệm cho các sprint sau." }
+    ],
+    a: 0,
+    exp: "Đáp án đúng là dừng gửi dữ liệu thật, báo ngay cho DPO để đánh giá sự cố theo quy trình của công ty và thay bằng câu hỏi tổng hợp. Việc gửi dữ liệu cá nhân của người học EU cho nhà cung cấp khi chưa có thỏa thuận xử lý dữ liệu đã xảy ra, nên đây là issue (vấn đề đã xảy ra) chứ không còn là rủi ro cần theo dõi. Ghi vào sổ rủi ro như sự kiện xác suất thấp là phân loại sai. Chỉ nhờ nhà cung cấp xóa rồi giấu không báo là thiếu minh bạch và bỏ qua vai trò của DPO. Để đến retrospective là quá muộn, vì việc báo DPO và ngăn dữ liệu tiếp tục bị gửi đi phải làm ngay."
+  },
+  {
+    id: "S028", case: "C06", domain: "people", area: "resource", topic: "AI: Chuyên gia prompt dùng chung với chương trình khác",
+    q: {
+      en: "Team A has little experience of prompt design and evaluation, and the shared prompt-engineering specialist is available only two days a week. What should the project manager do to close this gap?",
+      vi: "Nhóm A ít kinh nghiệm về thiết kế và đánh giá prompt, còn chuyên gia prompt dùng chung chỉ có mặt hai ngày mỗi tuần. Quản lý dự án nên làm gì để thu hẹp khoảng trống này?"
+    },
+    opts: [
+      { en: "Ask the specialist's manager to move the specialist to Team A full time, because the AI tutor is the most important feature on the roadmap and the beta date is fixed.", vi: "Đề nghị quản lý của chuyên gia chuyển chuyên gia về Nhóm A toàn thời gian, vì gia sư AI là tính năng quan trọng nhất trong lộ trình và ngày beta đã cố định." },
+      { en: "Ask Team B to take over all prompt design, since it already works with the course content and is less affected by the skills gap.", vi: "Đề nghị Nhóm B đảm nhận toàn bộ việc thiết kế prompt, vì nhóm này vốn đã làm việc với nội dung khóa học và ít bị ảnh hưởng bởi khoảng trống kỹ năng." },
+      { en: "Hire an external prompt-engineering consultant now and pay for the work from the monthly model-usage budget until the specialist is free.", vi: "Thuê ngay một chuyên gia prompt bên ngoài và trả chi phí từ ngân sách sử dụng mô hình hằng tháng cho đến khi chuyên gia nội bộ rảnh." },
+      { en: "Schedule the specialist's two days around the sprint rhythm, have the specialist pair with Team A Developers, and add skills transfer to the backlog.", vi: "Xếp hai ngày của chuyên gia theo nhịp sprint, cho chuyên gia làm cặp với các Developer của Nhóm A, và đưa việc chuyển giao kỹ năng vào backlog." }
+    ],
+    a: 3,
+    exp: "Đáp án đúng là xếp hai ngày có mặt của chuyên gia theo nhịp sprint, cho làm cặp với Developer của Nhóm A và đưa việc chuyển giao kỹ năng vào backlog; cách này tận dụng nguồn lực hiện có và nâng năng lực của nhóm để giảm phụ thuộc vào một người. Đòi chuyển chuyên gia toàn thời gian bỏ qua cam kết với chương trình khác và đi thẳng lên cấp quản lý thay vì tìm giải pháp trong giới hạn hiện có. Giao hết việc prompt cho Nhóm B chỉ dồn khoảng trống sang nhóm khác và làm lệch trách nhiệm của Nhóm A với tính năng của mình. Dùng ngân sách sử dụng mô hình (đã bị giới hạn 8.000 USD mỗi tháng) để thuê tư vấn là sai mục đích ngân sách và chưa chắc cần thiết."
+  },
+  {
+    id: "S029", case: "C06", domain: "business", area: "procurement", topic: "AI: Hai điều khoản ưu tiên khi ký API mô hình ngôn ngữ",
+    q: {
+      en: "The project manager is helping procurement and legal draft the vendor agreement for the language-model API. Which TWO provisions should the project manager ask to include? (Choose TWO.)",
+      vi: "Quản lý dự án đang hỗ trợ bộ phận mua sắm và pháp chế soạn thỏa thuận với nhà cung cấp API mô hình ngôn ngữ. Quản lý dự án nên đề nghị đưa HAI điều khoản nào vào? (Chọn HAI.)"
+    },
+    opts: [
+      { en: "A clause allowing the vendor to use learner prompts to improve its own models in return for a lower price per token, with the discount fixed for the full contract term.", vi: "Điều khoản cho phép nhà cung cấp dùng prompt của người học để cải thiện mô hình của họ, đổi lại giá mỗi token thấp hơn, với mức giảm cố định trong toàn bộ thời hạn hợp đồng." },
+      { en: "A data processing agreement that names the regions where learner data is processed, bans training the vendor's models on that data and requires deletion on request.", vi: "Thỏa thuận xử lý dữ liệu nêu rõ các khu vực xử lý dữ liệu người học, cấm dùng dữ liệu đó để huấn luyện mô hình của nhà cung cấp và yêu cầu xóa khi có đề nghị." },
+      { en: "A 24-month minimum commitment in return for a volume discount, locking in the lowest price per token while the feature is still being tested with a small beta group.", vi: "Cam kết tối thiểu 24 tháng đổi lấy chiết khấu theo khối lượng, khóa mức giá mỗi token thấp nhất trong khi tính năng vẫn đang được thử với một nhóm beta nhỏ." },
+      { en: "A clause making the vendor fully responsible for the accuracy of every answer that the AI tutor gives to learners, including answers to mathematics questions.", vi: "Điều khoản bắt nhà cung cấp chịu hoàn toàn trách nhiệm về độ chính xác của mọi câu trả lời mà gia sư AI đưa cho người học, kể cả câu trả lời môn toán." },
+      { en: "Service levels for availability and response time, plus written notice before model versions change and the option to keep the current version for a set period.", vi: "Mức dịch vụ về khả năng sẵn sàng và thời gian phản hồi, cùng thông báo bằng văn bản trước khi đổi phiên bản mô hình và quyền giữ phiên bản hiện tại trong một khoảng thời gian nhất định." }
+    ],
+    a: [1, 4],
+    exp: "Câu hỏi yêu cầu chọn đủ HAI đáp án đúng. Thỏa thuận xử lý dữ liệu nêu rõ khu vực xử lý, cấm huấn luyện mô hình trên dữ liệu người học và cho phép xóa khi cần là điều kiện bắt buộc của DPO và đúng chính sách của công ty. Mức dịch vụ cùng thông báo trước khi đổi phiên bản và quyền giữ phiên bản cũ bảo vệ dự án trước việc nhà cung cấp cập nhật mô hình vào quý sau mà chưa nói thay đổi gì (rủi ro model drift). Cho nhà cung cấp dùng prompt để huấn luyện đổi lấy giá thấp vi phạm chính sách AI và quy định dữ liệu. Cam kết 24 tháng là khóa chặt khi ban lãnh đạo còn chưa quyết định giữ tính năng sau beta. Bắt nhà cung cấp chịu trách nhiệm toàn bộ về độ chính xác không thực tế, vì sản phẩm và việc rà soát đầu ra AI vẫn thuộc trách nhiệm của công ty."
+  },
+  {
+    id: "S030", case: "C06", domain: "process", area: "quality", topic: "AI: Gia sư sai ở môn toán và mô hình sắp cập nhật",
+    q: {
+      en: "In testing, the tutor sometimes gives confident but wrong explanations in mathematics, and the vendor will update its model next quarter. What should the project manager do to manage quality?",
+      vi: "Khi kiểm thử, gia sư đôi khi đưa ra lời giải thích tự tin nhưng sai trong môn toán, và nhà cung cấp sẽ cập nhật mô hình vào quý sau. Quản lý dự án nên làm gì để quản lý chất lượng?"
+    },
+    opts: [
+      { en: "Have testers check the tutor's answers by hand during the week before the beta release, because model answers vary from one run to the next.", vi: "Cho người kiểm thử kiểm tra thủ công câu trả lời của gia sư trong tuần trước khi phát hành beta, vì câu trả lời của mô hình khác nhau giữa các lần chạy." },
+      { en: "Agree with the Product Owner and learning experts on measurable accuracy criteria and a reviewed question set, and rerun it each sprint and after each model update.", vi: "Thống nhất với Product Owner và chuyên gia học thuật các tiêu chí chính xác đo được và một bộ câu hỏi đã được rà soát, rồi chạy lại mỗi sprint và sau mỗi lần cập nhật mô hình." },
+      { en: "Ask the vendor to guarantee in writing that the model will give correct mathematics answers, and use that guarantee as the main quality control.", vi: "Yêu cầu nhà cung cấp cam kết bằng văn bản rằng mô hình sẽ đưa ra đáp án toán đúng, và dùng cam kết đó làm biện pháp kiểm soát chất lượng chính." },
+      { en: "Add a notice to the tutor screen that answers may contain errors, and ask learners to report mistakes so the team can fix them after release.", vi: "Thêm thông báo trên màn hình gia sư rằng câu trả lời có thể có sai sót, và đề nghị người học báo lỗi để nhóm sửa sau khi phát hành." }
+    ],
+    a: 1,
+    exp: "Đáp án đúng là cùng Product Owner và chuyên gia học thuật định ra tiêu chí chính xác đo được và một bộ câu hỏi đã được rà soát, đưa vào Definition of Done, rồi chạy lại mỗi sprint và sau mỗi lần nhà cung cấp cập nhật mô hình; đây là xây dựng chất lượng liên tục và phù hợp yêu cầu con người rà soát đầu ra AI của công ty. Chỉ kiểm tra thủ công vào tuần trước khi phát hành là phát hiện lỗi quá muộn và không lặp lại được. Cam kết bằng văn bản của nhà cung cấp không thay thế việc kiểm chứng đầu ra, vì mô hình ngôn ngữ không thể bảo đảm đúng tuyệt đối. Thông báo có thể sai và nhờ người học báo lỗi chuyển rủi ro sang người học, không phải là kiểm soát chất lượng."
+  },
+  {
+    id: "S031", case: "C07", domain: "business", area: "integration", topic: "Truy vết backlog đổi liên tục về các dòng ngân sách đã duyệt",
+    q: {
+      en: "At the end of iteration 2, the Department of Finance asks how the project manager will show the State Audit that spending on a backlog that changes every iteration stays within the approved budget lines. What should the project manager do?",
+      vi: "Cuối iteration 2, Sở Tài chính hỏi project manager sẽ chứng minh thế nào với Kiểm toán Nhà nước rằng chi tiêu cho một backlog thay đổi mỗi iteration vẫn nằm trong các dòng ngân sách đã duyệt. Project manager nên làm gì?"
+    },
+    opts: [
+      { en: "Freeze the Product Backlog until the security assessment is finished, so that every item can be linked to a budget line before work starts.", vi: "Đóng băng Product Backlog cho đến khi hoàn tất đánh giá an ninh thông tin, để mọi hạng mục được gắn với một dòng ngân sách trước khi bắt đầu làm." },
+      { en: "Map each epic to an approved budget line, report cost per epic each iteration, and send only changes that move money between lines to the Steering Committee.", vi: "Ánh xạ mỗi epic với một dòng ngân sách đã duyệt, báo cáo chi phí theo epic mỗi iteration, và chỉ đưa lên Steering Committee những thay đổi làm dịch chuyển tiền giữa các dòng." },
+      { en: "Build a task-level work breakdown structure for all ten iterations and have the project manager update it after every iteration review meeting.", vi: "Xây dựng một cấu trúc phân rã công việc đến mức task cho cả mười iteration và để project manager cập nhật sau mỗi buổi review iteration." },
+      { en: "Offer the auditors the iteration review recordings and burnup charts as evidence, since working software already shows that the public money was well spent on the portal.", vi: "Đưa cho kiểm toán viên bản ghi các buổi review iteration và biểu đồ burnup làm bằng chứng, vì phần mềm chạy được đã cho thấy tiền công được chi hiệu quả cho cổng thông tin." }
+    ],
+    a: 1,
+    exp: "Đáp án đúng là ánh xạ epic với dòng ngân sách đã duyệt: cách này giữ được sự linh hoạt của backlog (Product Owner vẫn đổi thứ tự hạng mục trong epic và trong phạm vi đã duyệt) mà vẫn cho Kiểm toán Nhà nước một dấu vết chi phí rõ ràng. Chỉ thay đổi làm dịch chuyển tiền giữa các dòng, đúng điều ngân sách cố định và quy định của Steering Committee kiểm soát, mới cần lên cấp phê duyệt. Đóng băng backlog là áp dụng máy móc tư duy predictive, triệt tiêu lợi ích của làm việc theo iteration. WBS đến mức task cho cả dự án là gánh nặng hành chính, nhanh chóng lỗi thời và không phù hợp với hoạch định cuốn chiếu của agile. Bản ghi review và burnup cho thấy tiến độ giá trị nhưng không phải bằng chứng truy vết chi tiêu theo dòng ngân sách mà kiểm toán yêu cầu."
+  },
+  {
+    id: "S032", case: "C07", domain: "process", area: "scope", topic: "Yêu cầu tích hợp ngoài phạm vi điều lệ từ lãnh đạo",
+    q: {
+      en: "After the iteration 3 review, the Deputy Director of DIC tells the Product Owner to move the police residency database integration to the top of the backlog now, to impress the Provincial Chairman. The next Steering Committee meeting is five weeks away. What should the project manager do FIRST?",
+      vi: "Sau buổi review iteration 3, Phó Giám đốc DIC yêu cầu Product Owner đưa tích hợp với cơ sở dữ liệu cư trú của công an lên đầu backlog ngay, để gây ấn tượng với Chủ tịch tỉnh. Cuộc họp Steering Committee tiếp theo còn năm tuần nữa. Project manager nên làm gì TRƯỚC TIÊN?"
+    },
+    opts: [
+      { en: "Let the Product Owner add the integration to the backlog, since the Product Owner decides backlog order and the teams can absorb the extra work under the contract ceiling.", vi: "Để Product Owner thêm tích hợp vào backlog, vì Product Owner quyết định thứ tự backlog và các nhóm có thể tiêu hóa phần việc thêm này trong trần hợp đồng." },
+      { en: "Decline the request in writing, because the charter lists the integration as out of scope and a Deputy Director has no authority to change the scope statement.", vi: "Từ chối yêu cầu bằng văn bản, vì điều lệ ghi tích hợp này nằm ngoài phạm vi và một Phó Giám đốc không có thẩm quyền thay đổi phát biểu phạm vi." },
+      { en: "Ask the vendor teams to run a time-boxed spike on the integration in iteration 4, so that the Steering Committee can see a prototype before it decides.", vi: "Yêu cầu các nhóm nhà cung cấp làm một spike có giới hạn thời gian về tích hợp này trong iteration 4, để Steering Committee xem được bản mẫu trước khi quyết định." },
+      { en: "Record it as a change request, analyse the effect on scope, budget lines and schedule, including what could be traded out, and take it to the Steering Committee.", vi: "Ghi nhận thành yêu cầu thay đổi, phân tích tác động lên phạm vi, dòng ngân sách và tiến độ, kể cả phần nào có thể đổi ra, rồi trình Steering Committee quyết định." }
+    ],
+    a: 3,
+    exp: "Phạm vi đã duyệt chỉ được đổi qua Steering Committee, nên việc đầu tiên là ghi nhận yêu cầu thành change request và phân tích tác động (phạm vi, dòng ngân sách, tiến độ, và hạng mục nào có thể bỏ để bù trong ngân sách cố định), rồi trình cấp có thẩm quyền, nếu cần thì đề nghị phiên họp bất thường. Product Owner chỉ có quyền sắp xếp backlog trong phạm vi đã duyệt; thêm hạng mục ngoài điều lệ vào backlog sẽ vượt thẩm quyền và rủi ro khi kiểm toán. Từ chối thẳng bằng văn bản bỏ qua quy trình thay đổi, trong khi người đề xuất có thể có lý do chính đáng. Spike cũng dùng ngân sách và năng lực nhóm cho công việc chưa được phê duyệt, nên là làm trước khi có quyết định."
+  },
+  {
+    id: "S033", case: "C07", domain: "people", area: "stakeholder", topic: "Hiệp hội người khuyết tật xuất hiện sau vòng review thứ ba",
+    q: {
+      en: "After the iteration 3 review, the association for people with disabilities publicly criticises the portal for lacking screen-reader support and asks to be involved. What should the project manager do NEXT?",
+      vi: "Sau buổi review iteration 3, hội người khuyết tật công khai chỉ trích cổng thông tin vì thiếu hỗ trợ trình đọc màn hình và đề nghị được tham gia. Project manager nên làm gì TIẾP THEO?"
+    },
+    opts: [
+      { en: "Add the association to the stakeholder register, meet its representatives to learn their needs, and invite a delegate to reviews so the Product Owner can weigh the input.", vi: "Thêm hội vào sổ đăng ký bên liên quan, gặp đại diện để hiểu nhu cầu, và mời một đại biểu dự các buổi review để Product Owner cân nhắc ý kiến." },
+      { en: "Ask the Product Owner to move every accessibility request from the association to the top of the backlog, so that the public criticism stops quickly and visibly.", vi: "Yêu cầu Product Owner đưa mọi đề nghị về khả năng tiếp cận của hội lên đầu backlog, để sự chỉ trích công khai chấm dứt nhanh chóng và rõ ràng." },
+      { en: "Have the DIC communications office publish a statement explaining that the approved scope was fixed before the association raised its concerns, and that changes must wait.", vi: "Nhờ bộ phận truyền thông của DIC đăng thông cáo giải thích rằng phạm vi đã duyệt được chốt trước khi hội nêu mối quan ngại, và mọi thay đổi phải chờ." },
+      { en: "Wait for the next quarterly Steering Committee meeting and let the committee decide whether and how to engage the association, since it is not a formal stakeholder.", vi: "Chờ cuộc họp Steering Committee quý tới và để ủy ban quyết định có và gắn kết thế nào với hội, vì hội không phải bên liên quan chính thức." }
+    ],
+    a: 0,
+    exp: "Hội bị bỏ sót trong phân tích ban đầu, nên cần cập nhật sổ đăng ký bên liên quan, hiểu rõ nhu cầu qua trao đổi trực tiếp và đưa đại diện vào vòng phản hồi (sprint review) để Product Owner cân nhắc ưu tiên trong phạm vi và ngân sách đã duyệt. Đưa mọi đề nghị lên đầu backlog làm mất vai trò quyết định thứ tự ưu tiên của Product Owner và có thể vượt phạm vi, ngân sách. Chỉ đăng thông cáo giải thích mà không lắng nghe là truyền thông một chiều, làm tăng đối đầu. Chờ họp quý là quá chậm khi dư luận đang hình thành, và việc quản lý gắn kết bên liên quan là trách nhiệm của project manager chứ không cần chờ ủy ban."
+  },
+  {
+    id: "S034", case: "C07", domain: "process", area: "procurement", topic: "Thời điểm trúng thầu lưu trữ muộn hơn lịch kiểm thử tải",
+    q: {
+      en: "During iteration 4, the project manager notices that the hosting contract award on 14 May falls after the load testing planned for 26 April. The tender rules cannot be changed. What should the project manager do?",
+      vi: "Trong iteration 4, project manager nhận ra kết quả trao hợp đồng lưu trữ ngày 14/05 rơi sau đợt kiểm thử tải dự kiến ngày 26/04. Quy chế đấu thầu không thể thay đổi. Project manager nên làm gì?"
+    },
+    opts: [
+      { en: "Ask a shortlisted bidder to provide a temporary production-grade environment at no charge now, and regularise the arrangement once the contract is awarded.", vi: "Đề nghị một nhà thầu trong danh sách rút gọn cung cấp ngay môi trường cấp production tạm thời miễn phí, rồi hợp thức hóa sau khi trao hợp đồng." },
+      { en: "Ask the evaluation committee to shorten the clarification period, so that the award can be completed before iteration 6 starts on 26 April.", vi: "Đề nghị hội đồng đánh giá rút ngắn thời gian làm rõ hồ sơ, để việc trao thầu hoàn tất trước khi iteration 6 bắt đầu ngày 26/04." },
+      { en: "Leave the tender unchanged, keep building in DIC's shared test environment with synthetic data, and reorder the backlog so load testing follows the award.", vi: "Giữ nguyên gói thầu, tiếp tục xây dựng trong môi trường kiểm thử dùng chung của DIC với dữ liệu giả lập, và sắp lại backlog để kiểm thử tải diễn ra sau khi trao thầu." },
+      { en: "Ask the software vendor to buy cloud hosting under its own account for the load tests, and recover the cost through a change order within the contract ceiling.", vi: "Yêu cầu nhà cung cấp phần mềm mua hạ tầng cloud bằng tài khoản của họ cho đợt kiểm thử tải, và thu hồi chi phí qua một lệnh thay đổi trong trần hợp đồng." }
+    ],
+    a: 2,
+    exp: "Dự án thuộc khu vực công nên đấu thầu phải giữ nguyên tiến độ và quy tắc; project manager xử lý sự phụ thuộc bằng cách chủ động sắp lại công việc. Môi trường kiểm thử dùng chung hợp lệ cho phát triển với dữ liệu giả lập, còn kiểm thử tải cấp production đưa ra sau khi có hợp đồng; nhờ backlog linh hoạt, cách này không mất giá trị đã tạo. Nhờ nhà thầu cung cấp môi trường miễn phí trước khi trao thầu là ưu đãi riêng, làm hỏng tính công bằng và có xung đột lợi ích. Rút ngắn thời gian làm rõ hồ sơ vi phạm quy chế đã nêu. Để nhà cung cấp phần mềm tự mua hạ tầng rồi tính vào hợp đồng là cách lách đấu thầu, đồng thời tiêu vào trần hợp đồng không dành cho khoản này."
+  },
+  {
+    id: "S035", case: "C07", domain: "people", area: "communications", topic: "Ghép nhu cầu của từng bên với kênh giao tiếp cho cổng dịch vụ công", type: "match",
+    q: {
+      en: "Match each stakeholder need on the e-services portal project to the communication method that serves it best.",
+      vi: "Ghép mỗi nhu cầu của bên liên quan trong dự án cổng dịch vụ công với phương thức giao tiếp phục vụ tốt nhất."
+    },
+    items: [
+      { en: "State Audit inspectors ask for evidence of every approved scope or budget change.", vi: "Kiểm toán viên Nhà nước yêu cầu bằng chứng về mọi thay đổi phạm vi hoặc ngân sách đã duyệt." },
+      { en: "Steering Committee members must decide at each stage gate whether to continue, adjust or stop.", vi: "Thành viên Steering Committee phải quyết định ở mỗi cổng giai đoạn là tiếp tục, điều chỉnh hay dừng." },
+      { en: "District officers who will process applications need to shape the next features.", vi: "Cán bộ cấp huyện sẽ xử lý hồ sơ cần định hình các tính năng tiếp theo." },
+      { en: "Residents and journalists want to see what has been released, without attending meetings.", vi: "Người dân và nhà báo muốn biết những gì đã phát hành mà không phải dự họp." },
+      { en: "The two vendor teams and the Product Owner must resolve questions within hours.", vi: "Hai nhóm nhà cung cấp và Product Owner phải giải quyết câu hỏi trong vòng vài giờ." }
+    ],
+    targets: [
+      { en: "Public web page showing the roadmap and released features, updated after each review", vi: "Trang web công khai nêu lộ trình và tính năng đã phát hành, cập nhật sau mỗi buổi review" },
+      { en: "Interactive review with live demonstration and structured feedback session", vi: "Buổi review tương tác có trình diễn trực tiếp và phiên thu thập phản hồi có cấu trúc" },
+      { en: "Shared team chat channel plus a short daily scrum", vi: "Kênh chat chung của nhóm cùng một buổi daily scrum ngắn" },
+      { en: "Formal written change log with signed approvals, kept in the project repository", vi: "Nhật ký thay đổi bằng văn bản chính thức có chữ ký phê duyệt, lưu trong kho hồ sơ dự án" },
+      { en: "Short decision paper with one-page dashboard, sent ahead of the meeting", vi: "Tài liệu quyết định ngắn kèm bảng điều khiển một trang, gửi trước cuộc họp" }
+    ],
+    place: [3, 4, 1, 0, 2],
+    exp: "Kiểm toán viên cần hồ sơ có thể truy xuất và có chữ ký phê duyệt, nên đích đúng là nhật ký thay đổi chính thức lưu trong kho dự án. Steering Committee ra quyết định ở các cổng, nên cần tài liệu quyết định ngắn kèm bảng điều khiển gửi trước buổi họp để họp tập trung vào quyết định. Cán bộ cấp huyện là người dùng tương lai, cần nhìn thấy sản phẩm chạy và đóng góp ý kiến, nên phù hợp nhất với buổi review tương tác có trình diễn. Người dân và nhà báo chỉ cần xem khi họ muốn, nên đó là kênh kéo (pull) dạng trang web công khai. Hai nhóm nhà cung cấp ở hai thành phố cần xử lý câu hỏi nhanh nên dùng kênh chat chung và daily scrum."
+  },
+  {
+    id: "S036", case: "C08", domain: "people", area: "resource", topic: "Hai lập trình viên nghỉ bệnh vì kiệt sức sau ba sprint làm cuối tuần",
+    q: {
+      en: "Two Payments developers have just taken medical leave for exhaustion after three sprints of weekend work, and sprint 11 planning is tomorrow. What should the project manager do FIRST?",
+      vi: "Hai lập trình viên của nhóm Payments vừa nghỉ bệnh vì kiệt sức sau ba sprint làm cuối tuần, và ngày mai là buổi sprint 11 planning. Project manager nên làm gì TRƯỚC TIÊN?"
+    },
+    opts: [
+      { en: "Meet the Payments team and its Scrum Master to understand the workload, agree a sustainable pace, and let the team plan sprint 11 on its actual capacity.", vi: "Gặp nhóm Payments và Scrum Master để hiểu khối lượng việc, thống nhất nhịp độ bền vững, và để nhóm lập kế hoạch sprint 11 theo năng lực thực tế." },
+      { en: "Offer paid overtime allowances for the remaining sprints, and ask the teams to keep to the current plan so that the cutover date is not put at risk.", vi: "Đề xuất phụ cấp làm thêm giờ cho các sprint còn lại và yêu cầu các nhóm giữ nguyên kế hoạch hiện tại để ngày chuyển đổi không bị đe dọa." },
+      { en: "Ask the Rating team, which has not worked weekends, to lend two developers to Payments for the rest of the project to restore its capacity.", vi: "Yêu cầu nhóm Rating, nhóm chưa làm cuối tuần, cho nhóm Payments mượn hai lập trình viên đến hết dự án để khôi phục năng lực." },
+      { en: "Ask the Scrum Masters to organise a team-building event and remind everyone that the 26-27 June cutover weekend cannot move and every sprint counts.", vi: "Yêu cầu các Scrum Master tổ chức hoạt động gắn kết nhóm và nhắc mọi người rằng cuối tuần chuyển đổi 26-27/06 không thể dời và sprint nào cũng quan trọng." }
+    ],
+    a: 0,
+    exp: "Lãnh đạo phục vụ nghĩa là trước hết lắng nghe và gỡ nguyên nhân: gặp nhóm để hiểu khối lượng việc, thống nhất nhịp độ bền vững (nguyên tắc agile) và để chính nhóm tự cam kết sprint 11 theo năng lực thực tế, không dùng velocity cũ. Phụ cấp làm thêm giờ chỉ duy trì nguyên nhân gây kiệt sức, và làm việc quá sức kéo dài làm giảm chất lượng và tăng lỗi. Điều động hai người từ Rating là quyết định áp đặt từ trên xuống, phá sự ổn định của hai nhóm và chỉ chuyển áp lực sang chỗ khác khi chưa hiểu vấn đề. Hoạt động gắn kết kèm nhắc hạn chót là cách xử lý bề mặt, không giải quyết quá tải."
+  },
+  {
+    id: "S037", case: "C08", domain: "process", area: "risk", topic: "Chênh lệch đối soát dữ liệu trong buổi diễn tập chuyển đổi",
+    q: {
+      en: "The sprint 9 rehearsal found reconciliation differences in about 6% of sampled accounts, and the regulator expects accurate bills on the normal cycle. The risk register now rates incorrect first bills as high probability and high impact. What should the project manager do NEXT?",
+      vi: "Buổi diễn tập sprint 9 phát hiện chênh lệch đối soát ở khoảng 6% số tài khoản mẫu, và cơ quan quản lý mong hóa đơn chính xác theo chu kỳ bình thường. Sổ đăng ký rủi ro nay xếp hóa đơn đầu tiên sai là xác suất cao và tác động cao. Project manager nên làm gì TIẾP THEO?"
+    },
+    opts: [
+      { en: "Negotiate a three-month extension of the legacy contract, so that the old platform can serve as a fallback if the cutover weekend goes badly wrong for many customers.", vi: "Thương lượng gia hạn ba tháng hợp đồng hệ thống cũ, để nền tảng cũ làm phương án dự phòng nếu cuối tuần chuyển đổi gây sự cố nghiêm trọng cho nhiều khách hàng." },
+      { en: "Record the risk as accepted for now, because the teams will fix reconciliation errors as they find them during the two remaining sprints before cutover.", vi: "Ghi nhận chấp nhận rủi ro ở thời điểm này, vì các nhóm sẽ sửa lỗi đối soát khi phát hiện trong hai sprint còn lại trước cutover." },
+      { en: "Turn the mitigation into backlog items with owners, such as extra rehearsals and automated reconciliation checks, and review the risk at every sprint review.", vi: "Biến biện pháp giảm thiểu thành các hạng mục backlog có người phụ trách, như thêm diễn tập và kiểm tra đối soát tự động, và rà soát rủi ro ở mọi sprint review." },
+      { en: "Ask the sponsor for a large contingency reserve and hold it unspent until after the cutover weekend, to pay for emergency fixes by the vendors.", vi: "Xin nhà tài trợ một khoản dự phòng lớn và giữ chưa chi đến sau cuối tuần chuyển đổi, để trả cho các sửa lỗi khẩn cấp của nhà cung cấp." }
+    ],
+    a: 2,
+    exp: "Rủi ro cao về cả xác suất lẫn tác động cần phản ứng chủ động. Trong agile, cách tốt nhất là đưa biện pháp giảm thiểu vào backlog với người phụ trách và thứ tự ưu tiên, đồng thời xem lại rủi ro ở mỗi sprint review để theo dõi mức giảm. Gia hạn hợp đồng hệ thống cũ không khả thi vì nhà cung cấp đã tuyên bố không gia hạn, đúng chi tiết trong tình huống. Chấp nhận rủi ro khi tác động cao và còn thời gian giảm thiểu là phớt lờ rủi ro. Quỹ dự phòng chỉ lo hậu quả sau khi xảy ra, không làm giảm xác suất hóa đơn sai và không giúp đáp ứng yêu cầu của cơ quan quản lý."
+  },
+  {
+    id: "S038", case: "C08", domain: "process", area: "quality", topic: "Số lỗi mở ra tăng nhanh hơn số lỗi đóng qua các sprint",
+    q: {
+      en: "Based on the trend in Exhibit 1, and given that each team still reports its stories as done at every sprint review, what should the project manager do FIRST?",
+      vi: "Dựa trên xu hướng trong Bảng 1, và khi mỗi nhóm vẫn báo các story là đã xong ở mỗi sprint review, project manager nên làm gì TRƯỚC TIÊN?"
+    },
+    opts: [
+      { en: "Reserve the last two sprints for a defect-fixing phase, so that the teams can keep their current velocity and story output until then.", vi: "Dành hai sprint cuối cho giai đoạn sửa lỗi, để các nhóm giữ được velocity và sản lượng story hiện tại cho đến lúc đó." },
+      { en: "Facilitate a joint retrospective on the opened-versus-closed trend to find root causes, then tighten the shared Definition of Done and test automation.", vi: "Điều phối một buổi retrospective chung về xu hướng lỗi mở và lỗi đóng để tìm nguyên nhân gốc, rồi siết chặt Definition of Done chung và tự động hóa kiểm thử." },
+      { en: "Create a separate QA group to test stories after the teams finish them and send the defects to the Product Owners for prioritisation.", vi: "Lập một nhóm QA riêng để kiểm thử các story sau khi các nhóm xong và chuyển lỗi cho các Product Owner ưu tiên." },
+      { en: "Agree with the Product Owners to log only critical and high-severity defects until after cutover, so that the teams stay focused on the remaining stories and the plan.", vi: "Thống nhất với các Product Owner chỉ ghi nhận lỗi nghiêm trọng và mức cao cho đến sau cutover, để các nhóm tập trung vào các story còn lại và kế hoạch." }
+    ],
+    a: 1,
+    exp: "Bảng 1 cho thấy lỗi mới mở tăng từ 14 lên 41 mỗi sprint trong khi lỗi đóng chỉ từ 12 lên 24, nên số lỗi tồn đọng tăng ròng khoảng 57 chỉ trong sáu sprint, còn velocity giảm từ 60 xuống 44. Đây là dấu hiệu Definition of Done không bảo đảm chất lượng, vì story được tính là xong dù còn lỗi. Retrospective chung để tìm nguyên nhân gốc rồi siết Definition of Done và kiểm thử tự động là cách xây dựng chất lượng vào quy trình. Dồn việc sửa lỗi vào hai sprint cuối làm nợ chất lượng tích tụ đến sát cutover. Nhóm QA riêng chỉ kiểm tra cuối chuỗi, đi ngược nguyên tắc chất lượng là trách nhiệm chung. Ngừng ghi lỗi nhẹ che giấu vấn đề, không giải quyết nó."
+  },
+  {
+    id: "S039", case: "C08", domain: "people", area: "stakeholder", topic: "Trưởng bộ phận chăm sóc khách hàng ít tham gia trước ngày chuyển đổi",
+    q: {
+      en: "The Head of Customer Care says her call centre has not been told how bill formats and due dates will change, and she is considering a formal objection to the cutover weekend. Which TWO actions should the project manager take? (Choose TWO.)",
+      vi: "Trưởng bộ phận Chăm sóc khách hàng cho biết tổng đài của chị chưa được thông báo về việc định dạng hóa đơn và ngày đến hạn sẽ thay đổi thế nào, và chị đang cân nhắc phản đối chính thức cuối tuần chuyển đổi. Project manager nên thực hiện HAI hành động nào? (Chọn HAI.)"
+    },
+    opts: [
+      { en: "Ask the Steering Committee to remove the Head of Customer Care from the list of cutover approvers, so that her objections cannot delay the planned weekend.", vi: "Đề nghị Steering Committee loại Trưởng bộ phận Chăm sóc khách hàng khỏi danh sách người phê duyệt cutover, để ý kiến phản đối của chị không làm trễ cuối tuần đã định." },
+      { en: "Email her the full technical release notes after every sprint, so that she is formally informed of each change to billing, and ask her to report objections in writing.", vi: "Gửi email cho chị toàn bộ ghi chú phát hành kỹ thuật sau mỗi sprint, để chị được thông tin chính thức về mọi thay đổi tính cước, và đề nghị chị nêu phản đối bằng văn bản." },
+      { en: "Invite her to the Invoicing and Payments sprint reviews and hold a working session on the new bill format, using call-centre insight to refine the backlog.", vi: "Mời chị dự sprint review của nhóm Invoicing và Payments và tổ chức phiên làm việc về định dạng hóa đơn mới, dùng hiểu biết của tổng đài để tinh chỉnh backlog." },
+      { en: "Agree readiness criteria with her for the first bill run, such as agent scripts, training and staffing, and add those items to the backlog with owners.", vi: "Thống nhất với chị các tiêu chí sẵn sàng cho kỳ hóa đơn đầu tiên, như kịch bản tư vấn, đào tạo và nhân sự, và đưa các hạng mục đó vào backlog kèm người phụ trách." },
+      { en: "Involve Customer Care only during user acceptance testing in the final sprint, which is the stage when business users normally join the project, to avoid distraction.", vi: "Chỉ cho Chăm sóc khách hàng tham gia lúc kiểm thử chấp nhận của người dùng ở sprint cuối, là giai đoạn người dùng nghiệp vụ thường vào dự án, để tránh phân tán." }
+    ],
+    a: [2, 3],
+    exp: "Câu hỏi yêu cầu chọn đủ HAI đáp án đúng. Mời chị dự sprint review và tổ chức phiên làm việc cùng chị biến một bên liên quan ít tham gia thành người cộng tác, đưa hiểu biết của tổng đài vào backlog. Thống nhất tiêu chí sẵn sàng cho kỳ hóa đơn đầu tiên, đưa thành hạng mục backlog có người phụ trách, giải quyết đúng mối lo thực tế về tổng đài và giữ minh bạch. Loại chị khỏi người phê duyệt là né tránh thay vì giải quyết mối quan ngại, và làm xấu đi quan hệ. Gửi ghi chú kỹ thuật dài là giao tiếp một chiều, quá tải và không đúng nhu cầu thông tin của chị. Chờ đến giai đoạn kiểm thử chấp nhận ở sprint cuối là tư duy predictive, quá muộn để sửa thiết kế hay chuẩn bị tổng đài."
+  },
+  {
+    id: "S040", case: "C08", domain: "business", area: "schedule", topic: "Dự báo burnup cho thấy không kịp ngày chuyển đổi cố định",
+    q: {
+      en: "Using Exhibit 1, the project manager calculates the work remaining after sprint 10 and the average velocity of the last three sprints. What should the project manager do?",
+      vi: "Dùng Bảng 1, project manager tính khối lượng còn lại sau sprint 10 và velocity trung bình của ba sprint gần nhất. Project manager nên làm gì?"
+    },
+    opts: [
+      { en: "Ask the sponsor to postpone the cutover until all 830 points are done, around sprint 16, and tell the regulator and the legacy vendor the new date.", vi: "Đề nghị nhà tài trợ hoãn cutover đến khi xong cả 830 điểm, khoảng sprint 16, và báo ngày mới cho cơ quan quản lý và nhà cung cấp hệ thống cũ." },
+      { en: "Ask each team to commit to 60 points per sprint, the best velocity since sprint 5, and track recovery against that target every week until cutover.", vi: "Yêu cầu mỗi nhóm cam kết 60 điểm mỗi sprint, velocity tốt nhất từ sprint 5, và theo dõi mức phục hồi theo mục tiêu đó mỗi tuần đến cutover." },
+      { en: "Add contract developers to the three teams now, so that the remaining 272 points can be completed within the two sprints that are left before cutover.", vi: "Bổ sung lập trình viên hợp đồng cho ba nhóm ngay, để 272 điểm còn lại hoàn thành trong hai sprint còn lại trước cutover." },
+      { en: "Show the sponsor the burnup forecast, about 272 points left at roughly 48 per sprint, and ask the sponsor and Chief Product Owner to set cutover-critical scope.", vi: "Trình nhà tài trợ dự báo burnup, còn khoảng 272 điểm với khoảng 48 điểm mỗi sprint, và đề nghị nhà tài trợ cùng Chief Product Owner xác định phạm vi tối quan trọng cho cutover." }
+    ],
+    a: 3,
+    exp: "Sau sprint 10 còn 830 trừ 558 bằng 272 điểm, trong khi velocity trung bình ba sprint gần nhất là (52 + 48 + 44) chia 3, bằng 48; 272 chia 48 là khoảng 5,7 nên cần cỡ sáu sprint, trong khi chỉ còn hai. Phạm vi lại đang tăng từ 760 lên 830. Cách minh bạch và đúng tinh thần agile là trình dự báo dựa trên dữ liệu và để nhà tài trợ cùng Chief Product Owner quyết định phạm vi tối quan trọng, vì ngày cutover bị ràng buộc bởi hợp đồng hệ thống cũ nên không thể dời. Hoãn đến sprint 16 là bất khả thi vì hợp đồng hệ thống cũ hết hạn ngày 30/06. Ép cam kết 60 điểm bỏ qua dữ liệu và đẩy nhóm vốn đã kiệt sức. Thêm người vào giai đoạn muộn thường làm chậm thêm do chi phí hòa nhập và phối hợp."
+  },
+  {
+    id: "S041", case: "C09", domain: "process", area: "cost", topic: "EAC khi chi vượt chỉ xảy ra một lần",
+    q: {
+      en: "At the end of month 14, the sponsor asks for the forecast total cost. The project manager confirms that the overrun to date came from one-time events such as the soil remediation, and that the remaining work will cost as originally budgeted. Using the totals in Exhibit 1, what is the estimate at completion (EAC)?",
+      vi: "Cuối tháng 14, nhà tài trợ hỏi dự báo tổng chi phí. Quản lý dự án xác nhận phần chi vượt đến nay đến từ các sự kiện một lần như xử lý đất ô nhiễm, và phần việc còn lại sẽ tốn đúng như ngân sách ban đầu. Dùng số tổng trong Bảng 1, ước tính khi hoàn thành (EAC) là bao nhiêu?"
+    },
+    opts: [
+      { en: "EUR 60.0 million", vi: "60,0 triệu EUR" },
+      { en: "EUR 48.0 million", vi: "48,0 triệu EUR" },
+      { en: "EUR 53.0 million", vi: "53,0 triệu EUR" },
+      { en: "EUR 68.75 million", vi: "68,75 triệu EUR" }
+    ],
+    a: 2,
+    exp: "Khi chênh lệch chi phí được xem là bất thường (chỉ xảy ra một lần) và phần việc còn lại làm đúng ngân sách ban đầu, dùng EAC = AC + (BAC − EV). Từ tổng ở Bảng 1: AC = 25.000, BAC = 48.000, EV = 20.000 nên EAC = 25.000 + 28.000 = 53.000 nghìn EUR, tức 53,0 triệu EUR. 60,0 triệu là BAC/CPI (CPI = 20.000/25.000 = 0,8), chỉ đúng nếu mức chi vượt tiếp diễn đến hết dự án. 48,0 triệu là BAC, bỏ qua phần đã chi vượt. 68,75 triệu là AC + (BAC − EV)/(CPI × SPI), dùng khi cả hiệu suất chi phí lẫn tiến độ cùng ảnh hưởng đến phần việc còn lại, trái với giả định trong đề."
+  },
+  {
+    id: "S042", case: "C09", domain: "process", area: "schedule", topic: "Nén đường găng khi mốc giai đoạn 1 cố định",
+    q: {
+      en: "Trackside installation has an SPI of 0.70 in Exhibit 1. The sponsor insists that the 30 September 2027 Stage 1 date cannot move, and the installation contractor offers a second crew at a 20% price premium. What should the project manager do NEXT?",
+      vi: "Hạng mục lắp đặt dọc tuyến có SPI là 0,70 trong Bảng 1. Nhà tài trợ khẳng định mốc Giai đoạn 1 ngày 30/9/2027 không thể dời, và nhà thầu lắp đặt đề nghị thêm một tổ thi công với giá cao hơn 20%. Quản lý dự án nên làm gì TIẾP THEO?"
+    },
+    opts: [
+      { en: "Authorize the contractor's second crew immediately at the premium price, because the Stage 1 date cannot move.", vi: "Chấp thuận ngay tổ thi công thứ hai của nhà thầu với giá cao hơn, vì mốc Giai đoạn 1 không thể dời." },
+      { en: "Evaluate crashing and fast tracking on the critical path, then submit the cost, risk, and approval impacts through change control.", vi: "Đánh giá các phương án crashing và fast tracking trên đường găng, rồi trình tác động về chi phí, rủi ro và phê duyệt qua kiểm soát thay đổi." },
+      { en: "Re-baseline Stage 1 to match the current SPI, because the contaminated soil was outside the project team's control.", vi: "Lập lại đường cơ sở cho Giai đoạn 1 theo SPI hiện tại, vì đất ô nhiễm nằm ngoài tầm kiểm soát của nhóm dự án." },
+      { en: "Reduce the scope of installation testing so the remaining work fits the current schedule and the available budget.", vi: "Cắt giảm phạm vi kiểm thử lắp đặt để phần việc còn lại vừa với lịch hiện tại và ngân sách sẵn có." }
+    ],
+    a: 1,
+    exp: "Khi một hạng mục trên đường găng chậm và mốc là cố định, bước tiếp theo là phân tích các phương án rút ngắn tiến độ (schedule compression) để biết chi phí và rủi ro của từng phương án: crashing (thêm nguồn lực, tăng chi phí) hoặc fast tracking (làm song song, tăng rủi ro làm lại và rủi ro với hồ sơ an toàn), rồi đưa quyết định qua kiểm soát thay đổi tích hợp. Duyệt ngay tổ thứ hai là hành động trước khi biết hiệu quả và tác động lên ngân sách, chưa chắc đã cứu được mốc. Lập lại đường cơ sở trái với yêu cầu mốc cố định của nhà tài trợ và chưa thử các phương án khôi phục. Cắt phạm vi kiểm thử làm giảm chất lượng và gây rủi ro cho việc phê duyệt an toàn, không phải cách xử lý chậm tiến độ."
+  },
+  {
+    id: "S043", case: "C09", domain: "business", area: "quality", topic: "Hồ sơ kiểm tra đầu nối không khớp kế hoạch chất lượng",
+    q: {
+      en: "The quality manager's audit finds that trackside crews inspect cable terminations but do not record the inspections as the quality plan requires. Sampled terminations all pass functional tests. What should the project manager do NEXT?",
+      vi: "Cuộc đánh giá của giám đốc chất lượng cho thấy các tổ thi công dọc tuyến có kiểm tra đầu nối cáp nhưng không ghi hồ sơ kiểm tra như kế hoạch chất lượng yêu cầu. Các đầu nối được lấy mẫu đều đạt kiểm thử chức năng. Quản lý dự án nên làm gì TIẾP THEO?"
+    },
+    opts: [
+      { en: "Accept the work because functional tests pass, and reconstruct the missing inspection records before the safety submission.", vi: "Chấp nhận công việc vì kiểm thử chức năng đạt, và dựng lại các hồ sơ kiểm tra còn thiếu trước khi nộp hồ sơ an toàn." },
+      { en: "Order an independent re-inspection of every completed termination before taking any corrective step with the crews or their supervisors.", vi: "Yêu cầu một đơn vị độc lập kiểm tra lại mọi đầu nối đã hoàn thành trước khi có bất kỳ bước khắc phục nào với các tổ thi công." },
+      { en: "Ask the safety authority to waive the record requirement for terminations that have already passed functional tests.", vi: "Đề nghị cơ quan an toàn miễn yêu cầu hồ sơ đối với các đầu nối đã đạt kiểm thử chức năng." },
+      { en: "Require the contractor to follow the recorded-inspection procedure, then have the quality manager re-audit and log the finding.", vi: "Yêu cầu nhà thầu tuân thủ quy trình kiểm tra có ghi hồ sơ, sau đó giám đốc chất lượng đánh giá lại và ghi nhận phát hiện này." }
+    ],
+    a: 3,
+    exp: "Chất lượng là tuân thủ quy trình đã thống nhất, và ở đây cơ quan an toàn sẽ xem chính các hồ sơ đó. Hành động đúng là yêu cầu nhà thầu thực hiện hành động khắc phục (tuân thủ quy trình ghi hồ sơ), đánh giá lại để xác nhận đã sửa và ghi nhận phát hiện để cải tiến quy trình. Chấp nhận công việc rồi dựng lại hồ sơ là làm giả bằng chứng, vi phạm đạo đức nghề nghiệp và tuân thủ quy định. Kiểm tra lại toàn bộ bằng đơn vị độc lập là phản ứng quá mức, tốn kém, khi chưa xử lý nguyên nhân là quy trình ghi hồ sơ không được tuân thủ. Xin miễn yêu cầu hồ sơ là cố né quy định thay vì xử lý lỗi quy trình, và PM không nên mặc định cơ quan an toàn sẽ đồng ý."
+  },
+  {
+    id: "S044", case: "C09", domain: "business", area: "risk", topic: "Ứng phó rủi ro nhà cung cấp duy nhất bộ điều khiển",
+    q: {
+      en: "The single-source signal controllers have a 40-week lead time and the supply contract is still unsigned. The project manager wants to reduce the chance that late delivery threatens the Stage 1 date. Which THREE responses are appropriate? (Choose THREE.)",
+      vi: "Bộ điều khiển tín hiệu từ nhà cung cấp duy nhất có thời gian đặt hàng 40 tuần và hợp đồng cung cấp vẫn chưa được ký. Quản lý dự án muốn giảm khả năng giao trễ đe dọa mốc Giai đoạn 1. Những cách ứng phó nào là phù hợp? (Chọn BA.)"
+    },
+    opts: [
+      { en: "Qualify a second controller manufacturer now, accepting some added design and approval effort.", vi: "Thẩm định một nhà sản xuất bộ điều khiển thứ hai ngay từ bây giờ, chấp nhận tốn thêm công thiết kế và phê duyệt." },
+      { en: "Remove the risk from the register until the supplier actually announces a delay.", vi: "Gỡ rủi ro khỏi sổ đăng ký cho đến khi nhà cung cấp thực sự thông báo giao trễ." },
+      { en: "Place the controller order earlier than planned and use contingency reserve to hold buffer stock.", vi: "Đặt hàng bộ điều khiển sớm hơn kế hoạch và dùng quỹ dự phòng rủi ro để giữ hàng tồn đệm." },
+      { en: "Ask the safety authority to pre-approve any substitute controller without a new safety submission.", vi: "Đề nghị cơ quan an toàn duyệt trước mọi bộ điều khiển thay thế mà không cần nộp hồ sơ an toàn mới." },
+      { en: "Record the risk as an issue and wait for the supplier's delivery notice before acting.", vi: "Ghi nhận rủi ro như một vấn đề (issue) và chờ thông báo giao hàng của nhà cung cấp rồi mới hành động." },
+      { en: "Negotiate firm delivery dates and delay penalties into the unsigned supply contract.", vi: "Đàm phán ngày giao hàng cam kết và phạt giao trễ vào hợp đồng cung cấp chưa ký." }
+    ],
+    a: [0, 2, 5],
+    exp: "Câu hỏi yêu cầu chọn đủ BA đáp án đúng. Rủi ro giao trễ chưa xảy ra nên cần ứng phó chủ động để giảm khả năng hoặc tác động. Thẩm định nhà sản xuất thứ hai là giảm thiểu bằng cách bớt phụ thuộc vào nguồn duy nhất. Đặt hàng sớm và giữ tồn đệm bằng quỹ dự phòng là giảm thiểu bằng cách rút ngắn rủi ro về thời gian đặt hàng. Đưa ngày giao cam kết và phạt giao trễ vào hợp đồng chưa ký là chuyển giao một phần tác động tài chính cho nhà cung cấp. Gỡ rủi ro khỏi sổ đăng ký khi nó vẫn còn tồn tại là sai. Nhờ cơ quan an toàn duyệt trước thiết bị thay thế không cần hồ sơ mới là yêu cầu bỏ qua quy định an toàn. Gọi rủi ro là issue rồi chờ là thái độ bị động, trong khi rủi ro chưa xảy ra."
+  },
+  {
+    id: "S045", case: "C09", domain: "people", area: "resource", topic: "Kỹ sư kiểm thử dùng chung bị điều đi nơi khác",
+    q: {
+      en: "The maintenance manager plans to reassign the shared test engineer for six weeks starting next month, which would stall integration testing. The project manager has no authority over the engineer's assignment. What should the project manager do FIRST?",
+      vi: "Trưởng bộ phận bảo trì dự định điều kỹ sư kiểm thử dùng chung đi sáu tuần bắt đầu từ tháng sau, làm đình trệ kiểm thử tích hợp. Quản lý dự án không có thẩm quyền về việc phân công kỹ sư này. Quản lý dự án nên làm gì ĐẦU TIÊN?"
+    },
+    opts: [
+      { en: "Meet the maintenance manager, show the schedule impact from the resource calendar, and negotiate phasing or a replacement.", vi: "Gặp trưởng bộ phận bảo trì, trình bày tác động lên tiến độ từ lịch nguồn lực, và thương lượng việc chia giai đoạn hoặc người thay thế." },
+      { en: "Ask the sponsor to order the maintenance manager to keep the test engineer on the project for the entire integration test period.", vi: "Đề nghị nhà tài trợ ra lệnh cho trưởng bộ phận bảo trì giữ kỹ sư kiểm thử ở lại dự án suốt giai đoạn kiểm thử." },
+      { en: "Hire an external test engineer immediately and charge the cost to the contingency reserve to protect integration testing.", vi: "Thuê ngay một kỹ sư kiểm thử bên ngoài và tính chi phí vào quỹ dự phòng rủi ro để bảo vệ kiểm thử tích hợp." },
+      { en: "Move integration testing until after the engineer returns and tell the safety authority that Stage 1 may slip.", vi: "Dời kiểm thử tích hợp đến sau khi kỹ sư quay lại và báo cơ quan an toàn rằng Giai đoạn 1 có thể trễ." }
+    ],
+    a: 0,
+    exp: "Trong tổ chức ma trận, quản lý dự án không kiểm soát việc phân công nên cần thương lượng với quản lý chức năng, dùng dữ liệu cụ thể (lịch nguồn lực, tác động lên đường găng) để tìm giải pháp đôi bên cùng chấp nhận như chia nhỏ thời gian điều động hoặc có người thay thế. Leo thang lên nhà tài trợ ngay khi chưa thương lượng làm hỏng quan hệ và là phương án cuối nếu thương lượng thất bại. Thuê ngoài ngay là quyết định dùng ngân sách dự phòng khi chưa thử các cách rẻ hơn và chưa chắc có người đủ năng lực, được cơ quan an toàn chấp nhận. Dời kiểm thử và báo trễ mốc là chấp nhận hậu quả trước khi tìm cách ngăn chặn."
+  },
+  {
+    id: "S046", case: "C10", domain: "business", area: "integration", topic: "Lợi ích pilot phẳng dần so với mục tiêu business case",
+    q: {
+      en: "After Increment 5, the sponsor reads Exhibit 1 and proposes to keep adding WMS increments until the pilot reaches 150 lines per labour hour. What should the project manager do NEXT?",
+      vi: "Sau Increment 5, nhà tài trợ xem Bảng 1 và đề xuất tiếp tục thêm các increment WMS cho đến khi pilot đạt 150 dòng mỗi giờ công. Quản lý dự án nên làm gì TIẾP THEO?"
+    },
+    opts: [
+      { en: "Agree and ask the Product Owner to plan more increments, because the pilot trend shows steady progress toward 150.", vi: "Đồng ý và nhờ Product Owner lên kế hoạch thêm increment, vì xu hướng pilot cho thấy tiến bộ đều đặn tới 150." },
+      { en: "Lower the 150 target to the current 105 so that the benefits register shows the business case as achieved.", vi: "Hạ mục tiêu 150 xuống mức hiện tại 105 để sổ theo dõi lợi ích cho thấy business case đã đạt." },
+      { en: "Wait until six months after go-live to review benefits, because the pilot excludes the robots' contribution.", vi: "Chờ đến sáu tháng sau go-live mới rà soát lợi ích, vì pilot không bao gồm phần đóng góp của robot." },
+      { en: "Point out that Increment 5 added only 4 lines per hour, then reforecast combined robot and WMS benefits with the sponsor.", vi: "Chỉ ra rằng Increment 5 chỉ tăng thêm 4 dòng mỗi giờ, rồi cùng nhà tài trợ dự báo lại lợi ích kết hợp của robot và WMS." }
+    ],
+    a: 3,
+    exp: "Số liệu Bảng 1 cho thấy mức tăng của pilot giảm dần (+14, +14, +9, +4), nên thêm increment WMS riêng lẻ khó đạt 150. Phần chênh còn lại phụ thuộc vào đóng góp của robot (hợp phần predictive), nên quản lý dự án, ở vai trò tích hợp, cần dự báo lại lợi ích kết hợp của cả hai hợp phần cùng nhà tài trợ và cập nhật kế hoạch quản lý lợi ích. Đồng ý thêm increment là bỏ qua xu hướng trong dữ liệu. Hạ mục tiêu để 'đạt' là bóp méo số liệu và vượt thẩm quyền, vì mục tiêu thuộc business case do nhà tài trợ phê duyệt. Chờ đến sau go-live mới xem xét thì quá muộn để điều chỉnh backlog hay cấu hình robot."
+  },
+  {
+    id: "S047", case: "C10", domain: "process", area: "schedule", topic: "Dự báo theo velocity so với ngày kiểm thử tích hợp robot",
+    q: {
+      en: "After Increment 5, the Product Owner confirms 152 must-have story points remain for robot integration, and the vendor will not move the 4 October 2027 test start. Using the velocity in Exhibit 1, and with the next increment ending on 16 July 2027, what should the project manager do NEXT?",
+      vi: "Sau Increment 5, Product Owner xác nhận còn 152 story point bắt buộc cho việc tích hợp robot, và nhà cung cấp sẽ không dời ngày bắt đầu kiểm thử 4/10/2027. Dùng velocity trong Bảng 1, và với increment kế tiếp kết thúc ngày 16/7/2027, quản lý dự án nên làm gì TIẾP THEO?"
+    },
+    opts: [
+      { en: "Forecast four more increments ending 8 October, then agree with the Product Owner and vendor to sequence robot-interface items first.", vi: "Dự báo cần thêm bốn increment, kết thúc ngày 8/10, rồi thống nhất với Product Owner và nhà cung cấp ưu tiên các hạng mục giao diện robot trước." },
+      { en: "Ask the developers to work overtime and raise velocity to 50 points so that all must-have items finish before the 4 October test start.", vi: "Yêu cầu các developer làm thêm giờ và nâng velocity lên 50 điểm để các hạng mục bắt buộc xong trước ngày 4/10." },
+      { en: "Re-estimate the 152 points with larger story point values so the forecast shows completion before 4 October.", vi: "Ước tính lại 152 điểm với giá trị story point lớn hơn để dự báo cho thấy hoàn thành trước ngày 4/10." },
+      { en: "Report the milestone as on track, because four increments of four weeks fit between now and 4 October.", vi: "Báo cáo mốc đang đúng tiến độ, vì bốn increment bốn tuần nằm gọn giữa bây giờ và ngày 4/10." }
+    ],
+    a: 0,
+    exp: "Velocity trung bình của năm increment = (36 + 38 + 39 + 40 + 37)/5 = 38 điểm, nên 152 điểm cần 152/38 = 4 increment. Bốn increment bốn tuần kết thúc ngày 16/7, 13/8, 10/9 và 8/10/2027, tức sau ngày bắt đầu kiểm thử 4/10. Hành động đúng là minh bạch dự báo này rồi cùng Product Owner và nhà cung cấp tìm phương án, ví dụ sắp thứ tự backlog để các hạng mục giao diện robot xong trước. Ép làm thêm giờ vi phạm nhịp độ bền vững và không dựa trên năng lực đã quan sát. Nâng giá trị story point là làm đẹp số liệu, không thêm công việc xong. Báo 'đúng tiến độ' vì bốn increment 'có vẻ vừa' là tính sai: bốn increment kết thúc ngày 8/10, chứ không phải trước 4/10."
+  },
+  {
+    id: "S048", case: "C10", domain: "people", area: "communications", topic: "Giám sát viên Jakarta ít góp ý trong buổi review tiếng Anh",
+    q: {
+      en: "A Jakarta supervisor tells the project manager privately that the supervisors stay silent in the English-language reviews because they cannot judge the screens on a shared video call. What should the project manager do NEXT?",
+      vi: "Một giám sát viên ở Jakarta nói riêng với quản lý dự án rằng các giám sát viên im lặng trong các buổi review bằng tiếng Anh vì họ không thể đánh giá các màn hình qua cuộc gọi video chia sẻ. Quản lý dự án nên làm gì TIẾP THEO?"
+    },
+    opts: [
+      { en: "Send the supervisors the recorded review and the written minutes after each review, and invite them to send written comments by email.", vi: "Gửi cho các giám sát viên bản ghi buổi review và biên bản, và mời họ gửi góp ý bằng văn bản qua email." },
+      { en: "Ask supervisors how they prefer to review changes, then adapt the format with hands-on demos on site and update the communications plan.", vi: "Hỏi các giám sát viên họ muốn xem xét thay đổi theo cách nào, rồi điều chỉnh hình thức, ví dụ demo thực hành ngắn tại kho, và cập nhật kế hoạch giao tiếp." },
+      { en: "Ask the Jakarta site manager to make attendance and comments at every increment review compulsory for all of the supervisors there.", vi: "Đề nghị giám đốc kho Jakarta bắt buộc mọi giám sát viên tham dự và góp ý tại mỗi buổi review increment." },
+      { en: "Ask the Product Owner to translate the final release notes into Bahasa Indonesia and send them to all supervisors before go-live.", vi: "Nhờ Product Owner dịch ghi chú phát hành cuối cùng sang tiếng Indonesia và gửi trước ngày go-live." }
+    ],
+    a: 1,
+    exp: "Giao tiếp hiệu quả phải được xác nhận là người nhận hiểu và phản hồi được. Giám sát viên là người dùng chính nên cần được hỏi nhu cầu, sau đó điều chỉnh hình thức (demo thực hành tại kho, ngôn ngữ phù hợp) và cập nhật kế hoạch quản lý giao tiếp. Gửi bản ghi và biên bản chỉ là giao tiếp đẩy một chiều, không giải quyết rào cản ngôn ngữ và trải nghiệm xem màn hình. Bắt buộc tham dự không giúp họ góp ý, chỉ làm họ tham dự thụ động hơn. Dịch ghi chú phát hành cuối cùng thì quá muộn: những bất ngờ về màn hình đã xảy ra từ các increment trước và go-live sắp tới."
+  },
+  {
+    id: "S049", case: "C10", domain: "process", area: "scope", topic: "Yêu cầu mới chạm cả cell robot và màn hình WMS",
+    q: {
+      en: "The Jakarta operations manager requests a returns-processing function that needs a new WMS screen and a gripper change on two robot cells. What should the project manager do?",
+      vi: "Quản lý vận hành ở Jakarta yêu cầu một chức năng xử lý hàng trả lại, cần một màn hình WMS mới và thay đổi bộ kẹp trên hai cell robot. Quản lý dự án nên làm gì?"
+    },
+    opts: [
+      { en: "Add the whole request to the WMS backlog and let the Product Owner prioritize it with the other items.", vi: "Đưa toàn bộ yêu cầu vào backlog WMS và để Product Owner sắp xếp ưu tiên cùng các hạng mục khác." },
+      { en: "Send the whole request to the steering committee and pause WMS work until the vendor prices it.", vi: "Chuyển toàn bộ yêu cầu lên ban chỉ đạo và tạm dừng công việc WMS cho đến khi nhà cung cấp báo giá." },
+      { en: "Have the Product Owner assess the WMS part for the backlog, and raise the robot-cell part as a vendor change request.", vi: "Để Product Owner đánh giá phần WMS đưa vào backlog, và nêu phần cell robot như một yêu cầu thay đổi gửi nhà cung cấp." },
+      { en: "Decline the request because the robot scope is fixed-price and returns processing is outside the business case.", vi: "Từ chối yêu cầu vì phạm vi robot là giá cố định và xử lý hàng trả lại nằm ngoài business case." }
+    ],
+    a: 2,
+    exp: "Trong chương trình hybrid, mỗi hợp phần dùng cơ chế thay đổi phù hợp với nó. Phần WMS do Product Owner đánh giá và sắp xếp ưu tiên trong backlog. Phần cell robot nằm trong hợp đồng giá cố định, đã có đường cơ sở, nên phải qua yêu cầu thay đổi với nhà cung cấp (change order), đánh giá tác động chi phí, tiến độ và trình ban chỉ đạo phê duyệt theo hợp đồng. Đưa tất cả vào backlog bỏ qua kiểm soát thay đổi bắt buộc của hợp đồng robot. Chuyển tất cả lên ban chỉ đạo và dừng WMS làm chậm cả phần agile không bị ảnh hưởng. Từ chối ngay mà chưa phân tích giá trị và tác động là không hợp tác với bên liên quan và đi trước business case, chưa được đánh giá."
+  },
+  {
+    id: "S050", case: "C10", domain: "people", area: "stakeholder", topic: "Chọn kênh gắn kết cho từng bên liên quan trong chương trình lai", type: "sort",
+    q: {
+      en: "In this hybrid programme, sort each stakeholder into the engagement channel that best fits their role: increment reviews for the agile WMS, or milestone reviews and formal governance for the predictive robot installation.",
+      vi: "Trong chương trình hybrid này, hãy phân loại từng bên liên quan vào kênh gắn kết phù hợp nhất với vai trò của họ: review increment cho WMS agile, hoặc review mốc và quản trị chính thức cho phần lắp đặt robot predictive."
+    },
+    items: [
+      { en: "Steering committee members who approve robot change orders", vi: "Thành viên ban chỉ đạo phê duyệt các lệnh thay đổi robot" },
+      { en: "Night-shift pickers who will use the new handheld screens", vi: "Nhân viên nhặt hàng ca đêm sẽ dùng màn hình cầm tay mới" },
+      { en: "The fire-safety authority that certifies the building before the robots run", vi: "Cơ quan phòng cháy chữa cháy chứng nhận tòa nhà trước khi robot vận hành" },
+      { en: "Rotterdam customer-service agents who will track order status in the WMS", vi: "Nhân viên chăm sóc khách hàng ở Rotterdam sẽ theo dõi trạng thái đơn hàng trong WMS" },
+      { en: "The vendor's project director, who is paid on installation milestones", vi: "Giám đốc dự án của nhà cung cấp, được thanh toán theo các mốc lắp đặt" },
+      { en: "Jakarta picking supervisors whose workflow shapes the picking screens", vi: "Giám sát viên nhặt hàng ở Jakarta, quy trình làm việc của họ định hình màn hình nhặt hàng" }
+    ],
+    targets: [
+      { en: "Increment reviews and feedback", vi: "Review increment và phản hồi" },
+      { en: "Milestone reviews and governance", vi: "Review mốc và quản trị chính thức" }
+    ],
+    place: [1, 0, 1, 0, 1, 0],
+    exp: "Phần WMS là agile nên người dùng thật (nhân viên nhặt hàng ca đêm, giám sát viên Jakarta, nhân viên chăm sóc khách hàng) được gắn kết qua review increment để cho phản hồi trực tiếp về màn hình và quy trình. Phần lắp đặt robot là predictive với hợp đồng giá cố định, nên các bên có thẩm quyền chính thức hoặc ràng buộc hợp đồng được gắn kết qua review mốc và quản trị: ban chỉ đạo (phê duyệt change order), cơ quan phòng cháy chữa cháy (chứng nhận bắt buộc trước khi vận hành) và giám đốc dự án của nhà cung cấp (thanh toán theo mốc lắp đặt)."
+  },
+  {
+    id: "S051", case: "C11", domain: "people", area: "resource", topic: "Năng lực tụt sau khi nhân sự mới vào ồ ạt",
+    q: {
+      en: "At Sprint 4 planning, all three teams report that their velocity has fallen by about 25% since Sprint 2, and the experienced developers say they are constantly interrupted by questions from the 12 new developers. What should the project manager do NEXT?",
+      vi: "Ở buổi Sprint 4 planning, cả ba nhóm báo velocity giảm khoảng 25% so với Sprint 2, và các developer giàu kinh nghiệm nói họ liên tục bị gián đoạn bởi câu hỏi của 12 developer mới. Project manager nên làm gì TIẾP THEO?"
+    },
+    opts: [
+      { en: "Ask the experienced developers to work extra hours until the new developers are productive, and keep the Sprint 4 commitments at the level delivered in Sprint 2.", vi: "Yêu cầu các developer giàu kinh nghiệm làm thêm giờ cho đến khi developer mới làm việc hiệu quả, và giữ cam kết của Sprint 4 ở mức đã giao trong Sprint 2." },
+      { en: "Take the new developers out of the teams for four weeks of classroom training and plan Sprint 4 around the experienced developers only.", vi: "Rút developer mới ra khỏi các nhóm để học bốn tuần trên lớp và lập kế hoạch Sprint 4 chỉ dựa vào các developer giàu kinh nghiệm." },
+      { en: "Give each new developer small, isolated tasks so the experienced developers are not interrupted, and review the situation after Sprint 6.", vi: "Giao cho mỗi developer mới những việc nhỏ, tách biệt để developer giàu kinh nghiệm không bị gián đoạn, và xem xét lại tình hình sau Sprint 6." },
+      { en: "Help each team pair new developers with experienced colleagues, reduce Sprint 4 capacity for onboarding time, and review the effect at the retrospective.", vi: "Giúp mỗi nhóm ghép cặp developer mới với đồng nghiệp giàu kinh nghiệm, giảm năng lực Sprint 4 cho thời gian onboarding, và đánh giá hiệu quả ở retrospective." }
+    ],
+    a: 3,
+    exp: "Đáp án đúng là D: ghép cặp (pairing) developer mới với đồng nghiệp giàu kinh nghiệm chuyển giao tri thức ngay trong công việc, việc giảm năng lực của Sprint 4 giúp cam kết phản ánh thực tế (velocity đã giảm 25%), và retrospective để nhóm tự điều chỉnh cách làm. Làm thêm giờ (A) không bền vững và vẫn giữ cam kết cũ trong khi năng lực đã tụt. Rút người ra đào tạo bốn tuần (B) làm các nhóm thiếu người đúng lúc cần và tách việc học khỏi công việc thật. Giao việc cô lập (C) làm chậm quá trình học, không giải quyết gốc rễ và chờ đến sau Sprint 6 mới xem xét thì đã quá muộn so với mốc đóng băng 27/11."
+  },
+  {
+    id: "S052", case: "C11", domain: "process", area: "schedule", topic: "Trễ API sổ cái chặn hai nhóm trước mốc đóng băng 27/11",
+    q: {
+      en: "At Sprint 4 planning, Remittance and Bill Payments still have seven stories waiting on further Wallet Core changes, and the freeze date of 27 November cannot move. What should the project manager do NEXT?",
+      vi: "Ở buổi Sprint 4 planning, Remittance và Bill Payments vẫn còn bảy story đang chờ các thay đổi tiếp theo của Wallet Core, và ngày đóng băng 27/11 không thể dời. Project manager nên làm gì TIẾP THEO?"
+    },
+    opts: [
+      { en: "Extend Sprint 4 by one week so that Wallet Core can finish its remaining changes before the other two teams begin any of the dependent stories.", vi: "Kéo dài Sprint 4 thêm một tuần để Wallet Core hoàn tất các thay đổi còn lại trước khi hai nhóm kia bắt đầu bất kỳ story phụ thuộc nào." },
+      { en: "Ask the compliance officer to shorten the five-day review to three working days so that the teams gain extra time before the freeze date.", vi: "Đề nghị cán bộ tuân thủ rút ngắn đợt rà soát năm ngày xuống ba ngày làm việc để các nhóm có thêm thời gian trước ngày đóng băng." },
+      { en: "Gather the three teams and the Product Owner to map dependencies, put Wallet Core changes first in the backlog, and re-forecast what scope fits before 27 November.", vi: "Tập hợp ba nhóm và Product Owner để lập bản đồ phụ thuộc, đặt các thay đổi của Wallet Core lên đầu backlog, và dự báo lại phạm vi vừa kịp trước 27/11." },
+      { en: "Let the Remittance team build its own copy of the ledger logic so that it no longer depends on Wallet Core for the rest of the release, and merge the two versions of the logic later on.", vi: "Để nhóm Remittance tự xây bản sao logic sổ cái để không còn phụ thuộc Wallet Core trong phần còn lại của đợt phát hành, rồi hợp nhất hai phiên bản logic về sau." }
+    ],
+    a: 2,
+    exp: "Đáp án đúng là C: phụ thuộc giữa các nhóm cần được làm hiển thị trong một buổi lập kế hoạch chung, Product Owner sắp xếp lại backlog để phần Wallet Core đi trước, và vì mốc đóng băng cố định nên phạm vi phải là biến linh hoạt, được dự báo lại theo năng lực thực tế. Kéo dài Sprint 4 (A) phá nhịp sprint đã đồng bộ, dịch chuyển cả các sprint sau trong khi mốc 27/11 không đổi. Nhờ cán bộ tuân thủ rút ngắn rà soát (B) là điều nhóm không kiểm soát được và là yêu cầu của bên quản lý nên không thể coi là phương án chắc chắn. Tự xây bản sao logic sổ cái (D) tạo trùng lặp, nợ kỹ thuật và nguy cơ số liệu tài chính không nhất quán."
+  },
+  {
+    id: "S053", case: "C11", domain: "business", area: "stakeholder", topic: "Dự báo phát hành lệch lời hứa với báo chí",
+    q: {
+      en: "At the Sprint 4 review, the Product Owner's release forecast shows that Bill Payments will probably be only partly ready by 27 November, while Marketing's press announcement promises both features on 7 December. What should the project manager do NEXT?",
+      vi: "Ở buổi Sprint 4 review, dự báo phát hành của Product Owner cho thấy Bill Payments nhiều khả năng chỉ sẵn sàng một phần vào 27/11, trong khi thông báo báo chí của Marketing hứa cả hai tính năng vào 07/12. Project manager nên làm gì TIẾP THEO?"
+    },
+    opts: [
+      { en: "Ask the Head of Marketing to withdraw the announcement immediately and tell the CEO that the promised date cannot be met by the teams.", vi: "Yêu cầu trưởng bộ phận Marketing rút thông báo ngay lập tức và báo với CEO rằng các nhóm không thể đạt ngày đã hứa." },
+      { en: "Share the forecast and its assumptions with the Head of Marketing and the CEO, and work with the Product Owner to agree what will be live on 7 December.", vi: "Chia sẻ dự báo cùng các giả định với trưởng bộ phận Marketing và CEO, và cùng Product Owner thống nhất điều gì sẽ chạy thật vào 07/12." },
+      { en: "Keep the forecast inside the teams until Sprint 6, because it may still improve, and then tell Marketing which features are ready.", vi: "Giữ dự báo trong nội bộ các nhóm đến Sprint 6 vì nó vẫn có thể cải thiện, rồi mới báo Marketing biết tính năng nào đã sẵn sàng." },
+      { en: "Tell the teams to commit to the full scope for 7 December and work overtime in Sprints 5 and 6 so the announcement stays true.", vi: "Yêu cầu các nhóm cam kết toàn bộ phạm vi cho 07/12 và làm thêm giờ ở Sprint 5 và 6 để thông báo vẫn đúng." }
+    ],
+    a: 1,
+    exp: "Đáp án đúng là B: minh bạch chia sẻ dự báo và giả định với Marketing và CEO, rồi cùng Product Owner thống nhất phạm vi sẽ chạy ngày 07/12, giúp quản lý kỳ vọng bằng bằng chứng và mời bên liên quan cùng tìm phương án. Yêu cầu rút thông báo và báo CEO ngay (A) mang tính đối đầu, chưa cho bên liên quan cơ hội xử lý và còn đẩy trách nhiệm cho họ. Giữ kín dự báo đến Sprint 6 (C) trái nguyên tắc minh bạch và lấy mất thời gian xoay xở của Marketing. Bắt nhóm cam kết toàn bộ phạm vi và làm thêm giờ (D) phá nhịp độ bền vững và tăng rủi ro chất lượng ở luồng thanh toán vốn chịu quản lý chặt."
+  },
+  {
+    id: "S054", case: "C11", domain: "process", area: "communications", topic: "Thay đổi hợp đồng API lọt qua các kênh chat riêng",
+    q: {
+      en: "Bill Payments coded against an outdated version of the ledger API contract because the change was posted only in Wallet Core's chat channel. Which TWO actions would BEST improve communication between the three teams? (Choose TWO.)",
+      vi: "Bill Payments đã lập trình theo phiên bản hợp đồng ledger API đã lỗi thời vì thay đổi chỉ được đăng trong kênh chat của Wallet Core. Hai hành động nào cải thiện giao tiếp giữa ba nhóm TỐT NHẤT? (Chọn HAI.)"
+    },
+    opts: [
+      { en: "Start a Scrum of Scrums where a representative of each team meets often to share cross-team impediments and API changes.", vi: "Lập Scrum of Scrums, trong đó đại diện của mỗi nhóm họp thường xuyên để chia sẻ trở ngại liên nhóm và các thay đổi API." },
+      { en: "Require the project manager to approve every API change in writing before any team is allowed to use the new version.", vi: "Yêu cầu project manager phê duyệt bằng văn bản mọi thay đổi API trước khi bất kỳ nhóm nào được dùng phiên bản mới." },
+      { en: "Keep one visible, shared record of API contracts and changes that every team and stakeholder can open at any time.", vi: "Duy trì một bản ghi chung, dễ thấy về các hợp đồng API và thay đổi để mọi nhóm và bên liên quan có thể mở xem bất cứ lúc nào." },
+      { en: "Replace the three daily scrums with one daily scrum for all 20 developers so that everyone hears every update.", vi: "Thay ba daily scrum bằng một daily scrum chung cho cả 20 developer để mọi người nghe được mọi cập nhật." },
+      { en: "Send a detailed weekly status report by email to all developers listing the changes made by each team during the week.", vi: "Gửi email báo cáo trạng thái chi tiết hằng tuần cho mọi developer, liệt kê các thay đổi mỗi nhóm đã thực hiện trong tuần." }
+    ],
+    a: [0, 2],
+    exp: "Câu hỏi yêu cầu chọn đủ HAI đáp án đúng. Scrum of Scrums (A) giúp đại diện các nhóm sớm phát hiện trở ngại và thay đổi API liên nhóm, còn một bản ghi chung dễ truy cập về hợp đồng API (C) là dạng information radiator, cho phép mọi người tự kiểm tra bản mới nhất mà không phụ thuộc vào kênh riêng của từng nhóm. Việc project manager duyệt từng thay đổi bằng văn bản (B) tạo nút cổ chai và đi ngược lại trao quyền cho các nhóm tự quản. Gộp thành một daily scrum cho 20 developer (D) làm buổi họp dài, mất tập trung và không còn là buổi lập kế hoạch cho công việc từng nhóm. Email tổng hợp hằng tuần (E) là kênh đẩy chậm, thay đổi vẫn bị phát hiện quá muộn, đúng như lỗi đã xảy ra."
+  },
+  {
+    id: "S055", case: "C11", domain: "business", area: "integration", topic: "Dữ liệu beta lệch giả định business case ví điện tử",
+    q: {
+      en: "Two sprints later, a beta with 5,000 customers shows Remittance adoption at three times the business-case forecast, while Bill Payments adoption is only a quarter of the forecast. The plan is still to spend Sprints 5 and 6 completing Bill Payments. What should the project manager do FIRST?",
+      vi: "Hai sprint sau, một đợt beta với 5.000 khách hàng cho thấy mức dùng Remittance gấp ba dự báo trong business case, trong khi mức dùng Bill Payments chỉ bằng một phần tư dự báo. Kế hoạch vẫn là dành Sprint 5 và 6 để hoàn thiện Bill Payments. Project manager nên làm gì ĐẦU TIÊN?"
+    },
+    opts: [
+      { en: "Help the Product Owner and CEO compare the beta results with the business-case assumptions, then decide whether to re-order the backlog by value.", vi: "Giúp Product Owner và CEO đối chiếu kết quả beta với các giả định của business case, rồi quyết định có sắp xếp lại backlog theo giá trị hay không." },
+      { en: "Continue with the planned Bill Payments scope, because the CEO approved the business case and a beta of 5,000 customers is only a small sample of the user base.", vi: "Tiếp tục theo phạm vi Bill Payments đã lên kế hoạch, vì CEO đã duyệt business case và beta với 5.000 khách hàng chỉ là mẫu nhỏ của tập người dùng." },
+      { en: "Ask the Product Owner to stop Bill Payments immediately and move all three teams to Remittance enhancements for the rest of the release.", vi: "Yêu cầu Product Owner dừng Bill Payments ngay lập tức và chuyển cả ba nhóm sang cải tiến Remittance trong phần còn lại của đợt phát hành." },
+      { en: "Extend the Bill Payments beta for several more sprints until its adoption reaches the forecast, and move the shared release date accordingly.", vi: "Kéo dài beta của Bill Payments thêm vài sprint cho đến khi mức dùng đạt dự báo, và dời ngày phát hành chung cho phù hợp." }
+    ],
+    a: 0,
+    exp: "Đáp án đúng là A: dữ liệu beta là bằng chứng mới về giá trị nên cần được đối chiếu với các giả định của business case cùng Product Owner và CEO; Product Owner vẫn là người quyết định thứ tự backlog, project manager hỗ trợ để quyết định dựa trên giá trị và dữ liệu. Cứ theo kế hoạch cũ (B) bỏ qua tín hiệu giá trị; mẫu 5.000 khách chưa đủ để kết luận nhưng đủ để mở cuộc rà soát. Dừng ngay Bill Payments và chuyển hết sang Remittance (C) là quyết định vội, chưa kiểm tra giả định và chưa có sự đồng thuận của Product Owner. Kéo dài beta và dời ngày phát hành (D) làm trễ giá trị, trái cam kết của CEO và không có cơ sở cho thấy chỉ số sẽ tăng."
+  },
+  {
+    id: "S056", case: "C12", domain: "people", area: "stakeholder", topic: "Nhóm Traditional Owners phát hiện di vật khi đào rãnh",
+    q: {
+      en: "At the end of January 2027, an excavation crew digging the pipeline trench finds stone objects that may be cultural heritage material. A local Traditional Owner group that is not in the stakeholder register contacts the utility and says the area is significant to them. What should the project manager do NEXT?",
+      vi: "Cuối tháng 1/2027, một tổ đào rãnh đường ống phát hiện các vật bằng đá có thể là di sản văn hóa. Một nhóm Traditional Owner địa phương, chưa có trong sổ đăng ký bên liên quan, liên hệ với công ty cấp nước và cho biết khu vực này có ý nghĩa đối với họ. Project manager nên làm gì TIẾP THEO?"
+    },
+    opts: [
+      { en: "Move the trench alignment a few metres away from the find to avoid delay, let the crew carry on, and mention the discovery in the next monthly report to the regulator.", vi: "Dời tuyến rãnh ra xa chỗ phát hiện vài mét để tránh chậm trễ, cho tổ thi công tiếp tục, và nêu việc phát hiện trong báo cáo tháng tới gửi cơ quan quản lý." },
+      { en: "Stop work in the area as the approval conditions require, notify the authority, add the group to the stakeholder register and arrange an early meeting.", vi: "Dừng công việc trong khu vực theo điều kiện giấy phép, thông báo cho cơ quan thẩm quyền, thêm nhóm vào sổ đăng ký bên liên quan và sắp xếp một cuộc gặp sớm." },
+      { en: "Ask the contractor's own surveyor to assess the objects, restart work if they seem insignificant, and brief the group once the trench is backfilled.", vi: "Nhờ khảo sát viên của nhà thầu đánh giá các vật này, thi công lại nếu chúng có vẻ không quan trọng, và báo cho nhóm sau khi đã lấp rãnh." },
+      { en: "Escalate to the Steering Committee and hold all communication with outsiders until the effect on the baseline is known and a decision is made.", vi: "Leo thang lên Steering Committee và tạm ngừng mọi trao đổi với bên ngoài cho đến khi biết ảnh hưởng đến baseline và có quyết định." }
+    ],
+    a: 1,
+    exp: "Đáp án đúng là B: điều kiện của giấy phép môi trường đã quy định phải dừng công việc trong khu vực và thông báo cho cơ quan thẩm quyền, đồng thời nhóm Traditional Owner là bên liên quan mới có lợi ích chính đáng, cần được nhận diện vào sổ đăng ký và gặp sớm để hiểu mối quan tâm, kỳ vọng của họ. Dời tuyến rãnh rồi chỉ báo cáo hằng tháng (A) vi phạm điều kiện giấy phép. Để nhà thầu tự đánh giá rồi thi công lại (C) bỏ qua nghĩa vụ thông báo và chỉ gắn kết sau khi mọi việc đã xong. Leo thang rồi im lặng với bên ngoài (D) làm chậm phản ứng cần thiết; ảnh hưởng đến baseline sẽ được xử lý qua kiểm soát thay đổi sau khi điều kiện giấy phép đã được tuân thủ."
+  },
+  {
+    id: "S057", case: "C12", domain: "process", area: "risk", topic: "SPI gói thiết bị chạm ngưỡng kích hoạt R-07",
+    q: {
+      en: "Using Exhibit 1 and the risk register, what should the project manager do NEXT?",
+      vi: "Dựa vào Bảng 1 và sổ đăng ký rủi ro, project manager nên làm gì TIẾP THEO?"
+    },
+    opts: [
+      { en: "Take no action yet, because the project-level SPI is above 0.80 and the next monthly report will show whether the trend continues.", vi: "Chưa hành động gì, vì SPI toàn dự án cao hơn 0,80 và báo cáo tháng tới sẽ cho thấy xu hướng có tiếp diễn hay không." },
+      { en: "Ask the Steering Committee to release contingency reserve at once so that the supplier can be paid for air freight of the equipment.", vi: "Đề nghị Steering Committee giải ngân quỹ dự phòng ngay để trả cho nhà cung cấp chi phí vận chuyển thiết bị bằng đường hàng không." },
+      { en: "Update the schedule baseline to match the actual progress of the equipment package so that its SPI returns to 1.0 and no schedule variance is reported to the Steering Committee.", vi: "Cập nhật baseline tiến độ theo tiến độ thực tế của gói thiết bị để SPI của gói này trở về 1,0 và không còn chênh lệch tiến độ nào phải báo cáo cho Steering Committee." },
+      { en: "Treat R-07 as triggered, ask the risk owner to reassess it, check the supplier's delivery status, and prepare to activate the agreed response plan.", vi: "Coi R-07 đã bị kích hoạt, yêu cầu chủ rủi ro đánh giá lại, kiểm tra tình trạng giao hàng của nhà cung cấp, và chuẩn bị kích hoạt kế hoạch ứng phó đã thống nhất." }
+    ],
+    a: 3,
+    exp: "Đáp án đúng là D: SPI của gói Process equipment = EV/PV = 6.000/8.000 = 0,75, thấp hơn ngưỡng 0,80 của R-07, nên rủi ro được xem là đã kích hoạt; chủ rủi ro phải đánh giá lại, kiểm tra tình trạng giao hàng và chuẩn bị kích hoạt kế hoạch ứng phó đã thống nhất. Đáp án A dùng SPI toàn dự án (24.500/28.000 = 0,875) nhưng ngưỡng của R-07 áp dụng cho gói, nên chờ thêm là bỏ lỡ tín hiệu. Xin giải ngân dự phòng ngay (B) khi chưa đánh giá lại rủi ro và chưa chọn phương án ứng phó là quá sớm; quỹ do Steering Committee kiểm soát. Điều chỉnh baseline để SPI về 1,0 (C) che giấu tình hình thật và chỉ hợp lệ khi đi qua kiểm soát thay đổi."
+  },
+  {
+    id: "S058", case: "C12", domain: "business", area: "procurement", topic: "Nhà cung cấp đòi gia hạn vì cấp phép môi trường trễ",
+    q: {
+      en: "The process equipment supplier claims a five-week extension of time plus standby costs, saying it could not install the membrane units because site access was delayed by the late environmental approval. What should the project manager do NEXT?",
+      vi: "Nhà cung cấp thiết bị xử lý đòi gia hạn năm tuần cộng chi phí chờ việc, nói rằng họ không thể lắp module màng lọc vì mặt bằng bị chậm bàn giao do giấy phép môi trường đến trễ. Project manager nên làm gì TIẾP THEO?"
+    },
+    opts: [
+      { en: "Reject the claim in writing at once, because a fixed-price contract places all schedule and cost risk on the supplier.", vi: "Từ chối khiếu nại bằng văn bản ngay lập tức, vì hợp đồng giá cố định đặt toàn bộ rủi ro tiến độ và chi phí lên nhà cung cấp." },
+      { en: "Agree to the extension informally to protect the relationship, and pay the standby costs from the contingency reserve later.", vi: "Đồng ý gia hạn không chính thức để giữ quan hệ, và sau đó trả chi phí chờ việc từ quỹ dự phòng." },
+      { en: "Review the extension clause and the site-access records, check the effect on the critical path, and handle the claim through the contract's formal process.", vi: "Xem lại điều khoản gia hạn và hồ sơ bàn giao mặt bằng, kiểm tra ảnh hưởng đến đường găng, và xử lý khiếu nại theo quy trình chính thức của hợp đồng." },
+      { en: "Refer the dispute to the utility's legal counsel for arbitration straight away, and suspend further payments to the supplier.", vi: "Chuyển ngay tranh chấp cho cố vấn pháp lý của công ty cấp nước để đưa ra trọng tài, và tạm ngừng các khoản thanh toán tiếp theo cho nhà cung cấp." }
+    ],
+    a: 2,
+    exp: "Đáp án đúng là C: hợp đồng chỉ cho phép gia hạn với chậm trễ do công ty cấp nước gây ra, nên cần đọc điều khoản, đối chiếu hồ sơ bàn giao mặt bằng và đánh giá ảnh hưởng đến đường găng rồi xử lý qua quy trình khiếu nại chính thức (quản lý khiếu nại trong Control Procurements). Từ chối ngay vì giá cố định (A) bỏ qua khả năng khiếu nại có cơ sở và dễ thành tranh chấp. Đồng ý không chính thức và trả từ dự phòng (B) phá vỡ kiểm soát thay đổi, cam kết khi chưa có bằng chứng và quỹ dự phòng do Steering Committee kiểm soát. Đưa ra trọng tài và ngừng thanh toán (D) là leo thang quá sớm trước các bước trao đổi, có thể tự mình vi phạm hợp đồng."
+  },
+  {
+    id: "S059", case: "C12", domain: "process", area: "quality", topic: "Tỷ lệ mối hàn rò rỉ tăng gấp ba lần giới hạn",
+    q: {
+      en: "Over the last two weeks, 6% of welded pipe joints in the intake and pipework package failed the hydrostatic leak test. The contractor proposes to rework the failed joints and carry on. What should the project manager do NEXT?",
+      vi: "Trong hai tuần qua, 6% mối hàn ống thuộc gói cửa lấy nước và đường ống không đạt thử rò thủy tĩnh. Nhà thầu đề xuất làm lại các mối hàn lỗi rồi tiếp tục. Project manager nên làm gì TIẾP THEO?"
+    },
+    opts: [
+      { en: "Work with the contractor and the Quality Manager to find the root cause, for example with a fishbone diagram, and fix the process before more joints are welded.", vi: "Cùng nhà thầu và Quality Manager tìm nguyên nhân gốc, chẳng hạn bằng biểu đồ xương cá, và sửa quy trình trước khi hàn thêm mối nào." },
+      { en: "Increase leak-test sampling to every joint, and accept the contractor's proposal to rework whatever fails so that no faulty joint stays in the pipeline.", vi: "Tăng lấy mẫu thử rò lên mọi mối hàn, và chấp nhận đề xuất của nhà thầu là làm lại bất cứ mối nào không đạt để không còn mối lỗi nào nằm lại trong đường ống." },
+      { en: "Issue a formal default notice to the welding subcontractor and ask for its crew leader to be replaced at once, so that the quality of the work improves.", vi: "Gửi thông báo vi phạm hợp đồng chính thức cho nhà thầu phụ hàn và yêu cầu thay ngay tổ trưởng của họ, để chất lượng công việc được cải thiện." },
+      { en: "Ask the Steering Committee to raise the acceptance limit for a few weeks, because the package is already behind schedule, the crews are busy with rework and the plant must be finished on time.", vi: "Đề nghị Steering Committee nâng giới hạn chấp nhận trong vài tuần, vì gói này đã chậm tiến độ, các tổ đang bận làm lại và nhà máy phải hoàn thành đúng hạn." }
+    ],
+    a: 0,
+    exp: "Đáp án đúng là A: tỷ lệ lỗi 6% gấp ba giới hạn 2% của kế hoạch chất lượng cho thấy quy trình hàn có nguyên nhân hệ thống; cần phân tích nguyên nhân gốc cùng nhà thầu để sửa quy trình trước khi hàn tiếp, thuộc hoạt động quản lý chất lượng chứ không chỉ kiểm tra. Kiểm 100% rồi làm lại (B) chỉ là phát hiện lỗi sau khi đã xảy ra, tốn kém và không ngăn lỗi tiếp diễn. Thông báo vi phạm và đòi thay người (C) quy lỗi cho cá nhân khi chưa biết nguyên nhân và làm căng quan hệ. Nâng giới hạn chấp nhận (D) hy sinh chất lượng vì áp lực tiến độ; tiêu chí chất lượng chỉ thay đổi qua kiểm soát thay đổi, và nới lỏng không giải quyết được vấn đề rò rỉ."
+  },
+  {
+    id: "S060", case: "C12", domain: "people", area: "communications", topic: "Ghép bên liên quan với phương thức giao tiếp ở nhà máy nước", type: "match",
+    q: {
+      en: "For the treatment plant project, match each stakeholder group to the communication method that suits it best.",
+      vi: "Với dự án nhà máy xử lý nước, hãy ghép mỗi nhóm bên liên quan với phương thức giao tiếp phù hợp nhất."
+    },
+    items: [
+      { en: "Residents' association worried about construction noise and night-time truck movements", vi: "Hiệp hội cư dân lo ngại tiếng ồn thi công và xe tải chạy ban đêm" },
+      { en: "State environmental regulator, which needs proof that approval conditions are being met", vi: "Cơ quan quản lý môi trường của bang, cần bằng chứng rằng các điều kiện giấy phép đang được đáp ứng" },
+      { en: "Subcontractor crews who need current drawings and procedures whenever a new task starts", vi: "Tổ thi công nhà thầu phụ cần bản vẽ và quy trình mới nhất mỗi khi bắt đầu việc mới" },
+      { en: "Operations staff who must be ready to run the IoT-enabled plant after handover", vi: "Nhân viên vận hành phải sẵn sàng vận hành nhà máy có IoT sau khi bàn giao" }
+    ],
+    targets: [
+      { en: "Online document library that people open whenever they need it", vi: "Thư viện tài liệu trực tuyến mà mọi người mở khi cần" },
+      { en: "Hands-on training workshops and guided plant walk-throughs with trainers", vi: "Buổi huấn luyện thực hành và tham quan nhà máy có người hướng dẫn" },
+      { en: "Formal written report sent on fixed dates, with receipt acknowledged", vi: "Báo cáo chính thức bằng văn bản gửi đúng ngày định kỳ, có xác nhận đã nhận" },
+      { en: "Open meetings where people ask questions and the team replies directly", vi: "Các buổi họp mở nơi mọi người đặt câu hỏi và nhóm trả lời trực tiếp" }
+    ],
+    place: [3, 2, 0, 1],
+    exp: "Hiệp hội cư dân với mối lo tiếng ồn và xe tải cần giao tiếp tương tác hai chiều: các buổi họp mở để nêu câu hỏi và nhận phản hồi ngay. Cơ quan quản lý cần bằng chứng tuân thủ nên phù hợp với báo cáo chính thức bằng văn bản gửi định kỳ (giao tiếp đẩy, có lưu vết nhận). Tổ nhà thầu phụ cần tài liệu mới nhất đúng lúc nên thư viện tài liệu trực tuyến (giao tiếp kéo) phù hợp, vì họ tự mở khi bắt đầu việc. Nhân viên vận hành cần học cách vận hành thật nên cần huấn luyện thực hành và tham quan nhà máy có người hướng dẫn. Các phương thức còn lại không phù hợp với nhu cầu của từng nhóm: báo cáo văn bản không giải đáp lo ngại của cư dân, còn thư viện trực tuyến không thay thế được thực hành."
+  },
+];

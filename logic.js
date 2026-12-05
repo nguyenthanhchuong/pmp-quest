@@ -26,7 +26,7 @@ const Logic = (() => {
   const MOCK_SETS = 10;    // số bộ đề thi thử cố định
   // Giờ nghỉ của đề đầy đủ. Đề cương PMP (ECO, tháng 07/2026) ghi: hai lần nghỉ 10 phút; lần đầu sau phần case study,
   // lần hai khoảng giữa phần câu hỏi độc lập; đã bắt đầu nghỉ thì không quay lại phần trước; "in total, 240 minutes to
-  // respond to 180 questions". App chia 3 phần 60 câu (không có case study) nên vị trí nghỉ chỉ gần đúng.
+  // respond to 180 questions". App xếp đề giống vậy: phần case study ở đầu (fullExams, sectionBounds); không có câu case thì chia 3 phần 60 câu.
   // Văn bản PMI không nói rõ đồng hồ có dừng khi nghỉ hay không; em hiểu 240 phút đã gồm cả giờ nghỉ (đồng hồ vẫn chạy),
   // là cách khắt khe hơn. Đổi BREAK_PAUSES_CLOCK thành true nếu muốn đồng hồ dừng khi nghỉ.
   const BREAK_SECONDS = 600;
@@ -183,19 +183,16 @@ const Logic = (() => {
     };
   }
 
-  function mockSets(questions, n, size, seed) {
-    n = n || MOCK_SETS;
-    const rnd = seededRng(seed || 20261204);
-    const byDomain = {}, avail = {};
-    DOMAINS.forEach(d => {
-      byDomain[d] = questions.filter(q => q.domain === d).map(q => q.id).sort();
-      avail[d] = byDomain[d].length;
-    });
-    const counts = mockCounts(size || mockSize(questions.length), avail);
+  // Chọn n bộ đề; countsFor(s) cho biết bộ thứ s lấy bao nhiêu câu mỗi domain. Câu ít được dùng nhất vào trước.
+  function pickSets(questions, n, seed, countsFor) {
+    const rnd = seededRng(seed);
+    const byDomain = {};
+    DOMAINS.forEach(d => { byDomain[d] = questions.filter(q => q.domain === d).map(q => q.id).sort(); });
     const rank = {}, used = {};
     DOMAINS.forEach(d => shuffle(byDomain[d], rnd).forEach((id, i) => { rank[id] = i; used[id] = 0; }));
     const sets = [];
     for (let s = 0; s < n; s++) {
+      const counts = countsFor(s);
       let picked = [];
       DOMAINS.forEach(d => {
         const take = byDomain[d].slice().sort((x, y) => used[x] - used[y] || rank[x] - rank[y]).slice(0, counts[d]);
@@ -207,14 +204,62 @@ const Logic = (() => {
     return sets;
   }
 
+  function mockSets(questions, n, size, seed) {
+    const avail = {};
+    DOMAINS.forEach(d => { avail[d] = questions.filter(q => q.domain === d).length; });
+    const counts = mockCounts(size || mockSize(questions.length), avail);
+    return pickSets(questions, n || MOCK_SETS, seed || 20261204, () => counts);
+  }
+
   // ===== Đề thi đầy đủ như thi thật (180 câu, 240 phút) =====
   // Cùng cách tính với bộ đề 60 câu nhưng cỡ 180 câu và hạt giống khác. Ngân hàng chưa đủ lớn để các đề
   // không trùng câu nào, nên mỗi câu có thể nằm ở nhiều đề nhất là ceil(số chỗ / số câu) lần.
-  function fullExams(questions, n) { return mockSets(questions, n || FULL_EXAMS, EXAM.questions, 20270126); }
+  // Đề cương PMP 07/2026: đề mở đầu bằng phần case study (tình huống dài + nhiều câu hỏi), nghỉ, rồi tới các câu độc lập.
+  // Nếu có câu case study (caseQuestions, mỗi câu có trường case), mỗi đề lấy CASES_PER_EXAM case liền nhau, xếp ĐẦU ĐỀ theo
+  // thứ tự case; các câu độc lập chọn để tổng cả đề vẫn đúng tỷ lệ domain. Các case chia đều giữa các đề, không trùng nhau
+  // nếu đủ case. Không có câu case thì đề gồm toàn câu độc lập như trước.
+  const CASES_PER_EXAM = 4;
+  function caseGroups(caseQuestions) {
+    const groups = [], at = {};
+    (caseQuestions || []).forEach(q => {
+      if (at[q.case] === undefined) { at[q.case] = groups.length; groups.push({ id: q.case, qids: [] }); }
+      groups[at[q.case]].qids.push(q.id);
+    });
+    return groups;
+  }
+  function fullExams(questions, n, caseQuestions) {
+    n = n || FULL_EXAMS;
+    const groups = caseGroups(caseQuestions);
+    if (!groups.length) return mockSets(questions, n, EXAM.questions, 20270126);
+    const avail = {}, domOf = {};
+    DOMAINS.forEach(d => { avail[d] = questions.filter(q => q.domain === d).length; });
+    caseQuestions.forEach(q => { domOf[q.id] = q.domain; });
+    const total = mockCounts(EXAM.questions, avail);
+    const per = Math.max(1, Math.min(CASES_PER_EXAM, Math.floor(groups.length / n)));
+    const blocks = [], rests = [];
+    for (let e = 0; e < n; e++) {
+      let ids = [];
+      for (let j = 0; j < per; j++) ids = ids.concat(groups[(e * per + j) % groups.length].qids);
+      const rest = {};
+      DOMAINS.forEach(d => { rest[d] = Math.max(0, total[d] - ids.filter(id => domOf[id] === d).length); });
+      const sum = () => DOMAINS.reduce((t, d) => t + rest[d], 0);
+      const order = f => DOMAINS.slice().sort((a, b) => f(b) - f(a));
+      while (ids.length + sum() > EXAM.questions) { const d = order(x => rest[x])[0]; if (rest[d] <= 0) break; rest[d]--; }
+      while (ids.length + sum() < EXAM.questions) { const d = order(x => total[x] - rest[x])[0]; if (rest[d] >= avail[d]) break; rest[d]++; }
+      blocks.push(ids);
+      rests.push(rest);
+    }
+    return pickSets(questions, n, 20270126, e => rests[e]).map((s, e) => blocks[e].concat(s));
+  }
 
-  // Ranh giới các phần của bài thi: đề đầy đủ 180 câu chia 3 phần 60 câu (nghỉ sau câu 60 và 120);
-  // bài rút gọn chỉ có một phần. Trả về [0, 60, 120, 180] hoặc [0, n].
-  function sectionBounds(n) { return n === EXAM.questions ? [0, 60, 120, n] : [0, n]; }
+  // Ranh giới các phần của bài thi: đề đầy đủ 180 câu nghỉ hai lần. Có phần case study (caseCount câu đầu đề) thì phần 1 là
+  // case study, nghỉ, rồi các câu độc lập chia đôi, nghỉ giữa chừng: [0, caseCount, giữa, 180]. Không có thì chia 3 phần 60 câu
+  // [0, 60, 120, 180]. Bài rút gọn chỉ có một phần: [0, n].
+  function sectionBounds(n, caseCount) {
+    if (n !== EXAM.questions) return [0, n];
+    const k = caseCount > 0 && caseCount < n ? caseCount : 0;
+    return k ? [0, k, k + Math.round((n - k) / 2), n] : [0, 60, 120, n];
+  }
 
   // ===== Ôn theo PM Area =====
   // Ưu tiên câu từng sai và đã đến hạn, rồi câu chưa làm, rồi câu đã làm đúng (hộp thấp trước).
@@ -470,7 +515,42 @@ const Logic = (() => {
     return errors;
   }
 
+  // ===== Case study =====
+  // cases: [{ id "C01", title, approach (agile|hybrid|predictive), en: [đoạn...], vi: [đoạn...], exhibit? }]
+  // exhibit (bảng số liệu, tuỳ chọn): { title {en,vi}, head [{en,vi}], rows [[ô...]] }; ô là chuỗi hoặc {en,vi}.
+  // Mỗi câu của case nằm trong caseQuestions và có trường case = mã case; một case có 3-8 câu.
+  function validateCases(cases, caseQuestions) {
+    const errors = [], text = x => typeof x === "string" && x.trim().length > 0;
+    if (!Array.isArray(cases) || !cases.length) return ["Chưa có case study"];
+    const ids = new Set();
+    cases.forEach((c, i) => {
+      const at = "Case #" + (i + 1) + (c && c.id ? " (" + c.id + ")" : "");
+      if (!c || !/^C\d{2}$/.test(c.id)) { errors.push(at + ": mã case sai dạng (C và 2 chữ số)"); return; }
+      if (ids.has(c.id)) errors.push(at + ": mã case bị trùng");
+      ids.add(c.id);
+      if (!text(c.title)) errors.push(at + ": thiếu title");
+      if (!["agile", "hybrid", "predictive"].includes(c.approach)) errors.push(at + ": approach phải là agile, hybrid hoặc predictive");
+      const paras = l => Array.isArray(l) && l.length >= 2 && l.every(text);
+      if (!paras(c.en) || !paras(c.vi) || c.en.length !== c.vi.length) errors.push(at + ": tình huống cần ít nhất 2 đoạn, đủ cả en và vi và số đoạn bằng nhau");
+      else if (c.en.join(" ").split(/\s+/).length < 120) errors.push(at + ": tình huống quá ngắn (dưới 120 từ)");
+      if (c.exhibit !== undefined) {
+        const x = c.exhibit, cell = v => text(v) || (v && text(v.en) && text(v.vi));
+        const ok = x && x.title && text(x.title.en) && text(x.title.vi) && Array.isArray(x.head) && x.head.length >= 2 && x.head.length <= 6 && x.head.every(cell)
+          && Array.isArray(x.rows) && x.rows.length >= 2 && x.rows.length <= 10 && x.rows.every(r => Array.isArray(r) && r.length === x.head.length && r.every(cell));
+        if (!ok) errors.push(at + ": bảng số liệu (exhibit) sai cấu trúc");
+      }
+    });
+    const count = {};
+    (caseQuestions || []).forEach(q => {
+      if (!ids.has(q.case)) errors.push("Câu " + q.id + ": thuộc case không tồn tại (" + q.case + ")");
+      count[q.case] = (count[q.case] || 0) + 1;
+    });
+    ids.forEach(id => { if (!(count[id] >= 3 && count[id] <= 8)) errors.push("Case " + id + ": cần 3-8 câu hỏi (đang có " + (count[id] || 0) + ")"); });
+    return errors;
+  }
+
   return {
+    CASES_PER_EXAM, caseGroups, validateCases,
     DOMAINS, DOMAIN_NAME, DOMAIN_SHORT, DOMAIN_ICON, DOMAIN_WEIGHT, AREAS, AREA_NAME, AREA_SHORT, AREA_ICON, MOCK_SETS, FULL_EXAMS, MOCK_KEEP, BREAK_SECONDS, BREAK_PAUSES_CLOCK, EXAM, NODE_SIZE, LEVEL_XP, BOX_DAYS, MASTER_BOX, BADGES,
     dateKey, parseKey, addDays, daysBetween, levelInfo, applyAnswer, dueIds, stars, nodesOf, nodeUnlocked,
     shuffle, streak, mockCounts, pickMock, mockSize, mockSeconds, mockSets, fullExams, sectionBounds, pickArea, areaStats, emptyState, normalizeState, parseImport, mergeStates, stableStringify,

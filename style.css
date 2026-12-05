@@ -482,3 +482,24 @@ body.noscroll .toast { top: calc(66px + env(safe-area-inset-top)); bottom: auto;
 .pool > .chip, .slot-body > .chip { max-width: 100%; }
 /* Khay mục cuộn riêng để các ô đích vẫn nằm trong tầm nhìn trên điện thoại */
 .pool { max-height: 36vh; overflow-y: auto; -webkit-overflow-scrolling: touch; }
+
+/* ===== Case study: tình huống nằm trên câu hỏi, danh sách case ===== */
+.case { margin: 10px 0 14px; border: 1px solid var(--line); border-left: 4px solid var(--accent); border-radius: 12px; background: var(--card); }
+.case > summary { cursor: pointer; padding: 10px 14px; font-weight: 700; font-size: 0.92rem; }
+.case-body { padding: 0 14px 12px; max-height: 40vh; overflow-y: auto; }
+.case-en { margin: 8px 0 0; line-height: 1.55; font-size: 0.95rem; }
+.case-vi { margin: 3px 0 0; line-height: 1.5; font-size: 0.88rem; color: var(--muted); }
+.case-ex { margin-top: 12px; }
+.case-ex-title { font-weight: 700; font-size: 0.88rem; }
+.case-ex-title .vi, .case-ex th .vi, .case-ex td .vi { display: block; font-weight: 400; color: var(--muted); font-size: 0.8rem; }
+.case-ex-scroll { overflow-x: auto; margin-top: 6px; }
+.case-ex table { border-collapse: collapse; width: 100%; font-size: 0.88rem; }
+.case-ex th, .case-ex td { border: 1px solid var(--line); padding: 5px 8px; text-align: left; vertical-align: top; }
+.case-ex th { background: var(--accent-soft); }
+.case-list { display: grid; gap: 8px; margin-top: 10px; }
+.case-row { display: flex; align-items: center; gap: 10px; width: 100%; text-align: left; font: inherit; color: inherit; background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 10px 12px; cursor: pointer; }
+.case-row.done { border-color: var(--accent); }
+.case-no { flex: 0 0 auto; font-weight: 800; color: var(--accent); }
+.case-t { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; font-size: 0.92rem; }
+.case-t .muted { font-size: 0.8rem; }
+.case-p { flex: 0 0 auto; font-size: 0.78rem; color: var(--muted); text-align: right; }
