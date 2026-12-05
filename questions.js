@@ -36,6 +36,15 @@
 //            flow    (steps [{text, sub}]): vùng bấm = một bước
 //   a        mảng 1-3 chỉ số vùng đúng; đề phải có "Click ..." (bản Việt "Bấm ..."), nếu 2-3 vùng thì ghi (Click TWO.) / (Bấm HAI.)
 //   Chấm được-hoặc-mất: phải bấm đúng và đủ các vùng.
+// Câu THỰC HÀNH (practicum, mã W..): một bảng tính nhỏ, học viên tự tính (có máy tính bấm sẵn) rồi điền số / chọn kết luận:
+//   type     "practicum"
+//   sheet    { title {en, vi}, head [2-6 ô], rows [2-8 hàng] }; ô là chuỗi, {en, vi} hoặc { b: k } (ô trống số k của blanks, mỗi k một lần)
+//   vars     các số dùng trong công thức f (tuỳ chọn); tên chỉ gồm chữ, số, gạch dưới
+//   blanks   2-6 ô cần điền, ô trong bảng đặt trước (theo thứ tự đọc), ô ngoài bảng đặt sau:
+//            { kind: "num", label {en, vi}, a, tol, unit?, f }   điền số: đúng khi |giá trị - a| <= tol; f là công thức (+ - * / ^ ( ), sqrt, abs, max, min),
+//                                                               test.html và app tự tính lại f bằng vars và so với a, nên đáp án luôn được máy kiểm
+//            { kind: "pick", label {en, vi}, opts [3-4 phương án], a }   chọn kết luận trong danh sách thả xuống
+//   Học viên gõ số có thể dùng dấu phẩy thập phân, đuôi %, hoặc biểu thức (90/95). Chấm được-hoặc-mất: phải đúng cả các ô.
 // Domain của từng câu theo PMP ECO 07/2026 (People 33 / Process 41 / Business Environment 26); các tiêu đề đợt bên dưới chỉ là thứ tự nhập.
 // Thêm câu mới: chép một khối bên dưới, đổi id, rồi mở test.html để kiểm tra cấu trúc.
 const QUESTIONS = [
@@ -13796,6 +13805,737 @@ const QUESTIONS = [
     },
     a: [2],
     exp: "Vùng đúng là bước 'Work on removing it'. Bước 1 và 2 đã xong (Developer đã nêu, Scrum Master đã ghi lên bảng). Bước tiếp theo là Scrum Master cùng nhóm trực tiếp tìm cách gỡ trở ngại trong tầm ảnh hưởng của mình, ở đây là trao đổi với chủ sở hữu môi trường cùng phòng ban. Leo thang lên lãnh đạo tổ chức chỉ hợp lý khi trở ngại nằm ngoài khả năng giải quyết của nhóm hoặc các nỗ lực đã thử không có kết quả, nên làm ngay bây giờ là quá sớm. 'Confirm removal' và 'Inspect pattern in retro' chỉ diễn ra sau khi trở ngại đã được xử lý hoặc để rút kinh nghiệm lâu dài."
+  },
+
+  // ===================== ĐỢT NHẬP: THỰC HÀNH (practicum W001-W024; bảng số liệu + ô điền số / chọn, có máy tính) =====================
+  {
+    id: "W001", domain: "people", area: "communications", topic: "Số kênh giao tiếp khi nhà thầu gia nhập đội lõi", type: "practicum",
+    q: {
+      en: "A hybrid programme runs a predictive hardware track and Scrum sprints for the software. The core team of 8 people is joined by a vendor squad of 6 people, and everyone may need to talk to everyone. Use n(n-1)/2 to complete the table (whole numbers), then decide how to respond.",
+      vi: "Một chương trình lai chạy luồng phần cứng predictive và các sprint Scrum cho phần mềm. Đội lõi 8 người được bổ sung một nhóm nhà thầu 6 người, và mọi người đều có thể cần trao đổi với nhau. Dùng n(n-1)/2 để hoàn thành bảng (số nguyên), rồi chọn cách phản ứng phù hợp."
+    },
+    sheet: {
+      title: { en: "Communication channels", vi: "Số kênh giao tiếp" },
+      head: [{ en: "Scenario", vi: "Tình huống" }, { en: "Team size (n)", vi: "Quy mô (n)" }, { en: "Channels", vi: "Số kênh" }],
+      rows: [
+        [{ en: "Core team", vi: "Đội lõi" }, "8", { b: 0 }],
+        [{ en: "Core team plus vendor squad", vi: "Đội lõi cộng nhóm nhà thầu" }, "14", { b: 1 }],
+        [{ en: "Increase", vi: "Mức tăng" }, "–", { b: 2 }]
+      ]
+    },
+    vars: {},
+    blanks: [
+      { kind: "num", label: { en: "Channels, core team", vi: "Số kênh của đội lõi" }, a: 28, tol: 0.5, unit: "", f: "8*7/2" },
+      { kind: "num", label: { en: "Channels with the vendor squad", vi: "Số kênh khi có nhóm nhà thầu" }, a: 91, tol: 0.5, unit: "", f: "14*13/2" },
+      { kind: "num", label: { en: "Additional channels", vi: "Số kênh tăng thêm" }, a: 63, tol: 0.5, unit: "", f: "91-28" },
+      { kind: "pick", label: { en: "Best response for the communications management plan?", vi: "Phản ứng tốt nhất đối với kế hoạch quản lý truyền thông?" }, opts: [
+        { en: "Keep the plan as is; the vendor squad reports only to its own manager", vi: "Giữ nguyên kế hoạch; nhóm nhà thầu chỉ báo cáo cho quản lý của họ" },
+        { en: "Update the plan: shared board and team representatives, not 91 links", vi: "Cập nhật kế hoạch: bảng chung và đại diện từng nhóm, không tạo 91 kênh trực tiếp" },
+        { en: "Ask every member to email all updates to the other 13 people daily", vi: "Yêu cầu mọi thành viên gửi email mọi cập nhật cho 13 người còn lại mỗi ngày" },
+        { en: "Wait until the first sprint review shows whether any gaps appear", vi: "Chờ đến sprint review đầu tiên xem có khoảng trống nào xuất hiện không" } ], a: 1 }
+    ],
+    exp: "Số kênh = n(n−1)/2. Đội lõi: 8 × 7 / 2 = 28 kênh. Khi thêm 6 người, n = 14 nên 14 × 13 / 2 = 91 kênh; chênh lệch 91 − 28 = 63 kênh, tức hơn gấp ba dù quy mô chỉ tăng 75%. Vì độ phức tạp giao tiếp tăng theo bình phương số người, người quản lý dự án phải cập nhật kế hoạch quản lý truyền thông: dùng bảng backlog/tiến độ chung và đại diện mỗi nhóm thay vì kỳ vọng ai cũng nói chuyện với ai. Phương án giữ nguyên bỏ qua việc nhóm mới làm tăng số kênh; gửi email cho cả 13 người gây quá tải thông tin; chờ sprint review là phản ứng quá muộn khi rủi ro hiểu lầm đã hiện rõ từ lúc đội mở rộng."
+  },
+  {
+    id: "W002", domain: "people", area: "resource", topic: "Năng lực sprint theo ngày có mặt và mức tập trung", type: "practicum",
+    q: {
+      en: "A Scrum team plans a 10-working-day sprint. Person-days = days present x focus factor. In the last sprint the team had 30 person-days and delivered 36 story points (SP). Complete the capacity table, forecast this sprint's commitment at the same SP per person-day (whole SP), then decide what to do: the Product Owner's top-ordered items add up to 38 SP.",
+      vi: "Một nhóm Scrum lập kế hoạch sprint 10 ngày làm việc. Person-days = số ngày có mặt x mức tập trung. Ở sprint trước nhóm có 30 person-days và giao 36 story point (SP). Hoàn thành bảng năng lực, dự báo mức cam kết sprint này theo cùng tỷ lệ SP trên person-day (SP nguyên), rồi chọn cách xử lý: các hạng mục xếp đầu của Product Owner cộng lại là 38 SP."
+    },
+    sheet: {
+      title: { en: "Sprint capacity", vi: "Năng lực sprint" },
+      head: [{ en: "Member", vi: "Thành viên" }, { en: "Days present", vi: "Số ngày có mặt" }, { en: "Focus (%)", vi: "Tập trung (%)" }, { en: "Person-days", vi: "Person-days" }],
+      rows: [
+        [{ en: "Ana", vi: "Ana" }, "10", "80", "8"],
+        [{ en: "Bao", vi: "Bảo" }, "8", "75", { b: 0 }],
+        [{ en: "Chen", vi: "Chen" }, "10", "50", "5"],
+        [{ en: "Dara", vi: "Dara" }, "6", "100", "6"],
+        [{ en: "Total", vi: "Tổng" }, "–", "–", { b: 1 }]
+      ]
+    },
+    vars: { PD: 25, SPP: 36, PDP: 30 },
+    blanks: [
+      { kind: "num", label: { en: "Bao: person-days", vi: "Bảo: person-days" }, a: 6, tol: 0.5, unit: "", f: "8*75/100" },
+      { kind: "num", label: { en: "Total person-days", vi: "Tổng person-days" }, a: 25, tol: 0.5, unit: "", f: "8+6+5+6" },
+      { kind: "num", label: { en: "Forecast commitment", vi: "Mức cam kết dự báo" }, a: 30, tol: 0.5, unit: "SP", f: "PD*SPP/PDP" },
+      { kind: "pick", label: { en: "How should the team handle the 38 SP at the top of the backlog?", vi: "Nhóm nên xử lý 38 SP ở đầu backlog thế nào?" }, opts: [
+        { en: "Commit to all 38 SP and plan extra weekend work to close the gap", vi: "Cam kết cả 38 SP và lên kế hoạch làm thêm cuối tuần để bù phần chênh" },
+        { en: "Count every member at 100% focus so that all 38 SP appear to fit", vi: "Tính mọi thành viên ở mức tập trung 100% để cả 38 SP có vẻ vừa" },
+        { en: "Forecast about 30 SP from the top of the backlog; leave the rest for later", vi: "Dự báo khoảng 30 SP từ đầu backlog; phần còn lại để các sprint sau" },
+        { en: "Extend the sprint to 12 working days to absorb the extra 8 SP", vi: "Kéo sprint lên 12 ngày làm việc để chứa thêm 8 SP" } ], a: 2 }
+    ],
+    exp: "Bảo: 8 ngày × 75% = 6 person-days. Tổng = 8 + 6 + 5 + 6 = 25 person-days. Tỷ lệ sprint trước: 36 SP / 30 person-days = 1,2 SP trên person-day, nên dự báo = 25 × 1,2 = 30 SP. Với Scrum, Developers dự báo dựa trên năng lực thực tế và tốc độ gần đây, không cam kết quá năng lực. Vì vậy chọn khoảng 30 SP đầu backlog (theo thứ tự của Product Owner) và giữ phần còn lại cho sprint sau. Làm thêm cuối tuần làm hỏng nhịp độ bền vững; tính tập trung 100% là che giấu năng lực thật; kéo dài sprint phá vỡ timebox cố định và không tạo thêm năng lực."
+  },
+  {
+    id: "W003", domain: "people", area: "resource", topic: "Biểu đồ nguồn lực: giờ quá tải theo tuần", type: "practicum",
+    q: {
+      en: "The resource histogram below shows one engineer's assigned hours against available hours over five weeks. In each week count only the hours above availability; spare hours in one week do not offset overload in another. Complete the table (hours, whole numbers), then choose the best leveling action.",
+      vi: "Biểu đồ nguồn lực dưới đây cho thấy số giờ được phân công và số giờ có sẵn của một kỹ sư trong năm tuần. Mỗi tuần chỉ tính phần giờ vượt quá mức có sẵn; giờ dư của tuần này không bù cho quá tải của tuần khác. Hoàn thành bảng (giờ, số nguyên), rồi chọn hành động san bằng nguồn lực phù hợp nhất."
+    },
+    sheet: {
+      title: { en: "Weekly hours for one engineer", vi: "Giờ làm việc theo tuần của một kỹ sư" },
+      head: [{ en: "Week", vi: "Tuần" }, { en: "Assigned (h)", vi: "Phân công (h)" }, { en: "Available (h)", vi: "Có sẵn (h)" }, { en: "Over-allocation (h)", vi: "Quá tải (h)" }],
+      rows: [
+        [{ en: "Week 1", vi: "Tuần 1" }, "40", "40", "0"],
+        [{ en: "Week 2", vi: "Tuần 2" }, "52", "40", "12"],
+        [{ en: "Week 3", vi: "Tuần 3" }, "58", "40", { b: 0 }],
+        [{ en: "Week 4", vi: "Tuần 4" }, "36", "40", "0"],
+        [{ en: "Week 5", vi: "Tuần 5" }, "44", "40", "4"],
+        [{ en: "Total", vi: "Tổng" }, "230", "200", { b: 1 }]
+      ]
+    },
+    vars: {},
+    blanks: [
+      { kind: "num", label: { en: "Week 3 over-allocation", vi: "Quá tải tuần 3" }, a: 18, tol: 0.5, unit: "h", f: "58-40" },
+      { kind: "num", label: { en: "Total over-allocation", vi: "Tổng giờ quá tải" }, a: 34, tol: 0.5, unit: "h", f: "0+12+18+0+4" },
+      { kind: "pick", label: { en: "Which leveling action fits best?", vi: "Hành động san bằng nguồn lực nào phù hợp nhất?" }, opts: [
+        { en: "Pay 34 hours of overtime in the peak weeks and keep the schedule unchanged", vi: "Trả 34 giờ làm thêm ở các tuần cao điểm và giữ nguyên tiến độ" },
+        { en: "Spread assigned hours evenly at 46 per week so the chart looks flat", vi: "Chia đều giờ phân công 46 giờ mỗi tuần để biểu đồ trông phẳng" },
+        { en: "Take no action, because the spare hours in week 4 cancel the overload", vi: "Không làm gì vì giờ dư ở tuần 4 đã bù cho phần quá tải" },
+        { en: "Reschedule work into weeks with spare hours; the finish date may extend", vi: "Dời công việc sang các tuần còn giờ trống; ngày hoàn thành có thể lùi" } ], a: 3 }
+    ],
+    exp: "Tuần 3: 58 − 40 = 18 giờ quá tải. Các tuần khác: tuần 1 là 0, tuần 2 là 52 − 40 = 12, tuần 4 là 0 (còn dư 4 giờ), tuần 5 là 44 − 40 = 4. Theo yêu cầu đề, chỉ cộng phần vượt: 0 + 12 + 18 + 0 + 4 = 34 giờ (không phải 230 − 200 = 30, vì giờ dư không bù được quá tải tuần khác). Resource leveling điều chỉnh tiến độ theo giới hạn nguồn lực: dời công việc sang tuần còn trống và chấp nhận ngày kết thúc có thể lùi, nhất là khi tổng 230 giờ vượt 200 giờ có sẵn. Làm thêm giờ không phải san bằng và gây kiệt sức; chia đều 46 giờ vẫn vượt 40 giờ có sẵn; cho rằng tuần 4 bù được quá tải là sai về cách tính."
+  },
+  {
+    id: "W004", domain: "people", area: "stakeholder", topic: "Ma trận gắn kết: đếm bên liên quan cần hành động", type: "practicum",
+    q: {
+      en: "A bank is replacing its branch queue system with a hybrid approach: kiosk hardware under phase gates and a mobile app delivered in sprints. The matrix below uses the scale Unaware < Resistant < Neutral < Supportive < Leading (one step = one level). Work out how many stakeholders need action (C differs from D) and the largest gap in levels, then choose the engagement approach and the next step.",
+      vi: "Một ngân hàng thay hệ thống xếp hàng tại chi nhánh theo cách tiếp cận lai: kiosk phần cứng theo cổng giai đoạn và ứng dụng di động giao theo sprint. Ma trận dưới đây dùng thang Chưa biết < Phản đối < Trung lập < Ủng hộ < Dẫn dắt (một bước = một bậc). Tìm số bên liên quan cần hành động (C khác D) và khoảng cách lớn nhất tính theo bậc, rồi chọn cách gắn kết và bước tiếp theo."
+    },
+    sheet: {
+      title: { en: "Stakeholder engagement assessment matrix", vi: "Ma trận đánh giá mức độ gắn kết của bên liên quan" },
+      head: [{ en: "Stakeholder", vi: "Bên liên quan" }, { en: "Current (C)", vi: "Hiện tại (C)" }, { en: "Desired (D)", vi: "Mong muốn (D)" }],
+      rows: [
+        [{ en: "Branch network director", vi: "Giám đốc mạng lưới chi nhánh" }, { en: "Supportive", vi: "Ủng hộ" }, { en: "Leading", vi: "Dẫn dắt" }],
+        [{ en: "Finance controller", vi: "Kiểm soát tài chính" }, { en: "Neutral", vi: "Trung lập" }, { en: "Supportive", vi: "Ủng hộ" }],
+        [{ en: "Staff union representative", vi: "Đại diện công đoàn nhân viên" }, { en: "Resistant", vi: "Phản đối" }, { en: "Supportive", vi: "Ủng hộ" }],
+        [{ en: "Information security lead", vi: "Trưởng an toàn thông tin" }, { en: "Unaware", vi: "Chưa biết" }, { en: "Supportive", vi: "Ủng hộ" }],
+        [{ en: "Facilities manager", vi: "Quản lý cơ sở vật chất" }, { en: "Neutral", vi: "Trung lập" }, { en: "Neutral", vi: "Trung lập" }],
+        [{ en: "Customer service head", vi: "Trưởng chăm sóc khách hàng" }, { en: "Supportive", vi: "Ủng hộ" }, { en: "Supportive", vi: "Ủng hộ" }]
+      ]
+    },
+    vars: {},
+    blanks: [
+      { kind: "num", label: { en: "Stakeholders needing action", vi: "Số bên liên quan cần hành động" }, a: 4, tol: 0.5, unit: "", f: "6-2" },
+      { kind: "num", label: { en: "Largest gap (levels)", vi: "Khoảng cách lớn nhất (bậc)" }, a: 3, tol: 0.5, unit: "levels", f: "4-1" },
+      { kind: "pick", label: { en: "Best approach for the stakeholder with the largest gap?", vi: "Cách tiếp cận tốt nhất cho bên có khoảng cách lớn nhất?" }, opts: [
+        { en: "Escalate to the sponsor and ask for an order to support the project", vi: "Leo thang lên nhà tài trợ và yêu cầu ra lệnh ủng hộ dự án" },
+        { en: "Brief them one to one first, then invite them to sprint and gate reviews", vi: "Trước hết trao đổi riêng, sau đó mời họ dự sprint review và họp cổng" },
+        { en: "Add them to the weekly status email and expect support to follow", vi: "Thêm họ vào email trạng thái hằng tuần và chờ sự ủng hộ tự đến" },
+        { en: "Keep them on minimal monitoring until they ask to be involved", vi: "Chỉ theo dõi tối thiểu cho đến khi họ tự yêu cầu tham gia" } ], a: 1 },
+      { kind: "pick", label: { en: "What should the project manager do next with the matrix?", vi: "Người quản lý dự án nên làm gì tiếp theo với ma trận?" }, opts: [
+        { en: "Archive the matrix, since only four of six stakeholders show a gap", vi: "Lưu trữ ma trận vì chỉ bốn trên sáu bên liên quan có khoảng cách" },
+        { en: "Lower each desired level to match the current level and close the gaps", vi: "Hạ mức mong muốn xuống bằng mức hiện tại để xóa các khoảng cách" },
+        { en: "Wait until every stakeholder reaches the desired level before acting", vi: "Chờ mọi bên đạt mức mong muốn rồi mới hành động" },
+        { en: "Add actions and owners to the engagement plan; reassess C at each review", vi: "Thêm hành động và người phụ trách vào kế hoạch gắn kết; đánh giá lại C ở mỗi kỳ review" } ], a: 3 }
+    ],
+    exp: "Các khoảng cách (C → D): giám đốc mạng lưới Supportive → Leading = 1; kiểm soát tài chính Neutral → Supportive = 1; đại diện công đoàn Resistant → Supportive = 2; trưởng an toàn thông tin Unaware → Supportive = 3; hai bên còn lại bằng 0. Có 6 − 2 = 4 bên cần hành động và khoảng cách lớn nhất là 4 − 1 = 3 bậc (Unaware là bậc 1, Supportive là bậc 4). Với bên chưa biết đến dự án, bước đầu là nâng nhận thức bằng trao đổi trực tiếp rồi mời họ vào sprint review và họp cổng; leo thang ra lệnh làm mất thiện chí, email một chiều không đủ, còn theo dõi tối thiểu bỏ rủi ro an toàn thông tin. Bước tiếp theo là đưa hành động và người phụ trách vào kế hoạch gắn kết bên liên quan rồi đánh giá lại định kỳ; lưu trữ, hạ D cho khớp C hay chờ đạt D đều không giải quyết khoảng cách."
+  },
+  {
+    id: "W005", domain: "people", area: "resource", topic: "Năng lực hiệu dụng khi thành viên mới vào nhóm Scrum", type: "practicum",
+    q: {
+      en: "A Scrum team of four developers delivers 32 SP per sprint. A fifth developer joins before Sprint 1 and is expected to reach 8 SP per sprint. Her output is 0, 4 and 8 SP in Sprints 1 to 3, and an experienced member loses 2 SP of own output per sprint to mentoring in Sprints 1 and 2. Effective capacity = baseline - mentoring time lost + new member's output. Complete the table, then choose the correct statement.",
+      vi: "Một nhóm Scrum bốn developer giao 32 SP mỗi sprint. Developer thứ năm gia nhập trước Sprint 1 và dự kiến đạt 8 SP mỗi sprint. Sản lượng của chị lần lượt là 0, 4 và 8 SP ở Sprint 1 đến 3, và một thành viên giàu kinh nghiệm mất 2 SP sản lượng riêng mỗi sprint cho việc kèm cặp ở Sprint 1 và 2. Năng lực hiệu dụng = nền - thời gian kèm cặp bị mất + sản lượng thành viên mới. Hoàn thành bảng, rồi chọn nhận định đúng."
+    },
+    sheet: {
+      title: { en: "Effective capacity (SP)", vi: "Năng lực hiệu dụng (SP)" },
+      head: [{ en: "Sprint", vi: "Sprint" }, { en: "Baseline (4 devs)", vi: "Nền (4 dev)" }, { en: "Mentoring lost", vi: "Mất do kèm cặp" }, { en: "New member output", vi: "Sản lượng thành viên mới" }, { en: "Effective capacity", vi: "Năng lực hiệu dụng" }],
+      rows: [
+        [{ en: "Sprint 1", vi: "Sprint 1" }, "32", "2", "0", { b: 0 }],
+        [{ en: "Sprint 2", vi: "Sprint 2" }, "32", "2", "4", { b: 1 }],
+        [{ en: "Sprint 3", vi: "Sprint 3" }, "32", "0", "8", "40"]
+      ]
+    },
+    vars: {},
+    blanks: [
+      { kind: "num", label: { en: "Sprint 1 effective capacity", vi: "Năng lực hiệu dụng Sprint 1" }, a: 30, tol: 0.5, unit: "SP", f: "32-2+0" },
+      { kind: "num", label: { en: "Sprint 2 effective capacity", vi: "Năng lực hiệu dụng Sprint 2" }, a: 34, tol: 0.5, unit: "SP", f: "32-2+4" },
+      { kind: "num", label: { en: "Total capacity, Sprints 1-3", vi: "Tổng năng lực Sprint 1-3" }, a: 104, tol: 0.5, unit: "SP", f: "30+34+40" },
+      { kind: "pick", label: { en: "Which statement is correct?", vi: "Nhận định nào đúng?" }, opts: [
+        { en: "Capacity dips in Sprint 1 due to mentoring time; it recovers after ramp-up", vi: "Năng lực giảm ở Sprint 1 vì kèm cặp tốn thời gian; lợi ích đến sau khi quen việc" },
+        { en: "Capacity rises at once by the new member's full usual 8 SP", vi: "Năng lực tăng ngay đúng 8 SP bình thường của thành viên mới" },
+        { en: "Capacity stays at 32 SP because new and existing output always cancel out", vi: "Năng lực giữ 32 SP vì sản lượng người mới và người cũ luôn triệt tiêu nhau" },
+        { en: "Mentoring time is overhead and should be left out of capacity planning", vi: "Thời gian kèm cặp là chi phí chung và nên loại khỏi kế hoạch năng lực" } ], a: 0 }
+    ],
+    exp: "Sprint 1: 32 − 2 + 0 = 30 SP. Sprint 2: 32 − 2 + 4 = 34 SP. Sprint 3: 32 − 0 + 8 = 40 SP. Tổng ba sprint = 30 + 34 + 40 = 104 SP (so với 96 SP nếu giữ nhóm bốn người). Kết quả minh họa tinh thần của Brooks's law: thêm người không tăng năng lực ngay mà còn làm giảm ở sprint đầu (30 < 32) vì người cũ mất thời gian kèm cặp; lợi ích chỉ xuất hiện khi thành viên mới đã quen việc. Vì vậy nhận định đúng là năng lực giảm ở Sprint 1 rồi mới tăng. Cho rằng năng lực tăng ngay đủ 8 SP bỏ qua đường cong học tập; cho rằng hai phần luôn triệt tiêu là không có cơ sở; loại thời gian kèm cặp khỏi kế hoạch làm dự báo quá lạc quan."
+  },
+  {
+    id: "W006", domain: "people", area: "communications", topic: "Điểm hài lòng gia quyền và báo cáo trạng thái đúng hạn", type: "practicum",
+    q: {
+      en: "A project manager surveys 50 stakeholders at the end of a quarter (ratings 1 to 5, 5 = very satisfied). Of the 24 weekly status reports due in the quarter, 18 reached stakeholders by the agreed deadline. The target satisfaction score is 4.2. Compute the weighted average rating (one decimal), the on-time percentage (whole number) and the target gap (target minus actual, one decimal), then choose the corrective action.",
+      vi: "Một người quản lý dự án khảo sát 50 bên liên quan vào cuối quý (điểm 1 đến 5, 5 = rất hài lòng). Trong 24 báo cáo trạng thái hằng tuần của quý, có 18 báo cáo đến tay bên liên quan đúng hạn đã thỏa thuận. Điểm hài lòng mục tiêu là 4,2. Tính điểm trung bình gia quyền (một chữ số thập phân), tỷ lệ đúng hạn (số nguyên) và độ chênh so với mục tiêu (mục tiêu trừ thực tế, một chữ số thập phân), rồi chọn hành động khắc phục."
+    },
+    sheet: {
+      title: { en: "Satisfaction survey results (50 responses)", vi: "Kết quả khảo sát mức hài lòng (50 phiếu)" },
+      head: [{ en: "Rating", vi: "Điểm" }, { en: "Votes", vi: "Số phiếu" }],
+      rows: [
+        ["1", "2"],
+        ["2", "4"],
+        ["3", "10"],
+        ["4", "20"],
+        ["5", "14"],
+        [{ en: "Weighted average rating", vi: "Điểm trung bình gia quyền" }, { b: 0 }]
+      ]
+    },
+    vars: {},
+    blanks: [
+      { kind: "num", label: { en: "Weighted average rating", vi: "Điểm trung bình gia quyền" }, a: 3.8, tol: 0.06, unit: "", f: "(1*2+2*4+3*10+4*20+5*14)/50" },
+      { kind: "num", label: { en: "Status reports on time", vi: "Báo cáo trạng thái đúng hạn" }, a: 75, tol: 0.5, unit: "%", f: "18/24*100" },
+      { kind: "num", label: { en: "Gap to target (target minus actual)", vi: "Độ chênh so với mục tiêu (mục tiêu trừ thực tế)" }, a: 0.4, tol: 0.06, unit: "", f: "4.2-3.8" },
+      { kind: "pick", label: { en: "Which corrective action is most appropriate?", vi: "Hành động khắc phục nào phù hợp nhất?" }, opts: [
+        { en: "Accept the result, since 3.8 is above the scale midpoint of 3", vi: "Chấp nhận kết quả vì 3,8 cao hơn điểm giữa thang là 3" },
+        { en: "Send reports more often to all stakeholders, whatever they prefer", vi: "Gửi báo cáo thường xuyên hơn cho mọi bên, bất kể họ muốn gì" },
+        { en: "Find what drives the low ratings, fix the late reports, and re-measure", vi: "Tìm nguyên nhân điểm thấp, khắc phục báo cáo trễ rồi đo lại" },
+        { en: "Drop the 1 and 2 ratings as outliers so the average meets the target", vi: "Loại các điểm 1 và 2 như giá trị ngoại lai để trung bình đạt mục tiêu" } ], a: 2 }
+    ],
+    exp: "Điểm gia quyền = (1×2 + 2×4 + 3×10 + 4×20 + 5×14) / 50 = (2 + 8 + 30 + 80 + 70) / 50 = 190 / 50 = 3,8. Tỷ lệ báo cáo đúng hạn = 18 / 24 × 100 = 75%. Độ chênh = 4,2 − 3,8 = 0,4. Mức hài lòng dưới mục tiêu và một phần tư báo cáo trễ là tín hiệu cần giám sát và điều chỉnh truyền thông: tìm hiểu nguyên nhân điểm thấp với các bên liên quan, khắc phục việc nộp trễ (có thể điều chỉnh định dạng, tần suất, người chuẩn bị) rồi đo lại kỳ sau. Chấp nhận kết quả chỉ vì cao hơn điểm giữa thang là bỏ qua mục tiêu; tăng tần suất cho mọi người có thể gây quá tải thông tin; loại điểm thấp là làm sai lệch dữ liệu, thiếu trung thực."
+  },
+  {
+    id: "W007", domain: "people", area: "stakeholder", topic: "Điểm ưu tiên quyền lực nhân mức quan tâm", type: "practicum",
+    q: {
+      en: "For a light-rail extension, a project manager scores each stakeholder for power and interest on a scale of 1 to 5. Priority score = power x interest. Complete the table (whole numbers), then choose the engagement strategy for the stakeholder with the highest score.",
+      vi: "Với dự án mở rộng tuyến đường sắt nhẹ, người quản lý dự án chấm điểm quyền lực và mức quan tâm của từng bên liên quan theo thang 1 đến 5. Điểm ưu tiên = quyền lực x mức quan tâm. Hoàn thành bảng (số nguyên), rồi chọn chiến lược gắn kết cho bên có điểm cao nhất."
+    },
+    sheet: {
+      title: { en: "Power-interest scoring", vi: "Chấm điểm quyền lực - mức quan tâm" },
+      head: [{ en: "Stakeholder", vi: "Bên liên quan" }, { en: "Power", vi: "Quyền lực" }, { en: "Interest", vi: "Quan tâm" }, { en: "Priority score", vi: "Điểm ưu tiên" }],
+      rows: [
+        [{ en: "Provincial transport authority", vi: "Cơ quan giao thông cấp tỉnh" }, "5", "4", { b: 0 }],
+        [{ en: "Neighbourhood association", vi: "Hội cư dân khu phố" }, "2", "5", { b: 1 }],
+        [{ en: "Equipment supplier", vi: "Nhà cung cấp thiết bị" }, "4", "2", { b: 2 }]
+      ]
+    },
+    vars: {},
+    blanks: [
+      { kind: "num", label: { en: "Transport authority score", vi: "Điểm cơ quan giao thông" }, a: 20, tol: 0.5, unit: "", f: "5*4" },
+      { kind: "num", label: { en: "Neighbourhood association score", vi: "Điểm hội cư dân" }, a: 10, tol: 0.5, unit: "", f: "2*5" },
+      { kind: "num", label: { en: "Equipment supplier score", vi: "Điểm nhà cung cấp thiết bị" }, a: 8, tol: 0.5, unit: "", f: "4*2" },
+      { kind: "pick", label: { en: "Which strategy fits the highest-scoring stakeholder?", vi: "Chiến lược nào phù hợp với bên có điểm cao nhất?" }, opts: [
+        { en: "Manage closely: engage often and involve them in key decisions", vi: "Quản lý chặt chẽ: gắn kết thường xuyên và đưa vào các quyết định chính" },
+        { en: "Keep informed: send periodic updates and ask for feedback", vi: "Thông tin định kỳ: gửi cập nhật định kỳ và xin phản hồi" },
+        { en: "Monitor: track with minimal effort and no regular contact", vi: "Theo dõi: giám sát tối thiểu và không liên hệ thường xuyên" },
+        { en: "Keep satisfied: brief them occasionally and avoid detailed contact", vi: "Làm hài lòng: thỉnh thoảng thông báo và tránh trao đổi chi tiết" } ], a: 0 }
+    ],
+    exp: "Điểm ưu tiên = quyền lực × mức quan tâm: cơ quan giao thông 5 × 4 = 20; hội cư dân 2 × 5 = 10; nhà cung cấp thiết bị 4 × 2 = 8. Bên có điểm cao nhất là cơ quan giao thông với quyền lực cao và mức quan tâm cao, nằm ở góc «quyền lực cao – quan tâm cao» của lưới quyền lực/quan tâm nên chiến lược đúng là quản lý chặt chẽ (gắn kết thường xuyên, đưa vào quyết định). «Thông tin định kỳ» dành cho quyền lực thấp – quan tâm cao (như hội cư dân); «làm hài lòng» dành cho quyền lực cao – quan tâm thấp (như nhà cung cấp); «theo dõi» dành cho quyền lực thấp – quan tâm thấp."
+  },
+  {
+    id: "W008", domain: "people", area: "resource", topic: "Velocity bình quân theo đầu người sau khi mất một thành viên", type: "practicum",
+    q: {
+      en: "A Scrum team's velocity and size are shown below. After Sprint 5 one developer moves to another product, leaving 5 people. In Sprint 6 members openly argue about who does what and challenge the working agreement. Compute the average velocity per person per sprint (whole SP), then forecast Sprint 6 velocity assuming the per-person rate holds (whole SP). Then choose the Tuckman stage and the retrospective focus.",
+      vi: "Bảng dưới đây cho velocity và quy mô của một nhóm Scrum. Sau Sprint 5, một developer chuyển sang sản phẩm khác, còn lại 5 người. Ở Sprint 6 các thành viên tranh luận công khai về việc ai làm gì và đặt lại câu hỏi với working agreement. Tính velocity trung bình trên mỗi người mỗi sprint (SP nguyên), rồi dự báo velocity Sprint 6 nếu tỷ lệ trên mỗi người giữ nguyên (SP nguyên). Sau đó chọn giai đoạn Tuckman và trọng tâm của retrospective."
+    },
+    sheet: {
+      title: { en: "Velocity history", vi: "Lịch sử velocity" },
+      head: [{ en: "Sprint", vi: "Sprint" }, { en: "Team size", vi: "Quy mô nhóm" }, { en: "Velocity (SP)", vi: "Velocity (SP)" }],
+      rows: [
+        [{ en: "Sprint 1", vi: "Sprint 1" }, "6", "48"],
+        [{ en: "Sprint 2", vi: "Sprint 2" }, "6", "54"],
+        [{ en: "Sprint 3", vi: "Sprint 3" }, "6", "42"],
+        [{ en: "Sprint 4", vi: "Sprint 4" }, "6", "48"],
+        [{ en: "Sprint 5", vi: "Sprint 5" }, "6", "48"]
+      ]
+    },
+    vars: { VT: 240, PS: 30 },
+    blanks: [
+      { kind: "num", label: { en: "Average velocity per person per sprint", vi: "Velocity trung bình mỗi người mỗi sprint" }, a: 8, tol: 0.5, unit: "SP", f: "VT/PS" },
+      { kind: "num", label: { en: "Forecast velocity for Sprint 6 (5 people)", vi: "Velocity dự báo Sprint 6 (5 người)" }, a: 40, tol: 0.5, unit: "SP", f: "VT/PS*5" },
+      { kind: "pick", label: { en: "Which Tuckman stage does the team show?", vi: "Nhóm đang ở giai đoạn Tuckman nào?" }, opts: [
+        { en: "Forming: members are polite and still learning each other's roles", vi: "Forming: các thành viên lịch sự và còn đang tìm hiểu vai trò của nhau" },
+        { en: "Norming: members agree on ways of working and support one another", vi: "Norming: các thành viên thống nhất cách làm việc và hỗ trợ lẫn nhau" },
+        { en: "Performing: the team is autonomous and delivers at a high, stable pace", vi: "Performing: nhóm tự chủ và giao hàng ở nhịp cao, ổn định" },
+        { en: "Storming: members openly challenge each other's roles and working agreement", vi: "Storming: các thành viên công khai thách thức vai trò và working agreement của nhau" } ], a: 3 },
+      { kind: "pick", label: { en: "What should the next retrospective focus on?", vi: "Retrospective tiếp theo nên tập trung vào điều gì?" }, opts: [
+        { en: "Setting a higher velocity target to recover the lost story points", vi: "Đặt mục tiêu velocity cao hơn để bù số story point đã mất" },
+        { en: "Agreeing on roles, task ownership and the working agreement for five people", vi: "Thống nhất vai trò, quyền nhận việc và working agreement cho năm người" },
+        { en: "Having the Scrum Master assign each task to stop the disagreements", vi: "Để Scrum Master giao từng việc nhằm chấm dứt bất đồng" },
+        { en: "Reviewing only technical debt and leaving team behaviour untouched", vi: "Chỉ xem xét nợ kỹ thuật và không đụng đến hành vi của nhóm" } ], a: 1 }
+    ],
+    exp: "Tổng velocity = 48 + 54 + 42 + 48 + 48 = 240 SP; tổng người-sprint = 6 × 5 = 30. Velocity trung bình mỗi người = 240 / 30 = 8 SP. Với 5 người, dự báo Sprint 6 = 5 × 8 = 40 SP (thấp hơn mức 48 SP khi còn sáu người, nên không thể giữ cam kết cũ). Khi thành phần nhóm đổi và các thành viên công khai tranh luận về vai trò và working agreement, nhóm đang ở giai đoạn Storming của Tuckman (Forming là lịch sự và dè dặt; Norming là đã đồng thuận; Performing là tự chủ và ổn định). Retrospective nên tập trung thống nhất lại vai trò, cách nhận việc và working agreement cho nhóm năm người. Đặt mục tiêu velocity cao hơn tạo áp lực lên nhóm đang căng thẳng; để Scrum Master giao việc trái nguyên tắc tự tổ chức; chỉ nói nợ kỹ thuật bỏ qua nguyên nhân thật."
+  },
+  {
+    id: "W009", domain: "process", area: "cost", topic: "Earned value: tổng hợp bảng trạng thái, tính CPI / SPI", type: "practicum",
+    q: {
+      en: "You manage the build of a mobile banking app. Complete the cumulative status sheet at the end of Month 4 (amounts in USD thousand), then interpret it. Round CPI and SPI to two decimals.",
+      vi: "Anh/chị quản lý dự án xây dựng ứng dụng ngân hàng di động. Hoàn thành bảng trạng thái lũy kế cuối Tháng 4 (đơn vị nghìn USD), rồi đọc kết quả. Làm tròn CPI và SPI đến hai chữ số thập phân."
+    },
+    sheet: {
+      title: { en: "Status at end of Month 4 (USD thousand)", vi: "Trạng thái cuối Tháng 4 (nghìn USD)" },
+      head: [{ en: "Work package", vi: "Gói công việc" }, "PV", "EV", "AC"],
+      rows: [
+        [{ en: "Design", vi: "Thiết kế" }, "60", "60", "66"],
+        [{ en: "Build", vi: "Xây dựng" }, "100", "80", "100"],
+        [{ en: "Test", vi: "Kiểm thử" }, "40", "20", "24"],
+        [{ en: "Total", vi: "Tổng" }, { b: 0 }, { b: 1 }, { b: 2 }]
+      ]
+    },
+    vars: { PVT: 200, EVT: 160, ACT: 190 },
+    blanks: [
+      { kind: "num", label: { en: "Total PV", vi: "Tổng PV" }, a: 200, tol: 0.5, unit: "", f: "60+100+40" },
+      { kind: "num", label: { en: "Total EV", vi: "Tổng EV" }, a: 160, tol: 0.5, unit: "", f: "60+80+20" },
+      { kind: "num", label: { en: "Total AC", vi: "Tổng AC" }, a: 190, tol: 0.5, unit: "", f: "66+100+24" },
+      { kind: "num", label: { en: "CPI (cost performance index)", vi: "CPI (chỉ số hiệu quả chi phí)" }, a: 0.84, tol: 0.006, unit: "", f: "EVT/ACT" },
+      { kind: "num", label: { en: "SPI (schedule performance index)", vi: "SPI (chỉ số hiệu quả tiến độ)" }, a: 0.8, tol: 0.006, unit: "", f: "EVT/PVT" },
+      { kind: "pick", label: { en: "What does the status show?", vi: "Trạng thái cho thấy điều gì?" }, opts: [
+        { en: "Under budget and ahead of schedule", vi: "Dưới ngân sách và vượt tiến độ" },
+        { en: "Over budget but ahead of schedule", vi: "Vượt ngân sách nhưng vượt tiến độ" },
+        { en: "Over budget and behind schedule", vi: "Vượt ngân sách và chậm tiến độ" },
+        { en: "Under budget but behind schedule", vi: "Dưới ngân sách nhưng chậm tiến độ" } ], a: 2 }
+    ],
+    exp: "Các tổng: PV = 60 + 100 + 40 = 200; EV = 60 + 80 + 20 = 160; AC = 66 + 100 + 24 = 190 (nghìn USD). CPI = EV / AC = 160 / 190 = 0,84, nhỏ hơn 1 nên dự án đang vượt ngân sách. SPI = EV / PV = 160 / 200 = 0,80, nhỏ hơn 1 nên dự án đang chậm tiến độ. Hai chỉ số cùng dưới 1 nên trạng thái đúng là vượt ngân sách và chậm tiến độ."
+  },
+  {
+    id: "W010", domain: "process", area: "cost", topic: "Thực hành: dự báo EAC, ETC, VAC cho công trình sau sự cố lũ đơn lẻ", type: "practicum",
+    q: {
+      en: "You manage the construction of a cold-storage warehouse in the Mekong Delta. A one-time flood repair caused the overrun to date, and the remaining work is expected to cost what was budgeted. Using the status below (USD thousand), calculate CPI to two decimals, then the forecasts that fit this situation. Round other results to the nearest whole number.",
+      vi: "Anh/chị quản lý dự án xây kho lạnh ở Đồng bằng sông Cửu Long. Khoản chi vượt đến nay do một lần sửa chữa sau lũ, phần việc còn lại dự kiến tốn đúng bằng ngân sách. Dùng trạng thái dưới đây (nghìn USD), tính CPI đến hai chữ số thập phân, rồi các dự báo phù hợp với tình huống này. Các kết quả khác làm tròn đến số nguyên."
+    },
+    sheet: {
+      title: { en: "Cumulative status (USD thousand)", vi: "Trạng thái lũy kế (nghìn USD)" },
+      head: [{ en: "Work package", vi: "Gói công việc" }, "BAC", "EV", "AC"],
+      rows: [
+        [{ en: "Survey and permits", vi: "Khảo sát và giấy phép" }, "100", "100", "120"],
+        [{ en: "Foundation", vi: "Móng" }, "300", "200", "250"],
+        [{ en: "Steel frame", vi: "Khung thép" }, "400", "100", "130"],
+        [{ en: "Total", vi: "Tổng" }, "800", "400", "500"]
+      ]
+    },
+    vars: { BAC: 800, EVT: 400, ACT: 500 },
+    blanks: [
+      { kind: "num", label: { en: "CPI", vi: "CPI" }, a: 0.8, tol: 0.006, unit: "", f: "EVT/ACT" },
+      { kind: "num", label: { en: "EAC for a one-time variance", vi: "EAC khi chênh lệch chỉ một lần" }, a: 900, tol: 0.5, unit: "", f: "ACT+BAC-EVT" },
+      { kind: "num", label: { en: "ETC", vi: "ETC" }, a: 400, tol: 0.5, unit: "", f: "(ACT+BAC-EVT)-ACT" },
+      { kind: "num", label: { en: "VAC (negative if over budget)", vi: "VAC (âm nếu vượt ngân sách)" }, a: -100, tol: 0.5, unit: "", f: "BAC-(ACT+BAC-EVT)" },
+      { kind: "pick", label: { en: "Which EAC formula fits this situation?", vi: "Công thức EAC nào phù hợp tình huống này?" }, opts: [
+        { en: "EAC = BAC / CPI, because the overrun rate will continue to the end", vi: "EAC = BAC / CPI, vì tỷ lệ vượt chi sẽ tiếp diễn đến cuối dự án" },
+        { en: "EAC = AC + (BAC - EV), because the overrun is a one-time event", vi: "EAC = AC + (BAC - EV), vì khoản vượt chi chỉ xảy ra một lần" },
+        { en: "EAC = AC + bottom-up ETC, because the original budget is no longer valid", vi: "EAC = AC + ETC lập từ dưới lên, vì ngân sách gốc không còn hợp lệ" },
+        { en: "EAC = BAC / (CPI x SPI), because schedule pressure will drive cost", vi: "EAC = BAC / (CPI x SPI), vì áp lực tiến độ sẽ đẩy chi phí" } ], a: 1 }
+    ],
+    exp: "CPI = EV / AC = 400 / 500 = 0,80 (tổng EV = 100 + 200 + 100 = 400; tổng AC = 120 + 250 + 130 = 500). Vì khoản vượt chi (AC - EV = 100) là sự cố một lần và phần việc còn lại dự kiến theo đúng ngân sách, dùng EAC = AC + (BAC - EV) = 500 + (800 - 400) = 900. ETC = EAC - AC = 900 - 500 = 400, đúng bằng phần ngân sách chưa hoàn thành (BAC - EV). VAC = BAC - EAC = 800 - 900 = -100, nghĩa là dự báo vượt ngân sách 100 nghìn USD. BAC / CPI = 800 / 0,80 = 1.000 chỉ đúng khi hiệu quả chi phí hiện tại sẽ lặp lại, sai trong tình huống này. EAC dựa trên ETC từ dưới lên dùng khi ước tính gốc không còn đáng tin, còn BAC / (CPI x SPI) dùng khi cả chi phí lẫn tiến độ cùng tác động; cả hai đều không được đề bài gợi ý."
+  },
+  {
+    id: "W011", domain: "process", area: "schedule", topic: "Thực hành: thời lượng kỳ vọng và độ lệch chuẩn của đường găng ba điểm", type: "practicum",
+    q: {
+      en: "A hospital in Singapore is validating a new imaging system. The three sequential activities below form the critical path, with three-point estimates in days. Calculate the expected duration of the path and its standard deviation (square root of the sum of the activity variances), then the upper end of the range one standard deviation above the expected duration.",
+      vi: "Một bệnh viện ở Singapore đang thẩm định hệ thống chẩn đoán hình ảnh mới. Ba hoạt động nối tiếp dưới đây tạo thành đường găng, với ước tính ba điểm tính theo ngày. Tính thời lượng kỳ vọng của đường găng và độ lệch chuẩn của nó (căn bậc hai tổng phương sai các hoạt động), rồi cận trên của khoảng cách thời lượng kỳ vọng một độ lệch chuẩn."
+    },
+    sheet: {
+      title: { en: "Three-point estimates (days)", vi: "Ước tính ba điểm (ngày)" },
+      head: [{ en: "Activity", vi: "Hoạt động" }, { en: "Optimistic (O)", vi: "Lạc quan (O)" }, { en: "Most likely (M)", vi: "Khả dĩ nhất (M)" }, { en: "Pessimistic (P)", vi: "Bi quan (P)" }],
+      rows: [
+        [{ en: "Install equipment", vi: "Lắp đặt thiết bị" }, "4", "7", "10"],
+        [{ en: "Calibrate", vi: "Hiệu chuẩn" }, "6", "12", "18"],
+        [{ en: "Clinical trial run", vi: "Chạy thử lâm sàng" }, "10", "16", "22"]
+      ]
+    },
+    vars: { TE: 35, SD: 3 },
+    blanks: [
+      { kind: "num", label: { en: "Expected duration of the path (days)", vi: "Thời lượng kỳ vọng của đường găng (ngày)" }, a: 35, tol: 0.5, unit: "days", f: "(4+4*7+10)/6+(6+4*12+18)/6+(10+4*16+22)/6" },
+      { kind: "num", label: { en: "Standard deviation of the path (days)", vi: "Độ lệch chuẩn của đường găng (ngày)" }, a: 3, tol: 0.5, unit: "days", f: "sqrt(((10-4)/6)^2+((18-6)/6)^2+((22-10)/6)^2)" },
+      { kind: "num", label: { en: "Expected duration + 1 standard deviation (days)", vi: "Thời lượng kỳ vọng + 1 độ lệch chuẩn (ngày)" }, a: 38, tol: 0.5, unit: "days", f: "TE+SD" },
+      { kind: "pick", label: { en: "Which statement is correct?", vi: "Nhận định nào đúng?" }, opts: [
+        { en: "About 95% chance of finishing between 32 and 38 days", vi: "Khoảng 95% khả năng hoàn thành trong 32 đến 38 ngày" },
+        { en: "About 68% chance of finishing within 35 days", vi: "Khoảng 68% khả năng hoàn thành trong vòng 35 ngày" },
+        { en: "About 99.7% chance of finishing between 32 and 38 days", vi: "Khoảng 99,7% khả năng hoàn thành trong 32 đến 38 ngày" },
+        { en: "About 68% chance of finishing between 32 and 38 days", vi: "Khoảng 68% khả năng hoàn thành trong 32 đến 38 ngày" } ], a: 3 }
+    ],
+    exp: "Thời lượng kỳ vọng mỗi hoạt động = (O + 4M + P) / 6: lắp đặt = (4 + 28 + 10) / 6 = 7; hiệu chuẩn = (6 + 48 + 18) / 6 = 12; chạy thử = (10 + 64 + 22) / 6 = 16. Cả đường = 7 + 12 + 16 = 35 ngày. Độ lệch chuẩn mỗi hoạt động = (P - O) / 6 nên phương sai lần lượt là 1, 4 và 4; tổng phương sai = 9 và độ lệch chuẩn của đường = căn 9 = 3 ngày. Cận trên một độ lệch chuẩn = 35 + 3 = 38 ngày. Khoảng ±1 độ lệch chuẩn (32 đến 38 ngày) có xác suất khoảng 68%. Khoảng ±2 độ lệch chuẩn là khoảng 95% và ±3 độ lệch chuẩn là khoảng 99,7%; còn 35 ngày là giá trị kỳ vọng nên xác suất xong trong vòng 35 ngày chỉ khoảng 50%."
+  },
+  {
+    id: "W012", domain: "process", area: "schedule", topic: "Thực hành: lập bảng CPM tiến và lùi cho sáu hoạt động", type: "practicum",
+    q: {
+      en: "You schedule a rooftop solar installation in Queensland. Durations are in days and the finish-to-start dependencies are shown below. Run the forward and backward pass to answer: the early finish of activity D, the late start of activity E, and the total float of activity C. Then identify the critical path and the project duration.",
+      vi: "Anh/chị lập tiến độ lắp điện mặt trời trên mái ở Queensland. Thời lượng tính theo ngày và các quan hệ phụ thuộc kết thúc-bắt đầu như bảng dưới. Chạy lượt tiến và lượt lùi để trả lời: thời điểm kết thúc sớm của hoạt động D, thời điểm bắt đầu muộn của hoạt động E, và float tổng của hoạt động C. Sau đó xác định đường găng và thời gian dự án."
+    },
+    sheet: {
+      title: { en: "Activities and dependencies", vi: "Hoạt động và quan hệ phụ thuộc" },
+      head: [{ en: "Activity", vi: "Hoạt động" }, { en: "Duration (days)", vi: "Thời lượng (ngày)" }, { en: "Predecessors", vi: "Hoạt động trước" }],
+      rows: [
+        [{ en: "A - Obtain permit", vi: "A - Xin giấy phép" }, "3", { en: "None", vi: "Không có" }],
+        [{ en: "B - Order inverters", vi: "B - Đặt mua biến tần" }, "4", "A"],
+        [{ en: "C - Prepare mounting frames", vi: "C - Chuẩn bị khung đỡ" }, "5", "A"],
+        [{ en: "D - Install inverters", vi: "D - Lắp biến tần" }, "5", "B"],
+        [{ en: "E - Lay cabling", vi: "E - Đi cáp" }, "2", "C"],
+        [{ en: "F - Commissioning", vi: "F - Nghiệm thu vận hành" }, "4", "D, E"]
+      ]
+    },
+    vars: {},
+    blanks: [
+      { kind: "num", label: { en: "Early finish of D (day)", vi: "Kết thúc sớm của D (ngày)" }, a: 12, tol: 0.5, unit: "", f: "3+4+5" },
+      { kind: "num", label: { en: "Late start of E (day)", vi: "Bắt đầu muộn của E (ngày)" }, a: 10, tol: 0.5, unit: "", f: "16-4-2" },
+      { kind: "num", label: { en: "Total float of C (days)", vi: "Float tổng của C (ngày)" }, a: 2, tol: 0.5, unit: "days", f: "(16-4-2-5)-3" },
+      { kind: "pick", label: { en: "Which path is critical, and how long is the project?", vi: "Đường nào là đường găng và dự án kéo dài bao lâu?" }, opts: [
+        { en: "A-B-D-F, 16 days", vi: "A-B-D-F, 16 ngày" },
+        { en: "A-C-E-F, 14 days", vi: "A-C-E-F, 14 ngày" },
+        { en: "A-B-D-F, 14 days", vi: "A-B-D-F, 14 ngày" },
+        { en: "A-C-E-F, 16 days", vi: "A-C-E-F, 16 ngày" } ], a: 0 }
+    ],
+    exp: "Lượt tiến: A 0-3; B 3-7; C 3-8; D 7-12 nên EF của D = 12; E 8-10; F bắt đầu khi cả D (12) và E (10) xong, tức ngày 12, kết thúc ngày 16. Dự án kéo dài 16 ngày. Lượt lùi: F có LS = 16 - 4 = 12; E có LF = 12 nên LS của E = 12 - 2 = 10; C có LF = 10 nên LS = 10 - 5 = 5. Float tổng của C = LS - ES = 5 - 3 = 2 ngày (E cũng có float 2 ngày). Đường A-B-D-F dài 3 + 4 + 5 + 4 = 16 ngày và có float 0 nên là đường găng; đường A-C-E-F chỉ dài 3 + 5 + 2 + 4 = 14 ngày. Đường găng là đường dài nhất, nên các phương án 14 ngày hoặc A-C-E-F dài 16 ngày đều sai."
+  },
+  {
+    id: "W013", domain: "process", area: "schedule", topic: "Thực hành: chọn hoạt động nén rẻ nhất và tính tổng chi phí mới", type: "practicum",
+    q: {
+      en: "A shopping-mall fit-out in Kuala Lumpur must open 4 days earlier. The four activities below are in sequence on the only critical path (36 days) and the other paths have enough float. Crash the cheapest activities first, within each activity's crash limit. Calculate the missing crash cost per day, the extra cost to shorten the project by 4 days, and the new total project cost (USD).",
+      vi: "Công trình hoàn thiện trung tâm thương mại ở Kuala Lumpur phải khai trương sớm hơn 4 ngày. Bốn hoạt động dưới đây nối tiếp nhau trên đường găng duy nhất (36 ngày) và các đường khác còn đủ float. Nén các hoạt động rẻ nhất trước, trong giới hạn nén của từng hoạt động. Tính chi phí nén mỗi ngày còn thiếu, chi phí tăng thêm để rút ngắn 4 ngày, và tổng chi phí dự án mới (USD)."
+    },
+    sheet: {
+      title: { en: "Critical activities (USD)", vi: "Hoạt động găng (USD)" },
+      head: [{ en: "Activity", vi: "Hoạt động" }, { en: "Normal days", vi: "Ngày thường" }, { en: "Normal cost", vi: "Chi phí thường" }, { en: "Crash days", vi: "Ngày nén" }, { en: "Crash cost", vi: "Chi phí nén" }, { en: "Crash cost per day", vi: "Chi phí nén mỗi ngày" }],
+      rows: [
+        ["A", "10", "20000", "8", "28000", "4000"],
+        ["B", "12", "30000", "9", "36000", { b: 0 }],
+        ["C", "8", "15000", "6", "18000", "1500"],
+        ["D", "6", "12000", "5", "15000", "3000"]
+      ]
+    },
+    vars: { NORM: 77000, EXTRA: 7000 },
+    blanks: [
+      { kind: "num", label: { en: "Crash cost per day of B", vi: "Chi phí nén mỗi ngày của B" }, a: 2000, tol: 0.5, unit: "USD", f: "(36000-30000)/(12-9)" },
+      { kind: "num", label: { en: "Extra cost to shorten by 4 days", vi: "Chi phí tăng thêm để rút ngắn 4 ngày" }, a: 7000, tol: 0.5, unit: "USD", f: "2*1500+2*2000" },
+      { kind: "num", label: { en: "New total project cost", vi: "Tổng chi phí dự án mới" }, a: 84000, tol: 0.5, unit: "USD", f: "NORM+EXTRA" },
+      { kind: "pick", label: { en: "Which activity should be crashed first?", vi: "Nên nén hoạt động nào trước?" }, opts: [
+        { en: "Activity B, because it can be shortened by the most days", vi: "Hoạt động B, vì có thể rút ngắn được nhiều ngày nhất" },
+        { en: "Activity D, because it has the shortest normal duration", vi: "Hoạt động D, vì có thời lượng thường ngắn nhất" },
+        { en: "Activity C, because it has the lowest crash cost per day", vi: "Hoạt động C, vì có chi phí nén mỗi ngày thấp nhất" },
+        { en: "Activity A, because it comes first on the path", vi: "Hoạt động A, vì đứng đầu trên đường găng" } ], a: 2 }
+    ],
+    exp: "Chi phí nén mỗi ngày = (chi phí nén - chi phí thường) / (số ngày rút ngắn được). Với B: (36.000 - 30.000) / (12 - 9) = 2.000 USD/ngày. Các hoạt động khác: A = (28.000 - 20.000) / 2 = 4.000; C = (18.000 - 15.000) / 2 = 1.500; D = (15.000 - 12.000) / 1 = 3.000. Thứ tự nén từ rẻ đến đắt là C (1.500), B (2.000), D (3.000), A (4.000). Rút ngắn 4 ngày: nén C tối đa 2 ngày (2 x 1.500 = 3.000), rồi nén B 2 ngày (2 x 2.000 = 4.000); chi phí tăng thêm = 7.000 USD. Tổng chi phí thường = 20.000 + 30.000 + 15.000 + 12.000 = 77.000, nên tổng mới = 77.000 + 7.000 = 84.000 USD. Nén hoạt động găng có chi phí mỗi ngày thấp nhất trước là nguyên tắc nén tiến độ; số ngày nén được nhiều, thời lượng ngắn hay thứ tự trên đường găng đều không phải tiêu chí chọn."
+  },
+  {
+    id: "W014", domain: "process", area: "schedule", topic: "Thực hành: dự báo số sprint phát hành theo khoảng velocity", type: "practicum",
+    q: {
+      en: "A Scrum team in a Malaysian telecom is building a customer billing portal. The Product Owner reports 258 story points left in the product backlog. Using the velocity of the last five sprints, calculate the average velocity, the number of sprints needed at that average, and the number needed if the team repeats its lowest velocity. Round the number of sprints up to a whole sprint.",
+      vi: "Một nhóm Scrum tại công ty viễn thông ở Malaysia đang xây cổng thanh toán cước cho khách hàng. Product Owner báo còn 258 story point trong product backlog. Dùng velocity của năm sprint gần nhất, tính velocity trung bình, số sprint cần theo mức trung bình đó, và số sprint cần nếu nhóm lặp lại velocity thấp nhất. Làm tròn lên số sprint thành số nguyên."
+    },
+    sheet: {
+      title: { en: "Velocity of the last five sprints (story points)", vi: "Velocity năm sprint gần nhất (story point)" },
+      head: [{ en: "Sprint", vi: "Sprint" }, { en: "Velocity (SP)", vi: "Velocity (SP)" }],
+      rows: [
+        [{ en: "Sprint 1", vi: "Sprint 1" }, "28"],
+        [{ en: "Sprint 2", vi: "Sprint 2" }, "32"],
+        [{ en: "Sprint 3", vi: "Sprint 3" }, "30"],
+        [{ en: "Sprint 4", vi: "Sprint 4" }, "26"],
+        [{ en: "Sprint 5", vi: "Sprint 5" }, "34"],
+        [{ en: "Average", vi: "Trung bình" }, { b: 0 }]
+      ]
+    },
+    vars: { BK: 258, AVG: 30 },
+    blanks: [
+      { kind: "num", label: { en: "Average velocity", vi: "Velocity trung bình" }, a: 30, tol: 0.5, unit: "SP", f: "(28+32+30+26+34)/5" },
+      { kind: "num", label: { en: "Sprints needed at average velocity (rounded up)", vi: "Số sprint cần theo velocity trung bình (làm tròn lên)" }, a: 9, tol: 0.5, unit: "sprints", f: "BK/AVG" },
+      { kind: "num", label: { en: "Sprints needed at lowest velocity (rounded up)", vi: "Số sprint cần theo velocity thấp nhất (làm tròn lên)" }, a: 10, tol: 0.5, unit: "sprints", f: "BK/26" },
+      { kind: "pick", label: { en: "Which message fits the sponsor best?", vi: "Thông điệp nào phù hợp nhất để gửi nhà tài trợ?" }, opts: [
+        { en: "Promise release in 9 sprints, since the average velocity makes it certain", vi: "Cam kết phát hành sau 9 sprint, vì velocity trung bình khiến điều đó chắc chắn" },
+        { en: "Share a 9-10 sprint range, state the assumptions, and update each sprint", vi: "Chia sẻ khoảng 9 đến 10 sprint, nêu giả định, và cập nhật sau mỗi sprint" },
+        { en: "Say the team will add overtime to guarantee the release in 9 sprints", vi: "Báo nhóm sẽ làm thêm giờ để bảo đảm phát hành trong 9 sprint" },
+        { en: "Report only the 10-sprint worst case and keep the average private", vi: "Chỉ báo kịch bản xấu nhất 10 sprint và không công bố mức trung bình" } ], a: 1 }
+    ],
+    exp: "Velocity trung bình = (28 + 32 + 30 + 26 + 34) / 5 = 150 / 5 = 30 SP. Số sprint theo mức trung bình = 258 / 30 = 8,6, làm tròn lên thành 9 sprint. Nếu nhóm lặp lại velocity thấp nhất (26 SP): 258 / 26 = 9,92, làm tròn lên thành 10 sprint. Velocity chỉ là dự báo dựa trên dữ liệu quá khứ, nên thông điệp tốt nhất là một khoảng 9 đến 10 sprint kèm giả định, minh bạch và cập nhật sau mỗi sprint (đúng tinh thần empirical của agile). Cam kết chắc chắn 9 sprint hay ép làm thêm giờ đều biến dự báo thành lời hứa và làm hại tính bền vững của nhóm; chỉ báo kịch bản xấu nhất và giấu số trung bình là thiếu minh bạch với nhà tài trợ."
+  },
+  {
+    id: "W015", domain: "process", area: "quality", topic: "Thực hành: giới hạn kiểm soát 3 sigma và điểm vượt UCL", type: "practicum",
+    q: {
+      en: "A pharmaceutical plant in Ireland tracks the mean thickness (mm) of tablet samples on a control chart, with target 10.0 mm. The standard deviation of the sample mean is 0.2 mm. Calculate the centre line (mean of the eight sample means) and the 3-sigma upper and lower control limits, then decide what the chart shows.",
+      vi: "Một nhà máy dược ở Ireland theo dõi độ dày trung bình (mm) của các mẫu viên nén trên biểu đồ kiểm soát, giá trị mục tiêu 10,0 mm. Độ lệch chuẩn của trung bình mẫu là 0,2 mm. Tính đường trung tâm (trung bình của tám giá trị trung bình mẫu) và giới hạn kiểm soát trên, dưới theo 3 sigma, rồi kết luận biểu đồ cho thấy điều gì."
+    },
+    sheet: {
+      title: { en: "Sample means of tablet thickness (mm)", vi: "Trung bình mẫu độ dày viên nén (mm)" },
+      head: [{ en: "Sample", vi: "Mẫu" }, { en: "Mean (mm)", vi: "Trung bình (mm)" }],
+      rows: [
+        ["1", "10.2"],
+        ["2", "9.8"],
+        ["3", "10.1"],
+        ["4", "9.9"],
+        ["5", "10.0"],
+        ["6", "9.7"],
+        ["7", "9.6"],
+        ["8", "10.7"]
+      ]
+    },
+    vars: { CL: 10, SIG: 0.2 },
+    blanks: [
+      { kind: "num", label: { en: "Centre line (mm)", vi: "Đường trung tâm (mm)" }, a: 10, tol: 0.06, unit: "mm", f: "(10.2+9.8+10.1+9.9+10+9.7+9.6+10.7)/8" },
+      { kind: "num", label: { en: "Upper control limit, UCL (mm)", vi: "Giới hạn kiểm soát trên, UCL (mm)" }, a: 10.6, tol: 0.06, unit: "mm", f: "CL+3*SIG" },
+      { kind: "num", label: { en: "Lower control limit, LCL (mm)", vi: "Giới hạn kiểm soát dưới, LCL (mm)" }, a: 9.4, tol: 0.06, unit: "mm", f: "CL-3*SIG" },
+      { kind: "pick", label: { en: "What does the chart show, and what comes next?", vi: "Biểu đồ cho thấy điều gì và bước tiếp theo là gì?" }, opts: [
+        { en: "In control: the mean equals the 10.0 target, so no action is needed", vi: "Trong kiểm soát: trung bình bằng mục tiêu 10,0 nên không cần hành động" },
+        { en: "In control: sample 8 is normal variation, so keep sampling unchanged", vi: "Trong kiểm soát: mẫu 8 là biến thiên bình thường nên cứ lấy mẫu như cũ" },
+        { en: "Out of control: sample 8 is above the UCL, so look for a special cause", vi: "Mất kiểm soát: mẫu 8 vượt UCL nên đi tìm nguyên nhân đặc biệt" },
+        { en: "Out of control: adjust the process now without investigating the cause", vi: "Mất kiểm soát: chỉnh quy trình ngay mà không điều tra nguyên nhân" } ], a: 2 }
+    ],
+    exp: "Đường trung tâm = (10,2 + 9,8 + 10,1 + 9,9 + 10,0 + 9,7 + 9,6 + 10,7) / 8 = 80,0 / 8 = 10,0 mm. UCL = 10,0 + 3 x 0,2 = 10,6 mm; LCL = 10,0 - 3 x 0,2 = 9,4 mm. Mẫu 8 có giá trị 10,7 mm lớn hơn UCL 10,6 mm nên quy trình mất kiểm soát, có dấu hiệu của nguyên nhân đặc biệt (special cause). Bước đúng là điều tra nguyên nhân gốc rồi mới xử lý. Trung bình bằng mục tiêu không có nghĩa là quy trình ổn định, vì một điểm ngoài giới hạn đã đủ để kết luận mất kiểm soát. Coi mẫu 8 là biến thiên bình thường là bỏ qua tín hiệu; chỉnh quy trình ngay khi chưa biết nguyên nhân dễ gây can thiệp thừa và làm biến thiên tăng thêm."
+  },
+  {
+    id: "W016", domain: "process", area: "schedule", topic: "Thực hành: định luật Little và điểm nghẽn trên bảng Kanban", type: "practicum",
+    q: {
+      en: "A product support team in a Vietnamese e-commerce company runs a Kanban board. In the last 4 weeks it finished 6, 4, 5 and 5 cards. Use the board below to calculate throughput per week, the average cycle time using Little's law (cycle time = WIP / throughput, in weeks), and how many cards the Review column is above its WIP limit. Then identify the bottleneck.",
+      vi: "Nhóm hỗ trợ sản phẩm của một công ty thương mại điện tử ở Việt Nam dùng bảng Kanban. Trong 4 tuần gần nhất nhóm hoàn thành lần lượt 6, 4, 5 và 5 thẻ. Dùng bảng dưới để tính throughput mỗi tuần, cycle time trung bình theo định luật Little (cycle time = WIP / throughput, tính theo tuần), và số thẻ mà cột Review vượt giới hạn WIP. Sau đó xác định điểm nghẽn."
+    },
+    sheet: {
+      title: { en: "Current Kanban board (cards)", vi: "Bảng Kanban hiện tại (thẻ)" },
+      head: [{ en: "Column", vi: "Cột" }, { en: "Cards in progress (WIP)", vi: "Số thẻ đang làm (WIP)" }, { en: "WIP limit", vi: "Giới hạn WIP" }],
+      rows: [
+        [{ en: "Analysis", vi: "Phân tích" }, "3", "4"],
+        [{ en: "Development", vi: "Phát triển" }, "8", "6"],
+        [{ en: "Review", vi: "Rà soát" }, "7", "3"],
+        [{ en: "Test", vi: "Kiểm thử" }, "2", "4"]
+      ]
+    },
+    vars: { W: 20, TH: 5 },
+    blanks: [
+      { kind: "num", label: { en: "Throughput per week", vi: "Throughput mỗi tuần" }, a: 5, tol: 0.5, unit: "cards", f: "(6+4+5+5)/4" },
+      { kind: "num", label: { en: "Average cycle time (weeks)", vi: "Cycle time trung bình (tuần)" }, a: 4, tol: 0.5, unit: "weeks", f: "W/TH" },
+      { kind: "num", label: { en: "Cards by which Review exceeds its WIP limit", vi: "Số thẻ cột Review vượt giới hạn WIP" }, a: 4, tol: 0.5, unit: "cards", f: "7-3" },
+      { kind: "pick", label: { en: "Which column is the bottleneck?", vi: "Cột nào là điểm nghẽn?" }, opts: [
+        { en: "Development: it holds the most cards, so it must be the slowest", vi: "Phát triển: có nhiều thẻ đang làm nhất" },
+        { en: "Analysis: it is the first column in the flow", vi: "Phân tích: là cột đầu tiên của luồng" },
+        { en: "Test: it has the fewest cards, so it is the slowest", vi: "Kiểm thử: có ít thẻ nhất nên chậm nhất" },
+        { en: "Review: biggest WIP overrun, and Test downstream is starved", vi: "Rà soát: vượt giới hạn nhiều nhất, và cột Kiểm thử phía sau thiếu việc" } ], a: 3 }
+    ],
+    exp: "Throughput = (6 + 4 + 5 + 5) / 4 = 20 / 4 = 5 thẻ/tuần. Tổng WIP = 3 + 8 + 7 + 2 = 20 thẻ. Theo định luật Little, cycle time = WIP / throughput = 20 / 5 = 4 tuần. Cột Review có 7 thẻ trong khi giới hạn là 3, vượt 7 - 3 = 4 thẻ. Review là điểm nghẽn: nó vượt giới hạn nhiều nhất (4 thẻ, so với Development chỉ vượt 2) và cột Kiểm thử phía sau chỉ có 2 thẻ, thấp hơn giới hạn 4, nghĩa là thiếu việc vì thẻ bị kẹt ở Review. Development có nhiều thẻ nhất (8) nhưng số thẻ tuyệt đối không phải tiêu chí; cần so với giới hạn WIP và nhìn dòng chảy phía sau. Analysis ở đầu luồng không nghẽn (3 trên 4), và cột có ít thẻ như Test thường là cột bị đói việc, không phải điểm nghẽn."
+  },
+  {
+    id: "W017", domain: "process", area: "integration", topic: "WSJF: xếp thứ tự tính năng theo chi phí trì hoãn trên kích thước việc", type: "practicum",
+    q: {
+      en: "The Product Owner of a Malaysian e-commerce company ranks four backlog features with WSJF (Weighted Shortest Job First). All scores use the relative scale 1, 2, 3, 5, 8, 13, 20. WSJF = (Business value + Time criticality + Risk reduction / opportunity enablement) / Job size. Complete the WSJF column (whole numbers), then choose the feature the team should start first.",
+      vi: "Product Owner của một công ty thương mại điện tử ở Malaysia xếp thứ tự bốn tính năng trong backlog bằng WSJF (Weighted Shortest Job First). Mọi điểm dùng thang tương đối 1, 2, 3, 5, 8, 13, 20. WSJF = (Giá trị kinh doanh + Tính cấp bách về thời gian + Giảm rủi ro / mở ra cơ hội) / Kích thước công việc. Hoàn thành cột WSJF (số nguyên), rồi chọn tính năng nhóm nên bắt đầu trước."
+    },
+    sheet: {
+      title: { en: "Backlog features scored for WSJF (relative points)", vi: "Các tính năng backlog được chấm điểm WSJF (điểm tương đối)" },
+      head: [{ en: "Feature", vi: "Tính năng" }, { en: "Business value", vi: "Giá trị kinh doanh" }, { en: "Time criticality", vi: "Tính cấp bách" }, { en: "Risk reduction / opportunity", vi: "Giảm rủi ro / cơ hội" }, { en: "Job size", vi: "Kích thước" }, "WSJF"],
+      rows: [
+        [{ en: "A. Loyalty points wallet", vi: "A. Ví điểm thưởng" }, "13", "8", "5", "13", { b: 0 }],
+        [{ en: "B. Saved-address autofill", vi: "B. Tự điền địa chỉ đã lưu" }, "5", "5", "2", "2", { b: 1 }],
+        [{ en: "C. Payment-gateway upgrade (provider ends support soon)", vi: "C. Nâng cấp cổng thanh toán (nhà cung cấp sắp ngừng hỗ trợ)" }, "8", "13", "3", "3", { b: 2 }],
+        [{ en: "D. Personalised home page", vi: "D. Trang chủ cá nhân hóa" }, "20", "3", "1", "8", "3"]
+      ]
+    },
+    vars: {},
+    blanks: [
+      { kind: "num", label: { en: "WSJF of feature A", vi: "WSJF của tính năng A" }, a: 2, tol: 0.5, unit: "", f: "(13+8+5)/13" },
+      { kind: "num", label: { en: "WSJF of feature B", vi: "WSJF của tính năng B" }, a: 6, tol: 0.5, unit: "", f: "(5+5+2)/2" },
+      { kind: "num", label: { en: "WSJF of feature C", vi: "WSJF của tính năng C" }, a: 8, tol: 0.5, unit: "", f: "(8+13+3)/3" },
+      { kind: "pick", label: { en: "Which feature should the team start first?", vi: "Nhóm nên bắt đầu tính năng nào trước?" }, opts: [
+        { en: "Feature A, because it has the highest combined cost of delay", vi: "Tính năng A, vì có tổng chi phí trì hoãn cao nhất" },
+        { en: "Feature B, because it has the smallest job size", vi: "Tính năng B, vì có kích thước công việc nhỏ nhất" },
+        { en: "Feature C, because it has the highest WSJF score", vi: "Tính năng C, vì có điểm WSJF cao nhất" },
+        { en: "Feature D, because it has the highest business value", vi: "Tính năng D, vì có giá trị kinh doanh cao nhất" } ], a: 2 }
+    ],
+    exp: "Tính WSJF = (giá trị + cấp bách + giảm rủi ro/cơ hội) / kích thước. A: (13 + 8 + 5) / 13 = 26 / 13 = 2. B: (5 + 5 + 2) / 2 = 12 / 2 = 6. C: (8 + 13 + 3) / 3 = 24 / 3 = 8. D (đã cho): (20 + 3 + 1) / 8 = 3. WSJF cao nhất là C (8), tức mỗi đơn vị công sức mang lại nhiều chi phí trì hoãn được tránh nhất, nên làm trước. A có tổng chi phí trì hoãn lớn nhất (26) nhưng việc quá lớn (13); B nhỏ nhất (2) nhưng giá trị thấp; D có giá trị kinh doanh cao nhất (20) nhưng ít cấp bách và việc lớn. WSJF chỉ cho phép so sánh khi gộp cả ba yếu tố với kích thước, không chọn theo một cột riêng lẻ."
+  },
+  {
+    id: "W018", domain: "process", area: "procurement", topic: "Hợp đồng FPIF: giá trần và phần chi phí vượt do người bán gánh", type: "practicum",
+    q: {
+      en: "A hospital group signs a fixed-price-incentive-fee (FPIF) contract for a patient-records system. Cost overruns and underruns against the target cost are shared 80% buyer / 20% seller, the seller's profit moves by its share of the variance, and the buyer never pays more than the ceiling price. The seller's actual cost turns out to be 900. Complete the outcome (USD thousand, whole numbers), then answer the question below.",
+      vi: "Một tập đoàn bệnh viện ký hợp đồng giá cố định có thưởng khuyến khích (FPIF) cho hệ thống hồ sơ bệnh nhân. Chi phí vượt hoặc tiết kiệm so với chi phí mục tiêu được chia 80% bên mua / 20% bên bán, lợi nhuận của bên bán thay đổi theo phần chia của mình, và bên mua không bao giờ trả quá giá trần. Chi phí thực tế của bên bán là 900. Hoàn thành kết quả (nghìn USD, số nguyên), rồi trả lời câu hỏi bên dưới."
+    },
+    sheet: {
+      title: { en: "FPIF terms and outcome (USD thousand)", vi: "Điều khoản FPIF và kết quả (nghìn USD)" },
+      head: [{ en: "Item", vi: "Khoản mục" }, { en: "Value", vi: "Giá trị" }],
+      rows: [
+        [{ en: "Target cost", vi: "Chi phí mục tiêu" }, "800"],
+        [{ en: "Target profit", vi: "Lợi nhuận mục tiêu" }, "80"],
+        [{ en: "Sharing ratio (buyer / seller)", vi: "Tỷ lệ chia sẻ (bên mua / bên bán)" }, "80 / 20"],
+        [{ en: "Ceiling price", vi: "Giá trần" }, "920"],
+        [{ en: "Actual cost", vi: "Chi phí thực tế" }, "900"],
+        [{ en: "Final price paid by the buyer", vi: "Giá cuối bên mua trả" }, { b: 0 }],
+        [{ en: "Seller's final profit", vi: "Lợi nhuận cuối của bên bán" }, { b: 1 }],
+        [{ en: "Part of the 100 overrun absorbed by the seller", vi: "Phần trong mức vượt 100 do bên bán gánh" }, { b: 2 }]
+      ]
+    },
+    vars: {},
+    blanks: [
+      { kind: "num", label: { en: "Final price paid by the buyer", vi: "Giá cuối bên mua trả" }, a: 920, tol: 0.5, unit: "", f: "min(920, 900+80-0.2*(900-800))" },
+      { kind: "num", label: { en: "Seller's final profit", vi: "Lợi nhuận cuối của bên bán" }, a: 20, tol: 0.5, unit: "", f: "min(920, 900+80-0.2*(900-800))-900" },
+      { kind: "num", label: { en: "Overrun absorbed by the seller (overrun minus extra paid by the buyer versus the target price of 880)", vi: "Phần vượt chi phí bên bán gánh (mức vượt trừ phần bên mua trả thêm so với giá mục tiêu 880)" }, a: 60, tol: 0.5, unit: "", f: "(900-800)-(min(920, 900+80-0.2*(900-800))-880)" },
+      { kind: "pick", label: { en: "Who bears every extra dollar of cost beyond the point where the ceiling price applies?", vi: "Ai chịu mọi đồng chi phí phát sinh thêm vượt điểm áp dụng giá trần?" }, opts: [
+        { en: "The seller, who absorbs all cost the ceiling price does not cover", vi: "Bên bán, phải gánh toàn bộ chi phí mà giá trần không bù được" },
+        { en: "The buyer, who still pays 80% of every extra dollar of cost", vi: "Bên mua, vẫn trả 80% mỗi đồng chi phí phát sinh thêm" },
+        { en: "Both parties equally, 50/50, once the ceiling price is reached", vi: "Hai bên chia đều 50/50 khi đã chạm giá trần" },
+        { en: "The buyer, because the buyer owns the scope and requirements", vi: "Bên mua, vì bên mua sở hữu phạm vi và yêu cầu" } ], a: 0 }
+    ],
+    exp: "Nếu chia sẻ bình thường: lợi nhuận = 80 - 20% x (900 - 800) = 80 - 20 = 60, giá = 900 + 60 = 960. Giá này vượt giá trần 920 nên bên mua chỉ trả 920. Lợi nhuận cuối của bên bán = 920 - 900 = 20. Giá mục tiêu = 800 + 80 = 880 nên bên mua trả thêm 920 - 880 = 40 trong mức vượt 100, bên bán gánh 100 - 40 = 60 (đúng bằng mức lợi nhuận giảm từ 80 xuống 20). Điểm giả định tổng (PTA) = 800 + (920 - 880) / 0,8 = 850; khi chi phí vượt 850 (ở đây 900), mọi đồng chi phí thêm đều do bên bán gánh, không còn chia 80/20. Vì vậy phương án đúng là bên bán gánh toàn bộ phần chi phí giá trần không bù được; bên mua chỉ chịu rủi ro đến giá trần."
+  },
+  {
+    id: "W019", domain: "business", area: "integration", topic: "Hai phương án loại trừ nhau: NPV cao hơn thắng hoàn vốn nhanh hơn", type: "practicum",
+    q: {
+      en: "A steering committee must choose one of two mutually exclusive projects. Use the discount factors given for the 10% rate (USD thousand). Round NPV and payback to one decimal; payback is the simple (undiscounted) payback in years, counted from the end of Year 0. Complete the table, then recommend a project.",
+      vi: "Ban chỉ đạo phải chọn một trong hai dự án loại trừ nhau. Dùng hệ số chiết khấu đã cho cho tỷ lệ 10% (nghìn USD). Làm tròn NPV và thời gian hoàn vốn đến một chữ số thập phân; hoàn vốn là hoàn vốn giản đơn (không chiết khấu) tính bằng năm, kể từ cuối Năm 0. Hoàn thành bảng, rồi đề xuất dự án."
+    },
+    sheet: {
+      title: { en: "Cash flows and NPV at 10% (USD thousand)", vi: "Dòng tiền và NPV ở 10% (nghìn USD)" },
+      head: [{ en: "Year", vi: "Năm" }, { en: "Discount factor", vi: "Hệ số chiết khấu" }, { en: "Option A", vi: "Phương án A" }, { en: "Option B", vi: "Phương án B" }],
+      rows: [
+        [{ en: "Year 0", vi: "Năm 0" }, "1.000", "-100", "-150"],
+        [{ en: "Year 1", vi: "Năm 1" }, "0.909", "50", "40"],
+        [{ en: "Year 2", vi: "Năm 2" }, "0.826", "50", "80"],
+        [{ en: "Year 3", vi: "Năm 3" }, "0.751", "50", "105"],
+        [{ en: "NPV", vi: "NPV" }, "—", { b: 0 }, { b: 1 }]
+      ]
+    },
+    vars: {},
+    blanks: [
+      { kind: "num", label: { en: "NPV of option A", vi: "NPV của phương án A" }, a: 24.3, tol: 0.06, unit: "", f: "-100+50*0.909+50*0.826+50*0.751" },
+      { kind: "num", label: { en: "NPV of option B", vi: "NPV của phương án B" }, a: 31.3, tol: 0.06, unit: "", f: "-150+40*0.909+80*0.826+105*0.751" },
+      { kind: "num", label: { en: "Simple payback of option A", vi: "Hoàn vốn giản đơn của phương án A" }, a: 2, tol: 0.06, unit: "years", f: "100/50" },
+      { kind: "pick", label: { en: "Which project should the committee recommend?", vi: "Ban chỉ đạo nên đề xuất dự án nào?" }, opts: [
+        { en: "Option A, because it pays back sooner", vi: "Phương án A, vì hoàn vốn sớm hơn" },
+        { en: "Option A, because its investment is smaller", vi: "Phương án A, vì vốn đầu tư nhỏ hơn" },
+        { en: "Either one, because both NPVs are positive", vi: "Phương án nào cũng được, vì cả hai NPV đều dương" },
+        { en: "Option B, because it has the higher NPV", vi: "Phương án B, vì có NPV cao hơn" } ], a: 3 }
+    ],
+    exp: "NPV A = -100 + 50 x 0,909 + 50 x 0,826 + 50 x 0,751 = -100 + 45,45 + 41,3 + 37,55 = 24,3. NPV B = -150 + 40 x 0,909 + 80 x 0,826 + 105 x 0,751 = -150 + 36,36 + 66,08 + 78,855 = 31,295, làm tròn 31,3. Hoàn vốn giản đơn của A = 100 / 50 = 2,0 năm; B hoàn vốn sau 2 năm + 30 / 105 = khoảng 2,3 năm. A hoàn vốn nhanh hơn và cần vốn ít hơn, nhưng hoàn vốn không tính giá trị thời gian của tiền và bỏ qua dòng tiền sau thời điểm hoàn vốn. Với hai dự án loại trừ nhau, tiêu chí chính là NPV (giá trị tăng thêm cho tổ chức): B cao hơn A khoảng 7,0 nên chọn B. Việc cả hai NPV đều dương chỉ cho biết đều đáng làm, không cho biết nên chọn cái nào."
+  },
+  {
+    id: "W020", domain: "business", area: "risk", topic: "Sổ rủi ro công trình: EMV từng rủi ro và đối phó rủi ro lớn nhất", type: "practicum",
+    q: {
+      en: "A contractor is building a clinic on a site fixed by the client. The risk register below lists four threats (USD thousand). Complete the missing EMV values (EMV = probability x impact) and set the contingency reserve equal to the total EMV of the four threats. For the risk with the largest EMV, a soil survey costing 6 would cut its probability to 5%, an insurer quotes a premium of 30 to cover it, and the client will not change the site.",
+      vi: "Một nhà thầu xây phòng khám trên khu đất do chủ đầu tư ấn định. Sổ rủi ro dưới đây liệt kê bốn mối đe dọa (nghìn USD). Hoàn thành các giá trị EMV còn thiếu (EMV = xác suất x tác động) và đặt dự phòng rủi ro (contingency reserve) bằng tổng EMV của bốn mối đe dọa. Với rủi ro có EMV lớn nhất, một đợt khảo sát đất giá 6 sẽ giảm xác suất xuống 5%, công ty bảo hiểm báo phí 30 để bảo hiểm rủi ro đó, và chủ đầu tư không đổi địa điểm."
+    },
+    sheet: {
+      title: { en: "Threat register (USD thousand)", vi: "Sổ đăng ký mối đe dọa (nghìn USD)" },
+      head: [{ en: "Risk", vi: "Rủi ro" }, { en: "Probability", vi: "Xác suất" }, { en: "Impact", vi: "Tác động" }, "EMV"],
+      rows: [
+        [{ en: "R1 Steel delivery delay", vi: "R1 Giao thép trễ" }, "30%", "50", "15"],
+        [{ en: "R2 Permit rejected", vi: "R2 Giấy phép bị từ chối" }, "10%", "200", { b: 0 }],
+        [{ en: "R3 Wiring rework", vi: "R3 Làm lại hệ thống điện" }, "40%", "25", "10"],
+        [{ en: "R4 Contaminated soil found", vi: "R4 Phát hiện đất ô nhiễm" }, "25%", "100", { b: 1 }],
+        [{ en: "Total (contingency reserve)", vi: "Tổng (dự phòng rủi ro)" }, "—", "—", { b: 2 }]
+      ]
+    },
+    vars: {},
+    blanks: [
+      { kind: "num", label: { en: "EMV of R2", vi: "EMV của R2" }, a: 20, tol: 0.5, unit: "", f: "0.1*200" },
+      { kind: "num", label: { en: "EMV of R4", vi: "EMV của R4" }, a: 25, tol: 0.5, unit: "", f: "0.25*100" },
+      { kind: "num", label: { en: "Total EMV (contingency reserve)", vi: "Tổng EMV (dự phòng rủi ro)" }, a: 70, tol: 0.5, unit: "", f: "0.3*50+0.1*200+0.4*25+0.25*100" },
+      { kind: "pick", label: { en: "Which response is best for the risk with the largest EMV?", vi: "Phương án ứng phó nào tốt nhất cho rủi ro có EMV lớn nhất?" }, opts: [
+        { en: "Accept it and cover it from the contingency reserve", vi: "Chấp nhận và dùng dự phòng rủi ro để trang trải" },
+        { en: "Mitigate it by commissioning the soil survey", vi: "Giảm thiểu bằng cách thuê khảo sát đất" },
+        { en: "Transfer it by buying the insurance cover", vi: "Chuyển giao bằng cách mua bảo hiểm" },
+        { en: "Avoid it by moving the clinic to another site", vi: "Tránh bằng cách dời phòng khám sang địa điểm khác" } ], a: 1 }
+    ],
+    exp: "EMV R2 = 10% x 200 = 20; EMV R4 = 25% x 100 = 25 (R1 = 15 và R3 = 10 đã cho). Dự phòng rủi ro = 15 + 20 + 10 + 25 = 70. Rủi ro có EMV lớn nhất là R4 (25), không phải R2 có tác động lớn nhất (200) hay R3 có xác suất cao nhất (40%). Giảm thiểu: khảo sát 6 hạ xác suất xuống 5% nên EMV còn 5% x 100 = 5; tổng chi phí 6 + 5 = 11, thấp hơn nhiều so với 25 nếu không làm gì. Chuyển giao bằng bảo hiểm tốn 30, cao hơn cả EMV 25 nên không hiệu quả. Tránh bằng cách đổi địa điểm không khả thi vì chủ đầu tư không đồng ý. Chấp nhận chủ động chiếm 25 dự phòng mà vẫn giữ nguyên rủi ro, kém hơn giảm thiểu."
+  },
+  {
+    id: "W021", domain: "business", area: "risk", topic: "Cây quyết định có xác suất: EMV ròng của tự làm so với mua", type: "practicum",
+    q: {
+      en: "A logistics company must decide whether to build or buy a route-planning tool. Building costs 400 upfront and buying costs 350 upfront (USD thousand). The payoffs below are the benefits earned after the upfront cost is paid. Calculate the net EMV of each option (expected payoff minus upfront cost, whole numbers), the difference, and choose a decision.",
+      vi: "Một công ty logistics phải quyết định tự phát triển hay mua công cụ lập tuyến đường. Tự làm tốn 400 ban đầu và mua tốn 350 ban đầu (nghìn USD). Các khoản thu bên dưới là lợi ích nhận được sau khi đã trả chi phí ban đầu. Tính EMV ròng của từng phương án (kỳ vọng thu trừ chi phí ban đầu, số nguyên), chênh lệch, và chọn quyết định."
+    },
+    sheet: {
+      title: { en: "Outcomes and payoffs (USD thousand, before upfront cost)", vi: "Kết cục và khoản thu (nghìn USD, chưa trừ chi phí ban đầu)" },
+      head: [{ en: "Option", vi: "Phương án" }, { en: "Outcome", vi: "Kết cục" }, { en: "Probability", vi: "Xác suất" }, { en: "Payoff", vi: "Khoản thu" }],
+      rows: [
+        [{ en: "Build", vi: "Tự làm" }, { en: "Strong adoption", vi: "Được dùng mạnh" }, "50%", "1000"],
+        [{ en: "Build", vi: "Tự làm" }, { en: "Partial adoption", vi: "Được dùng một phần" }, "30%", "500"],
+        [{ en: "Build", vi: "Tự làm" }, { en: "Project fails", vi: "Dự án thất bại" }, "20%", "0"],
+        [{ en: "Buy", vi: "Mua" }, { en: "Good fit", vi: "Phù hợp tốt" }, "80%", "700"],
+        [{ en: "Buy", vi: "Mua" }, { en: "Poor fit", vi: "Phù hợp kém" }, "20%", "400"]
+      ]
+    },
+    vars: {},
+    blanks: [
+      { kind: "num", label: { en: "Net EMV of Build (USD thousand)", vi: "EMV ròng của Tự làm (nghìn USD)" }, a: 250, tol: 0.5, unit: "", f: "0.5*1000+0.3*500+0.2*0-400" },
+      { kind: "num", label: { en: "Net EMV of Buy (USD thousand)", vi: "EMV ròng của Mua (nghìn USD)" }, a: 290, tol: 0.5, unit: "", f: "0.8*700+0.2*400-350" },
+      { kind: "num", label: { en: "Net EMV of Buy minus Net EMV of Build (USD thousand)", vi: "EMV ròng của Mua trừ EMV ròng của Tự làm (nghìn USD)" }, a: 40, tol: 0.5, unit: "", f: "(0.8*700+0.2*400-350)-(0.5*1000+0.3*500+0.2*0-400)" },
+      { kind: "pick", label: { en: "Which decision does the analysis support?", vi: "Phân tích ủng hộ quyết định nào?" }, opts: [
+        { en: "Build, because it offers the highest possible payoff", vi: "Tự làm, vì có khoản thu tối đa cao nhất" },
+        { en: "Build, because its expected payoff before cost is higher", vi: "Tự làm, vì kỳ vọng thu trước chi phí cao hơn" },
+        { en: "Buy, because its net EMV is higher by 40 thousand", vi: "Mua, vì EMV ròng cao hơn 40 nghìn" },
+        { en: "Either one, because the two net EMVs are close", vi: "Phương án nào cũng được, vì hai EMV ròng gần nhau" } ], a: 2 }
+    ],
+    exp: "Kỳ vọng thu của Tự làm = 50% x 1000 + 30% x 500 + 20% x 0 = 500 + 150 + 0 = 650; EMV ròng = 650 - 400 = 250. Kỳ vọng thu của Mua = 80% x 700 + 20% x 400 = 560 + 80 = 640; EMV ròng = 640 - 350 = 290. Chênh lệch = 290 - 250 = 40 nghìn USD có lợi cho Mua. Tự làm có khoản thu tối đa cao nhất (1000) và kỳ vọng thu trước chi phí nhỉnh hơn (650 so với 640), nhưng quyết định phải dựa trên EMV ròng sau khi trừ chi phí ban đầu, nên chọn Mua. Hai EMV ròng khác nhau 40 là có ý nghĩa; theo phân tích định lượng, chọn phương án có EMV ròng cao hơn."
+  },
+  {
+    id: "W022", domain: "business", area: "cost", topic: "ROI và BCR so với ngưỡng duyệt của ban điều hành", type: "practicum",
+    q: {
+      en: "A manufacturer in Thailand reports the five-year costs and benefits of a plant-monitoring system (USD thousand). The steering committee uses simple, undiscounted ROI and requires at least 150% to approve. ROI = (total benefits - total costs) / total costs. Total costs are already summed. Complete the totals and ratios (round ROI to a whole percent and BCR to two decimals), then choose the statement to report.",
+      vi: "Một nhà máy ở Thái Lan báo cáo chi phí và lợi ích năm năm của hệ thống giám sát nhà máy (nghìn USD). Ban điều hành dùng ROI giản đơn, không chiết khấu, và yêu cầu tối thiểu 150% để phê duyệt. ROI = (tổng lợi ích - tổng chi phí) / tổng chi phí. Tổng chi phí đã được cộng sẵn. Hoàn thành các tổng và tỷ số (làm tròn ROI đến phần trăm nguyên và BCR đến hai chữ số thập phân), rồi chọn nhận định để báo cáo."
+    },
+    sheet: {
+      title: { en: "Benefits and costs by year (USD thousand)", vi: "Lợi ích và chi phí theo năm (nghìn USD)" },
+      head: [{ en: "Year", vi: "Năm" }, { en: "Benefits", vi: "Lợi ích" }, { en: "Costs", vi: "Chi phí" }],
+      rows: [
+        [{ en: "Year 0", vi: "Năm 0" }, "0", "300"],
+        [{ en: "Year 1", vi: "Năm 1" }, "100", "30"],
+        [{ en: "Year 2", vi: "Năm 2" }, "250", "30"],
+        [{ en: "Year 3", vi: "Năm 3" }, "300", "20"],
+        [{ en: "Year 4", vi: "Năm 4" }, "250", "20"],
+        [{ en: "Total", vi: "Tổng" }, { b: 0 }, "400"]
+      ]
+    },
+    vars: {},
+    blanks: [
+      { kind: "num", label: { en: "Total benefits", vi: "Tổng lợi ích" }, a: 900, tol: 0.5, unit: "", f: "100+250+300+250" },
+      { kind: "num", label: { en: "ROI", vi: "ROI" }, a: 125, tol: 0.5, unit: "%", f: "(100+250+300+250-400)/400*100" },
+      { kind: "num", label: { en: "Benefit-cost ratio (BCR)", vi: "Tỷ lệ lợi ích - chi phí (BCR)" }, a: 2.25, tol: 0.006, unit: "", f: "(100+250+300+250)/400" },
+      { kind: "pick", label: { en: "What should the report to the committee say?", vi: "Báo cáo gửi ban điều hành nên nêu gì?" }, opts: [
+        { en: "BCR of 2.25 is above 1, so it meets the approval rule", vi: "BCR 2,25 lớn hơn 1 nên đạt quy tắc phê duyệt" },
+        { en: "ROI is positive at 125%, but below the 150% hurdle", vi: "ROI dương ở mức 125%, nhưng dưới ngưỡng 150%" },
+        { en: "ROI is 225%, which clears the 150% hurdle", vi: "ROI là 225%, vượt ngưỡng 150%" },
+        { en: "Neither measure can be reported until NPV is calculated", vi: "Chưa thể báo cáo chỉ số nào cho đến khi tính NPV" } ], a: 1 }
+    ],
+    exp: "Tổng lợi ích = 0 + 100 + 250 + 300 + 250 = 900. Tổng chi phí = 300 + 30 + 30 + 20 + 20 = 400 (đã cho). ROI = (900 - 400) / 400 = 1,25 = 125%. BCR = 900 / 400 = 2,25. Dự án sinh lời (ROI dương, BCR lớn hơn 1) nhưng quy tắc của ban điều hành là ROI tối thiểu 150%, nên 125% chưa đạt ngưỡng. BCR lớn hơn 1 chỉ cho biết lợi ích lớn hơn chi phí, không phải là ngưỡng của ban điều hành. Nhầm ROI = 225% là lấy BCR x 100, trong khi ROI phải trừ chi phí (225% - 100% = 125%). Ban điều hành đã chỉ định dùng ROI giản đơn nên không cần chờ NPV mới báo cáo được."
+  },
+  {
+    id: "W023", domain: "business", area: "risk", topic: "Phát hiện kiểm toán: mức phạt kỳ vọng và thứ tự khắc phục bắt buộc", type: "practicum",
+    q: {
+      en: "A fintech team in Singapore builds its product with Scrum sprints, but the project runs in a hybrid model because a regulator's audit findings carry fixed deadlines and penalties. Net benefit of fixing = expected penalty - fix cost, where expected penalty = probability x penalty (USD thousand, whole numbers). Complete the table, then choose how the team should sequence the remediation work in its backlog.",
+      vi: "Một nhóm fintech ở Singapore xây sản phẩm bằng các sprint Scrum, nhưng dự án chạy theo mô hình hybrid vì các phát hiện kiểm toán của cơ quan quản lý có hạn chót và mức phạt cố định. Lợi ích ròng của việc khắc phục = mức phạt kỳ vọng - chi phí khắc phục, trong đó mức phạt kỳ vọng = xác suất x mức phạt (nghìn USD, số nguyên). Hoàn thành bảng, rồi chọn cách nhóm sắp thứ tự các việc khắc phục trong backlog."
+    },
+    sheet: {
+      title: { en: "Audit findings (USD thousand)", vi: "Các phát hiện kiểm toán (nghìn USD)" },
+      head: [{ en: "Finding", vi: "Phát hiện" }, { en: "Penalty probability", vi: "Xác suất bị phạt" }, { en: "Penalty", vi: "Mức phạt" }, { en: "Fix cost", vi: "Chi phí khắc phục" }, { en: "Expected penalty", vi: "Mức phạt kỳ vọng" }, { en: "Net benefit of fixing", vi: "Lợi ích ròng khi khắc phục" }],
+      rows: [
+        [{ en: "F1 Payment audit trail incomplete", vi: "F1 Nhật ký kiểm toán thanh toán chưa đủ" }, "50%", "120", "30", "60", { b: 0 }],
+        [{ en: "F2 Customer records stored unencrypted", vi: "F2 Hồ sơ khách hàng lưu không mã hóa" }, "20%", "500", "40", { b: 1 }, { b: 2 }],
+        [{ en: "F3 Regulatory report filed late", vi: "F3 Báo cáo cho cơ quan quản lý nộp trễ" }, "80%", "25", "10", "20", "10"]
+      ]
+    },
+    vars: {},
+    blanks: [
+      { kind: "num", label: { en: "Net benefit of fixing F1", vi: "Lợi ích ròng khi khắc phục F1" }, a: 30, tol: 0.5, unit: "", f: "0.5*120-30" },
+      { kind: "num", label: { en: "Expected penalty of F2", vi: "Mức phạt kỳ vọng của F2" }, a: 100, tol: 0.5, unit: "", f: "0.2*500" },
+      { kind: "num", label: { en: "Net benefit of fixing F2", vi: "Lợi ích ròng khi khắc phục F2" }, a: 60, tol: 0.5, unit: "", f: "0.2*500-40" },
+      { kind: "pick", label: { en: "How should the team sequence the remediation?", vi: "Nhóm nên sắp thứ tự khắc phục thế nào?" }, opts: [
+        { en: "F3 first because its penalty is most likely; F2 can wait", vi: "F3 trước vì khả năng bị phạt cao nhất; F2 có thể chờ" },
+        { en: "F2 first, then F1; drop F3 because its net benefit is small", vi: "F2 trước, rồi F1; bỏ F3 vì lợi ích ròng nhỏ" },
+        { en: "Ship the agile features first and fix findings in later sprints", vi: "Giao các tính năng agile trước, khắc phục sau ở các sprint muộn hơn" },
+        { en: "F2 first, then F1 and F3; all three stay mandatory backlog items", vi: "F2 trước, rồi F1 và F3; cả ba vẫn là mục backlog bắt buộc" } ], a: 3 }
+    ],
+    exp: "F1: mức phạt kỳ vọng = 50% x 120 = 60, lợi ích ròng = 60 - 30 = 30. F2: mức phạt kỳ vọng = 20% x 500 = 100, lợi ích ròng = 100 - 40 = 60. F3 (đã cho): 80% x 25 = 20, lợi ích ròng = 20 - 10 = 10. F2 có lợi ích ròng cao nhất nên làm trước, rồi F1, rồi F3. F3 có xác suất cao nhất nhưng mức phạt nhỏ, nên không phải ưu tiên số một. Tuân thủ quy định là yêu cầu bắt buộc: dù lợi ích ròng của F3 thấp, đây vẫn là phát hiện phải khắc phục và có hạn chót cố định, không được bỏ. Trong dự án hybrid, phần agile vẫn linh hoạt nhưng việc tuân thủ phải được đưa vào backlog và lên lịch theo hạn chót của cơ quan quản lý, không dồn xuống các sprint sau theo ý muốn."
+  },
+  {
+    id: "W024", domain: "business", area: "risk", topic: "Ma trận xác suất x tác động thang 1-5 cho rủi ro của MVP", type: "practicum",
+    q: {
+      en: "A Scrum team building the MVP of a mobile payment app scores four risks on 1-5 scales for probability (P) and impact (I); the score is P x I. The payment module is core to the MVP and the client will not drop it. The team can add automated security tests to the Definition of Done and run a security spike in the next sprint, which would cut the probability of the security flaw to 1. Complete the missing scores, then choose the risk to treat first and the response type.",
+      vi: "Một nhóm Scrum xây MVP của ứng dụng thanh toán di động chấm điểm bốn rủi ro theo thang 1-5 cho xác suất (P) và tác động (I); điểm = P x I. Module thanh toán là phần cốt lõi của MVP và khách hàng không chịu bỏ. Nhóm có thể thêm kiểm thử bảo mật tự động vào Definition of Done và chạy một spike bảo mật ở sprint tới, giúp giảm xác suất của lỗ hổng bảo mật xuống 1. Hoàn thành các điểm còn thiếu, rồi chọn rủi ro cần xử lý trước và loại ứng phó."
+    },
+    sheet: {
+      title: { en: "Risk scores (scales 1-5)", vi: "Điểm rủi ro (thang 1-5)" },
+      head: [{ en: "Risk", vi: "Rủi ro" }, { en: "Probability (P)", vi: "Xác suất (P)" }, { en: "Impact (I)", vi: "Tác động (I)" }, { en: "Score (P x I)", vi: "Điểm (P x I)" }],
+      rows: [
+        [{ en: "R1 Vendor API change breaks the integration", vi: "R1 Thay đổi API của nhà cung cấp làm hỏng tích hợp" }, "4", "3", { b: 0 }],
+        [{ en: "R2 Product Owner unavailable for sprint reviews", vi: "R2 Product Owner vắng mặt ở các buổi sprint review" }, "3", "3", "9"],
+        [{ en: "R3 Security flaw in the payment module", vi: "R3 Lỗ hổng bảo mật trong module thanh toán" }, "3", "5", { b: 1 }],
+        [{ en: "R4 Test environment unstable", vi: "R4 Môi trường kiểm thử không ổn định" }, "5", "2", "10"]
+      ]
+    },
+    vars: {},
+    blanks: [
+      { kind: "num", label: { en: "Score of R1", vi: "Điểm của R1" }, a: 12, tol: 0.5, unit: "", f: "4*3" },
+      { kind: "num", label: { en: "Score of R3", vi: "Điểm của R3" }, a: 15, tol: 0.5, unit: "", f: "3*5" },
+      { kind: "pick", label: { en: "Which risk should the team treat first?", vi: "Nhóm nên xử lý rủi ro nào trước?" }, opts: [
+        { en: "R4, because its probability is the highest (5)", vi: "R4, vì xác suất cao nhất (5)" },
+        { en: "R3, because its P x I score is the highest", vi: "R3, vì điểm P x I cao nhất" },
+        { en: "R1, because its probability is higher than R3", vi: "R1, vì xác suất cao hơn R3" } ], a: 1 },
+      { kind: "pick", label: { en: "Which response type fits the risk treated first?", vi: "Loại ứng phó nào phù hợp với rủi ro xử lý trước?" }, opts: [
+        { en: "Accept: keep it on the watch list and review it at each retrospective", vi: "Chấp nhận: giữ trong danh sách theo dõi và xem lại ở mỗi retrospective" },
+        { en: "Avoid: remove the payment module from the MVP scope", vi: "Tránh: bỏ module thanh toán khỏi phạm vi MVP" },
+        { en: "Transfer: shift the financial impact to an insurer or vendor", vi: "Chuyển giao: chuyển tác động tài chính cho công ty bảo hiểm hoặc nhà cung cấp" },
+        { en: "Mitigate: lower the probability with early tests and a spike", vi: "Giảm thiểu: giảm xác suất bằng kiểm thử sớm và một spike" } ], a: 3 }
+    ],
+    exp: "R1 = 4 x 3 = 12; R3 = 3 x 5 = 15 (R2 = 9 và R4 = 10 đã cho). Điểm cao nhất là R3 (15), nên xử lý trước dù R4 có xác suất cao nhất (5) và R1 có xác suất cao hơn R3 (4 so với 3); ưu tiên theo điểm kết hợp P x I chứ không theo riêng xác suất. Loại ứng phó là giảm thiểu (mitigate): thêm kiểm thử bảo mật tự động vào Definition of Done và chạy spike ở sprint tới đưa P từ 3 xuống 1, điểm còn lại = 1 x 5 = 5. Tránh (avoid) không khả thi vì module thanh toán là cốt lõi của MVP và khách hàng không bỏ. Chuyển giao chỉ chuyển một phần hậu quả tài chính, không giảm xác suất hay thiệt hại uy tín. Chấp nhận một rủi ro điểm cao nhất là không phù hợp khi nhóm có biện pháp rẻ, khả thi để giảm."
   },
 ];
 

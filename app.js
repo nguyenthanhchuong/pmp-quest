@@ -723,10 +723,10 @@ function renderQuestion() {
   const s = session, q = BANK[s.qids[s.idx]];
   if (s.mode === "mock" && s.breakStart) { renderBreak(); return; }
   if (s.mode === "mock" && s.showGrid) { renderGrid(); return; }
-  const assign = Logic.isAssign(q), pull = Logic.isPull(q), hot = Logic.isHot(q);
-  if (pull) {
-    // Pull-down: thứ tự phương án của từng chỗ trống được xáo, cố định trong cả bài thi.
-    const ord = (s.mode === "mock" && s.orders[s.idx]) || q.blanks.map(b => Logic.shuffle(b.opts.map((_, i) => i)));
+  const assign = Logic.isAssign(q), pull = Logic.isPull(q), hot = Logic.isHot(q), prac = Logic.isPrac(q);
+  if (pull || prac) {
+    // Pull-down / thực hành: thứ tự phương án của từng chỗ trống được xáo (ô điền số thì để trống), cố định trong cả bài thi.
+    const ord = (s.mode === "mock" && s.orders[s.idx]) || q.blanks.map(b => b.opts ? Logic.shuffle(b.opts.map((_, i) => i)) : []);
     if (s.mode === "mock") s.orders[s.idx] = ord;
     s.order = ord;
   } else if (hot) {
@@ -743,14 +743,16 @@ function renderQuestion() {
   s.locked = false;
   const saved = s.mode === "mock" ? s.ans[s.idx] : null;     // thi thử: khôi phục lựa chọn đã có khi quay lại câu này
   s.picked = typeof saved === "number" ? saved : -1;
-  s.picks = Array.isArray(saved) && !assign && !pull && !hot ? saved.slice() : [];
+  s.picks = Array.isArray(saved) && !assign && !pull && !hot && !prac ? saved.slice() : [];
+  s.prac = prac ? (Array.isArray(saved) && saved.length === q.blanks.length ? saved.slice() : q.blanks.map(b => b.kind === "num" ? "" : -1)) : [];
+  s.lastIn = -1;
   s.place = assign ? (Array.isArray(saved) && saved.length === q.items.length ? saved.slice() : q.items.map(() => -1)) : [];
   s.pull = pull ? (Array.isArray(saved) && saved.length === q.blanks.length ? saved.slice() : q.blanks.map(() => -1)) : [];
   s.hot = hot ? (Array.isArray(saved) ? saved.filter(i => Number.isInteger(i) && i >= 0 && i < Logic.hotSpots(q)) : []) : [];
   s.sel = -1;
   const multi = Logic.isMulti(q), need = multi ? q.a.length : 0;
-  const nPlaced = (pull ? s.pull : hot ? s.hot : s.place).filter(x => x >= 0).length;
-  const optsHtml = pull || hot ? "" : assign ? assignHtml(q) : `<div class="opts">
+  const nPlaced = prac ? Logic.pracFilled(q, s.prac) : (pull ? s.pull : hot ? s.hot : s.place).filter(x => x >= 0).length;
+  const optsHtml = pull || hot || prac ? "" : assign ? assignHtml(q) : `<div class="opts">
           ${s.order.map((orig, di) => `
             <button type="button" class="opt${s.mode === "mock" && (multi ? s.picks.includes(orig) : s.picked === orig) ? " picked" : ""}" data-q="opt" data-i="${di}"${multi ? ` aria-pressed="${s.picks.includes(orig)}"` : ""}>
               <span class="opt-letter">${LETTERS[di]}</span>
@@ -778,21 +780,22 @@ function renderQuestion() {
           <span class="tag dom-${q.domain}">${Logic.DOMAIN_ICON[q.domain]} ${esc(Logic.DOMAIN_SHORT[q.domain])}</span>
           <span class="tag">${Logic.AREA_ICON[q.area]} ${esc(Logic.AREA_SHORT[q.area])}</span>
           <span class="tag">${esc(q.topic)}</span>
-          ${pull ? '<span class="tag multi">🔽 Chọn từ danh sách</span>' : hot ? '<span class="tag multi">🎯 Bấm vào hình</span>' : assign ? '<span class="tag multi">' + (q.type === "match" ? "🧩 Ghép cặp" : "🧲 Phân loại kéo thả") + "</span>" : multi ? '<span class="tag multi">☑ Chọn ' + need + " đáp án</span>" : ""}
+          ${prac ? '<span class="tag multi">🧮 Thực hành</span>' : pull ? '<span class="tag multi">🔽 Chọn từ danh sách</span>' : hot ? '<span class="tag multi">🎯 Bấm vào hình</span>' : assign ? '<span class="tag multi">' + (q.type === "match" ? "🧩 Ghép cặp" : "🧲 Phân loại kéo thả") + "</span>" : multi ? '<span class="tag multi">☑ Chọn ' + need + " đáp án</span>" : ""}
           <span class="muted" style="font-size:0.8rem">Câu ${s.idx + 1}/${s.qids.length} · ${esc(s.title)}${sec && sec.n > 1 ? " · Phần " + (sec.k + 1) + "/" + sec.n : ""}${s.mode === "mock" && q.case ? " · Case study" : ""}</span>
         </div>
         ${q.case ? casePanelHtml(q, s.caseOpen !== false) : ""}
-        <h2 class="q-en">${esc(q.q.en)}</h2>
+        <h2 class="q-en${prac ? " long" : ""}">${esc(q.q.en)}</h2>
         <p class="q-vi vi">${esc(q.q.vi)}</p>
-        ${pull ? pullHtml(q) : hot ? figureHtml(q) : ""}
+        ${prac ? pracHtml(q) + calcHtml() : pull ? pullHtml(q) : hot ? figureHtml(q) : ""}
         ${optsHtml}
       </div>
       <div class="quiz-foot">
         ${s.mode === "mock" ? `<button type="button" class="btn ghost" data-q="prev" ${s.idx === sec.lo ? "disabled" : ""}>◀ Trước</button>
         <button type="button" class="btn ghost${s.flags[s.idx] ? " on" : ""}" id="q-mark" data-q="mark" aria-pressed="${s.flags[s.idx]}" title="Đánh dấu xem lại (M)">${s.flags[s.idx] ? "🔖 Bỏ dấu" : "🔖 Đánh dấu"}</button>` : ""}
-        <button type="button" class="btn primary" id="q-next" data-q="next" ${s.mode === "mock" ? "" : "disabled"}>${s.mode === "mock" ? (last ? (sec.final ? "Xem & nộp bài" : "Xem & kết thúc phần") : "Tiếp ▶") : assign || pull || hot ? "Xác nhận (" + nPlaced + "/" + (pull ? q.blanks.length : hot ? q.a.length : q.items.length) + ")" : multi ? "Xác nhận (0/" + need + ")" : "Xác nhận"}</button>
+        <button type="button" class="btn primary" id="q-next" data-q="next" ${s.mode === "mock" ? "" : "disabled"}>${s.mode === "mock" ? (last ? (sec.final ? "Xem & nộp bài" : "Xem & kết thúc phần") : "Tiếp ▶") : assign || pull || hot || prac ? "Xác nhận (" + nPlaced + "/" + (pull || prac ? q.blanks.length : hot ? q.a.length : q.items.length) + ")" : multi ? "Xác nhận (0/" + need + ")" : "Xác nhận"}</button>
       </div>
     </div>`;
+  if (prac) pracFit();
   $("quiz").scrollTop = 0;
 }
 
@@ -800,7 +803,7 @@ function pickOption(di) {
   const s = session;
   if (!s || s.locked || s.showGrid || !$("q-next")) return;
   const q = BANK[s.qids[s.idx]];
-  if (Logic.isAssign(q) || Logic.isPull(q) || Logic.isHot(q) || !(di >= 0 && di < q.opts.length)) return;
+  if (Logic.isAssign(q) || Logic.isPull(q) || Logic.isHot(q) || Logic.isPrac(q) || !(di >= 0 && di < q.opts.length)) return;
   const orig = s.order[di];
   if (Logic.isMulti(q)) {
     // Chọn nhiều đáp án: bấm để chọn / bỏ chọn, xác nhận khi đã chọn đủ (thi thử thì chọn tùy ý rồi sang câu tiếp).
@@ -921,6 +924,119 @@ function onPull(b, v) {
   const n = s.pull.filter(x => x >= 0).length;
   if (s.mode === "mock") { s.ans[s.idx] = n ? s.pull.slice() : null; saveMockSession(); }
   else { const nb = $("q-next"); if (nb) { nb.disabled = n !== q.blanks.length; nb.textContent = "Xác nhận (" + n + "/" + q.blanks.length + ")"; } }
+}
+
+// ===== Thực hành (practicum): bảng số liệu + ô điền số / chọn, có máy tính bấm sẵn =====
+// s.prac[k] = ô số: chuỗi người học gõ ("" = chưa nhập); ô chọn: chỉ số phương án (-1 = chưa chọn). s.order[k] = thứ tự phương án đã xáo của ô chọn.
+// locked = mảng đã chấm (hoặc câu trả lời trong màn xem lại): hiện đúng / sai từng ô, ô sai kèm đáp án đúng.
+const pracNum = v => String(Number(Number(v).toFixed(4)));
+function pracVal(b, v) {
+  if (b.kind === "num") { const n = Logic.parseNum(v); return isNaN(n) ? "(chưa nhập)" : (typeof v === "number" ? pracNum(v) : String(v).trim()) + (b.unit ? " " + b.unit : ""); }
+  return Number.isInteger(v) && v >= 0 && v < b.opts.length ? b.opts[v].en : "(chưa chọn)";
+}
+function pracHtml(q, locked) {
+  const s = session, done = Array.isArray(locked), withVi = state.settings.vi;
+  const cell = k => {
+    const b = q.blanks[k], cur = done ? locked[k] : s.prac[k];
+    const ok = done ? Logic.pracOk(b, cur) : null, cls = done ? (ok ? " correct" : " wrong") : "";
+    let ctl;
+    if (b.kind === "num") ctl = '<input type="text" inputmode="decimal" autocomplete="off" autocapitalize="off" spellcheck="false" class="prac-in' + cls + '" data-b="' + k + '" value="' + esc(cur == null ? "" : cur) + '"' + (done ? " disabled" : "") + ' placeholder="?" aria-label="' + esc(b.label.en) + '">' + (b.unit ? '<span class="prac-unit">' + esc(b.unit) + "</span>" : "");
+    else if (done) ctl = '<span class="prac-pick' + cls + '">' + esc(pracVal(b, cur)) + "</span>";
+    else ctl = '<select class="pull-sel prac-sel" data-b="' + k + '" aria-label="' + esc(b.label.en) + '"><option value="-1"' + (cur < 0 ? " selected" : "") + ">— chọn —</option>" + s.order[k].map(o =>
+      '<option value="' + o + '"' + (cur === o ? " selected" : "") + ">" + esc(b.opts[o].en) + (withVi ? " — " + esc(b.opts[o].vi) : "") + "</option>").join("") + "</select>";
+    const fix = done && !ok ? '<span class="prac-fix">→ ' + esc(pracVal(b, b.a)) + "</span>" : "";
+    return '<span class="prac-cell"><span class="pull-no">' + (k + 1) + "</span>" + ctl + fix + "</span>";
+  };
+  const x = q.sheet, inSheet = new Set([].concat(...(x ? x.rows : [])).filter(v => v && typeof v === "object" && v.b !== undefined).map(v => v.b));
+  const sheet = x ? `<div class="case-ex prac-sheet${x.head.length >= 6 ? " dense" : ""}"><div class="case-ex-title">${cellHtml(x.title)}</div><div class="case-ex-scroll"><table><thead><tr>${x.head.map(h => "<th>" + cellHtml(h) + "</th>").join("")}</tr></thead>
+    <tbody>${x.rows.map(r => "<tr>" + r.map(v => v && typeof v === "object" && v.b !== undefined ? '<td class="prac-td">' + cell(v.b) + "</td>" : "<td>" + cellHtml(v) + "</td>").join("") + "</tr>").join("")}</tbody></table></div></div>` : "";
+  const steps = q.blanks.map((b, k) => inSheet.has(k) ? "" : '<li><div class="prac-label">' + esc(b.label.en) + '<span class="vi">' + esc(b.label.vi) + "</span></div>" + cell(k) + "</li>").join("");
+  return `<div class="prac${done ? " done" : ""}" id="prac">${sheet}${steps ? '<ul class="prac-steps">' + steps + "</ul>" : ""}${done ? "" : '<p class="prac-hint">Gõ số vào ô (dùng dấu chấm hoặc phẩy thập phân, làm tròn theo đề; có thể gõ biểu thức như 90/95). Ô có danh sách thì chọn một phương án. Máy tính ở bên dưới.</p>'}</div>`;
+}
+
+// "(1) nhãn: giá trị; (2) ..." để hiện câu trả lời của người học hoặc đáp án đúng (html = true thì xuống dòng từng ô).
+function pracText(q, chosen, html) {
+  return q.blanks.map((b, k) => "(" + (k + 1) + ") " + esc(b.label.en) + ": <b>" + esc(pracVal(b, chosen[k])) + "</b>").join(html ? "<br>" : "; ");
+}
+
+function pracSync(q) {
+  const s = session, n = Logic.pracFilled(q, s.prac);
+  if (s.mode === "mock") { s.ans[s.idx] = n ? s.prac.slice() : null; saveMockSession(); }
+  else { const nb = $("q-next"); if (nb) { nb.disabled = n !== q.blanks.length; nb.textContent = "Xác nhận (" + n + "/" + q.blanks.length + ")"; } }
+}
+function pracCurrent(k, kind) {
+  const s = session;
+  if (!s || s.locked || s.showGrid || !$("prac")) return null;
+  const q = BANK[s.qids[s.idx]];
+  return Logic.isPrac(q) && k >= 0 && k < q.blanks.length && q.blanks[k].kind === kind ? q : null;
+}
+// Người học gõ vào ô số (không vẽ lại để ô không mất con trỏ).
+function onPracNum(k, v) {
+  const q = pracCurrent(k, "num");
+  if (!q) return;
+  const s = session;
+  s.prac[k] = String(v).slice(0, 24);
+  const inp = document.querySelector('#prac input.prac-in[data-b="' + k + '"]');
+  if (inp) inp.classList.toggle("invalid", s.prac[k].trim() !== "" && isNaN(Logic.parseNum(s.prac[k])));
+  pracSync(q);
+}
+function onPracPick(k, v) {
+  const q = pracCurrent(k, "pick");
+  if (!q || !(v >= -1 && v < q.blanks[k].opts.length)) return;
+  session.prac[k] = v;
+  pracSync(q);
+}
+function refreshPrac() {
+  const s = session;
+  if (!s || s.locked || s.showGrid || !$("prac")) return;
+  $("prac").outerHTML = pracHtml(BANK[s.qids[s.idx]]);
+  pracFit();
+}
+// Bảng rộng hơn màn hình: thêm dòng nhắc vuốt ngang.
+function pracFit() {
+  const sc = document.querySelector("#prac .case-ex-scroll");
+  if (!sc || document.querySelector("#prac .prac-swipe")) return;
+  if (sc.scrollWidth > sc.clientWidth + 2) sc.insertAdjacentHTML("afterend", '<p class="prac-swipe">← vuốt ngang để xem hết bảng →</p>');
+}
+
+// Máy tính bấm sẵn (đề thi thật có máy tính trên màn hình). Dùng Logic.evalExpr, không dùng eval.
+function calcHtml() {
+  const K = [["C", "clr", "fn"], ["⌫", "bs", "fn"], ["(", "(", "fn"], [")", ")", "fn"], ["7", "7"], ["8", "8"], ["9", "9"], ["÷", "/", "op"], ["4", "4"], ["5", "5"], ["6", "6"], ["×", "*", "op"],
+    ["1", "1"], ["2", "2"], ["3", "3"], ["−", "-", "op"], ["0", "0"], [".", "."], ["√", "sqrt(", "fn"], ["+", "+", "op"], ["^", "^", "op"], ["→ ô", "put", "fn wide"], ["=", "eq", "eqk"]];
+  return '<details class="calc" id="calc"><summary>🧮 Máy tính</summary><input id="calc-d" class="calc-disp" type="text" inputmode="none" autocomplete="off" spellcheck="false" placeholder="0" aria-label="Màn hình máy tính"><div class="calc-keys">' +
+    K.map(k => '<button type="button" class="ck ' + (k[2] || "") + '" data-q="calc" data-k="' + k[1] + '">' + k[0] + "</button>").join("") + "</div></details>";
+}
+function calcEval() {
+  const d = $("calc-d");
+  if (!d || !d.value.trim()) return NaN;
+  const v = Logic.evalExpr(d.value);
+  d.classList.toggle("invalid", isNaN(v));
+  if (!isNaN(v)) d.value = String(Number(v.toFixed(6)));
+  return v;
+}
+// Điền kết quả vào ô số đang chọn gần nhất (hoặc ô số trống đầu tiên).
+function calcPut() {
+  const s = session, q = s && BANK[s.qids[s.idx]];
+  if (!q || !Logic.isPrac(q) || s.locked) return;
+  const v = calcEval();
+  if (isNaN(v)) { toast("Chưa có kết quả hợp lệ để điền."); return; }
+  const nums = q.blanks.map((b, k) => b.kind === "num" ? k : -1).filter(k => k >= 0);
+  const k = s.lastIn >= 0 && nums.includes(s.lastIn) ? s.lastIn : (nums.find(i => !String(s.prac[i]).trim()) ?? nums[0]);
+  const inp = document.querySelector('#prac input.prac-in[data-b="' + k + '"]');
+  if (!inp) return;
+  inp.value = pracNum(v);
+  onPracNum(k, inp.value);
+  s.lastIn = k;
+  toast("Đã điền " + inp.value + " vào ô " + (k + 1) + ".");
+}
+function calcKey(k) {
+  const d = $("calc-d");
+  if (!d) return;
+  if (k === "clr") { d.value = ""; d.classList.remove("invalid"); }
+  else if (k === "bs") d.value = d.value.slice(0, -1);
+  else if (k === "eq") calcEval();
+  else if (k === "put") calcPut();
+  else d.value += { "/": "÷", "*": "×", "-": "−" }[k] || k;
 }
 
 // ===== Hotspot (bấm vào hình) =====
@@ -1071,7 +1187,7 @@ function recordAnswer(q, correct) {
 function answerNow(q, chosen) {
   const s = session;
   s.locked = true;
-  const assign = Logic.isAssign(q), pull = Logic.isPull(q), hot = Logic.isHot(q);
+  const assign = Logic.isAssign(q), pull = Logic.isPull(q), hot = Logic.isHot(q), prac = Logic.isPrac(q);
   const chosenArr = Array.isArray(chosen) ? chosen : [chosen];
   const correct = Logic.isCorrect(q, chosen);
   s.answers.push({ id: q.id, chosen, correct });
@@ -1088,8 +1204,11 @@ function answerNow(q, chosen) {
   renderTop();
 
   const want = Logic.correctSet(q);
-  const correctDis = assign || pull || hot ? [] : want.map(o => s.order.indexOf(o)).sort((x, y) => x - y);
-  if (assign) {
+  const correctDis = assign || pull || hot || prac ? [] : want.map(o => s.order.indexOf(o)).sort((x, y) => x - y);
+  if (prac) {
+    $("prac").outerHTML = pracHtml(q, chosen);                // tô xanh / đỏ từng ô, ô sai kèm đáp án
+    if ($("calc")) $("calc").remove();
+  } else if (assign) {
     $("assign").outerHTML = assignHtml(q, chosen);            // tô xanh / đỏ từng mục đã xếp
   } else if (pull) {
     $("pull").outerHTML = pullHtml(q, chosen);                // tô xanh / đỏ từng chỗ trống
@@ -1106,6 +1225,7 @@ function answerNow(q, chosen) {
   const flagged = state.flagged.includes(q.id);
   const rightN = assign ? Logic.assignScore(q, chosen) : 0;
   const title = correct ? "✅ Chính xác! +" + gained + " XP"
+    : prac ? "❌ Chưa đúng: đúng " + Logic.pracScore(q, chosen) + "/" + q.blanks.length + " ô (phải đúng cả " + q.blanks.length + " ô mới được tính)"
     : hot ? "❌ Chưa đúng: phải bấm đúng " + (q.a.length > 1 ? "cả " + q.a.length + " vùng" : "vùng đúng")
     : pull ? "❌ Chưa đúng: đúng " + Logic.pullScore(q, chosen) + "/" + q.blanks.length + " chỗ trống (phải đúng cả " + q.blanks.length + " chỗ trống mới được tính)"
     : assign ? "❌ Chưa đúng: xếp đúng " + rightN + "/" + q.items.length + " mục (phải đúng cả " + q.items.length + " mục mới được tính)"
@@ -1113,6 +1233,7 @@ function answerNow(q, chosen) {
   $("quiz").querySelector(".quiz-body").insertAdjacentHTML("beforeend", `
     <div class="feedback ${correct ? "ok" : "bad"}" role="status">
       <div class="fb-title">${title}</div>
+      ${prac && !correct ? '<div class="exp">Đáp án đúng:<br>' + pracText(q, Logic.correctSet(q), true) + "</div>" : ""}
       ${assign && !correct ? '<div class="exp">Đáp án đúng:<br>' + assignText(q, q.place, true) + "</div>" : ""}
       ${pull && !correct ? '<div class="exp">Đáp án đúng:<br>' + pullText(q, Logic.correctSet(q), true) + "</div>" : ""}
       ${hot && !correct ? '<div class="exp">Vùng đúng: ' + hotText(q, q.a) + "</div>" : ""}
@@ -1133,6 +1254,10 @@ function goNext(skipped) {
   const cur = BANK[s.qids[s.idx]];
   if (s.mode !== "mock" && Logic.isAssign(cur) && !s.locked) {
     if (s.place.every(x => x >= 0)) answerNow(cur, s.place.slice());      // nút Xác nhận: phải xếp hết các mục
+    return;
+  }
+  if (s.mode !== "mock" && Logic.isPrac(cur) && !s.locked) {
+    if (Logic.pracFilled(cur, s.prac) === cur.blanks.length) answerNow(cur, s.prac.slice());   // nút Xác nhận: phải điền hết các ô
     return;
   }
   if (s.mode !== "mock" && Logic.isHot(cur) && !s.locked) {
@@ -1401,7 +1526,7 @@ function finishMock() {
   // Chấm từ các lựa chọn hiện có; câu chưa làm tính là sai.
   s.answers = s.qids.map((id, i) => {
     const q = BANK[id], c = s.ans[i];
-    const chosen = ansDone(c) ? c : Logic.isMulti(q) || Logic.isAssign(q) || Logic.isPull(q) || Logic.isHot(q) ? [] : -1;
+    const chosen = ansDone(c) ? c : Logic.isMulti(q) || Logic.isAssign(q) || Logic.isPull(q) || Logic.isHot(q) || Logic.isPrac(q) ? [] : -1;
     return { id, chosen, correct: Logic.isCorrect(q, chosen) };
   });
 
@@ -1437,9 +1562,9 @@ function finishMock() {
       ${q.case ? casePanelHtml(q, false) : ""}
       <p class="q-en" style="font-size:0.95rem;margin-top:8px">${esc(q.q.en)}</p>
       <p class="q-vi vi">${esc(q.q.vi)}</p>
-      ${Logic.isHot(q) ? figureHtml(q, a.chosen) : ""}
-      <p class="ans"><span class="no">Bạn chọn:</span> ${hasAnswer(a) ? (Logic.isHot(q) ? hotText(q, a.chosen) : Logic.isPull(q) ? pullText(q, a.chosen, false) : Logic.isAssign(q) ? assignText(q, a.chosen, false) : [].concat(a.chosen).map(i => esc(q.opts[i].en)).join("; ")) : "(bỏ qua / chưa làm)"}</p>
-      <p class="ans"><span class="yes">Đáp án đúng:</span> ${Logic.isHot(q) ? hotText(q, q.a) : Logic.isPull(q) ? pullText(q, Logic.correctSet(q), true) : Logic.isAssign(q) ? assignText(q, q.place, true) : Logic.correctSet(q).map(i => esc(q.opts[i].en)).join("; ")}</p>
+      ${Logic.isHot(q) ? figureHtml(q, a.chosen) : Logic.isPrac(q) ? pracHtml(q, a.chosen) : ""}
+      <p class="ans"><span class="no">Bạn chọn:</span> ${hasAnswer(a) ? (Logic.isPrac(q) ? pracText(q, a.chosen, false) : Logic.isHot(q) ? hotText(q, a.chosen) : Logic.isPull(q) ? pullText(q, a.chosen, false) : Logic.isAssign(q) ? assignText(q, a.chosen, false) : [].concat(a.chosen).map(i => esc(q.opts[i].en)).join("; ")) : "(bỏ qua / chưa làm)"}</p>
+      <p class="ans"><span class="yes">Đáp án đúng:</span> ${Logic.isPrac(q) ? pracText(q, Logic.correctSet(q), true) : Logic.isHot(q) ? hotText(q, q.a) : Logic.isPull(q) ? pullText(q, Logic.correctSet(q), true) : Logic.isAssign(q) ? assignText(q, q.place, true) : Logic.correctSet(q).map(i => esc(q.opts[i].en)).join("; ")}</p>
       <p class="ans">${esc(q.exp)}</p>
       <p class="ans"><button type="button" class="btn small" data-q="flag" data-id="${q.id}" ${state.flagged.includes(q.id) ? "disabled" : ""}>🚩 Báo câu sai</button></p>
     </details>`;
@@ -1479,7 +1604,8 @@ document.addEventListener("click", e => {
   else if (act === "submit") submitMock();
   else if (act === "endsec") endSection();
   else if (act === "endbreak") endBreak();
-  else if (act === "vi") { state.settings.vi = !state.settings.vi; touchSettings(); applyVi(); save(); refreshPull(); }
+  else if (act === "vi") { state.settings.vi = !state.settings.vi; touchSettings(); applyVi(); save(); refreshPull(); refreshPrac(); }
+  else if (act === "calc") calcKey(el.dataset.k);
   else if (act === "flag") {
     const id = el.dataset.id;
     if (id && !state.flagged.includes(id)) state.flagged.push(id);
@@ -1538,6 +1664,29 @@ document.addEventListener("drop", e => {
 document.addEventListener("change", e => {
   const el = e.target.closest && e.target.closest("#pull select");
   if (el) onPull(Number(el.dataset.b), Number(el.value));
+});
+
+// Thực hành: gõ vào ô số, chọn trong danh sách, nhớ ô đang đứng; Enter nhảy sang ô số kế tiếp (ô cuối thì xác nhận); Enter ở máy tính thì tính.
+document.addEventListener("input", e => {
+  const el = e.target.closest && e.target.closest("#prac input.prac-in");
+  if (el) onPracNum(Number(el.dataset.b), el.value);
+});
+document.addEventListener("change", e => {
+  const el = e.target.closest && e.target.closest("#prac select");
+  if (el) onPracPick(Number(el.dataset.b), Number(el.value));
+});
+document.addEventListener("focusin", e => {
+  const el = e.target.closest && e.target.closest("#prac input.prac-in");
+  if (el && session) session.lastIn = Number(el.dataset.b);
+});
+document.addEventListener("keydown", e => {
+  if (!session || e.key !== "Enter" || !e.target.matches) return;
+  if (e.target.matches("#calc-d")) { e.preventDefault(); calcEval(); return; }
+  if (!e.target.matches("#prac input.prac-in")) return;
+  e.preventDefault();
+  const ins = Array.from(document.querySelectorAll("#prac input.prac-in:not(:disabled)")), at = ins.indexOf(e.target);
+  if (at >= 0 && at < ins.length - 1) ins[at + 1].focus();
+  else { const nb = $("q-next"); if (nb && !nb.disabled) nb.click(); else e.target.blur(); }
 });
 
 // Phím tắt cho máy tính: A-D hoặc 1-4 để chọn, Enter để đi tiếp.

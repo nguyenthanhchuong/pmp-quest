@@ -59,7 +59,8 @@
   const ASSIGN = () => QUESTIONS.filter(q => q.type === "match" || q.type === "sort");
   const PULL = () => QUESTIONS.filter(q => q.type === "pull");
   const HOT = () => QUESTIONS.filter(q => q.type === "hotspot");
-  const allText = q => q.type === "hotspot" ? q.q.en + " " + q.figure.title.en : q.q.en + " " + (q.opts ? q.opts : q.items ? q.items.concat(q.targets) : [].concat(...q.blanks.map(b => b.opts), { en: q.text.en })).map(o => o.en).join(" ");
+  const PRAC = () => QUESTIONS.filter(q => q.type === "practicum");
+  const allText = q => q.type === "practicum" ? q.q.en + " " + q.sheet.title.en + " " + q.blanks.map(b => b.label.en + " " + (b.opts ? b.opts.map(o => o.en).join(" ") : "")).join(" ") : q.type === "hotspot" ? q.q.en + " " + q.figure.title.en : q.q.en + " " + (q.opts ? q.opts : q.items ? q.items.concat(q.targets) : [].concat(...q.blanks.map(b => b.opts), { en: q.text.en })).map(o => o.en).join(" ");
   // Đề cương 2026: khoảng 60% câu là agile hoặc hybrid. Đo theo từ khóa nên chỉ là ước lượng, ngưỡng sàn đặt 58%.
   const AGILE_WORDS = /\b(sprint|scrum|backlog|agile|kanban|user stor|velocity|product owner|retrospective|iteration|stand-up|standup|story point|burndown|burnup|definition of done|self-organi|increment|MVP|epic|spike|planning poker|WIP|cycle time|lead time|information radiator|servant|hybrid)/i;
   test("Ngân hàng: ít nhất 58% câu nói về agile hoặc hybrid (đề cương 2026: khoảng 60%)", () => {
@@ -338,6 +339,123 @@
     const two = JSON.parse(JSON.stringify(HOT().find(q => q.a.length === 2)));
     yes(Logic.validateBank([two]).length === 0, "câu hai vùng hợp lệ bị báo lỗi");
     yes(bad(two, c => { c.q.en = c.q.en.replace(/Click TWO/g, "Click"); }), "không bắt câu hai vùng thiếu (Click TWO.)");
+  });
+  // ---------- Câu thực hành (practicum: bảng số liệu, điền số, chọn kết luận, máy tính) ----------
+  test("evalExpr: thứ tự phép tính, ngoặc, dấu trừ đơn, lũy thừa, hàm, biến", () => {
+    const E = (s, v) => Logic.evalExpr(s, v);
+    eq(E("2+3*4"), 14); eq(E("(2+3)*4"), 20); eq(E("-2+5"), 3); eq(E("2^3"), 8); eq(E("2^3^2"), 512, "lũy thừa kết hợp từ phải sang trái: 2^(3^2)"); eq(E("-2^2"), -4, "dấu trừ đơn đứng trước lũy thừa: -(2^2)");
+    eq(E("10/4"), 2.5); eq(E("10-4-3"), 3); eq(E("2*-3"), -6); eq(E("sqrt(16)+abs(-2)"), 6); eq(E("max(1,5,3)+min(4,2)"), 7);
+    eq(E("EV/AC", { EV: 160, AC: 190 }), 160 / 190); eq(E("8×3÷2−1"), 11); eq(E("1.1^3"), Math.pow(1.1, 3)); eq(E(" 4 + 5 "), 9);
+  });
+  test("evalExpr: biểu thức lỗi trả NaN (chia 0, biến lạ, rác, thiếu ngoặc, rỗng, hàm lạ)", () => {
+    ["1/0", "X+1", "abc", "(1+2", "1+2)", "", "   ", "1+", "*3", "foo(2)", "sqrt()", "sqrt(-1)", "1 2", "2^^3", "constructor", "1;2", "alert(1)"].forEach(s => yes(Number.isNaN(Logic.evalExpr(s, {})), "phải NaN: " + JSON.stringify(s)));
+    yes(Number.isNaN(Logic.evalExpr("toString+1", {})) && Number.isNaN(Logic.evalExpr("hasOwnProperty", {})), "biến lấy từ prototype phải bị từ chối");
+  });
+  test("parseNum: số người học gõ (phẩy thập phân, ngăn nghìn, %, $, biểu thức, rác)", () => {
+    eq(Logic.parseNum("0,95"), 0.95); eq(Logic.parseNum("0.95"), 0.95); eq(Logic.parseNum("12,500"), 12500); eq(Logic.parseNum("1,5"), 1.5); eq(Logic.parseNum("95%"), 95);
+    eq(Logic.parseNum("$ 1,250,000"), 1250000); eq(Logic.parseNum(" 160/200 "), 0.8); eq(Logic.parseNum(7), 7); eq(Logic.parseNum("-3.5"), -3.5);
+    ["", " ", "abc", "1..2", null, undefined, "1/0", "Infinity", "NaN"].forEach(x => yes(Number.isNaN(Logic.parseNum(x)), "phải NaN: " + String(x)));
+  });
+  test("Câu thực hành: đủ số lượng, đủ domain, mỗi câu có bảng, ô số và ô chọn", () => {
+    const p = PRAC();
+    yes(p.length >= 20, "ít câu thực hành: " + p.length);
+    Logic.DOMAINS.forEach(d => yes(p.some(q => q.domain === d), "thiếu domain " + d));
+    p.forEach(q => {
+      yes(q.sheet && q.sheet.rows.length >= 2, q.id + ": thiếu bảng");
+      yes(q.blanks.some(b => b.kind === "num"), q.id + ": thiếu ô số");
+      yes(q.blanks.length >= 2 && q.blanks.length <= 6, q.id + ": số ô " + q.blanks.length);
+      yes(Logic.isPrac(q) && !Logic.isMulti(q) && !Logic.isAssign(q) && !Logic.isPull(q) && !Logic.isHot(q), q.id + ": phân loại kiểu sai");
+    });
+    yes(p.filter(q => q.blanks.some(b => b.kind === "pick")).length >= p.length * 0.8, "ít câu có ô chọn kết luận");
+  });
+  test("Câu thực hành: điền đúng thì đúng; sai một ô, thiếu ô, trả lời rỗng thì sai; dung sai đúng", () => {
+    const ans = q => q.blanks.map(b => b.kind === "num" ? String(b.a) : b.a);
+    PRAC().forEach(q => {
+      yes(Logic.isCorrect(q, ans(q)), q.id + ": điền đúng bị chấm sai");
+      eq(Logic.correctSet(q), q.blanks.map(b => b.a));
+      q.blanks.forEach((b, k) => {
+        const w = ans(q);
+        if (b.kind === "num") {
+          w[k] = String(b.a + b.tol * 0.9); yes(Logic.isCorrect(q, w), q.id + ": ô " + (k + 1) + " trong dung sai bị chấm sai");
+          w[k] = String(b.a + b.tol * 3); yes(!Logic.isCorrect(q, w), q.id + ": ô " + (k + 1) + " ngoài dung sai vẫn đúng");
+          w[k] = String(b.a - b.tol * 3); yes(!Logic.isCorrect(q, w), q.id + ": ô " + (k + 1) + " ngoài dung sai (âm) vẫn đúng");
+          w[k] = ""; yes(!Logic.isCorrect(q, w) && Logic.pracFilled(q, w) === q.blanks.length - 1, q.id + ": ô trống phải sai và không được đếm là đã điền");
+          w[k] = "abc"; yes(!Logic.isCorrect(q, w), q.id + ": chữ vẫn đúng");
+        } else {
+          w[k] = (b.a + 1) % b.opts.length; yes(!Logic.isCorrect(q, w), q.id + ": chọn sai ô " + (k + 1) + " vẫn đúng");
+          w[k] = -1; yes(!Logic.isCorrect(q, w) && Logic.pracFilled(q, w) === q.blanks.length - 1, q.id + ": chưa chọn phải sai và không được đếm");
+        }
+      });
+      yes(!Logic.isCorrect(q, []) && !Logic.isCorrect(q, -1) && !Logic.isCorrect(q, null), q.id + ": trả lời rỗng được chấm đúng");
+      yes(Logic.pracScore(q, ans(q)) === q.blanks.length && Logic.pracScore(q, []) === 0, q.id + ": pracScore sai");
+    });
+  });
+  test("Câu thực hành: gõ biểu thức, dấu phẩy thập phân, % đều được chấm theo giá trị", () => {
+    const q = PRAC().find(x => x.blanks.some(b => b.kind === "num" && b.unit === "%")) || PRAC()[0], k = q.blanks.findIndex(b => b.kind === "num");
+    const b = q.blanks[k], base = q.blanks.map(x => x.kind === "num" ? String(x.a) : x.a);
+    const put = v => { const w = base.slice(); w[k] = v; return Logic.isCorrect(q, w); };
+    yes(put(String(b.a).replace(".", ",")), "dấu phẩy thập phân bị chấm sai");
+    yes(put(b.a + "/1") && put("(" + b.a + ")*1"), "biểu thức bị chấm sai");
+    yes(put(b.a + (b.unit === "%" ? "%" : "")), "đuôi % bị chấm sai");
+  });
+  test("Câu thực hành: mọi ô số có công thức f, tính lại ra đúng đáp án (máy tự kiểm, độc lập với người viết)", () => {
+    PRAC().forEach(q => q.blanks.filter(b => b.kind === "num").forEach((b, i) => {
+      yes(typeof b.f === "string" && b.f.length > 0, q.id + ": ô số thiếu công thức f");
+      const r = Logic.evalExpr(b.f, q.vars || {});
+      yes(Math.abs(r - b.a) <= b.tol + 1e-9, q.id + ": f=" + b.f + " ra " + r + " nhưng a=" + b.a);
+      yes(b.tol <= Math.max(0.6, Math.abs(b.a) * 0.02) && b.tol >= 0.0005, q.id + ": dung sai " + b.tol + " bất thường so với đáp án " + b.a);
+    }));
+  });
+  test("Câu thực hành: ô trong bảng đứng trước ô ngoài bảng, ô chọn không nằm trong bảng, số hiển thị không lệch", () => {
+    PRAC().forEach(q => {
+      const used = [].concat(...q.sheet.rows).filter(v => v && typeof v === "object" && v.b !== undefined).map(v => v.b);
+      eq(used.slice().sort((a, b) => a - b), used.map((_, i) => i), q.id + ": các ô trong bảng phải là 0..m-1 liền nhau");
+      eq(used, used.slice().sort((a, b) => a - b), q.id + ": ô trong bảng phải theo thứ tự đọc (trên xuống, trái sang phải)");
+      used.forEach(k => yes(q.blanks[k].kind === "num", q.id + ": ô chọn nằm trong bảng"));
+    });
+  });
+  test("Câu thực hành: vị trí đáp án của ô chọn không dồn, đáp án đúng không luôn dài nhất", () => {
+    const picks = [].concat(...PRAC().map(q => q.blanks.filter(b => b.kind === "pick")));
+    yes(picks.length >= 15, "ít ô chọn: " + picks.length);
+    const len = o => o.en.length;
+    [0, 1, 2, 3].forEach(i => yes(picks.filter(b => b.a === i).length / picks.length <= 0.4, "đáp án chọn quá hay ở vị trí " + i));
+    const longest = b => b.opts.every((o, i) => i === b.a || len(b.opts[b.a]) > len(o));   // dài nhất và dài hơn hẳn các phương án khác (hoà thì không lộ)
+    yes(picks.filter(longest).length / picks.length <= 0.4, "đáp án đúng quá hay là phương án dài nhất: " + picks.filter(longest).length + "/" + picks.length);
+    picks.forEach(b => yes(len(b.opts[b.a]) <= 1.45 * b.opts.reduce((t, o) => t + len(o), 0) / b.opts.length, "đáp án đúng dài hơn 1,45 lần trung bình: " + b.opts[b.a].en));
+  });
+  test("Câu thực hành: giải thích tiếng Việt có số liệu, topic không trùng, đề nói rõ cách làm tròn khi cần", () => {
+    const p = PRAC(), topics = p.map(q => q.topic);
+    eq(new Set(topics).size, topics.length, "topic trùng nhau");
+    p.forEach(q => {
+      yes(/\d/.test(q.exp) && /[ăâđêôơư]/i.test(q.exp), q.id + ": giải thích phải bằng tiếng Việt và có số");
+      const frac = q.blanks.some(b => b.kind === "num" && Math.abs(Logic.evalExpr(b.f, q.vars || {}) - b.a) > 1e-6);   // đáp án là số đã làm tròn thì đề phải nói cách làm tròn
+      if (frac) yes(/round|decimal|nearest/i.test(q.q.en) && /làm tròn|thập phân/i.test(q.q.vi), q.id + ": đáp án lẻ mà đề không nói cách làm tròn");
+    });
+  });
+  test("Đối chứng: validateBank kiểm câu thực hành", () => {
+    const base = PRAC().find(q => [].concat(...q.sheet.rows).filter(v => v && v.b !== undefined).length >= 2 && q.blanks.some(b => b.kind === "pick")), bad = f => { const c = JSON.parse(JSON.stringify(base)); f(c); return Logic.validateBank([c]).length > 0; };
+    yes(Logic.validateBank([base]).length === 0, "câu hợp lệ bị báo lỗi: " + Logic.validateBank([base]).join("; "));
+    const nk = base.blanks.findIndex(b => b.kind === "num"), pk = base.blanks.findIndex(b => b.kind === "pick");
+    yes(bad(c => { c.blanks[nk].kind = "text"; }), "không bắt kind lạ");
+    yes(bad(c => { delete c.blanks[nk].tol; }), "không bắt thiếu dung sai");
+    yes(bad(c => { c.blanks[nk].tol = 0; }), "không bắt dung sai bằng 0");
+    yes(bad(c => { c.blanks[nk].a = c.blanks[nk].a + 5; }), "không bắt đáp án lệch công thức f");
+    yes(bad(c => { c.blanks[nk].f = "NOPE+1"; }), "không bắt công thức dùng biến không có");
+    yes(bad(c => { c.blanks[nk].f = "1/0"; }), "không bắt công thức chia cho 0");
+    yes(bad(c => { c.blanks[nk].label.vi = " "; }), "không bắt thiếu nhãn tiếng Việt");
+    yes(bad(c => { c.blanks[pk].a = 9; }), "không bắt đáp án ô chọn ngoài phạm vi");
+    yes(bad(c => { c.blanks[pk].opts = c.blanks[pk].opts.slice(0, 2); c.blanks[pk].a = 0; }), "không bắt dưới 3 phương án");
+    yes(bad(c => { c.blanks[pk].opts[1].en = c.blanks[pk].opts[0].en; }), "không bắt phương án trùng");
+    yes(bad(c => { c.blanks = c.blanks.slice(0, 1); }), "không bắt dưới 2 ô");
+    yes(bad(c => { c.blanks = c.blanks.filter(b => b.kind !== "num"); c.sheet.rows.forEach(r => r.forEach((v, i) => { if (v && v.b !== undefined) r[i] = "1"; })); }), "không bắt thiếu ô số");
+    yes(bad(c => { c.sheet.rows.push(c.sheet.rows[0].map(() => ({ b: 99 }))); }), "không bắt ô {b} ngoài phạm vi");
+    yes(bad(c => { const cells = [].concat(...c.sheet.rows).filter(v => v && v.b !== undefined); cells[1].b = cells[0].b; }), "không bắt ô {b} dùng hai lần");
+    yes(bad(c => { c.sheet.head[0] = ""; }), "không bắt tiêu đề cột rỗng");
+    yes(bad(c => { c.sheet.rows[0].pop(); }), "không bắt hàng thiếu cột");
+    yes(bad(c => { c.sheet.title.vi = ""; }), "không bắt thiếu tiêu đề bảng tiếng Việt");
+    yes(bad(c => { c.vars = { X: "1" }; }), "không bắt vars không phải số");
+    yes(bad(c => { c.exp = ""; }), "không bắt thiếu giải thích");
+    yes(bad(c => { c.type = "practice"; }), "không bắt type lạ");
   });
   test("Đối chứng: validateBank kiểm câu chọn nhiều đáp án", () => {
     const base = MULTI()[0];

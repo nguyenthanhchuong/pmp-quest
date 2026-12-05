@@ -588,3 +588,53 @@ button.spot.missed { border-color: var(--ok); box-shadow: 0 0 0 2px var(--ok); b
 .fg-scroll { overflow-x: auto; }
 .fg-t { font-size: 12px; } .fg-tx.small { font-size: 10px; } .fg-lg { font-size: 12px; } .fg-hl { font-size: 11px; }
 .fg-nid { font-size: 15px; } .fg-nd { font-size: 11.5px; } .fg-sub { font-size: 10.5px; }
+
+/* ===== Thực hành (practicum): bảng điền số + máy tính ===== */
+.q-en.long { font-size: 1.02rem; font-weight: 600; line-height: 1.55; }
+@media (min-width: 700px) { .q-en.long { font-size: 1.1rem; } }
+.prac { margin-top: 14px; }
+.prac-sheet { margin: 0 0 10px; padding: 10px 12px; border: 1px solid var(--line); border-radius: 12px; background: var(--card); }
+.prac-sheet td.prac-td { white-space: nowrap; }
+.prac-cell { display: inline-flex; align-items: center; gap: 2px; white-space: nowrap; max-width: 100%; }
+.prac-in { font: inherit; font-size: 0.95rem; width: 5.6em; padding: 6px 8px; border-radius: 10px; border: 1.5px solid var(--accent); background: var(--card); color: var(--text); text-align: right; font-variant-numeric: tabular-nums; }
+.prac-in:focus-visible { outline: 3px solid var(--accent-soft); }
+.prac-in.invalid, .calc-disp.invalid { border-color: var(--bad); background: var(--bad-soft); }
+.prac-in.correct, .prac-pick.correct { border-color: var(--ok); background: var(--ok-soft); }
+.prac-in.wrong, .prac-pick.wrong { border-color: var(--bad); background: var(--bad-soft); }
+.prac-in:disabled { opacity: 1; color: var(--text); }
+.prac-pick { display: inline-block; padding: 6px 10px; border-radius: 10px; border: 1.5px solid var(--line); font-size: 0.92rem; white-space: normal; }
+.prac-unit { margin-left: 4px; color: var(--muted); font-size: 0.88rem; }
+.prac-fix { margin-left: 6px; font-size: 0.82rem; font-weight: 700; color: var(--ok); white-space: normal; }
+.prac-steps { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 10px; }
+.prac-steps li { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px 12px; padding: 10px 12px; border: 1px solid var(--line); border-radius: 12px; background: var(--card); }
+.prac-label { flex: 1 1 14em; font-size: 0.95rem; line-height: 1.4; }
+.prac-label .vi { display: block; color: var(--muted); font-size: 0.82rem; }
+.prac-hint { margin: 10px 2px 0; color: var(--muted); font-size: 0.82rem; line-height: 1.5; }
+.prac .prac-sel { max-width: 100%; min-width: 0; }
+.calc { margin-top: 14px; border: 1px solid var(--line); border-radius: 12px; background: var(--card); padding: 8px 12px 12px; max-width: 320px; }
+.calc summary { cursor: pointer; font-weight: 700; font-size: 0.9rem; padding: 4px 0; }
+.calc-disp { width: 100%; box-sizing: border-box; margin: 6px 0 8px; font: inherit; font-size: 1.15rem; text-align: right; padding: 8px 10px; border-radius: 10px; border: 1.5px solid var(--line); background: var(--bg); color: var(--text); font-variant-numeric: tabular-nums; }
+.calc-keys { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
+.ck { font: inherit; font-size: 1.05rem; padding: 10px 0; border-radius: 10px; border: 1px solid var(--line); background: var(--bg); color: var(--text); cursor: pointer; touch-action: manipulation; }
+.ck:active { background: var(--accent-soft); }
+.ck.op, .ck.fn { color: var(--accent); font-weight: 700; }
+.ck.wide { grid-column: span 2; font-size: 0.9rem; }
+.ck.eqk { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); font-weight: 800; }
+.prac-td .prac-cell { flex-direction: column; align-items: stretch; gap: 3px; }
+.prac-td .pull-no { align-self: flex-start; margin: 0; }
+.prac-td .prac-in { width: 4.6em; min-width: 0; box-sizing: border-box; padding: 6px; }
+.prac-sheet th, .prac-sheet td { padding: 5px 6px; }
+.prac-td .prac-fix { margin-left: 0; }
+@media (max-width: 520px) {
+  .prac-sheet table { font-size: 0.8rem; }
+  .prac-sheet th, .prac-sheet td { padding: 4px 5px; }
+  .prac-sheet .vi { font-size: 0.72rem; }
+  .prac-td .prac-in { width: 4.2em; font-size: 0.88rem; padding: 5px 4px; }
+}
+.prac-swipe { margin: 4px 2px 0; color: var(--muted); font-size: 0.78rem; text-align: center; }
+@media (max-width: 520px) {
+  .prac-sheet.dense table { font-size: 0.7rem; }
+  .prac-sheet.dense th, .prac-sheet.dense td { padding: 3px 4px; }
+  .prac-sheet.dense .vi { font-size: 0.64rem; }
+}
+@media (max-width: 520px) { .prac-sheet.dense .prac-td .prac-in { width: 3.3em; font-size: 0.8rem; } }

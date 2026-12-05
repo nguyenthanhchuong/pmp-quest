@@ -448,12 +448,72 @@ const Logic = (() => {
   // Câu HOTSPOT (bấm vào hình): type "hotspot", figure là dữ liệu để app tự vẽ (kind chart | grid | network | gantt | flow), a là mảng
   // chỉ số các vùng bấm đúng (1-3 vùng). Người học trả lời bằng mảng chỉ số vùng đã chọn. Chấm được-hoặc-mất: đúng và đủ các vùng.
   const isHot = q => q.type === "hotspot";
-  const isMulti = q => !isAssign(q) && !isPull(q) && !isHot(q) && Array.isArray(q.a);
-  const correctSet = q => (isAssign(q) ? q.place : isPull(q) ? q.blanks.map(b => b.a) : isMulti(q) || isHot(q) ? q.a : [q.a]).slice();
+  // Câu THỰC HÀNH (practicum, hands-on với công cụ / số liệu): type "practicum", có bảng số liệu tuỳ chọn (sheet) và 2-6 ô cần điền (blanks).
+  // blanks[k] = { kind: "num", label, a, tol, unit?, f? } (điền số, đúng khi |giá trị - a| <= tol; f là công thức, vars là các số của đề, để máy kiểm lại a)
+  //           hoặc { kind: "pick", label, opts: [{en, vi}], a } (chọn trong danh sách). Người học trả lời bằng mảng chosen[k]:
+  // ô số là chuỗi người học gõ ("" = chưa nhập), ô chọn là chỉ số phương án (-1 = chưa chọn). Chấm được-hoặc-mất: đúng cả các ô.
+  const isPrac = q => q.type === "practicum";
+
+  // Tính biểu thức số học an toàn (không dùng eval): + - * / ^ ( ), ×, ÷, hàm sqrt / abs / max / min và biến trong vars. Lỗi thì trả NaN.
+  function evalExpr(src, vars) {
+    const s = String(src).replace(/×/g, "*").replace(/÷/g, "/").replace(/[−–]/g, "-");
+    const re = /\s*(?:(\d+\.?\d*|\.\d+)|([A-Za-z_][A-Za-z_0-9]*)|([-+*/^(),]))/y, tok = [], has = (o, k) => !!o && Object.prototype.hasOwnProperty.call(o, k);
+    let p = 0;
+    while (p < s.length) {
+      re.lastIndex = p;
+      const m = re.exec(s);
+      if (!m) { if (/^\s*$/.test(s.slice(p))) break; return NaN; }
+      tok.push(m[1] !== undefined ? { n: parseFloat(m[1]) } : m[2] !== undefined ? { id: m[2] } : { op: m[3] });
+      p = re.lastIndex;
+    }
+    const FN = { sqrt: Math.sqrt, abs: Math.abs, max: Math.max, min: Math.min };
+    let i = 0, bad = false;
+    const isOp = o => !!tok[i] && tok[i].op === o;
+    function atom() {
+      const t = tok[i++];
+      if (!t) { bad = true; return NaN; }
+      if (t.n !== undefined) return t.n;
+      if (t.id !== undefined) {
+        if (isOp("(")) {
+          i++;
+          const args = [];
+          if (!isOp(")")) { do { args.push(sum()); } while (isOp(",") && ++i); }
+          if (!isOp(")") || !has(FN, t.id) || !args.length) { bad = true; return NaN; }
+          i++;
+          return FN[t.id].apply(null, args);
+        }
+        if (has(vars, t.id)) return vars[t.id];
+        bad = true; return NaN;
+      }
+      if (t.op === "(") { const v = sum(); if (!isOp(")")) { bad = true; return NaN; } i++; return v; }
+      bad = true; return NaN;
+    }
+    function power() { const b = atom(); if (isOp("^")) { i++; return Math.pow(b, unary()); } return b; }
+    function unary() { if (isOp("-")) { i++; return -unary(); } if (isOp("+")) { i++; return unary(); } return power(); }
+    function term() { let v = unary(); while (isOp("*") || isOp("/")) { const o = tok[i++].op, r = unary(); v = o === "*" ? v * r : v / r; } return v; }
+    function sum() { let v = term(); while (isOp("+") || isOp("-")) { const o = tok[i++].op, r = term(); v = o === "+" ? v + r : v - r; } return v; }
+    const v = sum();
+    return bad || i < tok.length || typeof v !== "number" || !isFinite(v) ? NaN : v;
+  }
+  // Đọc số người học gõ: chấp nhận dấu phẩy thập phân (0,95), dấu phẩy ngăn nghìn (12,500), %, $, ₫ và cả biểu thức (90/95).
+  function parseNum(x) {
+    if (typeof x === "number") return isFinite(x) ? x : NaN;
+    if (typeof x !== "string") return NaN;
+    let s = x.trim().replace(/[%$₫\s]/g, "");
+    if (!s) return NaN;
+    s = /^\d{1,3}(,\d{3})+(\.\d+)?$/.test(s) ? s.replace(/,/g, "") : s.replace(/,/g, ".");
+    return evalExpr(s);
+  }
+  const pracOk = (b, v) => !!b && (b.kind === "num" ? Math.abs(parseNum(v) - b.a) <= b.tol + 1e-9 : v === b.a);
+  const pracScore = (q, chosen) => Array.isArray(chosen) ? q.blanks.filter((b, k) => pracOk(b, chosen[k])).length : 0;
+  const pracFilled = (q, chosen) => Array.isArray(chosen) ? q.blanks.filter((b, k) => b.kind === "num" ? !isNaN(parseNum(chosen[k])) : Number.isInteger(chosen[k]) && chosen[k] >= 0).length : 0;
+  const isMulti = q => !isAssign(q) && !isPull(q) && !isHot(q) && !isPrac(q) && Array.isArray(q.a);
+  const correctSet = q => (isAssign(q) ? q.place : isPull(q) || isPrac(q) ? q.blanks.map(b => b.a) : isMulti(q) || isHot(q) ? q.a : [q.a]).slice();
   const assignScore = (q, chosen) => Array.isArray(chosen) ? q.place.filter((t, i) => chosen[i] === t).length : 0;
   function isCorrect(q, chosen) {
     if (isAssign(q)) return assignScore(q, chosen) === q.place.length;
     if (isPull(q)) return pullScore(q, chosen) === q.blanks.length;
+    if (isPrac(q)) return pracScore(q, chosen) === q.blanks.length;
     if (isHot(q)) {
       const got = Array.isArray(chosen) ? chosen.filter(i => Number.isInteger(i) && i >= 0) : [];
       return new Set(got).size === got.length && got.length === q.a.length && q.a.every(i => got.includes(i));
@@ -586,6 +646,48 @@ const Logic = (() => {
     return errs;
   }
 
+  // Kiểm tra cấu trúc câu thực hành: bảng (sheet) tuỳ chọn, 2-6 ô cần điền, ít nhất một ô số; mỗi ô {b: k} trong bảng trỏ đúng một ô,
+  // không ô nào xuất hiện hai lần; ô số có công thức f thì máy tính lại bằng vars và phải khớp a trong dung sai.
+  function pracErrors(q, at, text) {
+    const errs = [], num = v => typeof v === "number" && isFinite(v), dual = v => v && text(v.en) && text(v.vi);
+    if (!Array.isArray(q.blanks) || q.blanks.length < 2 || q.blanks.length > 6) { errs.push(at + ": phải có 2-6 ô cần điền (blanks)"); return errs; }
+    q.blanks.forEach((b, k) => {
+      const w = at + ": ô " + (k + 1);
+      if (!b || !dual(b.label)) { errs.push(w + " thiếu label en hoặc vi"); return; }
+      if (b.kind === "num") {
+        if (!num(b.a)) errs.push(w + ": đáp án (a) phải là số");
+        if (!num(b.tol) || b.tol <= 0) errs.push(w + ": dung sai (tol) phải là số dương");
+        if (b.unit !== undefined && typeof b.unit !== "string") errs.push(w + ": unit phải là chuỗi");
+        if (b.f !== undefined) {
+          const r = typeof b.f === "string" ? evalExpr(b.f, q.vars || {}) : NaN;
+          if (isNaN(r)) errs.push(w + ": công thức f không tính được với vars");
+          else if (num(b.a) && num(b.tol) && Math.abs(r - b.a) > b.tol + 1e-9) errs.push(w + ": đáp án a=" + b.a + " lệch công thức f (" + b.f + " = " + r + ") quá dung sai");
+        }
+      } else if (b.kind === "pick") {
+        const ok = Array.isArray(b.opts) && b.opts.length >= 3 && b.opts.length <= 4 && b.opts.every(dual);
+        if (!ok) errs.push(w + ": phải có 3-4 phương án, mỗi phương án đủ en và vi");
+        else {
+          if (new Set(b.opts.map(o => o.en)).size !== b.opts.length) errs.push(w + ": có phương án tiếng Anh trùng nhau");
+          if (!Number.isInteger(b.a) || b.a < 0 || b.a >= b.opts.length) errs.push(w + ": đáp án (a) ngoài phạm vi");
+        }
+      } else errs.push(w + ": kind phải là num hoặc pick");
+    });
+    if (!q.blanks.some(b => b && b.kind === "num")) errs.push(at + ": phải có ít nhất một ô điền số");
+    if (q.vars !== undefined && !(q.vars && typeof q.vars === "object" && Object.values(q.vars).every(num))) errs.push(at + ": vars phải là các số");
+    if (q.sheet !== undefined) {
+      const x = q.sheet, cell = v => text(v) || dual(v) || (v && Number.isInteger(v.b));
+      const ok = x && dual(x.title) && Array.isArray(x.head) && x.head.length >= 2 && x.head.length <= 6 && x.head.every(v => text(v) || dual(v))
+        && Array.isArray(x.rows) && x.rows.length >= 2 && x.rows.length <= 8 && x.rows.every(r => Array.isArray(r) && r.length === x.head.length && r.every(cell));
+      if (!ok) errs.push(at + ": bảng (sheet) sai cấu trúc");
+      else {
+        const used = [].concat(...x.rows).filter(v => v && typeof v === "object" && v.b !== undefined).map(v => v.b);
+        if (!used.every(k => k >= 0 && k < q.blanks.length) || new Set(used).size !== used.length) errs.push(at + ": ô {b} trong bảng trỏ sai hoặc trùng");
+      }
+    }
+    if (!text(q.exp)) errs.push(at + ": thiếu giải thích");
+    return errs;
+  }
+
   // ===== Kiểm tra ngân hàng câu hỏi (chạy trong test.html) =====
   function validateBank(questions) {
     const errors = [];
@@ -603,7 +705,8 @@ const Logic = (() => {
       if (!AREAS.includes(q.area)) errors.push(at + ": area (PM Area) không hợp lệ");
       if (!text(q.topic)) errors.push(at + ": thiếu topic");
       if (!q.q || !text(q.q.en) || !text(q.q.vi)) errors.push(at + ": đề bài thiếu en hoặc vi");
-      if (q.type !== undefined && !isAssign(q) && !isPull(q) && !isHot(q)) { errors.push(at + ": type không hợp lệ (chỉ match, sort, pull hoặc hotspot)"); return; }
+      if (q.type !== undefined && !isAssign(q) && !isPull(q) && !isHot(q) && !isPrac(q)) { errors.push(at + ": type không hợp lệ (chỉ match, sort, pull, hotspot hoặc practicum)"); return; }
+      if (isPrac(q)) { pracErrors(q, at, text).forEach(e => errors.push(e)); return; }
       if (isHot(q)) { hotErrors(q, at, text).forEach(e => errors.push(e)); return; }
       if (isPull(q)) { pullErrors(q, at, text).forEach(e => errors.push(e)); return; }
       if (isAssign(q)) { assignErrors(q, at, text).forEach(e => errors.push(e)); return; }
@@ -669,6 +772,6 @@ const Logic = (() => {
     DOMAINS, DOMAIN_NAME, DOMAIN_SHORT, DOMAIN_ICON, DOMAIN_WEIGHT, AREAS, AREA_NAME, AREA_SHORT, AREA_ICON, MOCK_SETS, FULL_EXAMS, MOCK_KEEP, BREAK_SECONDS, BREAK_PAUSES_CLOCK, EXAM, NODE_SIZE, LEVEL_XP, BOX_DAYS, MASTER_BOX, BADGES,
     dateKey, parseKey, addDays, daysBetween, levelInfo, applyAnswer, dueIds, stars, nodesOf, nodeUnlocked,
     shuffle, streak, mockCounts, pickMock, mockSize, mockSeconds, mockSets, fullExams, sectionBounds, pickArea, areaStats, emptyState, normalizeState, parseImport, mergeStates, stableStringify,
-    totalAnswered, totalCorrect, domainStats, earnedBadges, validateBank, isAssign, assignScore, isPull, pullScore, isHot, hotSpots, cpm, isMulti, correctSet, isCorrect
+    totalAnswered, totalCorrect, domainStats, earnedBadges, validateBank, isAssign, assignScore, isPull, pullScore, isHot, hotSpots, cpm, isPrac, evalExpr, parseNum, pracOk, pracScore, pracFilled, isMulti, correctSet, isCorrect
   };
 })();
