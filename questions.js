@@ -21,6 +21,11 @@
 //   targets  các ô đích (match) hoặc tên nhóm (sort), mỗi đích { en, vi }
 //   place    place[i] = chỉ số trong targets là đích ĐÚNG của items[i]
 //   Chấm được-hoặc-mất: phải xếp đúng cả các mục.
+// Câu PULL-DOWN (danh sách thả xuống, mã D..): đoạn văn có 2-3 chỗ trống, mỗi chỗ là một danh sách thả xuống:
+//   type     "pull"
+//   text     { en, vi } đoạn văn có các dấu {1}, {2}, {3}, mỗi dấu đúng một lần ở cả en và vi
+//   blanks   mỗi chỗ trống { opts: [3-4 phương án { en, vi }], a: vị trí đúng } (không có opts và a ở cấp câu)
+//   Đề bài q là tình huống/hướng dẫn ngắn. Chấm được-hoặc-mất: phải chọn đúng cả các chỗ trống.
 // Domain của từng câu theo PMP ECO 07/2026 (People 33 / Process 41 / Business Environment 26); các tiêu đề đợt bên dưới chỉ là thứ tự nhập.
 // Thêm câu mới: chép một khối bên dưới, đổi id, rồi mở test.html để kiểm tra cấu trúc.
 const QUESTIONS = [
@@ -12950,6 +12955,497 @@ const QUESTIONS = [
     ],
     place: [1, 0, 1, 0, 0],
     exp: "Phân tích trường lực của Lewin tách các yếu tố đẩy thay đổi tiến lên (lực thúc đẩy) khỏi các yếu tố kìm hãm (lực cản). Áp lực cạnh tranh, sự bảo trợ công khai của lãnh đạo cùng ngân sách đào tạo, và quản lý tuyến đầu tình nguyện làm người tiên phong là lực thúc đẩy. Nỗi lo mất vai trò và hệ thống thưởng theo sản lượng cá nhân là lực cản, vì cả hai khiến nhân viên né tránh hoặc phản đối thay đổi. Biết rõ cả hai nhóm giúp nhà quản lý tăng lực thúc đẩy và giảm lực cản."
+  },
+  // ===================== ĐỢT NHẬP: PULL-DOWN (D001-D030, điền chỗ trống bằng danh sách thả xuống) =====================
+  {
+    id: "D001", domain: "people", area: "resource", topic: "Ngừng mở việc mới để hoàn tất việc đang làm dở", type: "pull",
+    q: {
+      en: "At a logistics company in Malaysia, several stories are stuck waiting for code review while the developers keep starting new ones. Select the best option for each blank.",
+      vi: "Tại một công ty logistics ở Malaysia, nhiều story đang kẹt chờ rà soát mã trong khi các lập trình viên vẫn tiếp tục mở thêm story mới. Chọn phương án phù hợp nhất cho từng chỗ trống."
+    },
+    text: {
+      en: "When stories pile up waiting for review, the self-organizing team should {1}, and the Scrum Master helps by {2}.",
+      vi: "Khi các story dồn lại chờ rà soát, nhóm tự tổ chức nên {1}, còn Scrum Master hỗ trợ bằng cách {2}."
+    },
+    blanks: [
+      { opts: [ { en: "pull in more stories so that no developer sits idle", vi: "mở thêm story để không lập trình viên nào ngồi rảnh" }, { en: "stop starting stories and help finish work in progress", vi: "ngừng mở story mới và cùng hoàn tất việc đang làm dở" }, { en: "wait for the Product Owner to reassign work to everyone", vi: "chờ Product Owner phân lại việc cho mọi người" } ], a: 1 },
+      { opts: [ { en: "coaching the team and removing blockers it cannot clear", vi: "huấn luyện nhóm và gỡ những trở ngại nhóm không tự xử lý được" }, { en: "approving each story as Done on behalf of the whole team", vi: "thay mặt cả nhóm duyệt từng story là Done" }, { en: "assigning every developer a personal daily task list", vi: "giao cho mỗi lập trình viên một danh sách việc riêng mỗi ngày" } ], a: 0 }
+    ],
+    exp: "Chỗ trống 1: nhóm tự tổ chức tự quyết định cách làm, và khi việc dồn ở khâu rà soát thì cách đúng là ngừng bắt đầu việc mới, cùng nhau hoàn tất việc đang làm dở để dòng công việc chảy trở lại; mở thêm story chỉ làm tăng việc dở dang, còn chờ Product Owner phân việc là đi ngược nguyên tắc tự tổ chức (Product Owner lo giá trị và thứ tự backlog, không phân việc cho từng người). Chỗ trống 2: Scrum Master là servant leader, giúp nhóm bằng huấn luyện và gỡ trở ngại vượt quá khả năng nhóm; Scrum Master không duyệt Done thay nhóm (Definition of Done do nhóm áp dụng) và không giao việc cá nhân hằng ngày."
+  },
+  {
+    id: "D002", domain: "people", area: "stakeholder", topic: "Người đại diện duy nhất cho phần sprint, báo cáo cổng cho phần di chuyển dữ liệu", type: "pull",
+    q: {
+      en: "A bank in Singapore runs a hybrid project: the data migration follows a predictive plan, while the customer app is built in sprints. Many business units want to influence the app. Select the best option for each blank.",
+      vi: "Một ngân hàng ở Singapore chạy dự án lai: phần di chuyển dữ liệu theo kế hoạch predictive, còn ứng dụng khách hàng được xây theo sprint. Nhiều đơn vị nghiệp vụ muốn tác động đến ứng dụng. Chọn phương án phù hợp nhất cho từng chỗ trống."
+    },
+    text: {
+      en: "For the app, stakeholder needs should be consolidated by {1}; for the data migration, stakeholders are kept aligned mainly through {2}.",
+      vi: "Với ứng dụng, nhu cầu của các bên liên quan nên được tổng hợp bởi {1}; với phần di chuyển dữ liệu, các bên liên quan được giữ đồng thuận chủ yếu qua {2}."
+    },
+    blanks: [
+      { opts: [ { en: "each business unit sending requests directly to developers", vi: "mỗi đơn vị nghiệp vụ gửi yêu cầu thẳng cho lập trình viên" }, { en: "the steering committee voting on stories every sprint", vi: "ban chỉ đạo bỏ phiếu cho các story mỗi sprint" }, { en: "one empowered Product Owner who orders the backlog", vi: "một Product Owner được trao quyền sắp thứ tự backlog" }, { en: "the project manager approving every change request", vi: "PM phê duyệt mọi yêu cầu thay đổi" } ], a: 2 },
+      { opts: [ { en: "planned status reports and phase-gate reviews", vi: "báo cáo trạng thái theo kế hoạch và các buổi rà soát cổng giai đoạn" }, { en: "the Daily Scrum attended by all stakeholders", vi: "Daily Scrum có mặt mọi bên liên quan" }, { en: "sprint reviews held with every end user weekly", vi: "sprint review hằng tuần với mọi người dùng cuối" }, { en: "a burndown chart shared on the team board", vi: "biểu đồ burndown dán trên bảng của nhóm" } ], a: 0 }
+    ],
+    exp: "Chỗ trống 1: phần agile cần một đầu mối được trao quyền là Product Owner, người tổng hợp nhu cầu của nhiều bên và sắp thứ tự backlog; để từng đơn vị gửi thẳng cho lập trình viên gây hỗn loạn ưu tiên, ban chỉ đạo bỏ phiếu từng story làm chậm nhịp, và PM duyệt từng thay đổi biến sprint thành quy trình kiểm soát thay đổi kiểu predictive. Chỗ trống 2: phần di chuyển dữ liệu theo kế hoạch predictive nên các bên liên quan được cập nhật qua kế hoạch quản lý truyền thông, báo cáo trạng thái định kỳ và rà soát cổng giai đoạn; Daily Scrum, sprint review và burndown là công cụ của nhóm làm việc theo sprint nên không phải kênh chính cho phần này."
+  },
+  {
+    id: "D003", domain: "process", area: "scope", topic: "Khảo sát diện rộng rồi nhóm tập trung để làm rõ", type: "pull",
+    q: {
+      en: "A retailer in Vietnam, Thailand and the Philippines needs requirements from about 1,500 store employees within two weeks for a new inventory app. Select the best option for each blank.",
+      vi: "Một nhà bán lẻ ở Việt Nam, Thái Lan và Philippines cần thu thập yêu cầu từ khoảng 1.500 nhân viên cửa hàng trong hai tuần cho ứng dụng quản lý tồn kho mới. Chọn phương án phù hợp nhất cho từng chỗ trống."
+    },
+    text: {
+      en: "The project manager should {1}, because {2}, and then {3}.",
+      vi: "Quản lý dự án nên {1}, vì {2}, và sau đó {3}."
+    },
+    blanks: [
+      { opts: [ { en: "send a questionnaire to the store staff", vi: "gửi bảng câu hỏi khảo sát cho nhân viên cửa hàng" }, { en: "interview every store employee one at a time", vi: "phỏng vấn riêng từng nhân viên cửa hàng" }, { en: "gather all store staff in one large live workshop", vi: "tập hợp toàn bộ nhân viên vào một buổi workshop trực tiếp lớn" } ], a: 0 },
+      { opts: [ { en: "it lets the team watch how people actually work", vi: "nó cho phép nhóm quan sát cách mọi người thực sự làm việc" }, { en: "it gives the deepest insight into each person's motives", vi: "nó cho hiểu biết sâu nhất về động cơ của từng người" }, { en: "it reaches many dispersed people quickly at low cost", vi: "nó tiếp cận nhiều người ở nhiều nơi nhanh chóng với chi phí thấp" } ], a: 2 },
+      { opts: [ { en: "baseline the survey results as the final scope", vi: "đưa kết quả khảo sát vào đường cơ sở như phạm vi cuối cùng" }, { en: "hold focus groups to clarify the findings", vi: "tổ chức nhóm tập trung để làm rõ các phát hiện" }, { en: "let the sponsor pick the requirements alone", vi: "để nhà tài trợ tự chọn các yêu cầu" } ], a: 1 }
+    ],
+    exp: "Chỗ trống 1: với số người đông, rải rác ở nhiều nước và thời hạn hai tuần, bảng câu hỏi khảo sát là kỹ thuật thu thập yêu cầu phù hợp; phỏng vấn từng người hoặc một workshop chung cho 1.500 người đều không khả thi về thời gian và logistics. Chỗ trống 2: lý do đúng là khảo sát tiếp cận được nhiều người rải rác nhanh, chi phí thấp và có thể phân tích thống kê; hiểu biết sâu về động cơ là thế mạnh của phỏng vấn, còn quan sát cách làm việc thực tế là thế mạnh của kỹ thuật quan sát. Chỗ trống 3: kết quả khảo sát thường nông nên cần nhóm tập trung với đại diện để làm rõ và kiểm chứng; đưa thẳng vào đường cơ sở khi chưa làm rõ hoặc để một mình nhà tài trợ chọn đều bỏ qua việc xác nhận với những người dùng thực."
+  },
+  {
+    id: "D004", domain: "process", area: "schedule", topic: "Hiển thị sprint thành mốc trên lịch tổng hợp", type: "pull",
+    q: {
+      en: "A telecom operator in the Philippines runs a hybrid project: tower installation follows a predictive plan, while the field-service app is built in sprints. The sponsor wants one integrated view of the schedule. Select the best option for each blank.",
+      vi: "Một nhà mạng ở Philippines chạy dự án lai: lắp đặt trạm phát theo kế hoạch predictive, còn ứng dụng dịch vụ hiện trường được xây theo sprint. Nhà tài trợ muốn một góc nhìn lịch trình tích hợp. Chọn phương án phù hợp nhất cho từng chỗ trống."
+    },
+    text: {
+      en: "In a hybrid schedule, the team's sprints appear on the integrated master schedule as {1}, and the finish date of the agile part is forecast from {2}.",
+      vi: "Trong lịch lai, các sprint của nhóm xuất hiện trên lịch tổng hợp dưới dạng {1}, còn ngày hoàn thành phần agile được dự báo từ {2}."
+    },
+    blanks: [
+      { opts: [ { en: "detailed tasks with fixed durations and float", vi: "các công việc chi tiết có thời lượng cố định và float" }, { en: "summary milestones and planned release dates", vi: "các mốc tóm tắt và ngày phát hành dự kiến" }, { en: "activities on the critical path of each sprint", vi: "các hoạt động nằm trên đường găng của từng sprint" }, { en: "resource-leveled assignments per developer", vi: "phân công đã cân bằng nguồn lực cho từng lập trình viên" } ], a: 1 },
+      { opts: [ { en: "the original task duration estimates in the WBS", vi: "ước tính thời lượng công việc ban đầu trong WBS" }, { en: "total float calculated from the network diagram", vi: "tổng float tính từ sơ đồ mạng" }, { en: "the critical path through the tasks inside each sprint", vi: "đường găng đi qua các công việc bên trong mỗi sprint" }, { en: "recent velocity versus the remaining backlog size", vi: "velocity gần đây so với quy mô backlog còn lại" } ], a: 3 }
+    ],
+    exp: "Chỗ trống 1: trên lịch tổng hợp cho nhà tài trợ, phần agile được thể hiện ở mức tóm tắt bằng các mốc và ngày phát hành dự kiến; không đưa công việc chi tiết, đường găng hay phân công từng người của sprint lên lịch tổng vì nội dung sprint thay đổi liên tục và do nhóm tự quản lý. Chỗ trống 2: ngày hoàn thành phần agile được dự báo từ velocity gần đây đối chiếu với lượng backlog còn lại (có thể dùng dải velocity để thể hiện độ bất định); thời lượng WBS ban đầu, float của sơ đồ mạng hay đường găng thuộc phương pháp lập lịch predictive nên không phản ánh năng lực thực tế của nhóm sprint."
+  },
+  {
+    id: "D005", domain: "business", area: "integration", topic: "Văn kiện cấp phép dự án và căn cứ biện minh", type: "pull",
+    q: {
+      en: "A manufacturer in Poland is launching a plant-upgrade project after an executive review. Select the best option for each blank.",
+      vi: "Một nhà sản xuất ở Ba Lan khởi động dự án nâng cấp nhà máy sau buổi rà soát của lãnh đạo cấp cao. Chọn phương án phù hợp nhất cho từng chỗ trống."
+    },
+    text: {
+      en: "Once the sponsor approves a project, the {1} formally authorizes the project manager to apply resources, while the {2} remains the reference for judging whether the project still justifies its investment.",
+      vi: "Khi nhà tài trợ phê duyệt dự án, {1} chính thức ủy quyền cho quản lý dự án sử dụng nguồn lực, còn {2} vẫn là căn cứ để đánh giá dự án có còn xứng đáng với khoản đầu tư hay không."
+    },
+    blanks: [
+      { opts: [ { en: "project charter", vi: "điều lệ dự án" }, { en: "scope statement", vi: "bản phát biểu phạm vi" }, { en: "stakeholder register", vi: "sổ đăng ký bên liên quan" } ], a: 0 },
+      { opts: [ { en: "WBS dictionary", vi: "từ điển WBS" }, { en: "risk register", vi: "sổ đăng ký rủi ro" }, { en: "business case", vi: "business case" } ], a: 2 }
+    ],
+    exp: "Chỗ trống 1: điều lệ dự án do bên khởi xướng hoặc nhà tài trợ ban hành, chính thức công nhận dự án và ủy quyền cho quản lý dự án sử dụng nguồn lực của tổ chức; bản phát biểu phạm vi mô tả sản phẩm và công việc chứ không cấp quyền, sổ đăng ký bên liên quan chỉ ghi nhận thông tin về các bên. Chỗ trống 2: business case nêu lý do đầu tư và lợi ích kỳ vọng nên là căn cứ để xem xét dự án có còn đáng tiếp tục hay không khi hoàn cảnh thay đổi; từ điển WBS mô tả chi tiết gói công việc và sổ đăng ký rủi ro quản lý các rủi ro, đều không dùng để biện minh khoản đầu tư."
+  },
+  {
+    id: "D006", domain: "process", area: "cost", topic: "Tốc độ đốt ngân sách khi phần cứng đã chốt giá", type: "pull",
+    q: {
+      en: "In a hybrid smart-meter rollout in Thailand, the hardware purchase is baselined at a fixed price, while the software team costs USD 60,000 per sprint and is funded separately. Halfway through, the team is finishing fewer backlog items per sprint than planned, and the sponsor asks whether the remaining software funds will be enough. Select the best option for each blank.",
+      vi: "Trong dự án lai triển khai đồng hồ điện thông minh ở Thái Lan, phần mua phần cứng đã chốt giá cố định trong đường cơ sở, còn nhóm phần mềm tốn 60.000 USD mỗi sprint và được cấp vốn riêng. Đến giữa dự án, nhóm hoàn thành ít hạng mục backlog mỗi sprint hơn kế hoạch và nhà tài trợ hỏi vốn phần mềm còn lại có đủ không. Chọn phương án phù hợp nhất cho từng chỗ trống."
+    },
+    text: {
+      en: "The project manager should {1}, because {2}, and then {3}.",
+      vi: "Quản lý dự án nên {1}, vì {2}, và sau đó {3}."
+    },
+    blanks: [
+      { opts: [ { en: "ask the sponsor for extra funding before doing any analysis", vi: "xin nhà tài trợ thêm vốn trước khi phân tích gì" }, { en: "ask the team to work overtime so the budget holds", vi: "yêu cầu nhóm làm thêm giờ để giữ ngân sách" }, { en: "stop tracking software cost until all sprints end", vi: "ngừng theo dõi chi phí phần mềm cho đến khi hết các sprint" }, { en: "estimate the cost to finish from backlog and velocity", vi: "ước tính chi phí hoàn thành từ backlog còn lại và velocity" } ], a: 3 },
+      { opts: [ { en: "the fixed-price hardware contract absorbs software overruns", vi: "hợp đồng phần cứng giá cố định sẽ bù cho phần phần mềm vượt chi" }, { en: "a steady cost per sprint makes the sprint count drive total cost", vi: "chi phí mỗi sprint ổn định nên số sprint quyết định tổng chi phí" }, { en: "agile work is exempt from cost forecasting in hybrid projects", vi: "việc agile được miễn dự báo chi phí trong dự án lai" }, { en: "velocity measures the cost of defects rather than output", vi: "velocity đo chi phí lỗi chứ không đo sản lượng" } ], a: 1 },
+      { opts: [ { en: "quietly move the hardware reserve over to the software work", vi: "lặng lẽ chuyển dự phòng phần cứng sang phần phần mềm" }, { en: "shorten the sprints to cut the cost of each one", vi: "rút ngắn sprint để giảm chi phí mỗi sprint" }, { en: "relax the Definition of Done to finish more items", vi: "nới Definition of Done để xong nhiều hạng mục hơn" }, { en: "give the sponsor choices: drop low-value items or add funds", vi: "đưa nhà tài trợ các lựa chọn: bỏ hạng mục giá trị thấp hoặc bổ sung vốn" } ], a: 3 }
+    ],
+    exp: "Chỗ trống 1: bước đầu là phân tích có dữ liệu, tức ước tính chi phí hoàn thành dựa trên backlog còn lại và velocity thực tế; xin thêm vốn trước khi phân tích, ép làm thêm giờ (đi ngược nhịp độ bền vững) hoặc ngừng theo dõi chi phí đều không xử lý được vấn đề. Chỗ trống 2: nhóm ổn định có chi phí mỗi sprint gần như không đổi nên tốc độ đốt ngân sách dễ đoán và tổng chi phí phụ thuộc số sprint cần thiết; hợp đồng phần cứng giá cố định không bù cho phần mềm, phần agile không được miễn dự báo chi phí, và velocity đo sản lượng chứ không đo chi phí lỗi. Chỗ trống 3: sau khi có dự báo, PM minh bạch đưa nhà tài trợ các lựa chọn (bỏ hạng mục giá trị thấp, bổ sung vốn hoặc kết hợp) để họ quyết định; chuyển dự phòng ngầm, rút ngắn sprint để giảm chi phí hay hạ Definition of Done đều là né tránh vấn đề và làm giảm chất lượng."
+  },
+  {
+    id: "D007", domain: "process", area: "cost", topic: "Tính ETC và VAC khi hiệu suất chi phí hiện tại tiếp diễn", type: "pull",
+    q: {
+      en: "A warehouse-automation project in Vietnam has a budget at completion (BAC) of USD 800,000. At the status date, 35% of the work is complete and the actual cost (AC) is USD 350,000. Use the standard earned value formulas to complete the statement.",
+      vi: "Một dự án tự động hóa kho ở Việt Nam có ngân sách khi hoàn thành (BAC) là 800.000 USD. Tại ngày báo cáo, 35% công việc đã xong và chi phí thực tế (AC) là 350.000 USD. Dùng các công thức giá trị thu được chuẩn để hoàn thành câu."
+    },
+    text: {
+      en: "Assuming current cost performance continues for the remaining work, the estimate to complete (ETC) is {1}, and the variance at completion (VAC) is {2}.",
+      vi: "Giả định hiệu suất chi phí hiện tại tiếp diễn cho phần việc còn lại, ước tính để hoàn thành (ETC) là {1}, và chênh lệch khi hoàn thành (VAC) là {2}."
+    },
+    blanks: [
+      { opts: [ { en: "USD 450,000", vi: "450.000 USD" }, { en: "USD 1,000,000", vi: "1.000.000 USD" }, { en: "USD 650,000", vi: "650.000 USD" } ], a: 2 },
+      { opts: [ { en: "+USD 200,000", vi: "+200.000 USD" }, { en: "-USD 200,000", vi: "-200.000 USD" }, { en: "-USD 70,000", vi: "-70.000 USD" } ], a: 1 }
+    ],
+    exp: "Tính: EV = 35% x 800.000 = 280.000 USD; CPI = EV / AC = 280.000 / 350.000 = 0,8. EAC = BAC / CPI = 1.000.000 USD. Chỗ trống 1: ETC = EAC - AC = 1.000.000 - 350.000 = 650.000 USD (kiểm lại: (BAC - EV) / CPI = 520.000 / 0,8 = 650.000). 450.000 là BAC - AC, một phép trừ sai không tính đến hiệu suất chi phí; 1.000.000 là EAC chứ không phải phần còn lại. Chỗ trống 2: VAC = BAC - EAC = 800.000 - 1.000.000 = -200.000 USD, nghĩa là dự kiến vượt ngân sách; +200.000 là nhầm dấu, còn -70.000 là chênh lệch chi phí hiện tại CV = EV - AC chứ không phải VAC."
+  },
+  {
+    id: "D008", domain: "business", area: "risk", topic: "Phân tích định tính đi trước định lượng", type: "pull",
+    q: {
+      en: "A construction group in the UAE has just finished identifying risks for a new hospital project and now has a long list of entries in the risk register. Select the best option for each blank.",
+      vi: "Một tập đoàn xây dựng ở UAE vừa nhận diện xong rủi ro cho dự án bệnh viện mới và có một danh sách dài trong sổ đăng ký rủi ro. Chọn phương án phù hợp nhất cho từng chỗ trống."
+    },
+    text: {
+      en: "After risks are identified, {1} is performed first to prioritize them quickly, and numerical analysis is usually applied only {2}.",
+      vi: "Sau khi nhận diện rủi ro, {1} được thực hiện trước để xếp hạng ưu tiên nhanh, còn phân tích bằng số thường chỉ được áp dụng {2}."
+    },
+    blanks: [
+      { opts: [ { en: "Monte Carlo simulation", vi: "mô phỏng Monte Carlo" }, { en: "decision tree analysis", vi: "phân tích cây quyết định" }, { en: "qualitative risk analysis", vi: "phân tích rủi ro định tính" }, { en: "implementation of risk responses", vi: "triển khai các biện pháp ứng phó rủi ro" } ], a: 2 },
+      { opts: [ { en: "to the highest-ranked risks, where it adds value", vi: "cho các rủi ro xếp hạng cao nhất, nơi nó đem lại giá trị" }, { en: "to every risk on the register, whatever its score", vi: "cho mọi rủi ro trong sổ đăng ký, bất kể điểm số" }, { en: "after the project has been formally closed out", vi: "sau khi dự án đã được đóng chính thức" }, { en: "as a replacement for ranking the risks first", vi: "để thay cho việc xếp hạng rủi ro trước" } ], a: 0 }
+    ],
+    exp: "Chỗ trống 1: phân tích rủi ro định tính (đánh giá xác suất và tác động, xếp hạng ưu tiên) là bước nhanh, chi phí thấp được làm trước trên toàn bộ rủi ro đã nhận diện; mô phỏng Monte Carlo và cây quyết định là kỹ thuật định lượng cần nhiều dữ liệu và công sức, còn triển khai ứng phó là bước sau khi đã biết rủi ro nào cần ưu tiên. Chỗ trống 2: phân tích định lượng chỉ nên áp dụng cho các rủi ro xếp hạng cao hoặc cho rủi ro tổng thể của dự án khi dự án đủ lớn hoặc quan trọng, nơi chi phí bỏ ra xứng đáng; áp dụng cho mọi rủi ro là lãng phí, làm sau khi đóng dự án là vô nghĩa, và không thể thay thế bước xếp hạng ban đầu."
+  },
+  {
+    id: "D009", domain: "process", area: "quality", topic: "Kim tự tháp kiểm thử và phản hồi sớm", type: "pull",
+    q: {
+      en: "A Scrum team at a retail bank in Australia runs a six-hour regression suite made up mostly of slow UI tests, so failures are found late in each sprint. Select the best option for each blank.",
+      vi: "Một nhóm Scrum ở ngân hàng bán lẻ tại Úc chạy bộ kiểm thử hồi quy mất sáu giờ, chủ yếu là các kiểm thử giao diện chậm, nên lỗi bị phát hiện muộn trong mỗi sprint. Chọn phương án phù hợp nhất cho từng chỗ trống."
+    },
+    text: {
+      en: "The project manager, acting as a servant leader, should {1}, because {2}, and then {3}.",
+      vi: "Quản lý dự án, trong vai trò servant leader, nên {1}, vì {2}, và sau đó {3}."
+    },
+    blanks: [
+      { opts: [ { en: "hire more manual testers for the end of each sprint", vi: "thuê thêm tester thủ công cho cuối mỗi sprint" }, { en: "move all testing into one separate hardening sprint", vi: "dồn toàn bộ kiểm thử vào một sprint ổn định hóa riêng" }, { en: "coach the team toward more fast unit and API tests", vi: "huấn luyện nhóm chuyển sang nhiều kiểm thử unit và API nhanh hơn" } ], a: 2 },
+      { opts: [ { en: "Scrum forbids any manual testing in a sprint", vi: "Scrum cấm mọi kiểm thử thủ công trong sprint" }, { en: "low-level tests give quick feedback at low cost", vi: "kiểm thử mức thấp cho phản hồi nhanh với chi phí thấp" }, { en: "unit tests remove the need for acceptance criteria", vi: "unit test loại bỏ nhu cầu về tiêu chí chấp nhận" } ], a: 1 },
+      { opts: [ { en: "track build time and escaped defects each sprint", vi: "theo dõi thời gian build và số lỗi lọt ra mỗi sprint" }, { en: "ask the QA manager to sign off each sprint increment", vi: "nhờ trưởng QA ký duyệt từng increment của sprint" }, { en: "stop measuring results until the whole suite is rebuilt", vi: "ngừng đo kết quả cho đến khi dựng lại toàn bộ bộ kiểm thử" } ], a: 0 }
+    ],
+    exp: "Chỗ trống 1: chất lượng trong agile được xây dựng ngay trong sprint; nhiều kiểm thử unit và API tự động, chạy nhanh sẽ phát hiện lỗi sớm, nên PM lãnh đạo phục vụ huấn luyện nhóm chuyển theo hướng đó; thêm tester thủ công cuối sprint hay dồn kiểm thử vào sprint ổn định hóa riêng chỉ làm lỗi bị phát hiện muộn hơn. Chỗ trống 2: lý do đúng là kiểm thử mức thấp cho phản hồi nhanh với chi phí thấp; Scrum không cấm kiểm thử thủ công (kiểm thử khám phá vẫn có giá trị) và unit test không thay cho tiêu chí chấp nhận vốn mô tả hành vi theo góc nhìn khách hàng. Chỗ trống 3: sau đó nhóm theo dõi các số liệu như thời gian build và số lỗi lọt ra để kiểm tra hiệu quả và điều chỉnh ở retrospective; để trưởng QA ký duyệt là quay lại kiểm soát chất lượng kiểu cổng, còn ngừng đo thì không có dữ liệu để cải tiến."
+  },
+  {
+    id: "D010", domain: "people", area: "integration", topic: "Lãnh đạo khác quản lý ở điểm nào", type: "pull",
+    q: {
+      en: "A new project manager at a hospital group in Indonesia asks a mentor how leading a project team differs from managing it. Select the best option for each blank.",
+      vi: "Một quản lý dự án mới tại tập đoàn bệnh viện ở Indonesia hỏi người cố vấn lãnh đạo một nhóm dự án khác với quản lý nhóm đó ở điểm nào. Chọn phương án phù hợp nhất cho từng chỗ trống."
+    },
+    text: {
+      en: "Leadership emphasizes {1}, while management emphasizes {2}.",
+      vi: "Lãnh đạo nhấn mạnh {1}, còn quản lý nhấn mạnh {2}."
+    },
+    blanks: [
+      { opts: [ { en: "setting direction and inspiring people toward a vision", vi: "định hướng và truyền cảm hứng cho mọi người hướng tới tầm nhìn" }, { en: "enforcing procedures and exercising formal authority", vi: "thực thi quy trình và sử dụng quyền hạn chính thức" }, { en: "monitoring variances against the baseline plan", vi: "theo dõi chênh lệch so với kế hoạch đường cơ sở" }, { en: "assigning daily tasks and verifying compliance with rules", vi: "giao việc hằng ngày và kiểm tra việc tuân thủ quy định" } ], a: 0 },
+      { opts: [ { en: "inspiring people around a shared long-term vision", vi: "truyền cảm hứng quanh một tầm nhìn dài hạn chung" }, { en: "challenging the status quo to bring about change", vi: "thách thức hiện trạng để tạo ra thay đổi" }, { en: "organizing and directing work toward defined targets", vi: "tổ chức và điều hành công việc hướng tới mục tiêu xác định" }, { en: "building commitment through personal influence and trust", vi: "xây dựng sự cam kết bằng ảnh hưởng cá nhân và niềm tin" } ], a: 2 }
+    ],
+    exp: "Chỗ trống 1: lãnh đạo tập trung vào việc định hướng, gắn kết và truyền cảm hứng cho con người hướng tới tầm nhìn chung, thay vì chỉ dựa vào quyền hạn chức danh; thực thi quy trình bằng quyền hạn chính thức, theo dõi chênh lệch so với kế hoạch hay giao việc và kiểm tra tuân thủ là những hoạt động điển hình của quản lý. Chỗ trống 2: quản lý nhấn mạnh việc tổ chức, điều hành và kiểm soát công việc để đạt các mục tiêu xác định; truyền cảm hứng quanh tầm nhìn, thách thức hiện trạng và xây dựng cam kết bằng ảnh hưởng cá nhân đều là đặc trưng của lãnh đạo. Quản lý dự án giỏi cần kết hợp cả hai tùy tình huống."
+  },
+  {
+    id: "D011", domain: "process", area: "risk", topic: "Làm sớm hạng mục rủi ro cao để học nhanh", type: "pull",
+    q: {
+      en: "An agile team at a Malaysian telecom is planning the first sprints for a billing platform that depends on an unproven third-party payment gateway. Select the best option for each blank.",
+      vi: "Một nhóm agile tại một nhà mạng ở Malaysia đang lập kế hoạch các sprint đầu tiên cho nền tảng tính cước phụ thuộc vào một cổng thanh toán bên thứ ba chưa được kiểm chứng. Chọn phương án tốt nhất cho từng chỗ trống."
+    },
+    text: {
+      en: "In an agile project, the team schedules the highest-risk backlog items {1}, because short iterations produce {2}, which exposes unknowns while there is still time to adapt.",
+      vi: "Trong dự án agile, nhóm xếp các hạng mục backlog có rủi ro cao nhất vào {1}, vì các vòng lặp ngắn tạo ra {2}, giúp bộc lộ điều chưa biết khi vẫn còn thời gian để điều chỉnh."
+    },
+    blanks: [
+      { opts: [ { en: "in the last sprints, just before the release date", vi: "các sprint cuối, sát ngày phát hành" }, { en: "in the first few sprints, using spikes if needed", vi: "vài sprint đầu, dùng spike nếu cần" }, { en: "once all the low-risk items have been finished", vi: "sau khi mọi hạng mục rủi ro thấp đã xong" } ], a: 1 },
+      { opts: [ { en: "working increments for stakeholders to inspect", vi: "các increment chạy được để bên liên quan kiểm tra" }, { en: "a risk register that is approved once, up front", vi: "một sổ rủi ro chỉ được duyệt một lần ngay từ đầu" }, { en: "a baselined plan that is never updated later", vi: "một kế hoạch baseline không bao giờ cập nhật lại" } ], a: 0 }
+    ],
+    exp: "Chỗ trống 1 đúng là “vài sprint đầu, dùng spike nếu cần”: agile ưu tiên làm sớm các hạng mục vừa rủi ro cao vừa giá trị cao để thất bại sớm, rẻ và còn thời gian đổi hướng. Để rủi ro dồn về sprint cuối hoặc đến khi mọi việc dễ đã xong (hai phương án còn lại) khiến vấn đề lộ ra khi gần như hết khả năng xoay xở. Chỗ trống 2 đúng là increment chạy được: mỗi vòng lặp ngắn cho bằng chứng thật để kiểm chứng giả định. Sổ rủi ro chỉ duyệt một lần hay kế hoạch baseline không cập nhật là tư duy predictive cứng nhắc, đi ngược lại nguyên tắc thích ứng của agile."
+  },
+  {
+    id: "D012", domain: "people", area: "resource", topic: "Chia sẻ bệ thử vật lý giữa hai nhóm trong dự án lai", type: "pull",
+    q: {
+      en: "A Malaysian medical-device company runs a hybrid project: the hardware prototype and its certification follow a predictive plan with a fixed test window, while the companion app is built by a Scrum team in two-week sprints. Both teams need the same two test rigs, and the schedule conflicts are causing friction. Select the best option for each blank.",
+      vi: "Một công ty thiết bị y tế ở Malaysia chạy dự án hybrid: nguyên mẫu phần cứng và việc chứng nhận theo kế hoạch predictive với cửa sổ thử nghiệm cố định, còn ứng dụng đi kèm do một nhóm Scrum xây dựng theo sprint hai tuần. Cả hai nhóm cần cùng hai bệ thử, và xung đột lịch đang gây căng thẳng. Chọn phương án tốt nhất cho từng chỗ trống."
+    },
+    text: {
+      en: "The project manager should {1}, because {2}, and then {3}.",
+      vi: "Quản lý dự án nên {1}, vì {2}, và sau đó {3}."
+    },
+    blanks: [
+      { opts: [ { en: "give the rigs to the certification team until it finishes", vi: "giao các bệ thử cho nhóm chứng nhận đến khi họ xong" }, { en: "let each team book the rigs on its own when it needs them", vi: "để mỗi nhóm tự đặt bệ thử khi cần" }, { en: "ask the sponsor to buy more rigs before deciding anything else", vi: "đề nghị nhà tài trợ mua thêm bệ thử trước khi quyết định bất cứ điều gì" }, { en: "facilitate a joint booking calendar that both teams agree on", vi: "điều phối một lịch đặt bệ thử chung mà cả hai nhóm đồng thuận" } ], a: 3 },
+      { opts: [ { en: "the predictive plan always outranks every sprint-based activity", vi: "kế hoạch predictive luôn có ưu tiên cao hơn mọi hoạt động theo sprint" }, { en: "a shared, visible schedule lets both teams plan around each other", vi: "một lịch chung, minh bạch giúp hai nhóm lập kế hoạch xoay quanh nhau" }, { en: "physical equipment cannot be planned in an agile team's cadence", vi: "thiết bị vật lý không thể lập kế hoạch theo nhịp của nhóm agile" }, { en: "agile teams are never allowed to depend on shared equipment", vi: "nhóm agile không bao giờ được phụ thuộc vào thiết bị dùng chung" } ], a: 1 },
+      { opts: [ { en: "stop looking at the schedule until the certification has ended", vi: "không xem lại lịch cho đến khi việc chứng nhận kết thúc" }, { en: "lock the Sprint Backlog for the whole certification quarter", vi: "khóa Sprint Backlog trong suốt quý chứng nhận" }, { en: "move all rig-based work to the very end of the project", vi: "dồn toàn bộ việc cần bệ thử về cuối dự án" }, { en: "review the arrangement at every sprint planning and adjust it", vi: "rà soát cách sắp xếp ở mỗi buổi sprint planning và điều chỉnh khi cần" } ], a: 3 }
+    ],
+    exp: "Chỗ trống 1 đúng là điều phối một lịch đặt chung: nguồn lực vật lý khan hiếm được giải quyết bằng thỏa thuận minh bạch giữa các bên, không phải bằng việc để một nhóm thắng hoặc mỗi nhóm tự lo (xung đột tái diễn) hay xin mua thêm ngay khi chưa phân tích nhu cầu. Chỗ trống 2 đúng là lịch chung, minh bạch giúp hai nhóm lập kế hoạch xoay quanh các cửa sổ cố định và nhịp sprint; các lý do còn lại cực đoan, không phản ánh tinh thần hybrid. Chỗ trống 3 đúng là rà soát ở mỗi sprint planning: nhu cầu của nhóm agile thay đổi theo từng sprint nên thỏa thuận cần được điều chỉnh liên tục, còn ngừng xem lại, khóa backlog cả quý hay dồn việc về cuối đều làm tăng rủi ro."
+  },
+  {
+    id: "D013", domain: "business", area: "procurement", topic: "Hợp đồng giá cố định có thưởng khuyến khích (FPIF)", type: "pull",
+    q: {
+      en: "A buyer is drafting a fixed-price-incentive-fee (FPIF) contract for a seller who will install a mix of imported equipment. Select the best option for each blank.",
+      vi: "Một bên mua đang soạn hợp đồng giá cố định có thưởng khuyến khích (FPIF) cho bên bán sẽ lắp đặt một loạt thiết bị nhập khẩu. Chọn phương án tốt nhất cho từng chỗ trống."
+    },
+    text: {
+      en: "In an FPIF contract, the seller's final profit depends on how actual cost compares with target cost, using an agreed {1}; the {2} is the most the buyer can be required to pay.",
+      vi: "Trong hợp đồng FPIF, lợi nhuận cuối cùng của bên bán phụ thuộc vào chi phí thực tế so với chi phí mục tiêu, theo một {1} đã thỏa thuận; còn {2} là mức cao nhất mà bên mua có thể bị yêu cầu thanh toán."
+    },
+    blanks: [
+      { opts: [ { en: "fixed fee percentage added to every cost incurred", vi: "tỷ lệ phí cố định cộng thêm vào mọi chi phí phát sinh" }, { en: "cost-sharing ratio for savings or overruns", vi: "tỷ lệ chia sẻ chi phí cho phần tiết kiệm hoặc vượt chi" }, { en: "award fee decided by the buyer's judgment alone", vi: "phí thưởng do riêng bên mua quyết định theo đánh giá chủ quan" } ], a: 1 },
+      { opts: [ { en: "price ceiling written into the contract", vi: "mức giá trần ghi trong hợp đồng" }, { en: "target profit agreed at contract signing", vi: "lợi nhuận mục tiêu thống nhất khi ký hợp đồng" }, { en: "management reserve held by the seller", vi: "dự phòng quản lý do bên bán nắm giữ" } ], a: 0 }
+    ],
+    exp: "Chỗ trống 1 đúng là tỷ lệ chia sẻ chi phí: trong FPIF, phần tiết kiệm hoặc vượt chi so với chi phí mục tiêu được chia giữa hai bên theo tỷ lệ đã thỏa thuận, và lợi nhuận của bên bán điều chỉnh theo đó. Phí cố định cộng vào mọi chi phí là cơ chế của hợp đồng cost-plus, còn phí thưởng do bên mua tự quyết là cơ chế của cost-plus-award-fee. Chỗ trống 2 đúng là giá trần: đây là mức cao nhất bên mua phải trả, phần vượt trần do bên bán gánh. Lợi nhuận mục tiêu chỉ là điểm tham chiếu để tính phí, còn dự phòng quản lý là khoản của tổ chức thực hiện, không phải giới hạn thanh toán trong hợp đồng."
+  },
+  {
+    id: "D014", domain: "process", area: "schedule", topic: "Tính số sprint còn lại theo velocity trung bình", type: "pull",
+    q: {
+      en: "A Scrum team at an Australian retail-technology company completed its first three sprints with velocities of 18, 20 and 22 story points. The Product Backlog has 130 story points remaining, and scope is stable. Using the average velocity of these three sprints, complete the statement.",
+      vi: "Một nhóm Scrum tại một công ty công nghệ bán lẻ ở Úc hoàn thành ba sprint đầu với velocity lần lượt là 18, 20 và 22 story point. Product Backlog còn 130 story point và phạm vi ổn định. Dùng velocity trung bình của ba sprint này, hãy hoàn thành câu sau."
+    },
+    text: {
+      en: "The average velocity is {1} per sprint, so the team needs {2} to finish the remaining backlog.",
+      vi: "Velocity trung bình là {1} mỗi sprint, nên nhóm cần {2} để hoàn thành phần backlog còn lại."
+    },
+    blanks: [
+      { opts: [ { en: "18 story points", vi: "18 story point" }, { en: "20 story points", vi: "20 story point" }, { en: "22 story points", vi: "22 story point" }, { en: "60 story points", vi: "60 story point" } ], a: 1 },
+      { opts: [ { en: "6 sprints", vi: "6 sprint" }, { en: "6.5 sprints", vi: "6,5 sprint" }, { en: "8 sprints", vi: "8 sprint" }, { en: "7 sprints", vi: "7 sprint" } ], a: 3 }
+    ],
+    exp: "Velocity trung bình = (18 + 20 + 22) / 3 = 20 story point mỗi sprint (18 là sprint thấp nhất, 22 là sprint cao nhất, 60 là tổng chứ không phải trung bình). Số sprint cần = 130 / 20 = 6,5, mà sprint không thể làm nửa chừng nên phải làm tròn lên thành 7 sprint trọn vẹn. 6 sprint là làm tròn xuống và sẽ không đủ để xong backlog; 6,5 sprint không phải số sprint nguyên; 8 sprint đến từ việc lấy velocity thấp nhất (130 / 18 ≈ 7,2, làm tròn lên 8), không phải phương pháp trung bình mà đề yêu cầu."
+  },
+  {
+    id: "D015", domain: "people", area: "stakeholder", topic: "Bên liên quan giận dữ sau khi mốc bị trễ", type: "pull",
+    q: {
+      en: "A plant manager in Thailand is a key stakeholder on an ERP rollout. After a milestone slips by two weeks, the manager emails the whole steering committee, angrily saying the team does not respect the plant's needs. Select the best option for each blank to describe the project manager's response.",
+      vi: "Một giám đốc nhà máy ở Thái Lan là bên liên quan chủ chốt của dự án triển khai ERP. Sau khi một mốc bị trễ hai tuần, người này gửi email giận dữ tới toàn bộ ban chỉ đạo, nói rằng nhóm dự án không tôn trọng nhu cầu của nhà máy. Chọn phương án tốt nhất cho từng chỗ trống để mô tả cách phản ứng của quản lý dự án."
+    },
+    text: {
+      en: "The project manager should first {1}, because {2}. Afterwards, the project manager should {3}.",
+      vi: "Quản lý dự án trước hết nên {1}, vì {2}. Sau đó, quản lý dự án nên {3}."
+    },
+    blanks: [
+      { opts: [ { en: "meet the stakeholder one-on-one to listen to the concerns", vi: "gặp riêng bên liên quan để lắng nghe mối quan tâm của họ" }, { en: "email the stakeholder a summary of the contractual milestones", vi: "gửi email tóm tắt các mốc hợp đồng cho bên liên quan" }, { en: "ask the sponsor to answer the stakeholder in the PM's place", vi: "nhờ nhà tài trợ trả lời bên liên quan thay cho quản lý dự án" } ], a: 0 },
+      { opts: [ { en: "strong feelings usually fade by themselves if nobody responds", vi: "cảm xúc mạnh thường tự nguôi nếu không ai phản hồi" }, { en: "formal documentation is always the right first response", vi: "văn bản chính thức luôn là phản hồi đầu tiên đúng đắn" }, { en: "listening first shows respect and reveals the real concern", vi: "lắng nghe trước thể hiện sự tôn trọng và làm lộ mối lo thật sự" } ], a: 2 },
+      { opts: [ { en: "close the matter once the stakeholder stops raising it", vi: "coi vấn đề đã xong khi bên liên quan thôi nhắc đến" }, { en: "record the insights and adjust the engagement plan", vi: "ghi nhận các điều học được và điều chỉnh kế hoạch gắn kết" }, { en: "wait for the next steering committee before acting", vi: "chờ buổi họp ban chỉ đạo tiếp theo rồi mới hành động" } ], a: 1 }
+    ],
+    exp: "Chỗ trống 1 đúng là gặp riêng để lắng nghe: bên liên quan đang bức xúc cần được lắng nghe trực tiếp trước khi bàn giải pháp; gửi tóm tắt điều khoản hợp đồng làm tăng đối đầu, còn nhờ nhà tài trợ trả lời thay là né trách nhiệm và leo thang không cần thiết. Chỗ trống 2 đúng là lắng nghe giúp thể hiện tôn trọng và tìm ra mối lo thực sự; im lặng chờ nguội hay phản hồi bằng văn bản ngay đều không giải quyết nguyên nhân. Chỗ trống 3 đúng là ghi nhận điều học được và điều chỉnh kế hoạch gắn kết bên liên quan để gắn kết đúng mức về sau; coi như xong khi họ thôi phàn nàn hay chờ họp ban chỉ đạo đều là bị động và bỏ lỡ cơ hội cải thiện quan hệ."
+  },
+  {
+    id: "D016", domain: "people", area: "stakeholder", topic: "Phân vai làm việc với bên liên quan trong dự án lai", type: "pull",
+    q: {
+      en: "In a hybrid project at a Singapore logistics firm, the warehouse hardware is built to a predictive plan with phase gates, while the tracking app is built by a Scrum team in sprints. The team wants to be clear about who deals with which stakeholder concern. Select the best option for each blank.",
+      vi: "Trong một dự án hybrid tại một công ty logistics ở Singapore, phần cứng kho được xây theo kế hoạch predictive có các cổng giai đoạn, còn ứng dụng theo dõi do một nhóm Scrum xây theo sprint. Nhóm muốn rõ ai xử lý mối quan tâm nào của bên liên quan. Chọn phương án tốt nhất cho từng chỗ trống."
+    },
+    text: {
+      en: "Stakeholder input on the order of the Product Backlog is resolved by the {1}, whereas concerns about the phase-gate budget are reported to the board by the {2}.",
+      vi: "Ý kiến của bên liên quan về thứ tự Product Backlog do {1} giải quyết, còn mối quan tâm về ngân sách theo từng cổng giai đoạn do {2} báo cáo lên hội đồng."
+    },
+    blanks: [
+      { opts: [ { en: "Product Owner of the app team", vi: "Product Owner của nhóm ứng dụng" }, { en: "Scrum Master of the app team", vi: "Scrum Master của nhóm ứng dụng" }, { en: "hardware vendor's site manager", vi: "quản lý công trường của nhà cung cấp phần cứng" }, { en: "Developers of the app team", vi: "Developers của nhóm ứng dụng" } ], a: 0 },
+      { opts: [ { en: "Scrum Master who facilitates the sprint events", vi: "Scrum Master, người điều phối các sự kiện sprint" }, { en: "Developers who build and test the app increments", vi: "Developers, người xây dựng và kiểm thử các increment" }, { en: "project manager accountable for overall delivery", vi: "quản lý dự án chịu trách nhiệm chung về việc giao hàng" }, { en: "Product Owner who represents the app's end users", vi: "Product Owner, người đại diện cho người dùng cuối của ứng dụng" } ], a: 2 }
+    ],
+    exp: "Chỗ trống 1 đúng là Product Owner: người chịu trách nhiệm sắp thứ tự Product Backlog và cân bằng ý kiến bên liên quan về giá trị. Scrum Master phục vụ nhóm và quy trình, Developers tạo increment, còn quản lý công trường của nhà cung cấp không thuộc nhóm ứng dụng. Chỗ trống 2 đúng là quản lý dự án: trong mô hình lai, phần predictive cần người chịu trách nhiệm chung về giao hàng, ngân sách và báo cáo theo cổng lên hội đồng. Scrum Master và Developers không có vai trò báo cáo ngân sách, còn Product Owner tập trung vào giá trị sản phẩm và backlog, không phải ngân sách theo cổng của toàn chương trình."
+  },
+  {
+    id: "D017", domain: "business", area: "quality", topic: "Dừng việc để sửa tận gốc lỗi nghiêm trọng trong Kanban", type: "pull",
+    q: {
+      en: "A Kanban team at a Vietnamese e-commerce company follows lean principles, and a serious checkout defect has just been found while several other items sit in progress. Select the best option for each blank to complete the statement.",
+      vi: "Một nhóm Kanban tại một công ty thương mại điện tử ở Việt Nam theo các nguyên tắc lean, và vừa phát hiện một lỗi thanh toán nghiêm trọng trong lúc nhiều hạng mục khác đang làm dở. Chọn phương án tốt nhất cho từng chỗ trống để hoàn thành câu."
+    },
+    text: {
+      en: "In a lean Kanban team, when a serious defect is discovered the team {1}, and it tracks {2} to see whether quality is improving over time.",
+      vi: "Trong nhóm Kanban theo lean, khi phát hiện lỗi nghiêm trọng thì nhóm {1}, và theo dõi {2} để xem chất lượng có cải thiện theo thời gian hay không."
+    },
+    blanks: [
+      { opts: [ { en: "stops new work and swarms on the defect and its root cause", vi: "dừng nhận việc mới và cùng xử lý lỗi cùng nguyên nhân gốc" }, { en: "logs it in the backlog and keeps pulling new work as planned", vi: "ghi vào backlog và tiếp tục kéo việc mới như kế hoạch" }, { en: "leaves it for the end-of-quarter audit to decide what to do", vi: "để kiểm toán cuối quý quyết định cách xử lý" } ], a: 0 },
+      { opts: [ { en: "the number of status reports issued each week", vi: "số báo cáo trạng thái phát hành mỗi tuần" }, { en: "story points completed per individual developer", vi: "số story point hoàn thành trên mỗi lập trình viên" }, { en: "escaped defects and the amount of rework", vi: "số lỗi lọt ra ngoài và lượng việc làm lại" } ], a: 2 }
+    ],
+    exp: "Chỗ trống 1 đúng là dừng nhận việc mới và cùng xử lý lỗi cùng nguyên nhân gốc: lean coi lỗi là lãng phí, càng để lâu càng tốn kém và chặn dòng chảy giá trị, nên cả nhóm ngừng kéo việc mới để sửa tận gốc. Ghi vào backlog rồi tiếp tục như cũ hay để kiểm toán cuối quý quyết định đều để lỗi trôi xuống các công đoạn sau. Chỗ trống 2 đúng là lỗi lọt ra ngoài và lượng việc làm lại: đây là chỉ số phản ánh trực tiếp chất lượng. Số báo cáo trạng thái chỉ đo hoạt động báo cáo, còn story point theo từng cá nhân đo sản lượng và có thể khuyến khích đánh đổi chất lượng lấy tốc độ."
+  },
+  {
+    id: "D018", domain: "people", area: "communications", topic: "Giao tiếp hòa nhập với thành viên khiếm thính", type: "pull",
+    q: {
+      en: "A project manager at a Singapore fintech leads a team of nine, including a developer who is hard of hearing. Most meetings are on video calls where several people often talk at once, and the developer has been missing decisions. Select the best option for each blank to complete the project manager's plan.",
+      vi: "Một quản lý dự án tại một công ty fintech ở Singapore dẫn dắt nhóm chín người, trong đó có một lập trình viên bị khiếm thính. Phần lớn cuộc họp diễn ra qua video và nhiều người thường nói chồng lên nhau, khiến lập trình viên này bỏ lỡ các quyết định. Chọn phương án tốt nhất cho từng chỗ trống để hoàn thành kế hoạch của quản lý dự án."
+    },
+    text: {
+      en: "The project manager should {1}, ask the developer {2} what adjustments help most, and share {3} after each meeting.",
+      vi: "Quản lý dự án nên {1}, hỏi lập trình viên {2} xem điều chỉnh nào hữu ích nhất, và chia sẻ {3} sau mỗi cuộc họp."
+    },
+    blanks: [
+      { opts: [ { en: "switch all team communication to email only", vi: "chuyển toàn bộ giao tiếp của nhóm sang chỉ dùng email" }, { en: "hold meetings by phone only to reduce visual distraction", vi: "chỉ họp qua điện thoại để giảm sao nhãng hình ảnh" }, { en: "turn on live captions and ask people to speak in turn", vi: "bật phụ đề trực tiếp và yêu cầu mọi người nói lần lượt" }, { en: "let the developer follow lip movements on the video feed", vi: "để lập trình viên tự đọc khẩu hình trên video" } ], a: 2 },
+      { opts: [ { en: "privately, in a respectful conversation", vi: "một cách riêng tư, trong cuộc trò chuyện tôn trọng" }, { en: "openly in the team meeting to raise awareness", vi: "công khai trong cuộc họp nhóm để nâng cao nhận thức" }, { en: "only through the human resources department", vi: "chỉ thông qua bộ phận nhân sự" }, { en: "after the next quarterly review is finished", vi: "sau khi kỳ đánh giá quý tới kết thúc" } ], a: 0 },
+      { opts: [ { en: "a recording of the call without captions or notes", vi: "bản ghi cuộc họp không có phụ đề hay ghi chú" }, { en: "only the slide deck shown during the call", vi: "chỉ bộ slide đã trình chiếu trong cuộc họp" }, { en: "a written summary of decisions and action items", vi: "bản tóm tắt bằng văn bản về quyết định và việc cần làm" }, { en: "a calendar invitation for the next meeting", vi: "lời mời lịch cho cuộc họp tiếp theo" } ], a: 2 }
+    ],
+    exp: "Chỗ trống 1 đúng là bật phụ đề trực tiếp và yêu cầu nói lần lượt: điều chỉnh đơn giản này giúp mọi người, đặc biệt người khiếm thính, theo kịp cuộc họp mà vẫn giữ tương tác. Chỉ dùng email làm mất tương tác thời gian thực, họp qua điện thoại gây bất lợi hơn, còn đọc khẩu hình không đáng tin cậy và đẩy gánh nặng sang cá nhân. Chỗ trống 2 đúng là hỏi riêng, tôn trọng: người trong cuộc hiểu rõ nhu cầu của mình và có quyền được hỏi kín đáo; hỏi công khai, qua nhân sự hoặc trì hoãn đều làm chậm hoặc gây khó xử. Chỗ trống 3 đúng là bản tóm tắt quyết định và việc cần làm: tài liệu viết rõ ràng, có thể xem lại, giúp cả nhóm cùng nắm thông tin; bản ghi không phụ đề, chỉ slide hay lời mời lịch không ghi lại quyết định."
+  },
+  {
+    id: "D019", domain: "business", area: "stakeholder", topic: "Hợp tác với khách hàng theo Agile Manifesto", type: "pull",
+    q: {
+      en: "A sponsor at a government agency in Australia asks how the Agile Manifesto shapes the relationship between the delivery team and business stakeholders. Select the best option for each blank to complete the statement.",
+      vi: "Một nhà tài trợ tại một cơ quan chính phủ ở Úc hỏi Agile Manifesto định hình mối quan hệ giữa nhóm giao hàng và các bên liên quan nghiệp vụ như thế nào. Chọn phương án tốt nhất cho từng chỗ trống để hoàn thành câu."
+    },
+    text: {
+      en: "The Agile Manifesto values {1} over contract negotiation, and it values {2} over following a plan.",
+      vi: "Agile Manifesto đề cao {1} hơn việc thương lượng hợp đồng, và đề cao {2} hơn việc bám theo kế hoạch."
+    },
+    blanks: [
+      { opts: [ { en: "detailed written documentation", vi: "tài liệu viết chi tiết" }, { en: "established processes and tools", vi: "quy trình và công cụ đã được thiết lập" }, { en: "close customer collaboration", vi: "hợp tác chặt chẽ với khách hàng" } ], a: 2 },
+      { opts: [ { en: "individuals and their interactions", vi: "con người và sự tương tác giữa họ" }, { en: "responding to change as it arises", vi: "phản hồi với thay đổi khi nó xuất hiện" }, { en: "working software, shown frequently", vi: "phần mềm chạy được, được trình diễn thường xuyên" } ], a: 1 }
+    ],
+    exp: "Bốn giá trị của Agile Manifesto được ghép theo cặp cố định. Chỗ trống 1 đúng là hợp tác với khách hàng (hơn là thương lượng hợp đồng); tài liệu chi tiết là vế bị đặt sau «phần mềm chạy được», còn quy trình và công cụ là vế bị đặt sau «con người và tương tác». Chỗ trống 2 đúng là phản hồi với thay đổi (hơn là bám theo kế hoạch). Con người và tương tác, phần mềm chạy được cũng là giá trị thật của Manifesto nhưng được ghép với cặp khác, nên không đúng với vế «bám theo kế hoạch» trong câu này. Với nhà tài trợ, điều này nghĩa là làm việc cùng nhau liên tục để giữ giá trị kinh doanh khi bối cảnh đổi."
+  },
+  {
+    id: "D020", domain: "process", area: "schedule", topic: "Effort và duration khác nhau thế nào trong tiến độ", type: "pull",
+    q: {
+      en: "A project manager at a construction firm in the Netherlands is estimating an activity and notices that the team is mixing up effort and duration. Select the best option for each blank to complete the definitions.",
+      vi: "Một quản lý dự án tại một công ty xây dựng ở Hà Lan đang ước tính một hoạt động và nhận thấy nhóm đang lẫn lộn giữa effort và duration. Chọn phương án tốt nhất cho từng chỗ trống để hoàn thành các định nghĩa."
+    },
+    text: {
+      en: "The effort of an activity is the {1} required to complete it, while its duration is the {2} between its start and finish, which also depends on how many people work on it and on the project calendar.",
+      vi: "Effort của một hoạt động là {1} cần để hoàn thành nó, còn duration là {2} giữa lúc bắt đầu và kết thúc, và còn phụ thuộc vào số người thực hiện cũng như lịch dự án."
+    },
+    blanks: [
+      { opts: [ { en: "calendar time that passes before it is finished", vi: "khoảng thời gian lịch trôi qua cho đến khi xong" }, { en: "amount of labor, such as person-hours", vi: "lượng lao động, ví dụ số giờ-người" }, { en: "float available before it delays the project", vi: "độ trễ cho phép trước khi làm chậm dự án" }, { en: "number of working days on the project calendar", vi: "số ngày làm việc trên lịch dự án" } ], a: 1 },
+      { opts: [ { en: "total person-hours the work requires", vi: "tổng số giờ-người mà công việc đòi hỏi" }, { en: "total labor cost of the activity", vi: "tổng chi phí lao động của hoạt động" }, { en: "number of people assigned to the work", vi: "số người được giao thực hiện công việc" }, { en: "number of work periods that elapse", vi: "số khoảng thời gian làm việc trôi qua" } ], a: 3 }
+    ],
+    exp: "Chỗ trống 1 đúng là lượng lao động (ví dụ giờ-người): effort đo khối lượng công sức, không phải thời gian lịch. Khoảng thời gian lịch trôi qua và số ngày làm việc trên lịch là đặc điểm của duration, còn float là độ trễ cho phép, một khái niệm tiến độ khác. Chỗ trống 2 đúng là số khoảng thời gian làm việc trôi qua: duration là tổng số work period từ lúc bắt đầu đến lúc kết thúc, chịu ảnh hưởng của số người và lịch. Tổng giờ-người chính là effort, tổng chi phí lao động là chi phí chứ không phải thời gian, và số người được giao là yếu tố ảnh hưởng chứ không phải định nghĩa của duration. Ví dụ 80 giờ-người có thể mất 10 ngày nếu một người làm 8 giờ/ngày, hoặc 5 ngày nếu hai người cùng làm."
+  },
+  {
+    id: "D021", domain: "process", area: "risk", topic: "Kỳ vọng tiền tệ của một đe dọa và một cơ hội", type: "pull",
+    q: {
+      en: "A manufacturing project in Thailand has two identified events. The threat has a 20% probability of causing a $50,000 loss. The opportunity has a 30% probability of producing a $40,000 saving. Select the best option for each blank.",
+      vi: "Một dự án sản xuất tại Thái Lan có hai sự kiện đã nhận diện. Đe dọa có xác suất 20% gây thiệt hại 50.000 USD. Cơ hội có xác suất 30% mang lại khoản tiết kiệm 40.000 USD. Chọn phương án tốt nhất cho từng chỗ trống."
+    },
+    text: {
+      en: "The expected monetary value of the threat is {1}, the expected monetary value of the opportunity is {2}, and together the two events leave the project with {3}.",
+      vi: "Giá trị tiền tệ kỳ vọng (EMV) của đe dọa là {1}, EMV của cơ hội là {2}, và gộp cả hai sự kiện thì dự án còn lại {3}."
+    },
+    blanks: [
+      { opts: [ { en: "-$50,000", vi: "-50.000 USD" }, { en: "-$40,000", vi: "-40.000 USD" }, { en: "-$10,000", vi: "-10.000 USD" } ], a: 2 },
+      { opts: [ { en: "+$28,000", vi: "+28.000 USD" }, { en: "+$12,000", vi: "+12.000 USD" }, { en: "+$40,000", vi: "+40.000 USD" } ], a: 1 },
+      { opts: [ { en: "a net expected gain of $2,000", vi: "lợi ích ròng kỳ vọng 2.000 USD" }, { en: "a net expected loss of $2,000", vi: "thiệt hại ròng kỳ vọng 2.000 USD" }, { en: "a net expected gain of $22,000", vi: "lợi ích ròng kỳ vọng 22.000 USD" } ], a: 0 }
+    ],
+    exp: "Chỗ 1: EMV = xác suất × tác động = 20% × (-50.000) = -10.000 USD. -50.000 là bỏ qua xác suất; -40.000 là nhân với xác suất không xảy ra (80%). Chỗ 2: 30% × 40.000 = +12.000 USD. +28.000 là dùng nhầm 70%; +40.000 là bỏ qua xác suất. Chỗ 3: cộng đại số hai EMV: +12.000 - 10.000 = +2.000 USD, tức lợi ích ròng kỳ vọng. Thiệt hại 2.000 là nhầm dấu; lợi ích 22.000 là cộng trị tuyệt đối của hai EMV thay vì lấy hiệu."
+  },
+  {
+    id: "D022", domain: "process", area: "cost", topic: "Hai cách theo dõi chi phí trong một dự án lai", type: "pull",
+    q: {
+      en: "A manufacturer in Germany runs a hybrid project: a predictive hardware build with stage gates, and a software part delivered in sprints. The sponsor wants consistent cost reporting across both parts. Select the best option for each blank.",
+      vi: "Một nhà sản xuất tại Đức chạy dự án lai (hybrid): phần cứng theo kiểu predictive có các cổng giai đoạn, còn phần mềm giao theo sprint. Nhà tài trợ muốn báo cáo chi phí nhất quán cho cả hai phần. Chọn phương án tốt nhất cho từng chỗ trống."
+    },
+    text: {
+      en: "In a hybrid project, the predictive hardware work is tracked with {1}, while the forecast for the agile software work comes from {2}, and both are rolled up into one report for the sponsor.",
+      vi: "Trong dự án lai, phần cứng predictive được theo dõi bằng {1}, còn dự báo cho phần mềm agile dựa trên {2}, rồi cả hai được gộp thành một báo cáo gửi nhà tài trợ."
+    },
+    blanks: [
+      { opts: [ { en: "burnup charts of completed story points", vi: "biểu đồ burnup của các story point đã hoàn thành" }, { en: "cumulative flow diagrams of work in progress", vi: "biểu đồ luồng tích lũy của công việc đang làm" }, { en: "average cycle time of finished items", vi: "cycle time trung bình của các hạng mục đã xong" }, { en: "earned value against the cost baseline", vi: "giá trị thu được so với đường cơ sở chi phí" } ], a: 3 },
+      { opts: [ { en: "a frozen bottom-up estimate of every work package", vi: "ước tính từ dưới lên đã đóng băng cho mọi gói công việc" }, { en: "the team's cost per sprint and the remaining backlog", vi: "chi phí mỗi sprint của nhóm và phần backlog còn lại" }, { en: "the planned value of the hardware milestones", vi: "giá trị kế hoạch của các cột mốc phần cứng" }, { en: "an analogous figure from the last product release", vi: "con số tương tự từ bản phát hành sản phẩm trước" } ], a: 1 }
+    ],
+    exp: "Chỗ 1: phần predictive có đường cơ sở chi phí và tiến độ nên dùng chỉ số giá trị thu được (EV, CPI) để so với baseline; burnup, cumulative flow và cycle time là công cụ của luồng công việc agile, không đo được chi phí so với baseline phần cứng. Chỗ 2: phần agile có đội ổn định nên chi phí mỗi sprint là tương đối cố định, nhân với số sprint còn lại theo backlog và velocity sẽ cho dự báo hợp lý. Ước tính đóng băng từ đầu đi ngược tính thích ứng của backlog, giá trị kế hoạch của cột mốc phần cứng không phản ánh công việc phần mềm, và số liệu tương tự chỉ là điểm tham khảo ban đầu, không phải dự báo cập nhật."
+  },
+  {
+    id: "D023", domain: "business", area: "scope", topic: "Ràng buộc và giả định trong bản mô tả phạm vi", type: "pull",
+    q: {
+      en: "A project team is documenting the project scope statement for a government-funded education platform. Select the best option for each blank to complete the statement.",
+      vi: "Một nhóm dự án đang lập bản mô tả phạm vi dự án cho một nền tảng giáo dục do chính phủ tài trợ. Chọn phương án tốt nhất cho từng chỗ trống để hoàn thành câu."
+    },
+    text: {
+      en: "In the project scope statement, a delivery date imposed by the regulator is recorded as {1}, while the belief that the client's data will be ready by month two is recorded as {2}.",
+      vi: "Trong bản mô tả phạm vi dự án, ngày giao do cơ quan quản lý áp đặt được ghi là {1}, còn niềm tin rằng dữ liệu của khách hàng sẽ sẵn sàng vào tháng thứ hai được ghi là {2}."
+    },
+    blanks: [
+      { opts: [ { en: "an out-of-scope item", vi: "một hạng mục ngoài phạm vi" }, { en: "a project constraint", vi: "một ràng buộc của dự án" }, { en: "a project assumption", vi: "một giả định của dự án" } ], a: 1 },
+      { opts: [ { en: "a project assumption", vi: "một giả định của dự án" }, { en: "a project constraint", vi: "một ràng buộc của dự án" }, { en: "a project deliverable", vi: "một sản phẩm bàn giao của dự án" } ], a: 0 }
+    ],
+    exp: "Chỗ 1: ngày giao do cơ quan quản lý áp đặt là ràng buộc, tức yếu tố giới hạn các lựa chọn của nhóm và không thể tự thay đổi. Hạng mục ngoài phạm vi là việc dự án không làm; giả định là điều được xem là đúng mà chưa có bằng chứng, nên không áp dụng cho một ngày bắt buộc. Chỗ 2: việc dữ liệu khách hàng sẽ sẵn sàng vào tháng hai là điều được coi là đúng mà chưa kiểm chứng nên là giả định, và cần theo dõi vì nếu sai sẽ trở thành rủi ro. Nó không phải ràng buộc vì không bị ai áp đặt, cũng không phải sản phẩm bàn giao vì không phải đầu ra dự án tạo ra."
+  },
+  {
+    id: "D024", domain: "process", area: "quality", topic: "Lỗi firmware lộ ra ở cổng duyệt phần cứng", type: "pull",
+    q: {
+      en: "A hybrid project in Singapore builds a smart water meter: the hardware follows stage gates and the firmware is built in sprints. At the last gate review, integration testing exposed many firmware defects that no sprint review had ever shown. Select the best option for each blank.",
+      vi: "Một dự án lai (hybrid) tại Singapore chế tạo đồng hồ nước thông minh: phần cứng theo các cổng giai đoạn còn firmware được làm theo sprint. Ở buổi rà soát cổng cuối, kiểm thử tích hợp bộc lộ nhiều lỗi firmware mà không buổi sprint review nào từng cho thấy. Chọn phương án tốt nhất cho từng chỗ trống."
+    },
+    text: {
+      en: "The project manager should {1}, because {2}, and should then {3}.",
+      vi: "Quản lý dự án nên {1}, vì {2}, và sau đó nên {3}."
+    },
+    blanks: [
+      { opts: [ { en: "add a separate firmware test phase after the final sprint", vi: "thêm một giai đoạn kiểm thử firmware riêng sau sprint cuối" }, { en: "exclude the firmware from the hardware gate acceptance criteria", vi: "loại firmware khỏi tiêu chí chấp nhận của cổng phần cứng" }, { en: "add integration tests to every sprint's Definition of Done", vi: "đưa kiểm thử tích hợp vào Definition of Done của mọi sprint" }, { en: "wait for the next gate and log the defects then", vi: "đợi đến cổng sau rồi mới ghi nhận các lỗi" } ], a: 2 },
+      { opts: [ { en: "defects found earlier cost less to fix and cause less rework", vi: "lỗi được phát hiện sớm tốn ít chi phí sửa và ít làm lại hơn" }, { en: "gate criteria cover only the hardware, so the firmware is exempt", vi: "tiêu chí cổng chỉ áp dụng cho phần cứng nên firmware được miễn" }, { en: "late testing lowers the total effort of quality work", vi: "kiểm thử muộn làm giảm tổng công sức chất lượng" }, { en: "quality is checked by the gate board, not the team", vi: "chất lượng do hội đồng cổng kiểm tra chứ không phải nhóm" } ], a: 0 },
+      { opts: [ { en: "stop reporting defect trends to avoid alarming the sponsor", vi: "ngừng báo cáo xu hướng lỗi để tránh làm nhà tài trợ lo lắng" }, { en: "pause all sprints until the hardware phase has finished", vi: "tạm dừng mọi sprint cho đến khi giai đoạn phần cứng kết thúc" }, { en: "show the gate board the defect trend and the new quality checks", vi: "cho hội đồng cổng xem xu hướng lỗi và các bước kiểm tra chất lượng mới" }, { en: "ask the team to take over hardware testing as well", vi: "yêu cầu nhóm nhận thêm cả việc kiểm thử phần cứng" } ], a: 2 }
+    ],
+    exp: "Chỗ 1: xây dựng chất lượng ngay trong sprint bằng cách đưa kiểm thử tích hợp vào Definition of Done là cách khắc phục nguyên nhân gốc. Thêm giai đoạn kiểm thử sau sprint cuối là quay về cách làm trễ; loại firmware khỏi tiêu chí cổng và đợi cổng sau đều che giấu vấn đề. Chỗ 2: lý do đúng là lỗi phát hiện sớm rẻ hơn và ít làm lại; các lý do còn lại hoặc sai sự thật (kiểm thử muộn không giảm công sức) hoặc né trách nhiệm chất lượng của nhóm. Chỗ 3: minh bạch với hội đồng cổng về xu hướng lỗi và thay đổi để hai luồng thống nhất kỳ vọng chất lượng. Che giấu xu hướng lỗi, dừng sprint hay đẩy thêm việc cho nhóm đều không giải quyết vấn đề và gây thêm rủi ro."
+  },
+  {
+    id: "D025", domain: "people", area: "quality", topic: "Kaizen: cải tiến nhỏ liên tục từ người làm việc", type: "pull",
+    q: {
+      en: "A project manager at a packaging plant in Indonesia is explaining the Kaizen approach to a new team. Select the best option for each blank to complete the statement.",
+      vi: "Một quản lý dự án tại nhà máy bao bì ở Indonesia đang giải thích phương pháp Kaizen cho nhóm mới. Chọn phương án tốt nhất cho từng chỗ trống để hoàn thành câu."
+    },
+    text: {
+      en: "Kaizen is a philosophy of {1} improvement, and it relies on {2} to spot and fix problems in daily work.",
+      vi: "Kaizen là triết lý cải tiến {1}, và dựa vào {2} để phát hiện và sửa vấn đề trong công việc hằng ngày."
+    },
+    blanks: [
+      { opts: [ { en: "large one-off breakthrough", vi: "đột phá lớn một lần" }, { en: "small, ongoing, incremental", vi: "nhỏ, liên tục, từng bước" }, { en: "annual, audit-driven batch", vi: "theo đợt hằng năm do kiểm toán thúc đẩy" } ], a: 1 },
+      { opts: [ { en: "everyone doing the work, at all levels", vi: "mọi người tham gia công việc ở mọi cấp" }, { en: "senior managers who approve each change", vi: "các quản lý cấp cao duyệt từng thay đổi" }, { en: "an independent audit team working alone", vi: "một nhóm kiểm toán độc lập làm việc riêng" } ], a: 0 }
+    ],
+    exp: "Chỗ 1: Kaizen là cải tiến nhỏ, liên tục, từng bước; đột phá lớn một lần hoặc cải tiến theo đợt kiểm toán hằng năm không phản ánh tinh thần này. Chỗ 2: Kaizen huy động mọi người trực tiếp làm việc ở mọi cấp phát hiện và đề xuất cải tiến vì họ gần vấn đề nhất. Việc chỉ để quản lý cấp cao duyệt từng thay đổi hay chỉ dựa vào nhóm kiểm toán độc lập đi ngược nguyên tắc tham gia rộng rãi và làm chậm vòng cải tiến."
+  },
+  {
+    id: "D026", domain: "business", area: "integration", topic: "Điều lệ cấp quyền và tầm nhìn sản phẩm dẫn dắt backlog", type: "pull",
+    q: {
+      en: "A hybrid project in the UK combines a predictive infrastructure rollout with a software product built in sprints. Team members are confused about which artifact governs what. Select the best option for each blank to complete the statement.",
+      vi: "Một dự án lai (hybrid) tại Anh kết hợp việc triển khai hạ tầng theo kiểu predictive với sản phẩm phần mềm làm theo sprint. Các thành viên bối rối không biết tài liệu nào chi phối việc gì. Chọn phương án tốt nhất cho từng chỗ trống để hoàn thành câu."
+    },
+    text: {
+      en: "In a hybrid project, {1} formally authorizes the project and the project manager, while {2} guides the content and ordering of the Product Backlog.",
+      vi: "Trong dự án lai, {1} chính thức cho phép dự án và quản lý dự án, còn {2} định hướng nội dung và thứ tự của Product Backlog."
+    },
+    blanks: [
+      { opts: [ { en: "the project charter", vi: "điều lệ dự án" }, { en: "the Sprint Backlog", vi: "Sprint Backlog" }, { en: "the Sprint Goal", vi: "Sprint Goal" }, { en: "the release roadmap", vi: "lộ trình phát hành" } ], a: 0 },
+      { opts: [ { en: "the project baseline schedule", vi: "tiến độ cơ sở của dự án" }, { en: "the change board's decision log", vi: "nhật ký quyết định của hội đồng thay đổi" }, { en: "the Product Owner's product vision", vi: "tầm nhìn sản phẩm của Product Owner" }, { en: "the stakeholder engagement plan", vi: "kế hoạch gắn kết bên liên quan" } ], a: 2 }
+    ],
+    exp: "Chỗ 1: điều lệ dự án do nhà tài trợ hoặc người khởi xướng ban hành, chính thức cấp quyền cho dự án và gán quyền sử dụng nguồn lực cho quản lý dự án. Sprint Backlog và Sprint Goal chỉ thuộc phạm vi một sprint và không có chức năng cấp phép; lộ trình phát hành lập kế hoạch giao sản phẩm chứ không cấp quyền. Chỗ 2: Product Owner chịu trách nhiệm về Product Backlog và dẫn dắt nó bằng tầm nhìn sản phẩm. Tiến độ cơ sở, nhật ký của hội đồng thay đổi và kế hoạch gắn kết bên liên quan là tài liệu quản trị dự án, không quyết định thứ tự backlog."
+  },
+  {
+    id: "D027", domain: "people", area: "resource", topic: "Nhóm Scrum nhỏ thiếu kỹ năng then chốt", type: "pull",
+    q: {
+      en: "A Scrum Team of three Developers in Vietnam is building a mobile banking app. Nobody on the team has security testing or UX design skills, so many stories wait for outside specialists and sprint goals are often missed. Select the best option for each blank.",
+      vi: "Một Scrum Team gồm ba Developer tại Việt Nam đang xây ứng dụng ngân hàng di động. Không ai trong nhóm có kỹ năng kiểm thử bảo mật hoặc thiết kế UX, nên nhiều story phải chờ chuyên gia bên ngoài và sprint goal thường không đạt. Chọn phương án tốt nhất cho từng chỗ trống."
+    },
+    text: {
+      en: "The project manager should {1}, because {2}, and should afterwards {3}.",
+      vi: "Quản lý dự án nên {1}, vì {2}, và sau đó nên {3}."
+    },
+    blanks: [
+      { opts: [ { en: "help the team gain the missing skills through hiring or training", vi: "giúp nhóm có kỹ năng còn thiếu bằng cách tuyển thêm người hoặc đào tạo" }, { en: "keep the team as is and let outside specialists review each story", vi: "giữ nguyên nhóm và để chuyên gia bên ngoài rà soát từng story" }, { en: "create a separate specialist team that takes over the hard stories", vi: "lập một nhóm chuyên gia riêng nhận các story khó" } ], a: 0 },
+      { opts: [ { en: "a Scrum Team should stay as small as possible whatever skills it lacks", vi: "Scrum Team nên nhỏ nhất có thể bất kể thiếu kỹ năng gì" }, { en: "outside specialists protect quality better than the team's own members", vi: "chuyên gia bên ngoài bảo vệ chất lượng tốt hơn thành viên của nhóm" }, { en: "the Scrum Team as a whole needs all skills to deliver a Done increment", vi: "toàn bộ Scrum Team cần đủ mọi kỹ năng để giao một increment Done" } ], a: 2 },
+      { opts: [ { en: "extend the sprint to six weeks so specialists have time to help", vi: "kéo dài sprint thành sáu tuần để chuyên gia có thời gian hỗ trợ" }, { en: "check in retrospectives whether waits for skills are shrinking", vi: "kiểm tra trong retrospective xem thời gian chờ kỹ năng có giảm không" }, { en: "ask the Product Owner to cut the backlog until the team feels ready", vi: "yêu cầu Product Owner cắt backlog cho đến khi nhóm thấy sẵn sàng" } ], a: 1 }
+    ],
+    exp: "Chỗ 1: theo Scrum Guide, Scrum Team phải đa chức năng, có đủ kỹ năng để tạo increment giá trị mỗi sprint; nếu nhóm quá nhỏ mà thiếu kỹ năng thì cần bổ sung hoặc nâng kỹ năng. Chuyên gia chỉ rà soát cuối story hay nhóm chuyên gia riêng tạo thêm bàn giao và chờ đợi, phá tính đa chức năng. Chỗ 2: lý do đúng là cả nhóm cần đủ kỹ năng để giao increment Done; kích thước nhỏ không phải mục tiêu tự thân và chuyên gia ngoài không bảo vệ chất lượng tốt hơn nhóm. Chỗ 3: dùng retrospective và số liệu thời gian chờ để kiểm tra cải thiện. Sprint tối đa một tháng nên sáu tuần là sai, và cắt backlog theo cảm giác của nhóm không giải quyết khoảng trống kỹ năng."
+  },
+  {
+    id: "D028", domain: "business", area: "cost", topic: "Giá trị hiện tại của khoản lợi ích nhận sau hai năm", type: "pull",
+    q: {
+      en: "A logistics company in Vietnam is considering a project that costs $90,000 now. It will produce a single benefit of $121,000 exactly two years from now. The discount rate is 10% per year. Select the best option for each blank.",
+      vi: "Một công ty logistics tại Việt Nam đang cân nhắc dự án tốn 90.000 USD ngay bây giờ. Dự án tạo ra một khoản lợi ích duy nhất 121.000 USD đúng hai năm sau. Tỷ lệ chiết khấu là 10% mỗi năm. Chọn phương án tốt nhất cho từng chỗ trống."
+    },
+    text: {
+      en: "The present value of the $121,000 benefit is {1}, so the net present value of the project is {2}.",
+      vi: "Giá trị hiện tại của khoản lợi ích 121.000 USD là {1}, nên giá trị hiện tại ròng (NPV) của dự án là {2}."
+    },
+    blanks: [
+      { opts: [ { en: "$121,000", vi: "121.000 USD" }, { en: "$110,000", vi: "110.000 USD" }, { en: "$96,800", vi: "96.800 USD" }, { en: "$100,000", vi: "100.000 USD" } ], a: 3 },
+      { opts: [ { en: "$31,000", vi: "31.000 USD" }, { en: "$10,000", vi: "10.000 USD" }, { en: "$20,000", vi: "20.000 USD" }, { en: "-$10,000", vi: "-10.000 USD" } ], a: 1 }
+    ],
+    exp: "Chỗ 1: PV = FV / (1 + r)^n = 121.000 / 1,1^2 = 121.000 / 1,21 = 100.000 USD. 121.000 là không chiết khấu; 110.000 là chỉ chiết khấu một năm; 96.800 là trừ 20% (121.000 × 0,8) thay vì chiết khấu lũy thừa. Chỗ 2: NPV = PV lợi ích - chi phí hiện tại = 100.000 - 90.000 = +10.000 USD, dương nên dự án tạo giá trị. 31.000 là lấy 121.000 - 90.000 không chiết khấu; 20.000 là dùng PV 110.000 của một năm; -10.000 là nhầm dấu."
+  },
+  {
+    id: "D029", domain: "people", area: "communications", topic: "Giao tiếp thẩm thấu trong nhóm agile", type: "pull",
+    q: {
+      en: "A software company with teams in Manila and Sydney is adopting agile ways of working and wants its teams to share information as naturally as co-located teams do. Select the best option for each blank.",
+      vi: "Một công ty phần mềm có các nhóm tại Manila và Sydney đang áp dụng cách làm việc agile và muốn các nhóm chia sẻ thông tin tự nhiên như nhóm ngồi cùng chỗ. Chọn phương án tốt nhất cho từng chỗ trống."
+    },
+    text: {
+      en: "In agile teams, the information people absorb by overhearing conversations in a shared space is called {1}, and a distributed team can approximate it with {2}.",
+      vi: "Trong nhóm agile, thông tin mà mọi người tiếp nhận được nhờ nghe lỏm các cuộc trao đổi trong không gian chung gọi là {1}, và nhóm phân tán có thể mô phỏng điều đó bằng {2}."
+    },
+    blanks: [
+      { opts: [ { en: "osmotic communication", vi: "giao tiếp thẩm thấu (osmotic)" }, { en: "push communication", vi: "giao tiếp đẩy (push)" }, { en: "formal communication", vi: "giao tiếp chính thức" } ], a: 0 },
+      { opts: [ { en: "weekly status reports sent by email", vi: "báo cáo trạng thái hằng tuần gửi qua email" }, { en: "documents handed over between roles", vi: "tài liệu bàn giao giữa các vai trò" }, { en: "always-open team chat and video rooms", vi: "phòng chat và video của nhóm luôn mở" } ], a: 2 }
+    ],
+    exp: "Chỗ 1: giao tiếp thẩm thấu (osmotic communication) là việc thông tin đến với thành viên một cách tự nhiên, gần như không tốn công, nhờ ngồi đủ gần để nghe lỏm. Giao tiếp đẩy là gửi thông tin đến người nhận mà không cần họ yêu cầu; giao tiếp chính thức là kênh có cấu trúc như báo cáo, đều không mô tả hiện tượng nghe lỏm. Chỗ 2: nhóm phân tán mô phỏng bằng các kênh chat và video luôn mở để mọi người có thể nghe, hỏi nhanh. Báo cáo email hằng tuần và tài liệu bàn giao là giao tiếp trễ, một chiều, làm mất tính tức thời của giao tiếp thẩm thấu."
+  },
+  {
+    id: "D030", domain: "process", area: "procurement", topic: "Thỏa thuận khung cho mua sắm lặp lại", type: "pull",
+    q: {
+      en: "A project manager running a hospital-equipment upgrade in Malaysia must buy many small lots of similar supplies over 18 months. Each lot currently goes through a separate lengthy tender, which delays clinics, and the volumes of each order are hard to predict. Select the best option for each blank.",
+      vi: "Một quản lý dự án nâng cấp thiết bị bệnh viện tại Malaysia phải mua nhiều lô nhỏ vật tư tương tự trong 18 tháng. Hiện mỗi lô phải qua một cuộc đấu thầu riêng kéo dài làm các phòng khám bị chậm, và khối lượng mỗi đơn hàng khó dự đoán. Chọn phương án tốt nhất cho từng chỗ trống."
+    },
+    text: {
+      en: "The project manager should {1}, because {2}, and afterwards should {3}.",
+      vi: "Quản lý dự án nên {1}, vì {2}, và sau đó nên {3}."
+    },
+    blanks: [
+      { opts: [ { en: "run a full competitive tender for every single order", vi: "tổ chức đấu thầu cạnh tranh đầy đủ cho từng đơn hàng" }, { en: "set up a framework agreement and order against it", vi: "thiết lập thỏa thuận khung và đặt hàng theo thỏa thuận đó" }, { en: "sign one fixed-price contract for three years of needs", vi: "ký một hợp đồng giá cố định cho nhu cầu ba năm" }, { en: "let each clinic buy from any seller it prefers", vi: "để mỗi phòng khám mua từ bất kỳ nhà cung cấp nào tùy ý" } ], a: 1 },
+      { opts: [ { en: "it guarantees the lowest price for every future order", vi: "nó đảm bảo giá thấp nhất cho mọi đơn hàng tương lai" }, { en: "it removes the need to evaluate seller performance", vi: "nó loại bỏ nhu cầu đánh giá hiệu suất nhà cung cấp" }, { en: "it moves all delivery risk to the sellers listed", vi: "nó chuyển mọi rủi ro giao hàng sang các nhà cung cấp trong danh sách" }, { en: "it cuts lead time while keeping terms and competition", vi: "nó rút ngắn thời gian mua trong khi vẫn giữ điều khoản và cạnh tranh" } ], a: 3 },
+      { opts: [ { en: "stop monitoring because terms were agreed once", vi: "ngừng giám sát vì điều khoản đã thống nhất một lần" }, { en: "review seller performance and update the list regularly", vi: "rà soát hiệu suất nhà cung cấp và cập nhật danh sách định kỳ" }, { en: "pay all listed sellers a retainer to secure capacity", vi: "trả phí giữ chỗ cho mọi nhà cung cấp trong danh sách để bảo đảm năng lực" }, { en: "award every order to the first seller on the list", vi: "giao mọi đơn hàng cho nhà cung cấp đầu tiên trong danh sách" } ], a: 1 }
+    ],
+    exp: "Chỗ 1: nhu cầu lặp lại, khối lượng khó đoán nên thỏa thuận khung với các nhà cung cấp đã được sàng lọc (đặt hàng theo đơn khi cần) vừa nhanh vừa giữ điều khoản đã thống nhất. Đấu thầu từng đơn gây chậm; hợp đồng giá cố định ba năm khóa khối lượng không chắc chắn; để mỗi phòng khám tự mua bỏ kiểm soát mua sắm. Chỗ 2: lý do đúng là rút ngắn thời gian mua mà vẫn giữ điều khoản và cạnh tranh giữa các nhà cung cấp đã sàng lọc; thỏa thuận khung không đảm bảo giá thấp nhất mãi mãi, không bỏ việc đánh giá nhà cung cấp và không chuyển hết rủi ro cho họ. Chỗ 3: sau khi thiết lập, cần quản lý hợp đồng bằng cách rà soát hiệu suất và cập nhật danh sách; ngừng giám sát, trả phí giữ chỗ không cần thiết hay giao đơn cho một người đầu danh sách đều làm mất lợi ích của cạnh tranh và kiểm soát."
   },
 ];
 

@@ -503,3 +503,16 @@ body.noscroll .toast { top: calc(66px + env(safe-area-inset-top)); bottom: auto;
 .case-t { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; font-size: 0.92rem; }
 .case-t .muted { font-size: 0.8rem; }
 .case-p { flex: 0 0 auto; font-size: 0.78rem; color: var(--muted); text-align: right; }
+
+/* ===== Pull-down: đoạn văn có chỗ trống là danh sách thả xuống ===== */
+.pull { margin-top: 14px; padding: 14px; border: 1px solid var(--line); border-radius: 12px; background: var(--card); }
+.pull-en { line-height: 2.5; font-size: 1.02rem; margin: 0; }
+.pull-vi { margin: 8px 0 0; line-height: 1.6; font-size: 0.9rem; color: var(--muted); }
+.pull-no { display: inline-block; min-width: 1.35em; height: 1.35em; line-height: 1.35em; margin: 0 4px 0 2px; border-radius: 999px; background: var(--accent-soft); color: var(--accent); font-size: 0.78rem; font-weight: 800; text-align: center; vertical-align: baseline; }
+.pull-sel { font: inherit; font-size: 0.95rem; max-width: 100%; padding: 6px 10px; border-radius: 10px; border: 1.5px solid var(--accent); background: var(--card); color: var(--text); cursor: pointer; }
+.pull-sel:focus-visible { outline: 3px solid var(--accent-soft); }
+.pull-sel.correct { border-color: var(--ok); background: var(--ok-soft); }
+.pull-sel.wrong { border-color: var(--bad); background: var(--bad-soft); }
+.pull-sel:disabled { opacity: 1; color: var(--text); }
+.pull-slot { display: inline-flex; align-items: center; max-width: 100%; white-space: nowrap; }
+.pull-slot .pull-sel { min-width: 0; flex: 1 1 auto; }

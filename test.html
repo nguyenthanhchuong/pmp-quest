@@ -56,8 +56,9 @@
   // Phân loại câu: một đáp án, chọn nhiều đáp án, ghép cặp/phân loại (type match | sort, không có opts).
   const isSingleQ = q => !q.type && !Array.isArray(q.a);
   const isMultiQ = q => !q.type && Array.isArray(q.a);
-  const ASSIGN = () => QUESTIONS.filter(q => q.type);
-  const allText = q => q.q.en + " " + (q.opts ? q.opts : q.items.concat(q.targets)).map(o => o.en).join(" ");
+  const ASSIGN = () => QUESTIONS.filter(q => q.type === "match" || q.type === "sort");
+  const PULL = () => QUESTIONS.filter(q => q.type === "pull");
+  const allText = q => q.q.en + " " + (q.opts ? q.opts : q.items ? q.items.concat(q.targets) : [].concat(...q.blanks.map(b => b.opts), { en: q.text.en })).map(o => o.en).join(" ");
   // Đề cương 2026: khoảng 60% câu là agile hoặc hybrid. Đo theo từ khóa nên chỉ là ước lượng, ngưỡng sàn đặt 58%.
   const AGILE_WORDS = /\b(sprint|scrum|backlog|agile|kanban|user stor|velocity|product owner|retrospective|iteration|stand-up|standup|story point|burndown|burnup|definition of done|self-organi|increment|MVP|epic|spike|planning poker|WIP|cycle time|lead time|information radiator|servant|hybrid)/i;
   test("Ngân hàng: ít nhất 58% câu nói về agile hoặc hybrid (đề cương 2026: khoảng 60%)", () => {
@@ -213,6 +214,55 @@
     yes(bad(so, c => { c.targets.push({ en: "Extra", vi: "Thêm" }); c.targets.push({ en: "Extra 2", vi: "Thêm 2" }); }), "không bắt quá 3 nhóm");
     yes(bad(m, c => { c.type = "drag"; }), "không bắt type lạ");
     yes(bad(m, c => { c.exp = ""; }), "không bắt thiếu giải thích");
+  });
+  // ---------- Câu pull-down (điền chỗ trống bằng danh sách thả xuống) ----------
+  test("Câu pull-down: có đủ số lượng, đủ domain, nhiều area, 2 và 3 chỗ trống, 3 và 4 phương án", () => {
+    const p = PULL();
+    yes(p.length >= 25, "ít câu pull-down: " + p.length);
+    Logic.DOMAINS.forEach(d => yes(p.some(q => q.domain === d), "thiếu domain " + d));
+    yes(new Set(p.map(q => q.area)).size >= 6, "ít area");
+    yes(p.some(q => q.blanks.length === 2) && p.some(q => q.blanks.length === 3), "thiếu 2 hoặc 3 chỗ trống");
+    yes(p.some(q => q.blanks.some(b => b.opts.length === 3)) && p.some(q => q.blanks.some(b => b.opts.length === 4)), "thiếu 3 hoặc 4 phương án");
+  });
+  test("Câu pull-down: chọn đúng cả các chỗ trống thì đúng; sai một chỗ, thiếu một chỗ, rỗng thì sai", () => {
+    PULL().forEach(q => {
+      const right = q.blanks.map(b => b.a);
+      yes(Logic.isCorrect(q, right.slice()), q.id + ": chọn đúng bị chấm sai");
+      yes(!Logic.isCorrect(q, right.map((a, i) => i === 0 ? (a + 1) % q.blanks[0].opts.length : a)), q.id + ": sai một chỗ vẫn đúng");
+      yes(!Logic.isCorrect(q, right.map((a, i) => i === 0 ? -1 : a)), q.id + ": thiếu một chỗ vẫn đúng");
+      yes(!Logic.isCorrect(q, []) && !Logic.isCorrect(q, -1) && !Logic.isCorrect(q, null), q.id + ": trả lời rỗng được chấm đúng");
+      eq(Logic.pullScore(q, right), q.blanks.length);
+      eq(Logic.correctSet(q), right);
+      yes(!Logic.isMulti(q) && !Logic.isAssign(q) && Logic.isPull(q), q.id + ": phân loại kiểu sai");
+    });
+  });
+  test("Câu pull-down: vị trí đáp án đúng trải đều (không vị trí nào > 50% số chỗ trống) và đáp án đúng không lộ qua độ dài", () => {
+    const bl = [].concat(...PULL().map(q => q.blanks));
+    [0, 1, 2, 3].forEach(p => yes(bl.filter(b => b.a === p).length / bl.length <= 0.5, "vị trí " + p + " quá nhiều"));
+    const len = o => o.en.length;
+    const longest = bl.filter(b => len(b.opts[b.a]) === Math.max(...b.opts.map(len))).length / bl.length;
+    const shortest = bl.filter(b => len(b.opts[b.a]) === Math.min(...b.opts.map(len))).length / bl.length;
+    yes(longest <= 0.45, "đáp án đúng là dài nhất ở " + Math.round(longest * 100) + "% chỗ trống");
+    yes(shortest <= 0.55, "đáp án đúng là ngắn nhất ở " + Math.round(shortest * 100) + "% chỗ trống");
+    bl.forEach(b => yes(len(b.opts[b.a]) <= 1.45 * b.opts.reduce((t, o) => t + len(o), 0) / b.opts.length, "đáp án đúng dài hơn 1,45 lần trung bình"));
+  });
+  test("Câu pull-down: không dùng mạo từ a/an ngay trước chỗ trống (lộ đáp án)", () => {
+    PULL().forEach(q => yes(!/\b(a|an|A|An)\s+\{\d\}/.test(q.text.en), q.id + ": có a/an trước chỗ trống"));
+  });
+  test("Đối chứng: validateBank kiểm câu pull-down", () => {
+    const base = PULL()[0];
+    const bad = f => { const c = JSON.parse(JSON.stringify(base)); f(c); return Logic.validateBank([c]).length > 0; };
+    yes(Logic.validateBank([base]).length === 0, "câu hợp lệ bị báo lỗi: " + Logic.validateBank([base]).join("; "));
+    yes(bad(c => { c.text.en = c.text.en.replace("{1}", "____"); }), "không bắt thiếu {1} ở en");
+    yes(bad(c => { c.text.vi = c.text.vi + " {1}"; }), "không bắt {1} lặp ở vi");
+    yes(bad(c => { c.blanks.pop(); }), "không bắt số chỗ trống lệch với dấu {n}");
+    yes(bad(c => { c.blanks = c.blanks.slice(0, 1); }), "không bắt chỉ 1 chỗ trống");
+    yes(bad(c => { c.blanks[0].a = 9; }), "không bắt a ngoài phạm vi");
+    yes(bad(c => { c.blanks[0].opts = c.blanks[0].opts.slice(0, 2); c.blanks[0].a = 0; }), "không bắt dưới 3 phương án");
+    yes(bad(c => { c.blanks[0].opts[1].en = c.blanks[0].opts[0].en; }), "không bắt phương án trùng");
+    yes(bad(c => { c.blanks[0].opts[0].vi = " "; }), "không bắt thiếu bản dịch");
+    yes(bad(c => { c.exp = ""; }), "không bắt thiếu giải thích");
+    yes(bad(c => { c.type = "dropdown"; }), "không bắt type lạ");
   });
   test("Đối chứng: validateBank kiểm câu chọn nhiều đáp án", () => {
     const base = MULTI()[0];

@@ -440,11 +440,17 @@ const Logic = (() => {
   // đúng của items[i]; không có opts và không có a. Người học trả lời bằng mảng chosen[i] = chỉ số đích đã xếp (-1 = chưa xếp).
   // match: mỗi đích dùng tối đa một lần (đích thừa là nhiễu). sort: nhiều mục cùng một nhóm. Chấm được-hoặc-mất như câu chọn nhiều.
   const isAssign = q => q.type === "match" || q.type === "sort";
-  const isMulti = q => !isAssign(q) && Array.isArray(q.a);
-  const correctSet = q => (isAssign(q) ? q.place : isMulti(q) ? q.a : [q.a]).slice();
+  // Câu PULL-DOWN (danh sách thả xuống): type "pull", text.en / text.vi là đoạn văn có các chỗ trống {1}, {2}, {3};
+  // blanks[i] = { opts: [{en, vi}], a } là các phương án và vị trí đúng của chỗ trống thứ i. Người học trả lời bằng mảng
+  // chosen[i] = chỉ số phương án đã chọn (-1 = chưa chọn). Chấm được-hoặc-mất: đúng cả các chỗ trống mới tính đúng.
+  const isPull = q => q.type === "pull";
+  const pullScore = (q, chosen) => Array.isArray(chosen) ? q.blanks.filter((b, i) => chosen[i] === b.a).length : 0;
+  const isMulti = q => !isAssign(q) && !isPull(q) && Array.isArray(q.a);
+  const correctSet = q => (isAssign(q) ? q.place : isPull(q) ? q.blanks.map(b => b.a) : isMulti(q) ? q.a : [q.a]).slice();
   const assignScore = (q, chosen) => Array.isArray(chosen) ? q.place.filter((t, i) => chosen[i] === t).length : 0;
   function isCorrect(q, chosen) {
     if (isAssign(q)) return assignScore(q, chosen) === q.place.length;
+    if (isPull(q)) return pullScore(q, chosen) === q.blanks.length;
     const got = (Array.isArray(chosen) ? chosen : [chosen]).filter(i => Number.isInteger(i) && i >= 0);
     const want = correctSet(q);
     return got.length === want.length && want.every(i => got.includes(i)) && new Set(got).size === got.length;
@@ -473,6 +479,26 @@ const Logic = (() => {
     return errs;
   }
 
+  // Kiểm tra cấu trúc câu pull-down: 2-3 chỗ trống, mỗi chỗ 3-4 phương án khác nhau, a hợp lệ, {1}..{n} xuất hiện đúng một lần ở en và vi.
+  function pullErrors(q, at, text) {
+    const errs = [];
+    if (!q.text || !text(q.text.en) || !text(q.text.vi)) { errs.push(at + ": thiếu text (đoạn văn có chỗ trống) en hoặc vi"); return errs; }
+    if (!Array.isArray(q.blanks) || q.blanks.length < 2 || q.blanks.length > 3) { errs.push(at + ": phải có 2-3 chỗ trống (blanks)"); return errs; }
+    q.blanks.forEach((b, i) => {
+      const ok = b && Array.isArray(b.opts) && b.opts.length >= 3 && b.opts.length <= 4 && b.opts.every(o => o && text(o.en) && text(o.vi));
+      if (!ok) { errs.push(at + ": chỗ trống " + (i + 1) + " phải có 3-4 phương án, mỗi phương án đủ en và vi"); return; }
+      if (new Set(b.opts.map(o => o.en)).size !== b.opts.length) errs.push(at + ": chỗ trống " + (i + 1) + " có phương án tiếng Anh trùng nhau");
+      if (!Number.isInteger(b.a) || b.a < 0 || b.a >= b.opts.length) errs.push(at + ": chỗ trống " + (i + 1) + ": đáp án đúng (a) ngoài phạm vi");
+    });
+    ["en", "vi"].forEach(l => {
+      const marks = (q.text[l].match(/\{\d+\}/g) || []).slice().sort();
+      const want = q.blanks.map((_, i) => "{" + (i + 1) + "}");
+      if (JSON.stringify(marks) !== JSON.stringify(want)) errs.push(at + ": text." + l + " phải chứa " + want.join(", ") + " đúng một lần mỗi dấu");
+    });
+    if (!text(q.exp)) errs.push(at + ": thiếu giải thích");
+    return errs;
+  }
+
   // ===== Kiểm tra ngân hàng câu hỏi (chạy trong test.html) =====
   function validateBank(questions) {
     const errors = [];
@@ -490,7 +516,8 @@ const Logic = (() => {
       if (!AREAS.includes(q.area)) errors.push(at + ": area (PM Area) không hợp lệ");
       if (!text(q.topic)) errors.push(at + ": thiếu topic");
       if (!q.q || !text(q.q.en) || !text(q.q.vi)) errors.push(at + ": đề bài thiếu en hoặc vi");
-      if (q.type !== undefined && !isAssign(q)) { errors.push(at + ": type không hợp lệ (chỉ match hoặc sort)"); return; }
+      if (q.type !== undefined && !isAssign(q) && !isPull(q)) { errors.push(at + ": type không hợp lệ (chỉ match, sort hoặc pull)"); return; }
+      if (isPull(q)) { pullErrors(q, at, text).forEach(e => errors.push(e)); return; }
       if (isAssign(q)) { assignErrors(q, at, text).forEach(e => errors.push(e)); return; }
       // Câu một đáp án: đúng 4 lựa chọn, a là số 0-3. Câu chọn nhiều đáp án: a là mảng 2-3 vị trí khác nhau,
       // có 5 hoặc 6 lựa chọn (chọn 2/5 hoặc chọn 3/6 như đề thật).
@@ -554,6 +581,6 @@ const Logic = (() => {
     DOMAINS, DOMAIN_NAME, DOMAIN_SHORT, DOMAIN_ICON, DOMAIN_WEIGHT, AREAS, AREA_NAME, AREA_SHORT, AREA_ICON, MOCK_SETS, FULL_EXAMS, MOCK_KEEP, BREAK_SECONDS, BREAK_PAUSES_CLOCK, EXAM, NODE_SIZE, LEVEL_XP, BOX_DAYS, MASTER_BOX, BADGES,
     dateKey, parseKey, addDays, daysBetween, levelInfo, applyAnswer, dueIds, stars, nodesOf, nodeUnlocked,
     shuffle, streak, mockCounts, pickMock, mockSize, mockSeconds, mockSets, fullExams, sectionBounds, pickArea, areaStats, emptyState, normalizeState, parseImport, mergeStates, stableStringify,
-    totalAnswered, totalCorrect, domainStats, earnedBadges, validateBank, isAssign, assignScore, isMulti, correctSet, isCorrect
+    totalAnswered, totalCorrect, domainStats, earnedBadges, validateBank, isAssign, assignScore, isPull, pullScore, isMulti, correctSet, isCorrect
   };
 })();
